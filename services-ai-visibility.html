@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="hero-lock">
+@media (max-width: 768px) {
+
+      .page-hero { min-height: 80vh; }
+}
+
+
+
+    /* ─── HERO ───────────────────────────────────────────────────────────── */
+    .page-hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/hero-research-b2b.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      transform: scale(1.04);
+      transition: transform 0.8s var(--ease-out);
+    }
+
+
+    .page-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(17,17,17,0.82) 0%,
+        rgba(17,17,17,0.60) 50%,
+        rgba(17,17,17,0.30) 100%
+      );
+    }
+
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 6rem 0 5rem;
+    }
+
+
+    .page-hero-inner {
+      max-width: 680px;
+    }
+
+
+    .page-hero-inner h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw + 0.75rem, 3.25rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+
+
+    .page-hero-inner .hero-lede {
+      font-size: 1.0625rem;
+      line-height: 1.72;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 2.25rem;
+      max-width: 60ch;
+    }
+
+
+    .page-hero-kicker {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      padding: 0.375rem 0.875rem;
+      background: rgba(205,62,45,0.18);
+      border: 1px solid rgba(205,62,45,0.35);
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f9b5ae;
+    }
+
+
+    .page-hero-actions { display: flex; flex-wrap: wrap; gap: 0.875rem; }
+</style>
+
+<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Visibility (AEO + GEO) | MOTM Technologies</title>
+  <meta name="description" content="MOTM Technologies helps B2B companies appear accurately in AI-generated answers on ChatGPT, Gemini, Perplexity and Claude. Documented testing method. Honest reporting. Per-market optimisation.">
+  <meta property="og:title" content="AI Visibility (AEO + GEO) | MOTM Technologies">
+  <meta property="og:description" content="MOTM Technologies helps B2B companies appear accurately in AI-generated answers on ChatGPT, Gemini, Perplexity and Claude. Documented testing method. Honest reporting. Per-market optimisation.">
+  <meta property="og:type" content="website">
+  <!-- DEPLOY STEP: set og:url and og:image to absolute live URLs -->
+  <meta property="og:url" content="">
+  <meta property="og:image" content="">
+  <meta name="theme-color" content="#111111">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Brand tokens ── */
+    :root {
+      --brand-bg: #ffffff;
+      --brand-fg: #111111;
+      --brand-accent: #cd3e2d;
+      --brand-accent-2: #942d20;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+
+      --canvas: #f8f8f6;
+      --panel: #ffffff;
+      --panel-alt: #f2f2ef;
+      --border: rgba(17,17,17,0.10);
+      --text-primary: #111111;
+      --text-secondary: #4a4a4a;
+      --text-muted: #767676;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+      --section-pad: clamp(64px, 8vw, 112px);
+      --gutter: clamp(16px, 4vw, 40px);
+      --radius: 6px;
+      --radius-lg: 12px;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      overflow-x: clip;
+      background: var(--canvas);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg, video { max-width: 100%; height: auto; display: block; }
+
+    /* ── Skip link ── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      padding: 8px 16px;
+      background: var(--brand-accent);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--radius);
+      text-decoration: none;
+      z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 16px; }
+
+    /* ── Container ── */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    .container--narrow {
+      max-width: 780px;
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background 0.22s var(--ease-out), color 0.22s var(--ease-out), border-color 0.22s var(--ease-out), transform 0.18s var(--ease-out), box-shadow 0.22s var(--ease-out);
+      white-space: nowrap;
+    }
+    @media (pointer: coarse) {
+      .btn { min-height: 44px; }
+    }
+    .btn-primary {
+      background: var(--brand-accent);
+      color: #fff;
+      border-color: var(--brand-accent);
+    }
+    .btn-primary:hover, .btn-primary:focus-visible {
+      background: var(--brand-accent-2);
+      border-color: var(--brand-accent-2);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(205,62,45,0.28);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--brand-fg);
+      border-color: rgba(17,17,17,0.28);
+    }
+    .btn-outline:hover, .btn-outline:focus-visible {
+      background: var(--brand-fg);
+      color: var(--brand-bg);
+      border-color: var(--brand-fg);
+      transform: translateY(-1px);
+    }
+    .btn:focus-visible {
+      outline: 3px solid var(--brand-accent);
+      outline-offset: 3px;
+    }
+
+    /* ── Accent word ── */
+    .accent-word {
+      color: var(--brand-accent);
+      position: relative;
+    }
+
+    /* ── Section labels / kickers ── */
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 18px;
+    }
+
+    /* ── Page hero ── */
+    .page-hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-top: clamp(100px, 14vw, 160px);
+      padding-bottom: clamp(64px, 8vw, 96px);
+    }
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/aiviz-hero-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      will-change: transform;
+    }
+    .page-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(10,10,14,0.82) 0%,
+        rgba(10,10,14,0.68) 50%,
+        rgba(10,10,14,0.55) 100%
+      );
+    }
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+    .page-hero-inner {
+      max-width: 760px;
+    }
+    .page-hero-kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(205,62,45,0.9);
+      margin-bottom: 22px;
+      border: 1px solid rgba(205,62,45,0.35);
+      padding: 5px 14px;
+      border-radius: 100px;
+    }
+    .page-hero-inner h1 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5.5vw, 62px);
+      font-weight: 700;
+      line-height: 1.08;
+      color: #ffffff;
+      margin-bottom: 28px;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.35);
+    }
+    .hero-lede {
+      font-size: clamp(16px, 1.8vw, 19px);
+      line-height: 1.7;
+      color: rgba(255,255,255,0.82);
+      max-width: 64ch;
+      margin-bottom: 40px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.25);
+    }
+    .page-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .hero-scroll-cue {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      color: rgba(255,255,255,0.45);
+      animation: scrollBob 2.4s ease-in-out infinite;
+    }
+    .hero-scroll-cue svg {
+      width: 26px;
+      height: 26px;
+    }
+    @keyframes scrollBob {
+      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.45; }
+      50% { transform: translateX(-50%) translateY(7px); opacity: 0.75; }
+    }
+
+    /* ── Explainer sections ── */
+    .section-explainer {
+      padding-block: var(--section-pad);
+      background: var(--panel);
+    }
+    .section-explainer.alt {
+      background: var(--canvas);
+    }
+    .section-explainer .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.5vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 32px;
+      max-width: 28ch;
+    }
+    .section-explainer .body-text {
+      font-size: clamp(15px, 1.6vw, 17px);
+      line-height: 1.75;
+      color: var(--text-secondary);
+      max-width: 68ch;
+    }
+    .section-explainer .body-text p + p {
+      margin-top: 20px;
+    }
+
+    /* ── What It Is — two-col ── */
+    .what-it-is-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: start;
+    }
+    .what-it-is-definitions {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-top: 8px;
+    }
+    .definition-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--brand-accent);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      transition: box-shadow 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+    }
+    .definition-card:hover {
+      box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+    }
+    .definition-card h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .definition-card p {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+    .aeo-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(205,62,45,0.10);
+      color: var(--brand-accent);
+      padding: 2px 8px;
+      border-radius: 100px;
+      margin-bottom: 10px;
+    }
+
+    /* ── Method Detail ── */
+    .section-method {
+      padding-block: var(--section-pad);
+      background: var(--canvas);
+    }
+    .split-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 72px);
+      align-items: stretch;
+    }
+    .split-image-col {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 380px;
+    }
+    .split-image-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .split-content-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .method-heading {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      max-width: 26ch;
+    }
+    .method-intro {
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      max-width: 58ch;
+    }
+    .method-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .pillar-item {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .pillar-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(205,62,45,0.09);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .pillar-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--brand-accent);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pillar-text h4 {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+      letter-spacing: -0.01em;
+    }
+    .pillar-text p {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+
+    /* ── Per Market ── */
+    .section-per-market {
+      padding-block: var(--section-pad);
+      background: var(--panel);
+    }
+    .per-market-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: start;
+    }
+    .market-stat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .market-stat-card {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+    }
+    .market-stat-card:hover {
+      box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+    }
+    .market-stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--brand-accent);
+      opacity: 0.6;
+    }
+    .market-stat-card h3 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .market-stat-card p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+    .market-locations {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .location-chip {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 4px 12px;
+      background: rgba(205,62,45,0.08);
+      color: var(--brand-accent);
+      border: 1px solid rgba(205,62,45,0.2);
+      border-radius: 100px;
+    }
+
+    /* ── Benchmark ── */
+    .section-benchmark {
+      padding-block: var(--section-pad);
+      background: var(--canvas);
+    }
+    .benchmark-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: start;
+    }
+    .benchmark-content .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+      max-width: 28ch;
+    }
+    .benchmark-content .body-text {
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+    }
+    .benchmark-content .body-text p + p { margin-top: 18px; }
+    .benchmark-panel {
+      background: var(--text-primary);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 4vw, 44px);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .benchmark-panel::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(205,62,45,0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .benchmark-panel h3 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+    .benchmark-criteria {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .criterion {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .criterion-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+    .criterion p {
+      font-size: 14px;
+      line-height: 1.62;
+      color: rgba(255,255,255,0.78);
+    }
+    .criterion strong {
+      color: rgba(255,255,255,0.95);
+      font-weight: 600;
+    }
+
+    /* ── CTA band ── */
+    .section-cta {
+      padding-block: var(--section-pad);
+      background: var(--text-primary);
+      position: relative;
+      overflow: hidden;
+    }
+    .section-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 80% 50%, rgba(205,62,45,0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(205,62,45,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: center;
+    }
+    .cta-text h2 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.5vw, 40px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 20px;
+      max-width: 24ch;
+    }
+    .cta-text p {
+      font-size: clamp(15px, 1.6vw, 17px);
+      line-height: 1.72;
+      color: rgba(255,255,255,0.72);
+      max-width: 60ch;
+    }
+    .cta-action {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    /* ── Contact section ── */
+    .section-contact {
+      padding-block: var(--section-pad);
+      background: var(--panel);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: clamp(48px, 6vw, 80px);
+      align-items: start;
+    }
+    .contact-info h2 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+    }
+    .contact-info p {
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      max-width: 46ch;
+    }
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .contact-detail-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      min-width: 56px;
+    }
+    .contact-detail a,
+    .contact-detail span {
+      font-size: 15px;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: color 0.18s;
+    }
+    .contact-detail a:hover { color: var(--brand-accent); }
+    .contact-form {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 4vw, 44px);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--panel);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.4;
+      transition: border-color 0.18s, box-shadow 0.18s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(205,62,45,0.12);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+    .form-status {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      display: none;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+    }
+    .form-status.success {
+      display: block;
+      background: rgba(34,139,74,0.10);
+      color: #1a6335;
+      border: 1px solid rgba(34,139,74,0.22);
+    }
+    .form-status.error {
+      display: block;
+      background: rgba(205,62,45,0.08);
+      color: var(--brand-accent-2);
+      border: 1px solid rgba(205,62,45,0.22);
+    }
+
+    /* ── Reveal animations ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+    .reveal-delay-4 { transition-delay: 0.32s; }
+
+    /* ── Marquee ── */
+    .marquee-section {
+      background: var(--text-primary);
+      padding-block: 18px;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: marqueeScroll 36s linear infinite;
+    }
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-shrink: 0;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding-inline: 32px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      white-space: nowrap;
+    }
+    .marquee-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    /* ── Horizontal rule accent ── */
+    .hr-accent {
+      width: 48px;
+      height: 3px;
+      background: var(--brand-accent);
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .what-it-is-grid,
+      .split-band,
+      .per-market-grid,
+      .benchmark-inner,
+      .cta-inner,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .split-image-col {
+        min-height: 260px;
+        max-height: 320px;
+      }
+      .cta-action {
+        align-items: flex-start;
+      }
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .page-hero-inner h1 { font-size: clamp(28px, 8vw, 40px); }
+      .page-hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .hero-scroll-cue { animation: none; }
+    }
+  </style>
+<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+</head>
+<body>
+<nav id="nav">
+  <style>
+    /* ── Reset & base ──────────────────────────────────────────────── */
+    #nav *, #nav *::before, #nav *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      background: transparent;
+      transition: background 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+
+    #nav.scrolled {
+      background: color-mix(in srgb, var(--brand-bg, #ffffff) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 color-mix(in srgb, var(--brand-fg, #111111) 10%, transparent),
+                  0 4px 24px color-mix(in srgb, var(--brand-fg, #111111) 6%, transparent);
+    }
+
+    /* ── Inner layout ───────────────────────────────────────────────── */
+    #nav .nav-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* ── Logo ───────────────────────────────────────────────────────── */
+    #nav .nav-logo {
+      display: flex;
+      align-items: center;
+      height: 36px;
+      flex-shrink: 0;
+      margin-right: auto;
+      text-decoration: none;
+    }
+
+    #nav .nav-logo-img {
+      display: block;
+      height: 36px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    /* ── Primary nav links ──────────────────────────────────────────── */
+    #nav .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+    }
+
+    #nav .nav-links > li {
+      position: relative;
+    }
+
+    #nav .nav-links > li > a,
+    #nav .nav-links > li > button.nav-parent {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease;
+      line-height: 1;
+    }
+
+    #nav .nav-links > li > a:hover,
+    #nav .nav-links > li > button.nav-parent:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: color-mix(in srgb, var(--brand-accent, #cd3e2d) 8%, transparent);
+    }
+
+    #nav .nav-links > li > a.active,
+    #nav .nav-links > li > button.nav-parent.active {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    /* Dropdown chevron */
+    #nav .nav-chevron {
+      display: block;
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    #nav .nav-links > li.open > button.nav-parent .nav-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* ── Dropdown panel ─────────────────────────────────────────────── */
+    #nav .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 240px;
+      background: var(--brand-bg, #ffffff);
+      border: 1px solid color-mix(in srgb, var(--brand-fg, #111111) 10%, transparent);
+      border-radius: 12px;
+      box-shadow: 0 8px 32px color-mix(in srgb, var(--brand-fg, #111111) 12%, transparent),
+                  0 2px 8px  color-mix(in srgb, var(--brand-fg, #111111) 6%, transparent);
+      list-style: none;
+      padding: 6px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+      z-index: 100;
+    }
+
+    #nav .nav-links > li.open > .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+
+    #nav .nav-dropdown li a {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.84rem;
+      font-weight: 450;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      transition: color 0.18s ease, background 0.18s ease;
+      line-height: 1.35;
+    }
+
+    #nav .nav-dropdown li a:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: color-mix(in srgb, var(--brand-accent, #cd3e2d) 8%, transparent);
+    }
+
+    #nav .nav-dropdown li a.active {
+      color: var(--brand-accent, #cd3e2d);
+      background: color-mix(in srgb, var(--brand-accent, #cd3e2d) 6%, transparent);
+    }
+
+    /* ── CTA button ─────────────────────────────────────────────────── */
+    #nav .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 18px;
+      padding: 9px 22px;
+      border-radius: 8px;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      background: var(--brand-accent, #cd3e2d);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--brand-accent, #cd3e2d) 30%, transparent);
+    }
+
+    #nav .nav-cta:hover {
+      background: var(--brand-accent-2, #942d20);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--brand-accent, #cd3e2d) 40%, transparent);
+    }
+
+    #nav .nav-cta:active {
+      transform: translateY(0);
+    }
+
+    /* ── Mobile burger ──────────────────────────────────────────────── */
+    #nav .nav-burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 8px;
+      margin-left: 12px;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    #nav .nav-burger:hover {
+      background: color-mix(in srgb, var(--brand-fg, #111111) 8%, transparent);
+    }
+
+    #nav .nav-burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--brand-fg, #111111);
+      transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
+      transform-origin: center;
+    }
+
+    #nav.mobile-open .nav-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #nav.mobile-open .nav-burger span:nth-child(2) { opacity: 0; width: 0; }
+    #nav.mobile-open .nav-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── Mobile menu panel ──────────────────────────────────────────── */
+    #nav .nav-mobile-panel {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: var(--brand-bg, #ffffff);
+      border-top: 1px solid color-mix(in srgb, var(--brand-fg, #111111) 8%, transparent);
+      box-shadow: 0 12px 40px color-mix(in srgb, var(--brand-fg, #111111) 14%, transparent);
+      padding: 16px 24px 24px;
+      max-height: calc(100dvh - 68px);
+      overflow-y: auto;
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+
+    #nav.mobile-open .nav-mobile-panel {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    #nav .nav-mobile-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    #nav .nav-mobile-list > li > a,
+    #nav .nav-mobile-list > li > button.nav-mob-parent {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 12px 10px;
+      border-radius: 8px;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color 0.18s ease, background 0.18s ease;
+      text-align: left;
+    }
+
+    #nav .nav-mobile-list > li > a:hover,
+    #nav .nav-mobile-list > li > button.nav-mob-parent:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: color-mix(in srgb, var(--brand-accent, #cd3e2d) 7%, transparent);
+    }
+
+    #nav .nav-mobile-list > li > a.active,
+    #nav .nav-mobile-list > li > button.nav-mob-parent.active {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    #nav .nav-mob-chevron {
+      display: block;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    #nav .nav-mobile-list > li.mob-open > button.nav-mob-parent .nav-mob-chevron {
+      transform: rotate(180deg);
+    }
+
+    #nav .nav-mob-sub {
+      list-style: none;
+      display: none;
+      flex-direction: column;
+      gap: 1px;
+      padding: 4px 0 6px 12px;
+      border-left: 2px solid color-mix(in srgb, var(--brand-accent, #cd3e2d) 30%, transparent);
+      margin: 0 10px 4px;
+    }
+
+    #nav .nav-mobile-list > li.mob-open > .nav-mob-sub {
+      display: flex;
+    }
+
+    #nav .nav-mob-sub li a {
+      display: block;
+      padding: 9px 10px;
+      border-radius: 7px;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.875rem;
+      font-weight: 450;
+      color: color-mix(in srgb, var(--brand-fg, #111111) 80%, transparent);
+      text-decoration: none;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    #nav .nav-mob-sub li a:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: color-mix(in srgb, var(--brand-accent, #cd3e2d) 7%, transparent);
+    }
+
+    #nav .nav-mob-sub li a.active {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    #nav .nav-mobile-cta {
+      display: flex;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid color-mix(in srgb, var(--brand-fg, #111111) 8%, transparent);
+    }
+
+    #nav .nav-mobile-cta a {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--brand-accent, #cd3e2d);
+      text-decoration: none;
+      transition: background 0.2s ease;
+      min-height: 44px;
+    }
+
+    #nav .nav-mobile-cta a:hover {
+      background: var(--brand-accent-2, #942d20);
+    }
+
+    /* ── Focus visible ──────────────────────────────────────────────── */
+    #nav a:focus-visible,
+    #nav button:focus-visible {
+      outline: 2px solid var(--brand-accent, #cd3e2d);
+      outline-offset: 2px;
+    }
+
+    /* ── Responsive breakpoints ─────────────────────────────────────── */
+    @media (max-width: 900px) {
+      #nav .nav-links,
+      #nav .nav-cta {
+        display: none;
+      }
+
+      #nav .nav-burger {
+        display: flex;
+      }
+
+      #nav .nav-mobile-panel {
+        display: block;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #nav .nav-inner {
+        padding: 0 20px;
+      }
+    }
+  </style>
+
+  <div class="nav-inner">
+    <!-- Logo -->
+    <a href="/" class="nav-logo" aria-label="MOTM Technologies — Home">
+      <img
+        src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png"
+        alt="MOTM Technologies"
+        class="nav-logo-img"
+        width="180"
+        height="36"
+        loading="eager"
+        decoding="async"
+      >
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="nav-links" role="list">
+      <!-- Services dropdown -->
+      <li>
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false" type="button">
+          Services
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="/services">All Services</a></li>
+          <li><a href="/services-inbound-lead-generation">Inbound Lead Generation</a></li>
+          <li><a href="/services-outbound-lead-generation">Outbound Lead Generation</a></li>
+          <li><a href="/services-ai-visibility">AI Visibility (AEO + GEO)</a></li>
+        </ul>
+      </li>
+      <li><a href="/who-we-serve">Who We Serve</a></li>
+      <li><a href="/our-method">Our Method</a></li>
+      <li><a href="/insights">Insights</a></li>
+    </ul>
+
+    <!-- Desktop CTA -->
+    <a href="/services-inbound-lead-generation" class="nav-cta">Get Started</a>
+
+    <!-- Mobile burger -->
+    <button class="nav-burger" aria-label="Toggle navigation" aria-expanded="false" type="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile panel -->
+  <div class="nav-mobile-panel" role="dialog" aria-label="Navigation menu">
+    <ul class="nav-mobile-list" role="list">
+      <!-- Services dropdown (mobile) -->
+      <li>
+        <button class="nav-mob-parent" aria-haspopup="true" aria-expanded="false" type="button">
+          Services
+          <svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-mob-sub" role="list">
+          <li><a href="/services">All Services</a></li>
+          <li><a href="/services-inbound-lead-generation">Inbound Lead Generation</a></li>
+          <li><a href="/services-outbound-lead-generation">Outbound Lead Generation</a></li>
+          <li><a href="/services-ai-visibility">AI Visibility (AEO + GEO)</a></li>
+        </ul>
+      </li>
+      <li><a href="/who-we-serve">Who We Serve</a></li>
+      <li><a href="/our-method">Our Method</a></li>
+      <li><a href="/insights">Insights</a></li>
+    </ul>
+    <div class="nav-mobile-cta">
+      <a href="/services-inbound-lead-generation">Get Started</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var nav = document.getElementById('nav');
+      if (!nav) return;
+
+      /* ── Scroll state ────────────────────────────────────────────── */
+      function checkScroll() {
+        if (window.scrollY > 12) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      }
+      checkScroll();
+      window.addEventListener('scroll', checkScroll, { passive: true });
+
+      /* ── Active link marking ─────────────────────────────────────── */
+      var path = window.location.pathname.replace(/\/$/, '') || '/';
+      nav.querySelectorAll('a[href]').forEach(function (a) {
+        var href = a.getAttribute('href').replace(/\/$/, '') || '/';
+        if (href === path) a.classList.add('active');
+      });
+
+      /* ── Desktop dropdowns ───────────────────────────────────────── */
+      var desktopItems = nav.querySelectorAll('.nav-links > li');
+      desktopItems.forEach(function (li) {
+        var btn = li.querySelector('button.nav-parent');
+        var dropdown = li.querySelector('.nav-dropdown');
+        if (!btn || !dropdown) return;
+
+        function openDd() {
+          desktopItems.forEach(function (other) {
+            if (other !== li) other.classList.remove('open');
+            var ob = other.querySelector('button.nav-parent');
+            if (ob) ob.setAttribute('aria-expanded', 'false');
+          });
+          li.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeDd() {
+          li.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+
+        li.addEventListener('mouseenter', openDd);
+        li.addEventListener('mouseleave', closeDd);
+
+        btn.addEventListener('click', function () {
+          if (li.classList.contains('open')) { closeDd(); } else { openDd(); }
+        });
+
+        btn.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') { closeDd(); btn.focus(); }
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!nav.contains(e.target)) {
+          desktopItems.forEach(function (li) {
+            li.classList.remove('open');
+            var b = li.querySelector('button.nav-parent');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+        }
+      });
+
+      /* ── Mobile burger ───────────────────────────────────────────── */
+      var burger = nav.querySelector('.nav-burger');
+      if (burger) {
+        burger.addEventListener('click', function () {
+          var isOpen = nav.classList.toggle('mobile-open');
+          burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+      }
+
+      /* ── Mobile sub-dropdowns ────────────────────────────────────── */
+      var mobItems = nav.querySelectorAll('.nav-mobile-list > li');
+      mobItems.forEach(function (li) {
+        var btn = li.querySelector('button.nav-mob-parent');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var isOpen = li.classList.toggle('mob-open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      });
+
+      /* ── Close mobile on link click ──────────────────────────────── */
+      nav.querySelectorAll('.nav-mobile-panel a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          nav.classList.remove('mobile-open');
+          if (burger) burger.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        });
+      });
+    })();
+  </script>
+</nav>
+
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ═══ HERO ═══ -->
+    <section class="page-hero" id="aiviz-hero" aria-labelledby="aiviz-hero-heading">
+      <div class="page-hero-bg" aria-hidden="true"></div>
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+      <div class="page-hero-content">
+        <div class="container">
+          <div class="page-hero-inner">
+            <p class="page-hero-kicker">AI Visibility — AEO + GEO</p>
+            <h1 id="aiviz-hero-heading">
+              Your Buyers Are Asking AI Which Vendors to Call. Are You on <span class="accent-word">That List?</span>
+            </h1>
+            <p class="hero-lede">
+              A qualified buyer opens ChatGPT and asks which companies provide what you sell. Within seconds, they have a shortlist. They contact two or three names. They never visit your website. If your company is absent from those AI-generated answers — or described inaccurately — you are losing opportunities that never appear in your traffic reports or your CRM.
+            </p>
+            <div class="page-hero-actions">
+              <a href="#contact" class="btn btn-primary">Request a Free Audit</a>
+              <a href="/our-method" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.32);">See Our Method</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ═══ MARQUEE ═══ -->
+    <div class="marquee-section" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item">ChatGPT<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Gemini<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Perplexity<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Claude<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Answer Engine Optimization<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Generative Engine Optimization<span class="marquee-dot"></span></span>
+          <span class="marquee-item">AI Visibility Benchmark<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Buyer Prompt Testing<span class="marquee-dot"></span></span>
+          <span class="marquee-item">India &amp; International Markets<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Month-on-Month Measurement<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Honest Reporting<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Documented Method<span class="marquee-dot"></span></span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item">ChatGPT<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Gemini<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Perplexity<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Claude<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Answer Engine Optimization<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Generative Engine Optimization<span class="marquee-dot"></span></span>
+          <span class="marquee-item">AI Visibility Benchmark<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Buyer Prompt Testing<span class="marquee-dot"></span></span>
+          <span class="marquee-item">India &amp; International Markets<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Month-on-Month Measurement<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Honest Reporting<span class="marquee-dot"></span></span>
+          <span class="marquee-item">Documented Method<span class="marquee-dot"></span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ WHAT IT IS ═══ -->
+    <section class="section-explainer" id="aiviz-what-it-is" aria-labelledby="what-heading">
+      <div class="container">
+        <div class="what-it-is-grid">
+          <div>
+            <div class="hr-accent reveal"></div>
+            <span class="section-kicker reveal reveal-delay-1">AEO + GEO Explained</span>
+            <h2 class="section-heading reveal reveal-delay-2" id="what-heading">AEO and GEO: What They Are and Why They Are Different from SEO</h2>
+            <div class="body-text reveal reveal-delay-3">
+              <p>Traditional SEO is about appearing in a ranked list of links on a search results page. The buyer clicks a result, lands on your website, and your content does the work from there.</p>
+              <p>AEO and GEO address a different problem. AI tools like ChatGPT, Gemini, Perplexity and Claude do not return a list of links. They generate a direct answer, often naming specific companies or approaches they have synthesised from across the web. The buyer may read that answer, accept the shortlist it implies, and move to outreach without visiting any website at all.</p>
+              <p>For B2B companies with considered purchases, where buyers research extensively before they enquire, this is the part of the funnel that is changing fastest and being tracked least.</p>
+            </div>
+          </div>
+          <div class="what-it-is-definitions">
+            <div class="definition-card reveal reveal-delay-1">
+              <span class="aeo-tag">AEO</span>
+              <h3>Answer Engine Optimization</h3>
+              <p>Focuses on how well your content answers specific questions buyers ask, in a form that AI systems can read, interpret and cite. Ranking for a keyword still requires a click to matter. Being cited in an AI-generated answer gives you presence at the moment a buyer is forming their shortlist.</p>
+            </div>
+            <div class="definition-card reveal reveal-delay-2">
+              <span class="aeo-tag">GEO</span>
+              <h3>Generative Engine Optimization</h3>
+              <p>Focuses on how your brand, your claims and your category positioning are represented inside the generated output of AI models, including whether you are named at all. A buyer may never click to your site and still add you to their shortlist based on how an AI describes you.</p>
+            </div>
+            <div class="definition-card reveal reveal-delay-3">
+              <span class="aeo-tag">vs SEO</span>
+              <h3>The Core Difference</h3>
+              <p>SEO requires a click to deliver value. AEO and GEO deliver presence before any click happens, at the exact moment a buyer is deciding who to call. That distinction matters most in categories with high consideration purchases and extensive pre-enquiry research.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TESTING METHOD ═══ -->
+    <section class="section-method" id="aiviz-testing-method" aria-labelledby="method-heading">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-image-col reveal">
+            <img src="assets/aiviz-testing-method.jpg" alt="Four smartphones representing four AI tools being tested with buyer prompt research cards" loading="lazy">
+          </div>
+          <div class="split-content-col">
+            <div class="hr-accent reveal"></div>
+            <span class="section-kicker reveal reveal-delay-1">The MOTM Method</span>
+            <h2 class="method-heading reveal reveal-delay-2" id="method-heading">Four Tools. Real Buyer Prompts. Every Month.</h2>
+            <p class="method-intro reveal reveal-delay-3">Most agencies that mention AI visibility stop at the claim. MOTM Technologies starts with a documented testing method. We never promise a specific number of AI citations — AI tools change their outputs based on model updates, training data and query phrasing. What we promise is a documented method, honest measurement, and a clear record of what changed and why.</p>
+            <div class="method-pillars">
+              <div class="pillar-item reveal reveal-delay-1">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+                </div>
+                <div class="pillar-text">
+                  <h4>4 AI tools tested every month</h4>
+                  <p>ChatGPT, Gemini, Perplexity and Claude are each queried separately, because their outputs differ and your visibility in one does not guarantee visibility in another.</p>
+                </div>
+              </div>
+              <div class="pillar-item reveal reveal-delay-2">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                </div>
+                <div class="pillar-text">
+                  <h4>30 to 50 real buyer prompts per basket</h4>
+                  <p>Prompts are written from the buyer's perspective, covering how they actually describe their problem and search for vendors, not how you describe your own offer.</p>
+                </div>
+              </div>
+              <div class="pillar-item reveal reveal-delay-3">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                </div>
+                <div class="pillar-text">
+                  <h4>Month-on-month measurement</h4>
+                  <p>Results are tracked over time so you can see whether optimisation work is moving your presence in the right direction, with a full record of what changed between periods.</p>
+                </div>
+              </div>
+              <div class="pillar-item reveal reveal-delay-4">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                </div>
+                <div class="pillar-text">
+                  <h4>Method published via the MOTM AI Visibility Benchmark</h4>
+                  <p>The scoring approach is not a black box. You can read how we define a citation, a mention, an accurate description, and a competitive absence.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PER MARKET ═══ -->
+    <section class="section-per-market" id="aiviz-per-market" aria-labelledby="market-heading">
+      <div class="container">
+        <div class="per-market-grid">
+          <div>
+            <div class="hr-accent reveal"></div>
+            <span class="section-kicker reveal reveal-delay-1">Per-Market Approach</span>
+            <h2 class="section-heading reveal reveal-delay-2" id="market-heading">AI Visibility Is Not the Same in Every Market</h2>
+            <div class="body-text reveal reveal-delay-3">
+              <p>A company that appears confidently in ChatGPT answers for buyers in the United States may be almost invisible in AI-generated answers for buyers searching in India, or in the UK, or in Germany. AI tool behaviour varies by market, partly because the underlying training data and the web content it draws from is not evenly distributed across geographies.</p>
+              <p>MOTM Technologies tests and optimises AI visibility separately per market. This matters for companies selling across India and international markets, where the same question asked in different locations or with different regional context can produce meaningfully different AI-generated answers.</p>
+              <p>For a company selling into both Indian and international buyers, your AI visibility strategy needs to account for each market independently. Where you appear in one place, how accurately you are described in another, and which competitors dominate AI answers in a specific region are all questions that require market-specific testing, not a single global view.</p>
+            </div>
+          </div>
+          <div class="market-stat-stack">
+            <div class="market-stat-card reveal reveal-delay-1">
+              <h3>The same query. Different answers.</h3>
+              <p>Ask ChatGPT "Which B2B marketing agencies should I consider in India?" and ask the same question for the UK. The shortlists differ. The companies named differ. Your presence in one market does not transfer to the other.</p>
+              <div class="market-locations">
+                <span class="location-chip">India</span>
+                <span class="location-chip">United States</span>
+                <span class="location-chip">United Kingdom</span>
+                <span class="location-chip">Germany</span>
+                <span class="location-chip">International</span>
+              </div>
+            </div>
+            <div class="market-stat-card reveal reveal-delay-2">
+              <h3>Testing reflects where you actually sell.</h3>
+              <p>We build your prompt basket around the markets you sell into, not a generic global template. Prompt phrasing, regional context, and the competitive set are all configured per market before testing begins.</p>
+            </div>
+            <div class="market-stat-card reveal reveal-delay-3">
+              <h3>Built for India and international markets.</h3>
+              <p>This per-market approach is part of how MOTM Technologies is built: research and optimisation that reflects the market you are actually selling into, not a uniform approach applied across all territories.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ BENCHMARK ═══ -->
+    <section class="section-benchmark" id="aiviz-benchmark" aria-labelledby="benchmark-heading">
+      <div class="container">
+        <div class="benchmark-inner">
+          <div class="benchmark-content">
+            <div class="hr-accent reveal"></div>
+            <span class="section-kicker reveal reveal-delay-1">Measurement Framework</span>
+            <h2 class="section-heading reveal reveal-delay-2" id="benchmark-heading">The MOTM AI Visibility Benchmark: Measurement You Can Read</h2>
+            <div class="body-text reveal reveal-delay-3">
+              <p>There is no shortage of agencies that will tell you they improve your "AI presence" or get you "cited by ChatGPT." Very few will show you the method behind those claims or publish the framework they use to measure results.</p>
+              <p>The MOTM AI Visibility Benchmark is a documented, public measurement framework that defines exactly what we test, how we score it, and what counts as progress. Publishing the method holds us to a defined standard you can evaluate before you engage, and it gives you a clear basis for reading every report we produce.</p>
+              <p>When your AI Visibility score improves, you know what changed. When it does not, you know what we are working on and why. AI Visibility results are included in the same unified report that covers rankings, leads, meetings and pipeline, so you are never reading a channel metric in isolation from the business result it is meant to support.</p>
+            </div>
+          </div>
+          <div class="benchmark-panel reveal reveal-delay-2">
+            <h3>What the Benchmark Defines</h3>
+            <div class="benchmark-criteria">
+              <div class="criterion">
+                <div class="criterion-dot"></div>
+                <p><strong>Which AI tools we query</strong> — ChatGPT, Gemini, Perplexity and Claude, each tested in isolation with the same prompt basket.</p>
+              </div>
+              <div class="criterion">
+                <div class="criterion-dot"></div>
+                <p><strong>How prompts are selected and written</strong> — from the buyer's perspective, covering problem-framing, category exploration, vendor comparison, and capability queries.</p>
+              </div>
+              <div class="criterion">
+                <div class="criterion-dot"></div>
+                <p><strong>How citations and mentions are scored</strong> — the difference between being named, being accurately described, being vaguely referenced, and being absent entirely.</p>
+              </div>
+              <div class="criterion">
+                <div class="criterion-dot"></div>
+                <p><strong>How competitive presence is tracked</strong> — which competitors appear in your prompt basket and how their mentions compare to yours across the same queries.</p>
+              </div>
+              <div class="criterion">
+                <div class="criterion-dot"></div>
+                <p><strong>What counts as progress</strong> — movement is measured month-on-month against a defined baseline, not a one-time snapshot with no before and after.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA BAND ═══ -->
+    <section class="section-cta" id="aiviz-cta" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-inner">
+          <div class="cta-text">
+            <h2 id="cta-heading" class="reveal">Find Out How You Appear in <span class="accent-word">AI-Generated Answers</span> for Your Category</h2>
+            <p class="reveal reveal-delay-1">We will run an AI Visibility Audit for your company at no cost. That means testing your category across four AI tools with a real buyer-prompt basket, recording where you appear, how you are described, and which competitors are being recommended instead of you. You get a clear picture of where you stand before committing to anything. No obligation, no generic report, no invented numbers.</p>
+          </div>
+          <div class="cta-action reveal reveal-delay-2">
+            <a href="#contact" class="btn btn-primary">Request a Free Audit</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CONTACT ═══ -->
+    <section class="section-contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="hr-accent reveal"></div>
+            <h2 id="contact-heading" class="reveal">Request Your Free AI Visibility Audit</h2>
+            <p class="reveal reveal-delay-1">Tell us about your company and what you sell. We will test your category across ChatGPT, Gemini, Perplexity and Claude and send you a clear report of where you stand, at no cost and with no obligation.</p>
+            <div class="contact-details reveal reveal-delay-2">
+              <div class="contact-detail">
+                <span class="contact-detail-label">Email</span>
+                <a href="mailto:hello@motm.tech">hello@motm.tech</a>
+              </div>
+              <div class="contact-detail">
+                <span class="contact-detail-label">Phone</span>
+                <a href="tel:+918885831688">+91 88858 31688</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form reveal reveal-delay-1">
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-name">Name</label>
+                  <input type="text" id="cf-name" name="name" placeholder="Your name" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                  <label for="cf-email">Email</label>
+                  <input type="email" id="cf-email" name="email" placeholder="you@company.com" required autocomplete="email">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-phone">Phone</label>
+                  <input type="tel" id="cf-phone" name="phone" placeholder="+91 …" autocomplete="tel">
+                </div>
+                <div class="form-group">
+                  <label for="cf-company">Company</label>
+                  <input type="text" id="cf-company" name="company" placeholder="Company name" autocomplete="organization">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cf-message">Message</label>
+                <textarea id="cf-message" name="message" placeholder="Tell us what you sell and the markets you are targeting. We will design the prompt basket around your specific category." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Request a Free Audit</button>
+              <div class="form-status" id="form-status" role="alert" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Main script ── -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ── Reveal on scroll ──
+      try {
+        var reveals = document.querySelectorAll('.reveal');
+        if (reveals.length && 'IntersectionObserver' in window) {
+          var revealObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                revealObs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+          reveals.forEach(function (el) { revealObs.observe(el); });
+        } else if (reveals.length) {
+          reveals.forEach(function (el) { el.classList.add('in'); });
+        }
+      } catch (e) {}
+
+      // ── Parallax hero bg ──
+      try {
+        var heroBg = document.querySelector('.page-hero-bg');
+        if (heroBg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          function onHeroScroll() {
+            var scrolled = window.pageYOffset;
+            heroBg.style.transform = 'translateY(' + (scrolled * 0.28) + 'px)';
+          }
+          window.addEventListener('scroll', onHeroScroll, { passive: true });
+        }
+      } catch (e) {}
+
+      // ── Smooth scroll for anchor links ──
+      try {
+        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+          anchor.addEventListener('click', function (e) {
+            var target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+      } catch (e) {}
+
+    })();
+  </script>
+
+  <!-- ── Contact form script (isolated) ── -->
+  <script>
+    (function () {
+      'use strict';
+      var PROJECT_ID = "motm-technologies";
+
+      try {
+        var form = document.getElementById('contact-form');
+        var statusEl = document.getElementById('form-status');
+        if (!form || !statusEl) return;
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          var nameEl = document.getElementById('cf-name');
+          var emailEl = document.getElementById('cf-email');
+          var phoneEl = document.getElementById('cf-phone');
+          var companyEl = document.getElementById('cf-company');
+          var messageEl = document.getElementById('cf-message');
+
+          if (!nameEl || !emailEl || !messageEl) return;
+
+          var payload = {
+            projectId: PROJECT_ID,
+            name: nameEl.value.trim(),
+            email: emailEl.value.trim(),
+            phone: phoneEl ? phoneEl.value.trim() : '',
+            company: companyEl ? companyEl.value.trim() : '',
+            message: messageEl.value.trim()
+          };
+
+          var submitBtn = form.querySelector('button[type="submit"]');
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending…';
+          }
+
+          statusEl.className = 'form-status';
+          statusEl.textContent = '';
+
+          fetch('https://studio.b2botix.ai/api/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          })
+          .then(function (res) {
+            return res.json().then(function (data) {
+              return { ok: res.ok, data: data };
+            });
+          })
+          .then(function (result) {
+            if (result.ok) {
+              statusEl.className = 'form-status success';
+              statusEl.textContent = 'Your request is received. We will be in touch with your AI Visibility Audit within two business days.';
+              form.reset();
+            } else {
+              var errMsg = (result.data && result.data.error) ? result.data.error : 'Something went wrong. Please try again or email us directly at hello@motm.tech.';
+              statusEl.className = 'form-status error';
+              statusEl.textContent = errMsg;
+            }
+          })
+          .catch(function () {
+            statusEl.className = 'form-status error';
+            statusEl.textContent = 'Unable to send your request right now. Please email us at hello@motm.tech.';
+          })
+          .finally(function () {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Request a Free Audit';
+            }
+          });
+        });
+      } catch (e) {}
+    })();
+  </script>
+
+<footer id="footer">
+  <style>
+    /* ── Reset ───────────────────────────────────────────────────────── */
+    #footer *, #footer *::before, #footer *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    #footer {
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      background: color-mix(in srgb, var(--brand-fg, #111111) 96%, var(--brand-bg, #ffffff));
+      color: color-mix(in srgb, var(--brand-bg, #ffffff) 70%, transparent);
+      padding: 72px 32px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle accent glow */
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--brand-accent, #cd3e2d) 40%,
+        var(--brand-accent-2, #942d20) 60%,
+        transparent 100%
+      );
+      opacity: 0.7;
+    }
+
+    /* ── Inner grid ─────────────────────────────────────────────────── */
+    #footer .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px 40px;
+    }
+
+    /* ── Brand column ───────────────────────────────────────────────── */
+    #footer .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    #footer .footer-logo-wrap {
+      display: flex;
+      align-items: center;
+      height: 36px;
+    }
+
+    #footer .footer-logo-img {
+      display: block;
+      height: 36px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      object-position: left center;
+      /* Invert for dark background */
+      filter: brightness(0) invert(1);
+      opacity: 0.9;
+    }
+
+    #footer .footer-tagline {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: color-mix(in srgb, var(--brand-bg, #ffffff) 55%, transparent);
+      max-width: 28ch;
+    }
+
+    /* Contact block */
+    #footer .footer-contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      list-style: none;
+    }
+
+    #footer .footer-contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: color-mix(in srgb, var(--brand-bg, #ffffff) 60%, transparent);
+    }
+
+    #footer .footer-contact-list li svg {
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+
+    #footer .footer-contact-list li a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    #footer .footer-contact-list li a:hover {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    /* ── Nav columns ────────────────────────────────────────────────── */
+    #footer .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    #footer .footer-col-title {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--brand-bg, #ffffff) 40%, transparent);
+    }
+
+    #footer .footer-col-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      list-style: none;
+    }
+
+    #footer .footer-col-links li a {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: color-mix(in srgb, var(--brand-bg, #ffffff) 62%, transparent);
+      text-decoration: none;
+      transition: color 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    #footer .footer-col-links li a:hover {
+      color: color-mix(in srgb, var(--brand-bg, #ffffff) 95%, transparent);
+    }
+
+    #footer .footer-col-links li a .link-arrow {
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    #footer .footer-col-links li a:hover .link-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ── Bottom bar ─────────────────────────────────────────────────── */
+    #footer .footer-bottom {
+      margin-top: 56px;
+      padding: 22px 0;
+      border-top: 1px solid color-mix(in srgb, var(--brand-bg, #ffffff) 10%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    #footer .footer-copy {
+      font-size: 0.8rem;
+      color: color-mix(in srgb, var(--brand-bg, #ffffff) 35%, transparent);
+      line-height: 1.5;
+    }
+
+    #footer .footer-copy strong {
+      color: color-mix(in srgb, var(--brand-bg, #ffffff) 55%, transparent);
+      font-weight: 500;
+    }
+
+    #footer .footer-accent-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-accent, #cd3e2d);
+      margin: 0 6px;
+      vertical-align: middle;
+      opacity: 0.8;
+    }
+
+    /* ── Focus ───────────────────────────────────────────────────────── */
+    #footer a:focus-visible {
+      outline: 2px solid var(--brand-accent, #cd3e2d);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    /* ── Responsive ─────────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      #footer .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px 32px;
+      }
+
+      #footer .footer-brand {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 24px 48px;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #footer {
+        padding: 56px 20px 0;
+      }
+
+      #footer .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      #footer .footer-brand {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      #footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 40px;
+      }
+    }
+  </style>
+
+  <div class="footer-inner">
+    <!-- Brand column -->
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <img
+          src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png"
+          alt="MOTM Technologies"
+          class="footer-logo-img"
+          width="180"
+          height="36"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+      <p class="footer-tagline">
+        Revenue growth through intelligent inbound, outbound, and AI-native visibility strategies.
+      </p>
+      <ul class="footer-contact-list">
+        <li>
+          <!-- Email icon -->
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+            <path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h10A1.5 1.5 0 0 1 14 3.5v8a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 1 11.5v-8Z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M1 4l6.5 4.5L14 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <a href="mailto:hello@motm.tech">hello@motm.tech</a>
+        </li>
+        <li>
+          <!-- Phone icon -->
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+            <path d="M4.5 1.5c-.276 0-.5.224-.5.5v.793c0 .356.132.698.372.96l1.09 1.196a1 1 0 0 1 .166.944l-.488 1.46a1 1 0 0 0 .24 1.013l2.764 2.764a1 1 0 0 0 1.013.24l1.46-.488a1 1 0 0 1 .944.166l1.196 1.09c.262.24.604.372.96.372H14c.276 0 .5-.224.5-.5v-.793c0-1.105-.617-2.116-1.6-2.625l-.5-.26A12.98 12.98 0 0 0 4.5 1.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+          <a href="tel:+918885831688">+91 88858 31688</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Services column -->
+    <div class="footer-col">
+      <p class="footer-col-title">Services</p>
+      <ul class="footer-col-links">
+        <li>
+          <a href="/services">
+            All Services
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="/services-inbound-lead-generation">
+            Inbound Lead Generation
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="/services-outbound-lead-generation">
+            Outbound Lead Generation
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="/services-ai-visibility">
+            AI Visibility (AEO + GEO)
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Company column -->
+    <div class="footer-col">
+      <p class="footer-col-title">Company</p>
+      <ul class="footer-col-links">
+        <li>
+          <a href="/who-we-serve">
+            Who We Serve
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="/our-method">
+            Our Method
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="/insights">
+            Insights
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Get Started column -->
+    <div class="footer-col">
+      <p class="footer-col-title">Get Started</p>
+      <ul class="footer-col-links">
+        <li>
+          <a href="/services-inbound-lead-generation">
+            Inbound Strategy
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="/services-outbound-lead-generation">
+            Outbound Strategy
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="/services-ai-visibility">
+            AI Visibility Audit
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <p class="footer-copy">
+      &copy; <span id="footer-year"></span> <strong>MOTM Technologies</strong>
+      <span class="footer-accent-dot"></span>
+      All rights reserved.
+    </p>
+    <p class="footer-copy">
+      hello@motm.tech
+      <span class="footer-accent-dot"></span>
+      +91 88858 31688
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+      } catch (e) {}
+    })();
+  </script>
+</footer>
+</body>
+</html>

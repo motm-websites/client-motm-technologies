@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style id="hero-lock">
+@media (max-width: 768px) {
+
+      .page-hero { min-height: 80vh; }
+}
+
+
+
+    /* ─── HERO ───────────────────────────────────────────────────────────── */
+    .page-hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/hero-research-b2b.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      transform: scale(1.04);
+      transition: transform 0.8s var(--ease-out);
+    }
+
+
+    .page-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(17,17,17,0.82) 0%,
+        rgba(17,17,17,0.60) 50%,
+        rgba(17,17,17,0.30) 100%
+      );
+    }
+
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 6rem 0 5rem;
+    }
+
+
+    .page-hero-inner {
+      max-width: 680px;
+    }
+
+
+    .page-hero-inner h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw + 0.75rem, 3.25rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+
+
+    .page-hero-inner .hero-lede {
+      font-size: 1.0625rem;
+      line-height: 1.72;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 2.25rem;
+      max-width: 60ch;
+    }
+
+
+    .page-hero-kicker {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      padding: 0.375rem 0.875rem;
+      background: rgba(205,62,45,0.18);
+      border: 1px solid rgba(205,62,45,0.35);
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f9b5ae;
+    }
+
+
+    .page-hero-actions { display: flex; flex-wrap: wrap; gap: 0.875rem; }
+</style>
+
+<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outbound Lead Generation | MOTM Technologies</title>
+  <meta name="description" content="Research-led outbound lead generation via personalised email, LinkedIn and calling sequences. Built for B2B companies selling in India and international markets. Compliant, targeted and reported in pipeline, not just open rates.">
+  <meta name="theme-color" content="#cd3e2d">
+  <meta property="og:title" content="Outbound Lead Generation | MOTM Technologies">
+  <meta property="og:description" content="Research-led outbound lead generation via personalised email, LinkedIn and calling sequences. Compliant, targeted and reported in pipeline, not just open rates.">
+  <meta property="og:type" content="website">
+  <!-- DEPLOY STEP: set og:url and og:image to absolute live URLs -->
+  <meta property="og:url" content="">
+  <meta property="og:image" content="">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── TOKENS ───────────────────────────────────────────────── */
+    :root {
+      --brand-bg: #ffffff;
+      --brand-fg: #111111;
+      --brand-accent: #cd3e2d;
+      --brand-accent-2: #942d20;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+
+      --canvas: #f7f6f4;
+      --panel: #ffffff;
+      --panel-alt: #f2f1ef;
+      --border: rgba(17,17,17,0.10);
+      --text-secondary: #555555;
+      --text-tertiary: #888888;
+
+      --radius: 8px;
+      --radius-lg: 14px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+      --section-gap: 96px;
+      --container: 1160px;
+    }
+
+    /* ── RESET ───────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; font-size: 16px; }
+    body {
+      overflow-x: clip;
+      background: var(--brand-bg);
+      color: var(--brand-fg);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg, video { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul, ol { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+
+    /* ── SKIP LINK ───────────────────────────────────────────── */
+    .skip-link {
+      position: fixed; top: 8px; left: 8px; z-index: 9999;
+      background: var(--brand-accent); color: #fff;
+      padding: 8px 16px; border-radius: var(--radius);
+      font-size: 0.85rem; font-weight: 600;
+      transform: translateY(-120%);
+      transition: transform 0.2s var(--ease-out);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    /* ── CONTAINER ───────────────────────────────────────────── */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* ── HEADER / NAV ────────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s var(--ease-out), background 0.3s var(--ease-out);
+    }
+    #nav.scrolled {
+      background: rgba(255,255,255,0.98);
+      box-shadow: 0 2px 20px rgba(17,17,17,0.08);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo-wrap {
+      display: flex;
+      align-items: center;
+      height: 40px;
+      flex-shrink: 0;
+    }
+    .nav-logo-wrap img {
+      height: 40px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a,
+    .nav-links button.nav-parent {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--brand-fg);
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      transition: background 0.18s, color 0.18s;
+      white-space: nowrap;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a:hover,
+    .nav-links button.nav-parent:hover { background: var(--panel-alt); }
+    .nav-links a.active { color: var(--brand-accent); }
+
+    /* Dropdown */
+    .nav-dropdown-wrap {
+      position: relative;
+    }
+    .nav-dropdown-wrap .nav-parent svg {
+      width: 14px; height: 14px;
+      transition: transform 0.2s var(--ease-out);
+      flex-shrink: 0;
+    }
+    .nav-dropdown-wrap.open .nav-parent svg { transform: rotate(180deg); }
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 12px 40px rgba(17,17,17,0.12);
+      min-width: 220px;
+      padding: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+    }
+    .nav-dropdown-wrap.open .nav-dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav-dropdown a {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--brand-fg);
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-dropdown a:hover { background: var(--panel-alt); }
+    .nav-dropdown a.active { color: var(--brand-accent); }
+
+    .nav-cta {
+      background: var(--brand-accent) !important;
+      color: #fff !important;
+      padding: 9px 20px !important;
+      border-radius: var(--radius) !important;
+      font-weight: 600 !important;
+      transition: background 0.18s !important;
+    }
+    .nav-cta:hover { background: var(--brand-accent-2) !important; }
+
+    /* Mobile hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+      cursor: pointer;
+      border-radius: var(--radius);
+      transition: background 0.15s;
+    }
+    .nav-hamburger:hover { background: var(--panel-alt); }
+    .nav-hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--brand-fg);
+      border-radius: 2px;
+      transition: transform 0.25s var(--ease-out), opacity 0.2s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .nav-mobile-panel {
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 16px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--panel);
+    }
+    .nav-mobile-panel.open { display: flex; }
+    .nav-mobile-panel a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--brand-fg);
+      transition: background 0.15s;
+    }
+    .nav-mobile-panel a:hover { background: var(--panel-alt); }
+    .nav-mobile-panel a.active { color: var(--brand-accent); }
+    .nav-mobile-panel a.indent { padding-left: 28px; font-size: 0.875rem; color: var(--text-secondary); }
+    .nav-mobile-panel .mobile-section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      padding: 10px 12px 4px;
+    }
+
+    @media (max-width: 880px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+
+    /* ── BUTTONS ─────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1;
+      transition: background 0.18s var(--ease-out), color 0.18s, border-color 0.18s, transform 0.15s;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary {
+      background: var(--brand-accent);
+      color: #fff;
+      border: 2px solid var(--brand-accent);
+    }
+    .btn-primary:hover { background: var(--brand-accent-2); border-color: var(--brand-accent-2); }
+    .btn-outline {
+      background: transparent;
+      color: var(--brand-fg);
+      border: 2px solid var(--brand-fg);
+    }
+    .btn-outline:hover { background: var(--brand-fg); color: #fff; }
+    @media (pointer: coarse) {
+      .btn { min-height: 44px; }
+    }
+
+    /* ── HERO ────────────────────────────────────────────────── */
+    .page-hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      padding-top: 68px;
+      overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/outbound-hero-research.jpg');
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+    }
+    .page-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        110deg,
+        rgba(10,8,8,0.82) 0%,
+        rgba(10,8,8,0.65) 50%,
+        rgba(10,8,8,0.30) 100%
+      );
+    }
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-block: 80px 100px;
+    }
+    .page-hero-inner {
+      max-width: 680px;
+    }
+    .page-hero-kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--brand-accent);
+      background: rgba(205,62,45,0.12);
+      border: 1px solid rgba(205,62,45,0.3);
+      border-radius: 100px;
+      padding: 5px 14px;
+      margin-bottom: 22px;
+    }
+    .page-hero-inner h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.12;
+      color: #ffffff;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+    .accent-word { color: var(--brand-accent); }
+    .hero-lede {
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.7;
+      color: rgba(255,255,255,0.82);
+      max-width: 60ch;
+      margin-bottom: 36px;
+    }
+    .page-hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Scroll cue */
+    .hero-scroll-cue {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      color: rgba(255,255,255,0.45);
+      width: 28px; height: 28px;
+      animation: cue-bob 1.8s ease-in-out infinite;
+    }
+    .hero-scroll-cue svg { width: 100%; height: 100%; }
+    @keyframes cue-bob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(5px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero-scroll-cue { animation: none; } }
+
+    /* ── MARQUEE STRIP ───────────────────────────────────────── */
+    .marquee-strip {
+      background: var(--canvas);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: marquee-scroll 38s linear infinite;
+    }
+    .marquee-inner {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-tertiary);
+      padding: 0 28px;
+      position: relative;
+    }
+    .marquee-item::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 50%;
+      transform: translateY(-50%);
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      opacity: 0.5;
+    }
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    /* ── SECTION BASE ────────────────────────────────────────── */
+    .section { padding-block: var(--section-gap); }
+    .section-alt { background: var(--canvas); }
+
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--brand-accent);
+      margin-bottom: 14px;
+    }
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--brand-fg);
+      margin-bottom: 20px;
+    }
+    .section-body {
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      max-width: 68ch;
+    }
+    .section-body p + p { margin-top: 16px; }
+
+    /* ── CHANNELS SECTION ────────────────────────────────────── */
+    #outbound-channels { background: var(--brand-bg); }
+    .channels-intro { margin-bottom: 56px; }
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .channel-card {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+    }
+    .channel-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--brand-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .channel-card:hover { box-shadow: 0 8px 32px rgba(17,17,17,0.1); transform: translateY(-3px); }
+    .channel-card:hover::before { transform: scaleX(1); }
+    .channel-icon {
+      width: 44px; height: 44px;
+      background: rgba(205,62,45,0.08);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--brand-accent);
+    }
+    .channel-icon svg { width: 22px; height: 22px; }
+    .channel-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--brand-fg);
+      margin-bottom: 12px;
+    }
+    .channel-card p {
+      font-size: 0.925rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 840px) {
+      .channels-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── RESEARCH BASE SECTION ───────────────────────────────── */
+    #outbound-research-base { background: var(--canvas); }
+    .split-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: stretch;
+    }
+    .split-image-col {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 340px;
+    }
+    .split-image-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .split-content-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .split-content-col .section-body { max-width: none; }
+    @media (max-width: 840px) {
+      .split-band {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .split-image-col { min-height: 240px; }
+    }
+
+    /* ── COMPLIANCE SECTION ──────────────────────────────────── */
+    #outbound-compliance { background: var(--brand-bg); }
+    .compliance-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .compliance-badges {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .compliance-badge {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      text-align: center;
+      transition: box-shadow 0.2s var(--ease-out);
+    }
+    .compliance-badge:hover { box-shadow: 0 4px 16px rgba(17,17,17,0.08); }
+    .badge-flag {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+    .badge-label {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brand-fg);
+      margin-bottom: 4px;
+    }
+    .badge-desc {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-accent);
+    }
+    @media (max-width: 840px) {
+      .compliance-layout { grid-template-columns: 1fr; }
+    }
+
+    /* ── REPORTING SECTION ───────────────────────────────────── */
+    #outbound-reporting { background: var(--canvas); }
+    .reporting-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .metrics-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .metric-row {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      transition: box-shadow 0.2s var(--ease-out);
+    }
+    .metric-row:hover { box-shadow: 0 4px 16px rgba(17,17,17,0.07); }
+    .metric-icon {
+      width: 40px; height: 40px;
+      background: rgba(205,62,45,0.08);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-accent);
+      flex-shrink: 0;
+    }
+    .metric-icon svg { width: 20px; height: 20px; }
+    .metric-label {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--brand-fg);
+      margin-bottom: 2px;
+    }
+    .metric-sub {
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+    }
+    .metric-value {
+      margin-left: auto;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--brand-accent);
+      background: rgba(205,62,45,0.08);
+      border-radius: 100px;
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
+    @media (max-width: 840px) {
+      .reporting-layout { grid-template-columns: 1fr; }
+    }
+
+    /* ── CTA BAND ────────────────────────────────────────────── */
+    #outbound-cta {
+      background: var(--brand-fg);
+      padding-block: 96px;
+    }
+    .cta-band-inner {
+      text-align: center;
+      max-width: 680px;
+      margin-inline: auto;
+    }
+    .cta-band-inner .section-label { color: rgba(255,255,255,0.45); }
+    .cta-band-inner .section-heading { color: #ffffff; }
+    .cta-band-inner .section-body {
+      color: rgba(255,255,255,0.65);
+      max-width: 56ch;
+      margin-inline: auto;
+      margin-bottom: 36px;
+    }
+
+    /* ── CONTACT FORM ────────────────────────────────────────── */
+    #contact {
+      background: var(--brand-bg);
+      padding-block: var(--section-gap);
+    }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .contact-info .section-heading { margin-bottom: 16px; }
+    .contact-info .section-body { margin-bottom: 32px; }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      color: var(--brand-fg);
+    }
+    .contact-detail svg { width: 18px; height: 18px; color: var(--brand-accent); flex-shrink: 0; }
+    .contact-form-wrap {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brand-fg);
+      letter-spacing: 0.02em;
+    }
+    .form-group input,
+    .form-group textarea {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--brand-fg);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      transition: border-color 0.18s, box-shadow 0.18s;
+      outline: none;
+      resize: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--text-tertiary); }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(205,62,45,0.12);
+    }
+    .form-submit { width: 100%; margin-top: 4px; font-size: 1rem; padding: 15px 28px; }
+    .form-message {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      display: none;
+    }
+    .form-message.success { background: rgba(22,163,74,0.1); color: #166534; border: 1px solid rgba(22,163,74,0.2); }
+    .form-message.error { background: rgba(205,62,45,0.08); color: var(--brand-accent-2); border: 1px solid rgba(205,62,45,0.2); }
+    @media (max-width: 840px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 28px 20px; }
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────────── */
+    footer {
+      background: #0d0d0d;
+      padding-block: 56px 32px;
+      color: rgba(255,255,255,0.5);
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .footer-brand-col { max-width: 280px; }
+    .footer-logo-wrap { height: 32px; margin-bottom: 14px; }
+    .footer-logo-wrap img { height: 32px; width: auto; object-fit: contain; filter: brightness(0) invert(1); }
+    .footer-tagline { font-size: 0.85rem; line-height: 1.6; }
+    .footer-links-group h4 {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 14px;
+    }
+    .footer-links-group ul { display: flex; flex-direction: column; gap: 8px; }
+    .footer-links-group a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.5);
+      transition: color 0.15s;
+    }
+    .footer-links-group a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copyright { font-size: 0.8rem; }
+    .footer-legal {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-legal a { font-size: 0.8rem; color: rgba(255,255,255,0.4); transition: color 0.15s; }
+    .footer-legal a:hover { color: rgba(255,255,255,0.75); }
+
+    /* ── SCROLL REVEAL ───────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ── LIVING ACCENT STRIP ─────────────────────────────────── */
+    .accent-underline {
+      display: inline-block;
+      position: relative;
+    }
+    .accent-underline::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0; right: 0;
+      height: 3px;
+      background: var(--brand-accent);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s var(--ease-out);
+    }
+    .accent-underline.in::after { transform: scaleX(1); }
+    @media (prefers-reduced-motion: reduce) {
+      .accent-underline::after { transform: scaleX(1); }
+    }
+
+    /* ── RESPONSIVE MISC ─────────────────────────────────────── */
+    @media (max-width: 600px) {
+      :root { --section-gap: 64px; }
+      .page-hero { min-height: 80vh; }
+      .page-hero-inner h1 { font-size: 1.8rem; }
+      .page-hero-actions { flex-direction: column; }
+      .page-hero-actions .btn { width: 100%; text-align: center; }
+    }
+
+    @media (max-height: 560px) {
+      .hero-scroll-cue { display: none; }
+    }
+  </style>
+<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+</head>
+<body>
+<nav id="nav">
+  <style>
+    /* ── Reset & base ──────────────────────────────────────────────── */
+    #nav *, #nav *::before, #nav *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      background: transparent;
+      transition: background 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+
+    #nav.scrolled {
+      background: color-mix(in srgb, var(--brand-bg, #ffffff) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 color-mix(in srgb, var(--brand-fg, #111111) 10%, transparent),
+                  0 4px 24px color-mix(in srgb, var(--brand-fg, #111111) 6%, transparent);
+    }
+
+    /* ── Inner layout ───────────────────────────────────────────────── */
+    #nav .nav-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* ── Logo ───────────────────────────────────────────────────────── */
+    #nav .nav-logo {
+      display: flex;
+      align-items: center;
+      height: 36px;
+      flex-shrink: 0;
+      margin-right: auto;
+      text-decoration: none;
+    }
+
+    #nav .nav-logo-img {
+      display: block;
+      height: 36px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    /* ── Primary nav links ──────────────────────────────────────────── */
+    #nav .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+    }
+
+    #nav .nav-links > li {
+      position: relative;
+    }
+
+    #nav .nav-links > li > a,
+    #nav .nav-links > li > button.nav-parent {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease;
+      line-height: 1;
+    }
+
+    #nav .nav-links > li > a:hover,
+    #nav .nav-links > li > button.nav-parent:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: color-mix(in srgb, var(--brand-accent, #cd3e2d) 8%, transparent);
+    }
+
+    #nav .nav-links > li > a.active,
+    #nav .nav-links > li > button.nav-parent.active {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    /* Dropdown chevron */
+    #nav .nav-chevron {
+      display: block;
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    #nav .nav-links > li.open > button.nav-parent .nav-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* ── Dropdown panel ─────────────────────────────────────────────── */
+    #nav .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 240px;
+      background: var(--brand-bg, #ffffff);
+      border: 1px solid color-mix(in srgb, var(--brand-fg, #111111) 10%, transparent);
+      border-radius: 12px;
+      box-shadow: 0 8px 32px color-mix(in srgb, var(--brand-fg, #111111) 12%, transparent),
+                  0 2px 8px  color-mix(in srgb, var(--brand-fg, #111111) 6%, transparent);
+      list-style: none;
+      padding: 6px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+      z-index: 100;
+    }
+
+    #nav .nav-links > li.open > .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+
+    #nav .nav-dropdown li a {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.84rem;
+      font-weight: 450;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      transition: color 0.18s ease, background 0.18s ease;
+      line-height: 1.35;
+    }
+
+    #nav .nav-dropdown li a:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: color-mix(in srgb, var(--brand-accent, #cd3e2d) 8%, transparent);
+    }
+
+    #nav .nav-dropdown li a.active {
+      color: var(--brand-accent, #cd3e2d);
+      background: color-mix(in srgb, var(--brand-accent, #cd3e2d) 6%, transparent);
+    }
+
+    /* ── CTA button ─────────────────────────────────────────────────── */
+    #nav .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 18px;
+      padding: 9px 22px;
+      border-radius: 8px;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      background: var(--brand-accent, #cd3e2d);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--brand-accent, #cd3e2d) 30%, transparent);
+    }
+
+    #nav .nav-cta:hover {
+      background: var(--brand-accent-2, #942d20);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--brand-accent, #cd3e2d) 40%, transparent);
+    }
+
+    #nav .nav-cta:active {
+      transform: translateY(0);
+    }
+
+    /* ── Mobile burger ──────────────────────────────────────────────── */
+    #nav .nav-burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 8px;
+      margin-left: 12px;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    #nav .nav-burger:hover {
+      background: color-mix(in srgb, var(--brand-fg, #111111) 8%, transparent);
+    }
+
+    #nav .nav-burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--brand-fg, #111111);
+      transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
+      transform-origin: center;
+    }
+
+    #nav.mobile-open .nav-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #nav.mobile-open .nav-burger span:nth-child(2) { opacity: 0; width: 0; }
+    #nav.mobile-open .nav-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── Mobile menu panel ──────────────────────────────────────────── */
+    #nav .nav-mobile-panel {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: var(--brand-bg, #ffffff);
+      border-top: 1px solid color-mix(in srgb, var(--brand-fg, #111111) 8%, transparent);
+      box-shadow: 0 12px 40px color-mix(in srgb, var(--brand-fg, #111111) 14%, transparent);
+      padding: 16px 24px 24px;
+      max-height: calc(100dvh - 68px);
+      overflow-y: auto;
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+
+    #nav.mobile-open .nav-mobile-panel {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    #nav .nav-mobile-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    #nav .nav-mobile-list > li > a,
+    #nav .nav-mobile-list > li > button.nav-mob-parent {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 12px 10px;
+      border-radius: 8px;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color 0.18s ease, background 0.18s ease;
+      text-align: left;
+    }
+
+    #nav .nav-mobile-list > li > a:hover,
+    #nav .nav-mobile-list > li > button.nav-mob-parent:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: color-mix(in srgb, var(--brand-accent, #cd3e2d) 7%, transparent);
+    }
+
+    #nav .nav-mobile-list > li > a.active,
+    #nav .nav-mobile-list > li > button.nav-mob-parent.active {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    #nav .nav-mob-chevron {
+      display: block;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    #nav .nav-mobile-list > li.mob-open > button.nav-mob-parent .nav-mob-chevron {
+      transform: rotate(180deg);
+    }
+
+    #nav .nav-mob-sub {
+      list-style: none;
+      display: none;
+      flex-direction: column;
+      gap: 1px;
+      padding: 4px 0 6px 12px;
+      border-left: 2px solid color-mix(in srgb, var(--brand-accent, #cd3e2d) 30%, transparent);
+      margin: 0 10px 4px;
+    }
+
+    #nav .nav-mobile-list > li.mob-open > .nav-mob-sub {
+      display: flex;
+    }
+
+    #nav .nav-mob-sub li a {
+      display: block;
+      padding: 9px 10px;
+      border-radius: 7px;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.875rem;
+      font-weight: 450;
+      color: color-mix(in srgb, var(--brand-fg, #111111) 80%, transparent);
+      text-decoration: none;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    #nav .nav-mob-sub li a:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: color-mix(in srgb, var(--brand-accent, #cd3e2d) 7%, transparent);
+    }
+
+    #nav .nav-mob-sub li a.active {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    #nav .nav-mobile-cta {
+      display: flex;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid color-mix(in srgb, var(--brand-fg, #111111) 8%, transparent);
+    }
+
+    #nav .nav-mobile-cta a {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--brand-accent, #cd3e2d);
+      text-decoration: none;
+      transition: background 0.2s ease;
+      min-height: 44px;
+    }
+
+    #nav .nav-mobile-cta a:hover {
+      background: var(--brand-accent-2, #942d20);
+    }
+
+    /* ── Focus visible ──────────────────────────────────────────────── */
+    #nav a:focus-visible,
+    #nav button:focus-visible {
+      outline: 2px solid var(--brand-accent, #cd3e2d);
+      outline-offset: 2px;
+    }
+
+    /* ── Responsive breakpoints ─────────────────────────────────────── */
+    @media (max-width: 900px) {
+      #nav .nav-links,
+      #nav .nav-cta {
+        display: none;
+      }
+
+      #nav .nav-burger {
+        display: flex;
+      }
+
+      #nav .nav-mobile-panel {
+        display: block;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #nav .nav-inner {
+        padding: 0 20px;
+      }
+    }
+  </style>
+
+  <div class="nav-inner">
+    <!-- Logo -->
+    <a href="/" class="nav-logo" aria-label="MOTM Technologies — Home">
+      <img
+        src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png"
+        alt="MOTM Technologies"
+        class="nav-logo-img"
+        width="180"
+        height="36"
+        loading="eager"
+        decoding="async"
+      >
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="nav-links" role="list">
+      <!-- Services dropdown -->
+      <li>
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false" type="button">
+          Services
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="/services">All Services</a></li>
+          <li><a href="/services-inbound-lead-generation">Inbound Lead Generation</a></li>
+          <li><a href="/services-outbound-lead-generation">Outbound Lead Generation</a></li>
+          <li><a href="/services-ai-visibility">AI Visibility (AEO + GEO)</a></li>
+        </ul>
+      </li>
+      <li><a href="/who-we-serve">Who We Serve</a></li>
+      <li><a href="/our-method">Our Method</a></li>
+      <li><a href="/insights">Insights</a></li>
+    </ul>
+
+    <!-- Desktop CTA -->
+    <a href="/services-inbound-lead-generation" class="nav-cta">Get Started</a>
+
+    <!-- Mobile burger -->
+    <button class="nav-burger" aria-label="Toggle navigation" aria-expanded="false" type="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile panel -->
+  <div class="nav-mobile-panel" role="dialog" aria-label="Navigation menu">
+    <ul class="nav-mobile-list" role="list">
+      <!-- Services dropdown (mobile) -->
+      <li>
+        <button class="nav-mob-parent" aria-haspopup="true" aria-expanded="false" type="button">
+          Services
+          <svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-mob-sub" role="list">
+          <li><a href="/services">All Services</a></li>
+          <li><a href="/services-inbound-lead-generation">Inbound Lead Generation</a></li>
+          <li><a href="/services-outbound-lead-generation">Outbound Lead Generation</a></li>
+          <li><a href="/services-ai-visibility">AI Visibility (AEO + GEO)</a></li>
+        </ul>
+      </li>
+      <li><a href="/who-we-serve">Who We Serve</a></li>
+      <li><a href="/our-method">Our Method</a></li>
+      <li><a href="/insights">Insights</a></li>
+    </ul>
+    <div class="nav-mobile-cta">
+      <a href="/services-inbound-lead-generation">Get Started</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var nav = document.getElementById('nav');
+      if (!nav) return;
+
+      /* ── Scroll state ────────────────────────────────────────────── */
+      function checkScroll() {
+        if (window.scrollY > 12) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      }
+      checkScroll();
+      window.addEventListener('scroll', checkScroll, { passive: true });
+
+      /* ── Active link marking ─────────────────────────────────────── */
+      var path = window.location.pathname.replace(/\/$/, '') || '/';
+      nav.querySelectorAll('a[href]').forEach(function (a) {
+        var href = a.getAttribute('href').replace(/\/$/, '') || '/';
+        if (href === path) a.classList.add('active');
+      });
+
+      /* ── Desktop dropdowns ───────────────────────────────────────── */
+      var desktopItems = nav.querySelectorAll('.nav-links > li');
+      desktopItems.forEach(function (li) {
+        var btn = li.querySelector('button.nav-parent');
+        var dropdown = li.querySelector('.nav-dropdown');
+        if (!btn || !dropdown) return;
+
+        function openDd() {
+          desktopItems.forEach(function (other) {
+            if (other !== li) other.classList.remove('open');
+            var ob = other.querySelector('button.nav-parent');
+            if (ob) ob.setAttribute('aria-expanded', 'false');
+          });
+          li.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeDd() {
+          li.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+
+        li.addEventListener('mouseenter', openDd);
+        li.addEventListener('mouseleave', closeDd);
+
+        btn.addEventListener('click', function () {
+          if (li.classList.contains('open')) { closeDd(); } else { openDd(); }
+        });
+
+        btn.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') { closeDd(); btn.focus(); }
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!nav.contains(e.target)) {
+          desktopItems.forEach(function (li) {
+            li.classList.remove('open');
+            var b = li.querySelector('button.nav-parent');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+        }
+      });
+
+      /* ── Mobile burger ───────────────────────────────────────────── */
+      var burger = nav.querySelector('.nav-burger');
+      if (burger) {
+        burger.addEventListener('click', function () {
+          var isOpen = nav.classList.toggle('mobile-open');
+          burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+      }
+
+      /* ── Mobile sub-dropdowns ────────────────────────────────────── */
+      var mobItems = nav.querySelectorAll('.nav-mobile-list > li');
+      mobItems.forEach(function (li) {
+        var btn = li.querySelector('button.nav-mob-parent');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var isOpen = li.classList.toggle('mob-open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      });
+
+      /* ── Close mobile on link click ──────────────────────────────── */
+      nav.querySelectorAll('.nav-mobile-panel a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          nav.classList.remove('mobile-open');
+          if (burger) burger.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        });
+      });
+    })();
+  </script>
+</nav>
+
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ── HEADER ──────────────────────────────────────────────── -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="/" class="nav-logo-wrap" aria-label="MOTM Technologies — Home">
+          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png" alt="MOTM Technologies">
+        </a>
+
+        <ul class="nav-links" role="list">
+          <li class="nav-dropdown-wrap" id="dd-services">
+            <button class="nav-parent" aria-haspopup="true" aria-expanded="false">
+              <a href="/services" style="padding:0;border-radius:0;">Services</a>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-dropdown" role="menu">
+              <a href="/services-inbound-lead-generation" role="menuitem">Inbound Lead Generation</a>
+              <a href="/services-outbound-lead-generation" class="active" role="menuitem" aria-current="page">Outbound Lead Generation</a>
+              <a href="/services-ai-visibility" role="menuitem">AI Visibility (AEO + GEO)</a>
+            </div>
+          </li>
+          <li><a href="/who-we-serve">Who We Serve</a></li>
+          <li><a href="/our-method">Our Method</a></li>
+          <li><a href="/insights">Insights</a></li>
+          <li><a href="#contact" class="btn btn-primary nav-cta" style="padding:9px 20px;font-size:0.875rem;">Request a Free Audit</a></li>
+        </ul>
+
+        <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <div class="nav-mobile-panel" id="mobile-panel" aria-hidden="true">
+        <span class="mobile-section-label">Services</span>
+        <a href="/services">All Services</a>
+        <a href="/services-inbound-lead-generation" class="indent">Inbound Lead Generation</a>
+        <a href="/services-outbound-lead-generation" class="indent active" aria-current="page">Outbound Lead Generation</a>
+        <a href="/services-ai-visibility" class="indent">AI Visibility (AEO + GEO)</a>
+        <a href="/who-we-serve">Who We Serve</a>
+        <a href="/our-method">Our Method</a>
+        <a href="/insights">Insights</a>
+        <a href="#contact" style="margin-top:8px;background:var(--brand-accent);color:#fff;font-weight:600;text-align:center;border-radius:var(--radius);">Request a Free Audit</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── MAIN ────────────────────────────────────────────────── -->
+  <main id="main" tabindex="-1">
+
+    <!-- HERO -->
+    <section class="page-hero" id="outbound-hero" aria-labelledby="hero-heading">
+      <div class="page-hero-bg" aria-hidden="true"></div>
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+      <div class="page-hero-content">
+        <div class="container">
+          <div class="page-hero-inner">
+            <p class="page-hero-kicker">Research-Led Outbound</p>
+            <h1 id="hero-heading">
+              Your Sales Team Should Be Talking to Buyers, Not <span class="accent-word">Hunting</span> for Them
+            </h1>
+            <p class="hero-lede">
+              Most outbound fails for two reasons: sales teams spend the majority of their time prospecting instead of holding conversations, and when outreach goes out, a large share lands with companies that will never buy. MOTM Technologies researches the buyer, the market, and the competitive landscape before a single message is sent.
+            </p>
+            <div class="page-hero-actions">
+              <a href="#contact" class="btn btn-primary">Request a Free Audit</a>
+              <a href="/our-method" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">See Our Method</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+    </section>
+
+    <!-- MARQUEE STRIP -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-inner">
+          <span class="marquee-item">Personalised Email Sequences</span>
+          <span class="marquee-item">LinkedIn Outreach</span>
+          <span class="marquee-item">Calling Sequences</span>
+          <span class="marquee-item">Buyer Profile Research</span>
+          <span class="marquee-item">GDPR &amp; PECR Compliant</span>
+          <span class="marquee-item">CAN-SPAM Compliant</span>
+          <span class="marquee-item">CASL Compliant</span>
+          <span class="marquee-item">Spam Act Compliant</span>
+          <span class="marquee-item">Pipeline Reporting</span>
+          <span class="marquee-item">Qualified Meetings</span>
+          <span class="marquee-item">Sender Reputation Protection</span>
+          <span class="marquee-item">B2B Lead Generation</span>
+        </div>
+        <div class="marquee-inner" aria-hidden="true">
+          <span class="marquee-item">Personalised Email Sequences</span>
+          <span class="marquee-item">LinkedIn Outreach</span>
+          <span class="marquee-item">Calling Sequences</span>
+          <span class="marquee-item">Buyer Profile Research</span>
+          <span class="marquee-item">GDPR &amp; PECR Compliant</span>
+          <span class="marquee-item">CAN-SPAM Compliant</span>
+          <span class="marquee-item">CASL Compliant</span>
+          <span class="marquee-item">Spam Act Compliant</span>
+          <span class="marquee-item">Pipeline Reporting</span>
+          <span class="marquee-item">Qualified Meetings</span>
+          <span class="marquee-item">Sender Reputation Protection</span>
+          <span class="marquee-item">B2B Lead Generation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHANNELS -->
+    <section class="section" id="outbound-channels" aria-labelledby="channels-heading">
+      <div class="container">
+        <div class="channels-intro reveal">
+          <span class="section-label">Three Channels</span>
+          <h2 class="section-heading accent-underline" id="channels-heading">Three Channels, One Research Base</h2>
+          <div class="section-body" style="margin-top:16px;">
+            <p>MOTM builds and runs outbound across three channels: personalised email sequences, LinkedIn outreach, and calling sequences. Each channel is designed for a different moment in the buyer's day, but all three draw from the same underlying research into buyer roles, market context and competitive positioning.</p>
+            <p>This is not a generic template applied to a purchased list. Every sequence is built with the specific buyer profile, industry and purchase trigger in mind.</p>
+          </div>
+        </div>
+        <div class="channels-grid">
+
+          <div class="channel-card reveal">
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+            </div>
+            <h3>Personalised Email Sequences</h3>
+            <p>Email sequences are built around the problems a buyer is likely to be trying to solve, not around what you want to sell. Messaging is segmented by role, industry and buying stage. The same research that shapes your inbound content informs every subject line, opening line and call to action, so the message a prospect receives reflects genuine understanding of their context, not a templated pitch.</p>
+          </div>
+
+          <div class="channel-card reveal">
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <h3>LinkedIn Outreach</h3>
+            <p>LinkedIn outreach is targeted at the specific roles within a buying committee that match the buyer profile identified in research. Connection requests, follow-up messages and content interactions are sequenced to build recognition before asking for a conversation. Because MOTM handles both inbound content and outbound messaging, the profile and the content a prospect sees before they respond are consistent.</p>
+          </div>
+
+          <div class="channel-card reveal">
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 5.55 5.55l.91-.86a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 15z"/></svg>
+            </div>
+            <h3>Calling Sequences</h3>
+            <p>Calling sequences are used where phone contact is appropriate for the target market and buyer role. Calls are timed to follow email or LinkedIn touchpoints so the prospect has prior context. Call guides are built from the same buyer and market research, so conversations start from a position of relevance rather than a cold introduction.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH BASE -->
+    <section class="section section-alt" id="outbound-research-base" aria-labelledby="research-heading">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-image-col reveal">
+            <img src="assets/outbound-research-base.jpg" alt="A buyer profile document with research materials representing targeted, research-led outreach" loading="lazy">
+          </div>
+          <div class="split-content-col reveal">
+            <span class="section-label">Research First</span>
+            <h2 class="section-heading accent-underline" id="research-heading">Why Research Comes Before Outreach</h2>
+            <div class="section-body">
+              <p>One of the most common outbound problems is volume sent in the wrong direction. Outreach goes to companies that are too large, too small, in the wrong industry, at the wrong stage, or simply not in the market for what you sell. The reply rates are low, the sender reputation suffers over time, and the sales team's time is spent on conversations that will not convert.</p>
+              <p>MOTM addresses this by building a buyer profile before building any list. The profile draws on the same research used to map inbound keyword and content strategy: who the buyer is by role and seniority, which industries and company sizes represent a genuine fit, what problems trigger a purchase decision, and what language buyers use when they describe those problems.</p>
+              <p>This shared research base has a practical effect on outbound quality. The list is smaller than a broad spray-and-pray approach would produce, but it is made up of companies that match the criteria of companies that actually buy. Messaging reflects the buyer's real concerns rather than generic category language. And because outreach is not sent to poor-fit contacts at high volume, sender reputation is protected rather than gradually degraded.</p>
+              <p>A page that ranks well for a problem your buyers search for also validates the outreach message. A reply that reveals a new objection or buying trigger feeds back into the next round of content and messaging. The two channels improve each other because they start from the same facts about the buyer.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLIANCE -->
+    <section class="section" id="outbound-compliance" aria-labelledby="compliance-heading">
+      <div class="container">
+        <div class="compliance-layout">
+          <div class="reveal">
+            <span class="section-label">Built-In Compliance</span>
+            <h2 class="section-heading accent-underline" id="compliance-heading">Outreach That Follows the Rules of the Buyer's Market</h2>
+            <div class="section-body">
+              <p>Outbound to international buyers means operating under different legal frameworks depending on where the recipient is based. Sending the same outreach the same way to a contact in the UK, the United States, Australia and Canada is not compliant, even if the message itself is well-written and targeted.</p>
+              <p>MOTM builds outreach sequences with the applicable regulations for each target market built in from the start, not added as an afterthought.</p>
+              <p>This matters for two reasons. First, non-compliant outreach creates legal exposure for your business. Second, outreach that fails basic compliance checks is more likely to be filtered, reported, or blocked, which damages deliverability for all future messages from your domain. Getting this right at the outreach design stage protects both your legal position and the long-term health of your sending infrastructure.</p>
+            </div>
+          </div>
+          <div class="compliance-badges reveal">
+            <div class="compliance-badge">
+              <div class="badge-flag">🇬🇧</div>
+              <div class="badge-label">UK &amp; EU</div>
+              <div class="badge-desc">GDPR &amp; PECR</div>
+            </div>
+            <div class="compliance-badge">
+              <div class="badge-flag">🇺🇸</div>
+              <div class="badge-label">United States</div>
+              <div class="badge-desc">CAN-SPAM</div>
+            </div>
+            <div class="compliance-badge">
+              <div class="badge-flag">🇦🇺</div>
+              <div class="badge-label">Australia</div>
+              <div class="badge-desc">Spam Act</div>
+            </div>
+            <div class="compliance-badge">
+              <div class="badge-flag">🇨🇦</div>
+              <div class="badge-label">Canada</div>
+              <div class="badge-desc">CASL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORTING -->
+    <section class="section section-alt" id="outbound-reporting" aria-labelledby="reporting-heading">
+      <div class="container">
+        <div class="reporting-layout">
+          <div class="reveal">
+            <span class="section-label">Unified Reporting</span>
+            <h2 class="section-heading accent-underline" id="reporting-heading">Results Reported in Meetings and Pipeline, Not Just Open Rates</h2>
+            <div class="section-body">
+              <p>Open rates and click rates tell you whether an email was opened. They do not tell you whether outbound is generating pipeline. MOTM reports outbound results in the same unified report that covers inbound performance, so you see the full picture in one place.</p>
+              <p>The report covers qualified replies, meetings booked, and pipeline attributed to outbound activity alongside rankings, AI visibility mentions, and leads from inbound. The measurement method is shown, not summarised, so you can see exactly what is being counted and how.</p>
+              <p>This means you are not comparing an outbound report that shows reply rates against an SEO report that shows rankings and trying to work out what is actually contributing to revenue. Every channel feeds into one view of qualified meetings and pipeline, with a documented method behind every number.</p>
+            </div>
+          </div>
+          <div class="metrics-visual reveal">
+            <div class="metric-row">
+              <div class="metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div>
+                <div class="metric-label">Qualified Replies</div>
+                <div class="metric-sub">From matched buyer profiles only</div>
+              </div>
+              <div class="metric-value">Tracked</div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div>
+                <div class="metric-label">Meetings Booked</div>
+                <div class="metric-sub">Attributed to outbound activity</div>
+              </div>
+              <div class="metric-value">Tracked</div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+              </div>
+              <div>
+                <div class="metric-label">Pipeline Attributed</div>
+                <div class="metric-sub">Revenue contribution, not activity</div>
+              </div>
+              <div class="metric-value">Tracked</div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              </div>
+              <div>
+                <div class="metric-label">One Unified Report</div>
+                <div class="metric-sub">Inbound + outbound in a single view</div>
+              </div>
+              <div class="metric-value">Unified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BAND -->
+    <section id="outbound-cta" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-band-inner reveal">
+          <span class="section-label">Free Audit</span>
+          <h2 class="section-heading" id="cta-heading">Find Out Whether Outbound Is the <span style="color:var(--brand-accent)">Right Next Step</span> for Your Business</h2>
+          <p class="section-body">Not every business needs outbound running immediately, and not every outbound approach fits every market. A free audit gives you a clear view of where your current lead generation has gaps and whether a research-led outbound program would address them. No obligation, no generic recommendations.</p>
+          <a href="#contact" class="btn btn-primary" style="font-size:1.05rem;padding:15px 36px;">Request a Free Audit</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-info reveal">
+            <span class="section-label">Get in Touch</span>
+            <h2 class="section-heading" id="contact-heading">Talk to the Team</h2>
+            <p class="section-body">Tell us about your business, your target market, and your current lead generation challenges. We will come back with a clear view of where outbound can help and what a research-led program would look like for your specific situation.</p>
+            <div style="margin-top:28px;">
+              <div class="contact-detail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+                <a href="mailto:hello@motm.tech">hello@motm.tech</a>
+              </div>
+              <div class="contact-detail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 5.55 5.55l.91-.86a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 15z"/></svg>
+                <a href="tel:+918885831688">+91 88858 31688</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap reveal">
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-name">Name</label>
+                  <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name">
+                </div>
+                <div class="form-group">
+                  <label for="cf-email">Email</label>
+                  <input type="email" id="cf-email" name="email" placeholder="you@company.com" autocomplete="email">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-phone">Phone</label>
+                  <input type="tel" id="cf-phone" name="phone" placeholder="+1 234 567 8900" autocomplete="tel">
+                </div>
+                <div class="form-group">
+                  <label for="cf-company">Company</label>
+                  <input type="text" id="cf-company" name="company" placeholder="Company name" autocomplete="organization">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cf-message">Message</label>
+                <textarea id="cf-message" name="message" rows="5" placeholder="Tell us about your target market and current lead generation challenges."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary form-submit">Request a Free Audit</button>
+              <div class="form-message" id="form-msg" role="alert" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ──────────────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <div class="footer-logo-wrap">
+            <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png" alt="MOTM Technologies">
+          </div>
+          <p class="footer-tagline">B2B Lead Generation Built on Research, Not Guesswork. Serving companies in India and international markets.</p>
+        </div>
+        <div class="footer-links-group">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="/services">All Services</a></li>
+            <li><a href="/services-inbound-lead-generation">Inbound Lead Generation</a></li>
+            <li><a href="/services-outbound-lead-generation" style="color:rgba(255,255,255,0.8)">Outbound Lead Generation</a></li>
+            <li><a href="/services-ai-visibility">AI Visibility (AEO + GEO)</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/who-we-serve">Who We Serve</a></li>
+            <li><a href="/our-method">Our Method</a></li>
+            <li><a href="/insights">Insights</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@motm.tech">hello@motm.tech</a></li>
+            <li><a href="tel:+918885831688">+91 88858 31688</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copyright">&copy; 2025 MOTM Technologies. All rights reserved.</span>
+        <nav class="footer-legal" aria-label="Legal links">
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── SCRIPTS ─────────────────────────────────────────────── -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ── NAV ────────────────────────────────────────────────── */
+      try {
+        var nav = document.getElementById('nav');
+        var hamburger = document.getElementById('hamburger');
+        var mobilePanel = document.getElementById('mobile-panel');
+
+        if (nav) {
+          window.addEventListener('scroll', function () {
+            if (window.scrollY > 30) {
+              nav.classList.add('scrolled');
+            } else {
+              nav.classList.remove('scrolled');
+            }
+          }, { passive: true });
+        }
+
+        if (hamburger && mobilePanel) {
+          hamburger.addEventListener('click', function () {
+            var open = hamburger.classList.toggle('open');
+            if (open) {
+              mobilePanel.classList.add('open');
+              mobilePanel.setAttribute('aria-hidden', 'false');
+              hamburger.setAttribute('aria-expanded', 'true');
+              hamburger.setAttribute('aria-label', 'Close menu');
+            } else {
+              mobilePanel.classList.remove('open');
+              mobilePanel.setAttribute('aria-hidden', 'true');
+              hamburger.setAttribute('aria-expanded', 'false');
+              hamburger.setAttribute('aria-label', 'Open menu');
+            }
+          });
+        }
+
+        /* Dropdowns */
+        var ddWraps = document.querySelectorAll('.nav-dropdown-wrap');
+        ddWraps.forEach(function (wrap) {
+          var btn = wrap.querySelector('.nav-parent');
+          wrap.addEventListener('mouseenter', function () {
+            wrap.classList.add('open');
+            if (btn) btn.setAttribute('aria-expanded', 'true');
+          });
+          wrap.addEventListener('mouseleave', function () {
+            wrap.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          });
+          if (btn) {
+            btn.addEventListener('click', function (e) {
+              /* Only toggle on small screens; on desktop hover handles it */
+              if (window.matchMedia('(max-width: 880px)').matches) {
+                e.preventDefault();
+                var isOpen = wrap.classList.toggle('open');
+                btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+              }
+            });
+          }
+        });
+
+        /* Close dropdown on outside click */
+        document.addEventListener('click', function (e) {
+          ddWraps.forEach(function (wrap) {
+            if (!wrap.contains(e.target)) {
+              wrap.classList.remove('open');
+              var btn = wrap.querySelector('.nav-parent');
+              if (btn) btn.setAttribute('aria-expanded', 'false');
+            }
+          });
+        });
+      } catch (e) { /* nav setup failed silently */ }
+
+      /* ── SCROLL REVEAL ──────────────────────────────────────── */
+      try {
+        var reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          var ro = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                ro.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          reveals.forEach(function (el) { ro.observe(el); });
+        } else {
+          reveals.forEach(function (el) { el.classList.add('in'); });
+        }
+      } catch (e) { /* reveal failed silently */ }
+
+      /* ── ACCENT UNDERLINES ──────────────────────────────────── */
+      try {
+        var underlines = document.querySelectorAll('.accent-underline');
+        if ('IntersectionObserver' in window) {
+          var uo = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                uo.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.5 });
+          underlines.forEach(function (el) { uo.observe(el); });
+        } else {
+          underlines.forEach(function (el) { el.classList.add('in'); });
+        }
+      } catch (e) { /* underlines failed silently */ }
+
+      /* ── SMOOTH SCROLL FOR ANCHOR LINKS ─────────────────────── */
+      try {
+        document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            var target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+      } catch (e) { /* smooth scroll failed silently */ }
+
+    })();
+  </script>
+
+  <!-- CONTACT FORM SCRIPT — isolated, per OPERATING MODE -->
+  <script>
+    (function () {
+      'use strict';
+      const PROJECT_ID = "motm-technologies";
+
+      var form = document.getElementById('contact-form');
+      var msgEl = document.getElementById('form-msg');
+
+      if (!form || !msgEl) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var name = (document.getElementById('cf-name') || {}).value || '';
+        var email = (document.getElementById('cf-email') || {}).value || '';
+        var phone = (document.getElementById('cf-phone') || {}).value || '';
+        var company = (document.getElementById('cf-company') || {}).value || '';
+        var message = (document.getElementById('cf-message') || {}).value || '';
+
+        var submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
+        msgEl.style.display = 'none';
+        msgEl.className = 'form-message';
+
+        fetch('https://studio.b2botix.ai/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ projectId: PROJECT_ID, name: name, email: email, phone: phone, company: company, message: message })
+        })
+        .then(function (res) {
+          if (res.ok) {
+            msgEl.textContent = 'Thanks, your message is on its way. We will be in touch shortly.';
+            msgEl.className = 'form-message success';
+            msgEl.style.display = 'block';
+            form.reset();
+          } else {
+            return res.json().catch(function () { return {}; }).then(function (body) {
+              msgEl.textContent = body.error || 'Something went wrong. Please try again or email us directly at hello@motm.tech.';
+              msgEl.className = 'form-message error';
+              msgEl.style.display = 'block';
+            });
+          }
+        })
+        .catch(function () {
+          msgEl.textContent = 'Unable to send your message right now. Please email us at hello@motm.tech.';
+          msgEl.className = 'form-message error';
+          msgEl.style.display = 'block';
+        })
+        .finally(function () {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Request a Free Audit'; }
+        });
+      });
+    })();
+  </script>
+
+<footer id="footer">
+  <style>
+    /* ── Reset ───────────────────────────────────────────────────────── */
+    #footer *, #footer *::before, #footer *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    #footer {
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      background: color-mix(in srgb, var(--brand-fg, #111111) 96%, var(--brand-bg, #ffffff));
+      color: color-mix(in srgb, var(--brand-bg, #ffffff) 70%, transparent);
+      padding: 72px 32px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle accent glow */
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--brand-accent, #cd3e2d) 40%,
+        var(--brand-accent-2, #942d20) 60%,
+        transparent 100%
+      );
+      opacity: 0.7;
+    }
+
+    /* ── Inner grid ─────────────────────────────────────────────────── */
+    #footer .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px 40px;
+    }
+
+    /* ── Brand column ───────────────────────────────────────────────── */
+    #footer .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    #footer .footer-logo-wrap {
+      display: flex;
+      align-items: center;
+      height: 36px;
+    }
+
+    #footer .footer-logo-img {
+      display: block;
+      height: 36px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      object-position: left center;
+      /* Invert for dark background */
+      filter: brightness(0) invert(1);
+      opacity: 0.9;
+    }
+
+    #footer .footer-tagline {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: color-mix(in srgb, var(--brand-bg, #ffffff) 55%, transparent);
+      max-width: 28ch;
+    }
+
+    /* Contact block */
+    #footer .footer-contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      list-style: none;
+    }
+
+    #footer .footer-contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: color-mix(in srgb, var(--brand-bg, #ffffff) 60%, transparent);
+    }
+
+    #footer .footer-contact-list li svg {
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+
+    #footer .footer-contact-list li a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    #footer .footer-contact-list li a:hover {
+      color: var(--brand-accent, #cd3e2d);
+    }
+
+    /* ── Nav columns ────────────────────────────────────────────────── */
+    #footer .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    #footer .footer-col-title {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--brand-bg, #ffffff) 40%, transparent);
+    }
+
+    #footer .footer-col-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      list-style: none;
+    }
+
+    #footer .footer-col-links li a {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: color-mix(in srgb, var(--brand-bg, #ffffff) 62%, transparent);
+      text-decoration: none;
+      transition: color 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    #footer .footer-col-links li a:hover {
+      color: color-mix(in srgb, var(--brand-bg, #ffffff) 95%, transparent);
+    }
+
+    #footer .footer-col-links li a .link-arrow {
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    #footer .footer-col-links li a:hover .link-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ── Bottom bar ─────────────────────────────────────────────────── */
+    #footer .footer-bottom {
+      margin-top: 56px;
+      padding: 22px 0;
+      border-top: 1px solid color-mix(in srgb, var(--brand-bg, #ffffff) 10%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    #footer .footer-copy {
+      font-size: 0.8rem;
+      color: color-mix(in srgb, var(--brand-bg, #ffffff) 35%, transparent);
+      line-height: 1.5;
+    }
+
+    #footer .footer-copy strong {
+      color: color-mix(in srgb, var(--brand-bg, #ffffff) 55%, transparent);
+      font-weight: 500;
+    }
+
+    #footer .footer-accent-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-accent, #cd3e2d);
+      margin: 0 6px;
+      vertical-align: middle;
+      opacity: 0.8;
+    }
+
+    /* ── Focus ───────────────────────────────────────────────────────── */
+    #footer a:focus-visible {
+      outline: 2px solid var(--brand-accent, #cd3e2d);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    /* ── Responsive ─────────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      #footer .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px 32px;
+      }
+
+      #footer .footer-brand {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 24px 48px;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #footer {
+        padding: 56px 20px 0;
+      }
+
+      #footer .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      #footer .footer-brand {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      #footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 40px;
+      }
+    }
+  </style>
+
+  <div class="footer-inner">
+    <!-- Brand column -->
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <img
+          src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png"
+          alt="MOTM Technologies"
+          class="footer-logo-img"
+          width="180"
+          height="36"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+      <p class="footer-tagline">
+        Revenue growth through intelligent inbound, outbound, and AI-native visibility strategies.
+      </p>
+      <ul class="footer-contact-list">
+        <li>
+          <!-- Email icon -->
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+            <path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h10A1.5 1.5 0 0 1 14 3.5v8a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 1 11.5v-8Z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M1 4l6.5 4.5L14 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <a href="mailto:hello@motm.tech">hello@motm.tech</a>
+        </li>
+        <li>
+          <!-- Phone icon -->
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+            <path d="M4.5 1.5c-.276 0-.5.224-.5.5v.793c0 .356.132.698.372.96l1.09 1.196a1 1 0 0 1 .166.944l-.488 1.46a1 1 0 0 0 .24 1.013l2.764 2.764a1 1 0 0 0 1.013.24l1.46-.488a1 1 0 0 1 .944.166l1.196 1.09c.262.24.604.372.96.372H14c.276 0 .5-.224.5-.5v-.793c0-1.105-.617-2.116-1.6-2.625l-.5-.26A12.98 12.98 0 0 0 4.5 1.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+          <a href="tel:+918885831688">+91 88858 31688</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Services column -->
+    <div class="footer-col">
+      <p class="footer-col-title">Services</p>
+      <ul class="footer-col-links">
+        <li>
+          <a href="/services">
+            All Services
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="/services-inbound-lead-generation">
+            Inbound Lead Generation
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="/services-outbound-lead-generation">
+            Outbound Lead Generation
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="/services-ai-visibility">
+            AI Visibility (AEO + GEO)
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Company column -->
+    <div class="footer-col">
+      <p class="footer-col-title">Company</p>
+      <ul class="footer-col-links">
+        <li>
+          <a href="/who-we-serve">
+            Who We Serve
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="/our-method">
+            Our Method
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="/insights">
+            Insights
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Get Started column -->
+    <div class="footer-col">
+      <p class="footer-col-title">Get Started</p>
+      <ul class="footer-col-links">
+        <li>
+          <a href="/services-inbound-lead-generation">
+            Inbound Strategy
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="/services-outbound-lead-generation">
+            Outbound Strategy
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="/services-ai-visibility">
+            AI Visibility Audit
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <p class="footer-copy">
+      &copy; <span id="footer-year"></span> <strong>MOTM Technologies</strong>
+      <span class="footer-accent-dot"></span>
+      All rights reserved.
+    </p>
+    <p class="footer-copy">
+      hello@motm.tech
+      <span class="footer-accent-dot"></span>
+      +91 88858 31688
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+      } catch (e) {}
+    })();
+  </script>
+</footer>
+</body>
+</html>
