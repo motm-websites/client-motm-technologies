@@ -1099,6 +1099,345 @@
 main:has(> .page-hero.ih-hero:first-child){padding-top:0}
 .ih-hero h1 .accent-word{color:var(--brand-accent,#cd3e2d)}
 </style>
+<style id="ab-kit">
+/* ─── SHARED SECTION SYSTEM (same ab-* components as the inbound page) ─── */
+main:has(> .ab-hero:first-child){padding-top:0}
+.ab-wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.ab-sec{padding:6rem 0;background:#fff;color:var(--brand-fg,#111)}
+.ab-sec.ab-warm{background:#f7f6f4}
+.ab-eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.ab-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
+.ab-h2{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;color:var(--brand-fg,#111);max-width:22ch}
+.ab-lead{margin:1rem 0 0;font-size:1.0625rem;line-height:1.75;color:#4a4a4a;max-width:58ch}
+.ab-lead a,.ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
+.ab-head .ab-lead{margin:0}
+.ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.ab-sec.ab-dark{position:relative;overflow:hidden;isolation:isolate;background:#111;color:#fff}
+.ab-dark::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 400px at 100% 0%,rgba(205,62,45,0.25),transparent 65%)}
+.ab-dark .ab-h2{color:#fff}
+.ab-dark .ab-lead{color:rgba(255,255,255,0.7)}
+.ab-dark .ab-lead a,.ab-dark p a{color:#ff8a7a}
+/* faq */
+.fq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.fq-side{position:sticky;top:100px}
+.fq-help{margin-top:2rem;padding:1.4rem;border-radius:16px;background:var(--brand-fg,#111);color:#fff}
+.fq-help b{display:block;margin-bottom:.35rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem}
+.fq-help p{margin:0 0 1rem;font-size:.9rem;line-height:1.6;color:rgba(255,255,255,0.7)}
+.ab-sec .fq-help a{display:inline-flex;align-items:center;gap:.45rem;color:#fff;font-weight:600;text-decoration:none;font-size:.92rem}
+.fq-help a svg{width:16px;height:16px;transition:transform .25s}
+.fq-help a:hover svg{transform:translateX(4px)}
+.fq-list{display:flex;flex-direction:column;gap:.75rem;counter-reset:fq}
+.fq-item{border:1px solid #e6e1dc;border-radius:16px;background:#fff;transition:border-color .25s,box-shadow .25s;counter-increment:fq}
+.fq-item[open]{border-color:rgba(205,62,45,0.4);box-shadow:0 24px 50px -36px rgba(17,17,17,0.35)}
+.fq-item summary{display:flex;align-items:center;gap:1rem;list-style:none;cursor:pointer;padding:1.15rem 1.25rem;border-radius:16px}
+.fq-item summary::-webkit-details-marker{display:none}
+.fq-item summary::before{content:counter(fq,decimal-leading-zero);flex:none;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700;color:#b5ada6}
+.fq-item[open] summary::before{color:var(--brand-accent,#cd3e2d)}
+.fq-item summary h3{flex:1;margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+.fq-pm{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:#f5f2ef;transition:background .25s}
+.fq-pm::before,.fq-pm::after{content:'';position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:var(--brand-fg,#111)}
+.fq-pm::after{transform:rotate(90deg);transition:transform .3s}
+.fq-item[open] .fq-pm{background:var(--brand-accent,#cd3e2d)}
+.fq-item[open] .fq-pm::before,.fq-item[open] .fq-pm::after{background:#fff}
+.fq-item[open] .fq-pm::after{transform:rotate(0)}
+.fq-item summary:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.fq-a{padding:0 1.25rem 1.25rem calc(1.25rem + 1rem + 1.4rem)}
+.fq-a p{margin:0;font-size:.95rem;line-height:1.7;color:#4a4a4a}
+/* request form (dark) */
+.rq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.rq-grid .ab-h2{font-size:clamp(1.9rem,3.6vw,2.8rem);max-width:16ch}
+.rq-grid .ab-h2 em{font-style:normal;color:#ff7a68}
+.rq-next{display:flex;flex-direction:column;gap:.6rem;margin:2rem 0 0;padding:0;list-style:none}
+.rq-next li{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)}
+.rq-next .ab-ico{width:40px;height:40px;background:rgba(205,62,45,0.22);color:#ff8a7a}
+.rq-next b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem}
+.rq-next small{display:block;margin-top:.15rem;font-size:.8rem;color:rgba(255,255,255,0.6)}
+.rq-contact{display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;margin:1.75rem 0 0}
+.rq-contact a{display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:500;color:#fff;text-decoration:none}
+.rq-contact a:hover{color:#ff8a7a}
+.rq-contact .ab-svg{width:17px;height:17px;color:#ff8a7a}
+.rq-card{padding:clamp(1.5rem,3.5vw,2.25rem);border-radius:24px;background:#fff;color:var(--brand-fg,#111);box-shadow:0 50px 100px -40px rgba(0,0,0,0.6)}
+.rq-card-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid #f0ece8}
+.rq-card-head b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:700}
+.rq-card-head span{flex:none;display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .65rem;border-radius:999px;background:#fdf3f1;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.rq-card-head .ab-svg{width:13px;height:13px}
+.rq-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.rq-field{display:flex;flex-direction:column;gap:.4rem}
+.rq-field.full{grid-column:1/-1}
+.rq-field label{font-size:.82rem;font-weight:600;color:#3d3d3d}
+.rq-field label small{font-weight:400;color:#8a8580}
+.rq-field input,.rq-field textarea{width:100%;padding:.8rem .9rem;border-radius:10px;border:1px solid #ddd6cf;background:#faf9f8;color:var(--brand-fg,#111);font:inherit;font-size:.95rem;transition:border-color .2s,box-shadow .2s,background .2s}
+.rq-field textarea{min-height:110px;resize:vertical}
+.rq-field input::placeholder,.rq-field textarea::placeholder{color:#a39c96}
+.rq-field input:focus,.rq-field textarea:focus{outline:none;background:#fff;border-color:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 3px rgba(205,62,45,0.15)}
+.rq-card .btn-primary{width:100%;justify-content:center;margin-top:1.25rem;padding:1rem 1.5rem;border-radius:10px;box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
+.rq-fine{margin:.85rem 0 0;font-size:.78rem;line-height:1.5;text-align:center;color:#8a8580}
+.rq-card .form-status{margin-top:1rem}
+
+/* inbound journey (two lanes) */
+.jr-wrap{border-radius:24px;background:#fff;border:1px solid #e6e1dc;overflow:hidden}
+.jr-grid{display:grid;grid-template-columns:150px repeat(5,minmax(0,1fr));margin:0}
+.jr-lane{display:flex;align-items:center;padding:1.1rem 1.25rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580;border-top:1px solid #f0ece8}
+.jr-lane.is-motm{color:var(--brand-accent,#cd3e2d);background:#fdf8f7}
+.jr-head{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;padding:1.5rem 1.25rem 1.25rem}
+.jr-head::after{content:'';position:absolute;left:calc(1.25rem + 36px);right:0;top:calc(1.5rem + 17px);height:2px;background:repeating-linear-gradient(90deg,#e3d6d2 0 6px,transparent 6px 12px)}
+.jr-head.is-last::after{display:none}
+.jr-num{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#111;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.82rem;font-weight:700;color:#fff}
+.jr-head.is-first .jr-num{background:var(--brand-accent,#cd3e2d)}
+.jr-head h3{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:700;letter-spacing:-0.02em;color:var(--brand-fg,#111)}
+.jr-cell{padding:1.1rem 1.25rem;border-top:1px solid #f0ece8;font-size:.92rem;line-height:1.55;color:#3d3d3d}
+.jr-cell.is-motm{background:#fdf8f7;color:var(--brand-fg,#111);font-weight:500}
+.jr-corner{grid-row:1;grid-column:1;border-top:0}
+.jr-lane{grid-column:1;grid-row:2}
+.jr-lane.is-motm{grid-row:3}
+.jr-head{grid-row:1;grid-column:var(--c)}
+.jr-cell{grid-row:2;grid-column:var(--c)}
+.jr-cell.is-motm{grid-row:3}
+.jr-label{display:none;margin-bottom:.25rem;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.jr-cell.is-motm .jr-label{color:var(--brand-accent,#cd3e2d)}
+
+/* research cards */
+.rc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.rc-card{display:flex;gap:1.1rem;padding:1.6rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc}
+.rc-card h3{margin:.1rem 0 .45rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.15rem;font-weight:700;color:var(--brand-fg,#111)}
+.rc-card p{margin:0;font-size:.95rem;line-height:1.65;color:#4a4a4a}
+.rc-card a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px}
+.rc-foot{display:flex;align-items:center;gap:.75rem;margin:1.5rem 0 0;font-size:.95rem;color:#4a4a4a}
+.rc-foot b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.4rem;color:var(--brand-accent,#cd3e2d)}
+
+/* workstreams */
+.ws2-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.ws2-card{display:flex;flex-direction:column;padding:1.6rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc;transition:transform .3s,box-shadow .3s,border-color .3s}
+.ws2-card:hover{transform:translateY(-4px);border-color:#e0c9c4;box-shadow:0 26px 50px -32px rgba(17,17,17,0.35)}
+.ws2-card small{display:block;margin:1.1rem 0 .3rem;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.ws2-card h3{margin:0 0 .5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:700;color:var(--brand-fg,#111)}
+.ws2-card p{margin:0 0 1.25rem;font-size:.94rem;line-height:1.6;color:#4a4a4a}
+.ab-sec .ws2-card a{display:inline-flex;align-items:center;gap:.45rem;margin-top:auto;font-size:.9rem;font-weight:600;color:var(--brand-accent,#cd3e2d);text-decoration:none}
+.ws2-card a svg{width:16px;height:16px;transition:transform .25s}
+.ws2-card a:hover svg{transform:translateX(4px)}
+.ws2-here{margin-top:auto;align-self:flex-start;padding:.3rem .65rem;border-radius:999px;background:#111;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.ws2-card.is-here{background:#fdf5f3;border:1px dashed #e2bfb8}
+
+/* qualify steps (dark) */
+.qs-steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.qs-step{position:relative;padding:1.6rem;border-radius:20px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12)}
+.qs-num{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(205,62,45,0.22);font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.95rem;font-weight:700;color:#ff8a7a}
+.qs-step h3{margin:1.2rem 0 .5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.12rem;font-weight:700;color:#fff}
+.qs-step p{margin:0;font-size:.92rem;line-height:1.65;color:rgba(255,255,255,0.7)}
+.qs-step.is-loop{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d)}
+.qs-step.is-loop .qs-num{background:rgba(255,255,255,0.2);color:#fff}
+.qs-step.is-loop p{color:rgba(255,255,255,0.88)}
+.qs-loop{display:flex;align-items:center;gap:.6rem;margin:1.5rem 0 0;font-size:.9rem;color:rgba(255,255,255,0.65)}
+.qs-loop svg{width:18px;height:18px;flex:none;fill:none;stroke:#ff8a7a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* international */
+.in-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.in-card{padding:1.75rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -50px rgba(17,17,17,0.4)}
+.in-card > small{display:block;margin-bottom:1rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.in-markets{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.5rem;padding:0;list-style:none}
+.in-markets li{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .85rem;border-radius:999px;background:#f7f6f4;border:1px solid #ebe5df;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.92rem;font-weight:600;color:var(--brand-fg,#111)}
+.in-markets li::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--brand-accent,#cd3e2d)}
+.in-checks{display:flex;flex-direction:column;gap:.6rem;margin:0;padding:1.25rem 0 0;list-style:none;border-top:1px solid #f0ece8}
+.in-checks li{display:flex;align-items:center;gap:.7rem;font-size:.95rem;color:#3d3d3d}
+.in-checks .ab-svg{width:18px;height:18px;flex:none;color:#2f9a5a}
+
+/* timing + measurement */
+.tm-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,4vw,3.5rem);align-items:stretch}
+.tm-img{margin:0;border-radius:22px;overflow:hidden;min-height:100%}
+.tm-img img{width:100%;height:100%;object-fit:cover}
+.tm-list{position:relative;display:flex;flex-direction:column;gap:.75rem;margin:0;padding:0;list-style:none}
+.tm-list::before{content:'';position:absolute;left:21px;top:1.5rem;bottom:1.5rem;width:2px;background:linear-gradient(var(--brand-accent,#cd3e2d),#e3d6d2)}
+.tm-item{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:1rem;align-items:start}
+.tm-dot{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--brand-accent,#cd3e2d);font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.85rem;font-weight:700;color:var(--brand-accent,#cd3e2d)}
+.tm-item:first-child .tm-dot{background:var(--brand-accent,#cd3e2d);color:#fff}
+.tm-body{padding:1.1rem 1.25rem;border-radius:16px;background:#fff;border:1px solid #e6e1dc}
+.tm-body h3{margin:0 0 .25rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:700;color:var(--brand-fg,#111)}
+.tm-body p{margin:0;font-size:.92rem;line-height:1.55;color:#4a4a4a}
+.tm-when{display:inline-block;margin-top:.6rem;padding:.25rem .6rem;border-radius:999px;background:#fdf3f1;font-size:.74rem;font-weight:700;color:var(--brand-accent,#cd3e2d)}
+
+/* deliverables */
+.dv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.dv-card{display:flex;flex-direction:column;gap:1rem;padding:1.6rem 1.4rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc}
+.dv-card h3{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.1rem;font-weight:700;line-height:1.3;color:var(--brand-fg,#111)}
+.dv-card p{margin:0;font-size:.92rem;line-height:1.6;color:#4a4a4a}
+.dv-card.is-key{background:#111;border-color:#111}
+.dv-card.is-key h3{color:#fff}
+.dv-card.is-key p{color:rgba(255,255,255,0.7)}
+.dv-card.is-key .ab-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
+
+/* proof stats */
+.pp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.pp-card{padding:2rem 1.75rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;border-top:3px solid var(--brand-accent,#cd3e2d)}
+.pp-card b{display:block;margin-bottom:.6rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.2rem,4vw,3rem);font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--brand-accent,#cd3e2d)}
+.pp-card p{margin:0;font-size:.98rem;line-height:1.55;color:#3d3d3d}
+
+/* what inbound cannot promise */
+.np-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.np-vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.np-col{padding:1.5rem;border-radius:20px;border:1px solid #e6e1dc;background:#fff}
+.np-col > small{display:block;margin-bottom:1rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.np-col ul{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none}
+.np-col li{display:flex;align-items:center;gap:.7rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;font-weight:600;color:var(--brand-fg,#111)}
+.np-col li span{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%}
+.np-col li svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.np-col.is-no li{color:#8a8580;text-decoration:line-through;text-decoration-color:rgba(138,133,128,0.5)}
+.np-col.is-no li span{background:#f5f2ef;color:#b5ada6}
+.np-col.is-yes{background:#111;border-color:#111}
+.np-col.is-yes > small{color:#ff8a7a}
+.np-col.is-yes li{color:#fff}
+.np-col.is-yes li span{background:var(--brand-accent,#cd3e2d);color:#fff}
+.np-alt{display:flex;align-items:center;gap:.75rem;grid-column:1/-1;padding:1rem 1.25rem;border-radius:14px;background:#fdf5f3;border:1px dashed #e2bfb8;font-size:.93rem;color:#3d3d3d}
+.ab-sec .np-alt a{color:var(--brand-accent,#cd3e2d);font-weight:600}
+.np-alt .ab-svg{flex:none;color:var(--brand-accent,#cd3e2d)}
+.rq-alt{margin:1.25rem 0 0;font-size:.92rem;color:rgba(255,255,255,0.65)}
+.ab-sec .rq-alt a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:1060px){
+  .jr-grid{grid-template-columns:1fr}
+  .jr-lane,.jr-corner{display:none}
+  .jr-head,.jr-cell,.jr-cell.is-motm{grid-row:auto;grid-column:auto}
+  .jr-head{flex-direction:row;align-items:center;padding:1.25rem 1.25rem .75rem;border-top:1px solid #f0ece8}
+  .jr-head.is-first{border-top:0}
+  .jr-head::after{display:none}
+  .jr-cell{border-top:0;padding:.5rem 1.25rem .5rem calc(1.25rem + 36px + .6rem)}
+  .jr-cell.is-motm{background:none;padding-bottom:1.25rem}
+  .jr-label{display:block}
+  .ws2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qs-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .ab-sec{padding:4rem 0}
+  .ab-hero{padding:calc(72px + 3rem) 0 4rem}
+  .ab-hero-grid,.ab-head,.in-grid,.tm-grid,.np-grid,.fq-wrap,.rq-grid{grid-template-columns:1fr}
+  .ab-head{align-items:start;margin-bottom:2rem}
+  .ih-visual{max-width:520px;width:100%;margin:0 auto}
+  .ih-frame{aspect-ratio:4/3.4}
+  .tm-img{aspect-ratio:16/9;min-height:0}
+  .pp-grid{grid-template-columns:1fr}
+  .fq-side{position:static}
+}
+@media (max-width:620px){
+  .ab-hero h1{font-size:clamp(2rem,8vw,2.4rem)}
+  .ab-actions .btn{width:100%;justify-content:center}
+  .ih-visual{padding:1.75rem .75rem 2rem 1.25rem}
+  .ih-search{width:78%}
+  .ih-answer{width:70%}
+  .ih-growth{bottom:30%}
+  .rc-grid,.ws2-grid,.qs-steps,.dv-grid,.np-vs,.rq-fields{grid-template-columns:1fr}
+  .rc-card{flex-direction:column}
+  .fq-a{padding-left:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .ih-card,.ih-frame img,.ih-caret{animation:none}
+  .ih-spark{animation:none;stroke-dashoffset:0}
+  .ws2-card,.fq-item,.fq-pm,.fq-pm::after{transition:none}
+  .ws2-card:hover{transform:none}
+}
+
+/* ─── B2B SEO PAGE (redesign; page-specific components) ──────────────── */
+.sr-trust{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.75rem 0 0;padding:0;list-style:none}
+.sr-trust li{display:flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:500;color:#5f5953}
+.sr-trust .ab-svg{width:16px;height:16px;color:var(--brand-accent,#cd3e2d)}
+
+/* hero visual: search results with you on top */
+.sr-q{font-size:.78rem;font-weight:600;color:#3d3d3d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-serp{display:flex;flex-direction:column;gap:.45rem}
+.sr-row{display:flex;align-items:center;gap:.55rem;padding:.45rem .55rem;border-radius:10px}
+.sr-row b{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#f2eeea;font-size:.66rem;font-weight:700;color:#8a8580}
+.sr-row .sr-lines{flex:1}
+.sr-row .ih-bar{height:6px}
+.sr-row .ih-bar + .ih-bar{margin-top:.3rem;background:#efebe7}
+.sr-row.is-you{background:rgba(205,62,45,0.08);box-shadow:inset 0 0 0 1px rgba(205,62,45,0.35)}
+.sr-row.is-you b{background:var(--brand-accent,#cd3e2d);color:#fff}
+.sr-row.is-you .ih-bar:first-child{background:rgba(205,62,45,0.45)}
+.sr-lead b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.82rem;font-weight:700;line-height:1.2;color:var(--brand-fg,#111)}
+.sr-lead small{display:block;font-size:.68rem;color:#8a8580}
+
+/* why most B2B SEO underperforms */
+.up-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.up-note{display:flex;gap:1rem;margin-top:2rem;padding:1.4rem;border-radius:18px;background:#111;color:#fff}
+.up-note .ab-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
+.up-note p{margin:0;font-size:.94rem;line-height:1.65;color:rgba(255,255,255,0.75)}
+.up-note b{color:#fff}
+.ab-sec .up-note a{color:#ff8a7a}
+.up-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.up-card{display:flex;flex-direction:column;gap:1rem;padding:1.5rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc}
+.up-card > span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#f5f2ef;color:#b5ada6}
+.up-card > span svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.up-card p{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:600;line-height:1.45;color:var(--brand-fg,#111)}
+.up-card:nth-child(2),.up-card:nth-child(3){background:#faf9f8}
+
+/* workstreams: benefit tag in red */
+.ws2-card .ws2-benefit{display:flex;align-items:center;gap:.45rem;margin-top:auto;padding-top:1rem;border-top:1px dashed #e6dcd7;font-size:.88rem;font-weight:600;color:var(--brand-fg,#111)}
+.ws2-card .ws2-benefit svg{width:16px;height:16px;flex:none;color:var(--brand-accent,#cd3e2d)}
+.ab-sec .ws2-card p a{display:inline;margin:0;font-size:inherit;font-weight:inherit;color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px}
+
+/* buying stages */
+.st-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.st-card{position:relative;display:flex;flex-direction:column;padding:1.5rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc}
+.st-card:last-child{background:#111;border-color:#111}
+.st-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.st-num{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#111;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.82rem;font-weight:700;color:#fff}
+.st-card:last-child .st-num{background:var(--brand-accent,#cd3e2d)}
+.st-heat{display:flex;gap:3px}
+.st-heat i{width:6px;height:16px;border-radius:3px;background:#ece8e4}
+.st-heat i.on{background:var(--brand-accent,#cd3e2d)}
+.st-card h3{margin:0 0 .9rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.15rem;font-weight:700;color:var(--brand-fg,#111)}
+.st-card:last-child h3{color:#fff}
+.st-search{display:flex;align-items:flex-start;gap:.5rem;padding:.7rem .8rem;border-radius:12px;background:#f7f6f4;border:1px solid #ebe5df;font-size:.88rem;line-height:1.45;color:#3d3d3d}
+.st-search svg{width:15px;height:15px;flex:none;margin-top:.15rem;fill:none;stroke:#8a8580;stroke-width:2;stroke-linecap:round}
+.st-card:last-child .st-search{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.14);color:rgba(255,255,255,0.85)}
+.st-build{margin:1.1rem 0 0;padding-top:1rem;border-top:1px solid #f0ece8;font-size:.92rem;line-height:1.55;color:#3d3d3d}
+.st-build small{display:block;margin-bottom:.3rem;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.st-card:last-child .st-build{border-color:rgba(255,255,255,0.12);color:#fff}
+.st-card:last-child .st-build small{color:#ff8a7a}
+.ab-sec .st-build a{color:var(--brand-accent,#cd3e2d)}
+.st-next{display:flex;align-items:center;gap:.75rem;margin:1.5rem 0 0;padding:1rem 1.25rem;border-radius:14px;background:#fdf5f3;border:1px dashed #e2bfb8;font-size:.95rem;color:#3d3d3d}
+.st-next .ab-svg{flex:none;color:var(--brand-accent,#cd3e2d)}
+
+/* proof: four across */
+.pp-grid.is-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* is it right for you */
+.fit-card{padding:1.75rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -50px rgba(17,17,17,0.4)}
+.fit-card > small{display:block;margin-bottom:1rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.fit-ind{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:0 0 1.5rem;padding:0;list-style:none}
+.fit-ind li{display:flex;align-items:center;gap:.65rem;padding:.75rem .85rem;border-radius:12px;background:#faf9f8;border:1px solid #f0ece8;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.95rem;font-weight:600;color:var(--brand-fg,#111)}
+.fit-ind .ab-svg{width:18px;height:18px;flex:none;color:var(--brand-accent,#cd3e2d)}
+.fit-test{display:flex;align-items:center;gap:.8rem;padding:1rem 1.1rem;border-radius:14px;background:#111;color:#fff;font-size:.93rem;line-height:1.5}
+.fit-test span{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand-accent,#cd3e2d)}
+.fit-test svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* closing CTA (dark) */
+.ct-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.ct-grid .ab-h2{font-size:clamp(1.9rem,3.6vw,2.8rem);max-width:16ch}
+.ct-grid .ab-h2 em{font-style:normal;color:#ff7a68}
+.ct-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
+.ct-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
+.ct-actions .btn-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.7)}
+.ct-actions .btn-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.ct-actions .btn-primary:hover svg{transform:translateX(4px)}
+.ct-actions .btn-outline{color:#fff;border-color:rgba(255,255,255,0.35);background:transparent}
+.ct-actions .btn-outline:hover{background:#fff;color:#111;border-color:#fff}
+.ct-grid .rq-next{margin:0}
+
+@media (max-width:1060px){
+  .st-grid,.pp-grid.is-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .up-grid,.ct-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .up-list,.st-grid,.pp-grid.is-4,.fit-ind{grid-template-columns:1fr}
+  .ct-actions .btn{width:100%;justify-content:center}
+  .ih-growth{bottom:auto;top:30%}
+}
+</style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
@@ -2050,49 +2389,136 @@ main:has(> .page-hero.ih-hero:first-child){padding-top:0}
       <div class="container ih-grid">
         <div class="ih-copy">
           <p class="ih-kicker"><span class="ih-kicker-dot" aria-hidden="true"></span>B2B SEO Services</p>
-          <h1 id="hero-heading">B2B SEO Services That Bring Buyers, Not Just Traffic</h1>
+          <h1 id="hero-heading">B2B SEO Services That Bring <span class="accent-word">Buyers</span>, Not Just Traffic</h1>
           <p class="ih-lede">Business buying is different from consumer buying. Several people are involved, research takes weeks and the stakes are high. Your SEO has to speak to the engineer who checks specifications, the manager who compares vendors and the executive who approves the budget.</p>
           <div class="ih-actions"><a href="../audit.html" class="btn btn-primary ih-primary">Get My Free SEO Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="../contact.html#book-call" class="btn btn-outline ih-secondary">Talk to an SEO Specialist</a></div>
+          <ul class="sr-trust">
+            <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Keywords mapped to 6 buying stages</li>
+            <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Expert-reviewed pages</li>
+            <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Reported on leads and pipeline</li>
+          </ul>
         </div>
-        <div class="ih-visual" aria-hidden="true"><div class="ih-frame"><img src="../assets/hero-inbound-search.jpg" alt="" width="1376" height="768" fetchpriority="high"></div><div class="ih-card ih-search"><span class="ih-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="ih-bar ih-bar-q"></span><span class="ih-caret"></span></div><div class="ih-card ih-answer"><div class="ih-answer-head"><span class="ih-ico ih-ico-ai"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span class="ih-bar" style="width:46%"></span></div><span class="ih-bar ih-line" style="width:100%"></span><span class="ih-bar ih-line" style="width:84%"></span><span class="ih-bar ih-line" style="width:62%"></span><div class="ih-cites"><span></span><span class="is-you"></span><span></span></div></div><div class="ih-card ih-growth"><svg viewBox="0 0 64 32" class="ih-spark"><path d="M2 28 L14 22 L24 24 L36 14 L46 16 L62 4"/></svg><span class="ih-up"><svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span></div></div>
+        <div class="ih-visual" aria-hidden="true">
+          <div class="ih-frame"><img src="../assets/hero-inbound-search.jpg" alt="" width="1376" height="768" fetchpriority="high"></div>
+          <div class="ih-card ih-search"><span class="ih-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="sr-q">how to choose a provider</span><span class="ih-caret"></span></div>
+          <div class="ih-card ih-answer">
+            <div class="sr-serp">
+              <div class="sr-row is-you"><b>1</b><span class="sr-lines"><span class="ih-bar" style="width:80%"></span><span class="ih-bar" style="width:100%"></span></span></div>
+              <div class="sr-row"><b>2</b><span class="sr-lines"><span class="ih-bar" style="width:66%"></span><span class="ih-bar" style="width:90%"></span></span></div>
+              <div class="sr-row"><b>3</b><span class="sr-lines"><span class="ih-bar" style="width:58%"></span><span class="ih-bar" style="width:80%"></span></span></div>
+            </div>
+          </div>
+          <div class="ih-card ih-growth"><svg viewBox="0 0 64 32" class="ih-spark"><path d="M2 28 L14 22 L24 24 L36 14 L46 16 L62 4"/></svg><span class="sr-lead"><b>Qualified leads</b><small>not just visits</small></span></div>
+        </div>
       </div>
     </section>
 
-    <!-- PDF CONTENT -->
-<section class="pc-section" id="why-does-most-b2b-seo-underperform" aria-labelledby="why-does-most-b2b-seo-underperform-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="why-does-most-b2b-seo-underperform-h">Why does most B2B SEO underperform?</h2>
-<ul class="pc-list reveal"><li>It chases high-volume keywords that bring visitors who will never buy.</li><li>It ranks you for your brand name but not for the problems you solve.</li><li>It treats every page the same and ignores the different roles in a buying committee.</li><li>It reports rankings and traffic, but never leads or pipeline.</li></ul>
-<p class="pc-p reveal">Low-volume, high-intent searches are often worth more in B2B. We show the arithmetic in <a href="../blog/low-volume-keywords-b2b.html">Low-Volume Keywords Are Worth More in B2B</a>.</p>
+<section class="ab-sec" id="why-does-most-b2b-seo-underperform" aria-labelledby="why-does-most-b2b-seo-underperform-h"><div class="ab-wrap up-grid">
+<div class="reveal">
+<p class="ab-eyebrow">The problem</p>
+<h2 class="ab-h2" id="why-does-most-b2b-seo-underperform-h">Why does most B2B SEO underperform?</h2>
+<p class="ab-lead">Four mistakes we see again and again, and why they cost you enquiries.</p>
+<div class="up-note"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></span><p><b>Low-volume, high-intent searches are often worth more in B2B.</b> We show the arithmetic in <a href="../blog/low-volume-keywords-b2b.html">Low-Volume Keywords Are Worth More in B2B</a>.</p></div>
+</div>
+<ul class="up-list reveal">
+<li class="up-card"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span><p>It chases high-volume keywords that bring visitors who will never buy.</p></li>
+<li class="up-card"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span><p>It ranks you for your brand name but not for the problems you solve.</p></li>
+<li class="up-card"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span><p>It treats every page the same and ignores the different roles in a buying committee.</p></li>
+<li class="up-card"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span><p>It reports rankings and traffic, but never leads or pipeline.</p></li>
+</ul>
 </div></section>
-<section class="pc-section pc-alt" id="what-is-included-in-b2b-seo" aria-labelledby="what-is-included-in-b2b-seo-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-is-included-in-b2b-seo-h">What is included in B2B SEO?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Workstream</th><th scope="col">What we do</th><th scope="col">Business benefit</th></tr></thead><tbody><tr><td>Buyer-intent keyword research</td><td>Map searches by stage, role and industry</td><td>Traffic that matches real demand</td></tr><tr><td>Technical SEO</td><td>Fix crawling, speed, indexing and structure using our <a href="../blog/technical-seo-checklist-b2b.html">B2B technical checklist</a></td><td>A site search engines can read fast</td></tr><tr><td>Solution and service pages</td><td>Build pages around problems, not product names</td><td>Higher rankings and better enquiries</td></tr><tr><td>Comparison and use-case content</td><td>Answer questions buyers ask before they call, see <a href="../blog/use-case-pages-b2b.html">use-case pages</a></td><td>Shorter sales conversations</td></tr><tr><td>On-page and conversion work</td><td>Improve titles, layout, proof and calls to action</td><td>More visitors become leads</td></tr><tr><td>Reporting</td><td>Track leads, pipeline and rankings in one view</td><td>Clear return on investment</td></tr></tbody></table></div>
-</div></section>
-<section class="pc-section" id="how-does-the-motm-b2b-seo-approach-work" aria-labelledby="how-does-the-motm-b2b-seo-approach-work-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-does-the-motm-b2b-seo-approach-work-h">How does the MOTM B2B SEO approach work?</h2>
-<h3 class="pc-h3 reveal">1. Listen before we optimize</h3>
-<p class="pc-p reveal">We start with your customers, your sales team and your best deals. Their words become the keyword map.</p>
-<h3 class="pc-h3 reveal">2. Fix the foundation</h3>
-<p class="pc-p reveal">Technical errors quietly cost enquiries. We repair what matters first, then build on a clean base.</p>
-<h3 class="pc-h3 reveal">3. Build pages that earn trust</h3>
-<p class="pc-p reveal">Every page carries proof: named experts, specifications, customer results and clear next steps.</p>
-<h3 class="pc-h3 reveal">4. Measure what matters</h3>
-<p class="pc-p reveal">We report qualified leads, form fills, calls and sales influence, so you can see the link between search and revenue.</p>
-</div></section>
-<section class="pc-section pc-alt" id="which-searches-win-b2b-deals" aria-labelledby="which-searches-win-b2b-deals-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="which-searches-win-b2b-deals-h">Which searches win B2B deals?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Buying stage</th><th scope="col">Typical search</th><th scope="col">Content we build</th></tr></thead><tbody><tr><td>Problem awareness</td><td>"why is our [process] so slow"</td><td>Explainer guides and checklists</td></tr><tr><td>Solution research</td><td>"how to choose a [service] provider"</td><td>Buyer guides and comparisons</td></tr><tr><td>Vendor shortlist</td><td>"[category] companies for [industry]"</td><td>Solution and <a href="../who-we-serve.html">industry pages</a></td></tr><tr><td>Final decision</td><td>"[vendor] vs [vendor]", "[vendor] pricing"</td><td>Comparison pages, pricing and case studies</td></tr></tbody></table></div>
-<p class="pc-p reveal">Each page ends with a clear next step, whether a guide download, a quote request or a call.</p>
-</div></section>
-<section class="pc-section" id="proof-points" aria-labelledby="proof-points-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="proof-points-h">Proof points</h2>
-<div class="pc-stats reveal"><div class="pc-stat"><div class="pc-stat-value">6</div><p>Stages of the buying journey covered by our keyword maps, from problem awareness to vendor selection</p></div><div class="pc-stat"><div class="pc-stat-value">100%</div><p>Pages reviewed by a subject-matter expert before publishing</p></div><div class="pc-stat"><div class="pc-stat-value">Monthly</div><p>Reporting on leads, rankings and pipeline influence</p></div><div class="pc-stat"><div class="pc-stat-value">90 days</div><p>To a working roadmap and first fixes live</p></div></div>
-</div></section>
-<section class="pc-section pc-alt" id="is-b2b-seo-right-for-your-company" aria-labelledby="is-b2b-seo-right-for-your-company-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="is-b2b-seo-right-for-your-company-h">Is B2B SEO right for your company?</h2>
-<p class="pc-p reveal">B2B SEO suits companies with considered purchases: software and IT, manufacturing, professional services, logistics, finance and healthcare. If your buyers research before they enquire, search is likely your most reliable source of demand.</p>
-</div></section>
-<section class="pc-section" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="frequently-asked-questions-h">Frequently asked questions</h2>
-<div class="pc-faq"><details class="pc-faq-item reveal"><summary><h3>How is B2B SEO different from regular SEO?</h3></summary><div class="pc-faq-a"><p>B2B SEO targets decision-makers with longer research cycles, so it focuses on intent, expertise and lead quality rather than volume. Regular SEO often aims at quick consumer purchases, where volume and speed matter more.</p></div></details><details class="pc-faq-item reveal"><summary><h3>How soon do technical fixes show results in B2B SEO?</h3></summary><div class="pc-faq-a"><p>Crawling and indexing fixes can show effects within weeks. Rankings and leads usually grow over three to six months, depending on competition and your sales cycle.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Can B2B SEO generate leads without paid ads?</h3></summary><div class="pc-faq-a"><p>Yes. Organic pages keep working after publication, so search can become a steady lead source. Many clients combine it with outreach through the <a href="../revenue-engine.html">Revenue Engine</a>.</p></div></details><details class="pc-faq-item reveal"><summary><h3>How do you choose keywords for B2B?</h3></summary><div class="pc-faq-a"><p>We combine search data with sales conversations, competitor gaps and the questions buyers ask, and we rank targets by intent and relevance before volume.</p></div></details><details class="pc-faq-item reveal"><summary><h3>What does B2B SEO cost?</h3></summary><div class="pc-faq-a"><p>It depends on market, competition and scope. See <a href="../pricing.html">pricing</a> for packages and cost factors, or request the free audit for a scoped plan before you commit.</p></div></details></div>
-</div></section>
-<section class="pc-section pc-cta-band" id="ready-to-turn-search-into-a-lead-source" aria-labelledby="ready-to-turn-search-into-a-lead-source-h"><div class="pc-container pc-cta-inner"><h2 class="pc-h2 reveal" id="ready-to-turn-search-into-a-lead-source-h">Ready to turn search into a lead source?</h2><p class="pc-p reveal">Your free audit shows where you rank, what is holding you back and what to fix first.</p>
-<div class="pc-btns reveal"><a href="../audit.html" class="btn btn-primary">Get My Free SEO Audit</a><a href="../services-ai-visibility.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">Explore AI Visibility Services</a></div></div></section>
 
-    
+<section class="ab-sec ab-warm" id="what-is-included-in-b2b-seo" aria-labelledby="what-is-included-in-b2b-seo-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">What's included</p><h2 class="ab-h2" id="what-is-included-in-b2b-seo-h">What is included in B2B SEO?</h2></div><p class="ab-lead">Six workstreams, each tied to a business benefit you can check.</p></div>
+<ul class="ws2-grid reveal">
+<li class="ws2-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><small>Research</small><h3>Buyer-intent keyword research</h3><p>Map searches by stage, role and industry</p><span class="ws2-benefit"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>Traffic that matches real demand</span></li>
+<li class="ws2-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><small>Foundation</small><h3>Technical SEO</h3><p>Fix crawling, speed, indexing and structure using our <a href="../blog/technical-seo-checklist-b2b.html">B2B technical checklist</a></p><span class="ws2-benefit"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>A site search engines can read fast</span></li>
+<li class="ws2-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><small>Pages</small><h3>Solution and service pages</h3><p>Build pages around problems, not product names</p><span class="ws2-benefit"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>Higher rankings and better enquiries</span></li>
+<li class="ws2-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M8 3H3v5M21 3l-7 7M3 3l7 7M16 21h5v-5M8 21H3v-5"/></svg></span><small>Content</small><h3>Comparison and use-case content</h3><p>Answer questions buyers ask before they call, see <a href="../blog/use-case-pages-b2b.html">use-case pages</a></p><span class="ws2-benefit"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>Shorter sales conversations</span></li>
+<li class="ws2-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><small>Conversion</small><h3>On-page and conversion work</h3><p>Improve titles, layout, proof and calls to action</p><span class="ws2-benefit"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>More visitors become leads</span></li>
+<li class="ws2-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></span><small>Measurement</small><h3>Reporting</h3><p>Track leads, pipeline and rankings in one view</p><span class="ws2-benefit"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>Clear return on investment</span></li>
+</ul>
+</div></section>
+
+<section class="ab-sec ab-dark" id="how-does-the-motm-b2b-seo-approach-work" aria-labelledby="how-does-the-motm-b2b-seo-approach-work-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Our approach</p><h2 class="ab-h2" id="how-does-the-motm-b2b-seo-approach-work-h">How does the MOTM B2B SEO approach work?</h2></div><p class="ab-lead">Four steps, in this order. Each one makes the next one work better.</p></div>
+<ol class="qs-steps reveal">
+<li class="qs-step"><span class="qs-num" aria-hidden="true">01</span><h3><span class="visually-hidden">1. </span>Listen before we optimize</h3><p>We start with your customers, your sales team and your best deals. Their words become the keyword map.</p></li>
+<li class="qs-step"><span class="qs-num" aria-hidden="true">02</span><h3><span class="visually-hidden">2. </span>Fix the foundation</h3><p>Technical errors quietly cost enquiries. We repair what matters first, then build on a clean base.</p></li>
+<li class="qs-step"><span class="qs-num" aria-hidden="true">03</span><h3><span class="visually-hidden">3. </span>Build pages that earn trust</h3><p>Every page carries proof: named experts, specifications, customer results and clear next steps.</p></li>
+<li class="qs-step is-loop"><span class="qs-num" aria-hidden="true">04</span><h3><span class="visually-hidden">4. </span>Measure what matters</h3><p>We report qualified leads, form fills, calls and sales influence, so you can see the link between search and revenue.</p></li>
+</ol>
+</div></section>
+
+<section class="ab-sec" id="which-searches-win-b2b-deals" aria-labelledby="which-searches-win-b2b-deals-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Buying stages</p><h2 class="ab-h2" id="which-searches-win-b2b-deals-h">Which searches win B2B deals?</h2></div><p class="ab-lead">Buyers search differently at each stage. We build the page that answers each kind of search.</p></div>
+<ol class="st-grid reveal">
+<li class="st-card"><div class="st-top"><span class="st-num" aria-hidden="true">1</span><span class="st-heat" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></div><h3>Problem awareness</h3><p class="st-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>"why is our [process] so slow"</p><p class="st-build"><small>We build</small>Explainer guides and checklists</p></li>
+<li class="st-card"><div class="st-top"><span class="st-num" aria-hidden="true">2</span><span class="st-heat" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span></div><h3>Solution research</h3><p class="st-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>"how to choose a [service] provider"</p><p class="st-build"><small>We build</small>Buyer guides and comparisons</p></li>
+<li class="st-card"><div class="st-top"><span class="st-num" aria-hidden="true">3</span><span class="st-heat" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><h3>Vendor shortlist</h3><p class="st-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>"[category] companies for [industry]"</p><p class="st-build"><small>We build</small>Solution and <a href="../who-we-serve.html">industry pages</a></p></li>
+<li class="st-card"><div class="st-top"><span class="st-num" aria-hidden="true">4</span><span class="st-heat" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><h3>Final decision</h3><p class="st-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>"[vendor] vs [vendor]", "[vendor] pricing"</p><p class="st-build"><small>We build</small>Comparison pages, pricing and case studies</p></li>
+</ol>
+<p class="st-next reveal"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>Each page ends with a clear next step, whether a guide download, a quote request or a call.</p>
+</div></section>
+
+<section class="ab-sec ab-warm" id="proof-points" aria-labelledby="proof-points-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Proof</p><h2 class="ab-h2" id="proof-points-h">Proof points</h2></div><p class="ab-lead">Commitments built into every B2B SEO program.</p></div>
+<ul class="pp-grid is-4 reveal">
+<li class="pp-card"><b>6</b><p>Stages of the buying journey covered by our keyword maps, from problem awareness to vendor selection</p></li>
+<li class="pp-card"><b>100%</b><p>Pages reviewed by a subject-matter expert before publishing</p></li>
+<li class="pp-card"><b>Monthly</b><p>Reporting on leads, rankings and pipeline influence</p></li>
+<li class="pp-card"><b>90 days</b><p>To a working roadmap and first fixes live</p></li>
+</ul>
+</div></section>
+
+<section class="ab-sec" id="is-b2b-seo-right-for-your-company" aria-labelledby="is-b2b-seo-right-for-your-company-h"><div class="ab-wrap in-grid">
+<div class="reveal">
+<p class="ab-eyebrow">Fit</p>
+<h2 class="ab-h2" id="is-b2b-seo-right-for-your-company-h">Is B2B SEO right for your company?</h2>
+<p class="ab-lead">B2B SEO suits companies with considered purchases: software and IT, manufacturing, professional services, logistics, finance and healthcare. If your buyers research before they enquire, search is likely your most reliable source of demand.</p>
+</div>
+<div class="fit-card reveal" aria-hidden="true">
+<small>Works best for considered purchases</small>
+<ul class="fit-ind">
+<li><svg class="ab-svg" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Software and IT</li>
+<li><svg class="ab-svg" viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l5 3V10l5 3V6h6v14"/></svg>Manufacturing</li>
+<li><svg class="ab-svg" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Professional services</li>
+<li><svg class="ab-svg" viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Logistics</li>
+<li><svg class="ab-svg" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-7 10 7"/></svg>Finance</li>
+<li><svg class="ab-svg" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>Healthcare</li>
+</ul>
+<p class="fit-test"><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>Your buyers research before they enquire</p>
+</div>
+</div></section>
+
+<section class="ab-sec ab-warm" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
+<div class="fq-side reveal">
+<p class="ab-eyebrow">FAQ</p>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="fq-help"><b>Still weighing it up?</b><p>Talk to an SEO specialist and we will tell you honestly where search can bring you buyers.</p><a href="../contact.html#book-call">Talk to an SEO Specialist<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+</div>
+<div class="fq-list">
+<details class="fq-item reveal"><summary><h3>How is B2B SEO different from regular SEO?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>B2B SEO targets decision-makers with longer research cycles, so it focuses on intent, expertise and lead quality rather than volume. Regular SEO often aims at quick consumer purchases, where volume and speed matter more.</p></div></details>
+<details class="fq-item reveal"><summary><h3>How soon do technical fixes show results in B2B SEO?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Crawling and indexing fixes can show effects within weeks. Rankings and leads usually grow over three to six months, depending on competition and your sales cycle.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Can B2B SEO generate leads without paid ads?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Yes. Organic pages keep working after publication, so search can become a steady lead source. Many clients combine it with outreach through the <a href="../revenue-engine.html">Revenue Engine</a>.</p></div></details>
+<details class="fq-item reveal"><summary><h3>How do you choose keywords for B2B?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>We combine search data with sales conversations, competitor gaps and the questions buyers ask, and we rank targets by intent and relevance before volume.</p></div></details>
+<details class="fq-item reveal"><summary><h3>What does B2B SEO cost?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>It depends on market, competition and scope. See <a href="../pricing.html">pricing</a> for packages and cost factors, or request the free audit for a scoped plan before you commit.</p></div></details>
+</div>
+</div></section>
+
+<section class="ab-sec ab-dark" id="ready-to-turn-search-into-a-lead-source" aria-labelledby="ready-to-turn-search-into-a-lead-source-h"><div class="ab-wrap ct-grid">
+<div class="reveal">
+<p class="ab-eyebrow">Free SEO audit</p>
+<h2 class="ab-h2" id="ready-to-turn-search-into-a-lead-source-h">Ready to turn search into a <em>lead source</em>?</h2>
+<p class="ab-lead">Your free audit shows where you rank, what is holding you back and what to fix first.</p>
+<div class="ct-actions"><a href="../audit.html" class="btn btn-primary">Get My Free SEO Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="../services-ai-visibility.html" class="btn btn-outline">Explore AI Visibility Services</a></div>
+</div>
+<ol class="rq-next reveal" aria-label="What the audit shows">
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span><b>Where you rank</b><small>For the searches your buyers make</small></span></li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><span><b>What is holding you back</b><small>Technical, content and conversion gaps</small></span></li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><span><b>What to fix first</b><small>A prioritized list, not a generic report</small></span></li>
+</ol>
+</div></section>
 
   </main>
 

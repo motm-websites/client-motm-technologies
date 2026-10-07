@@ -1099,6 +1099,376 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
 @media (min-width:961px){.page-hero.ih-hero .ih-copy{align-self:start}}
 .ih-hero h1 .accent-word{color:var(--brand-accent,#cd3e2d)}
 </style>
+<style id="ab-kit">
+/* ─── SHARED SECTION SYSTEM (same ab-* components as the inbound page) ─── */
+main:has(> .ab-hero:first-child){padding-top:0}
+.ab-wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.ab-sec{padding:6rem 0;background:#fff;color:var(--brand-fg,#111)}
+.ab-sec.ab-warm{background:#f7f6f4}
+.ab-eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.ab-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
+.ab-h2{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;color:var(--brand-fg,#111);max-width:22ch}
+.ab-lead{margin:1rem 0 0;font-size:1.0625rem;line-height:1.75;color:#4a4a4a;max-width:58ch}
+.ab-lead a,.ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
+.ab-head .ab-lead{margin:0}
+.ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.ab-sec.ab-dark{position:relative;overflow:hidden;isolation:isolate;background:#111;color:#fff}
+.ab-dark::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 400px at 100% 0%,rgba(205,62,45,0.25),transparent 65%)}
+.ab-dark .ab-h2{color:#fff}
+.ab-dark .ab-lead{color:rgba(255,255,255,0.7)}
+.ab-dark .ab-lead a,.ab-dark p a{color:#ff8a7a}
+/* faq */
+.fq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.fq-side{position:sticky;top:100px}
+.fq-help{margin-top:2rem;padding:1.4rem;border-radius:16px;background:var(--brand-fg,#111);color:#fff}
+.fq-help b{display:block;margin-bottom:.35rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem}
+.fq-help p{margin:0 0 1rem;font-size:.9rem;line-height:1.6;color:rgba(255,255,255,0.7)}
+.ab-sec .fq-help a{display:inline-flex;align-items:center;gap:.45rem;color:#fff;font-weight:600;text-decoration:none;font-size:.92rem}
+.fq-help a svg{width:16px;height:16px;transition:transform .25s}
+.fq-help a:hover svg{transform:translateX(4px)}
+.fq-list{display:flex;flex-direction:column;gap:.75rem;counter-reset:fq}
+.fq-item{border:1px solid #e6e1dc;border-radius:16px;background:#fff;transition:border-color .25s,box-shadow .25s;counter-increment:fq}
+.fq-item[open]{border-color:rgba(205,62,45,0.4);box-shadow:0 24px 50px -36px rgba(17,17,17,0.35)}
+.fq-item summary{display:flex;align-items:center;gap:1rem;list-style:none;cursor:pointer;padding:1.15rem 1.25rem;border-radius:16px}
+.fq-item summary::-webkit-details-marker{display:none}
+.fq-item summary::before{content:counter(fq,decimal-leading-zero);flex:none;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700;color:#b5ada6}
+.fq-item[open] summary::before{color:var(--brand-accent,#cd3e2d)}
+.fq-item summary h3{flex:1;margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+.fq-pm{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:#f5f2ef;transition:background .25s}
+.fq-pm::before,.fq-pm::after{content:'';position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:var(--brand-fg,#111)}
+.fq-pm::after{transform:rotate(90deg);transition:transform .3s}
+.fq-item[open] .fq-pm{background:var(--brand-accent,#cd3e2d)}
+.fq-item[open] .fq-pm::before,.fq-item[open] .fq-pm::after{background:#fff}
+.fq-item[open] .fq-pm::after{transform:rotate(0)}
+.fq-item summary:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.fq-a{padding:0 1.25rem 1.25rem calc(1.25rem + 1rem + 1.4rem)}
+.fq-a p{margin:0;font-size:.95rem;line-height:1.7;color:#4a4a4a}
+/* request form (dark) */
+.rq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.rq-grid .ab-h2{font-size:clamp(1.9rem,3.6vw,2.8rem);max-width:16ch}
+.rq-grid .ab-h2 em{font-style:normal;color:#ff7a68}
+.rq-next{display:flex;flex-direction:column;gap:.6rem;margin:2rem 0 0;padding:0;list-style:none}
+.rq-next li{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)}
+.rq-next .ab-ico{width:40px;height:40px;background:rgba(205,62,45,0.22);color:#ff8a7a}
+.rq-next b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem}
+.rq-next small{display:block;margin-top:.15rem;font-size:.8rem;color:rgba(255,255,255,0.6)}
+.rq-contact{display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;margin:1.75rem 0 0}
+.rq-contact a{display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:500;color:#fff;text-decoration:none}
+.rq-contact a:hover{color:#ff8a7a}
+.rq-contact .ab-svg{width:17px;height:17px;color:#ff8a7a}
+.rq-card{padding:clamp(1.5rem,3.5vw,2.25rem);border-radius:24px;background:#fff;color:var(--brand-fg,#111);box-shadow:0 50px 100px -40px rgba(0,0,0,0.6)}
+.rq-card-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid #f0ece8}
+.rq-card-head b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:700}
+.rq-card-head span{flex:none;display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .65rem;border-radius:999px;background:#fdf3f1;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.rq-card-head .ab-svg{width:13px;height:13px}
+.rq-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.rq-field{display:flex;flex-direction:column;gap:.4rem}
+.rq-field.full{grid-column:1/-1}
+.rq-field label{font-size:.82rem;font-weight:600;color:#3d3d3d}
+.rq-field label small{font-weight:400;color:#8a8580}
+.rq-field input,.rq-field textarea{width:100%;padding:.8rem .9rem;border-radius:10px;border:1px solid #ddd6cf;background:#faf9f8;color:var(--brand-fg,#111);font:inherit;font-size:.95rem;transition:border-color .2s,box-shadow .2s,background .2s}
+.rq-field textarea{min-height:110px;resize:vertical}
+.rq-field input::placeholder,.rq-field textarea::placeholder{color:#a39c96}
+.rq-field input:focus,.rq-field textarea:focus{outline:none;background:#fff;border-color:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 3px rgba(205,62,45,0.15)}
+.rq-card .btn-primary{width:100%;justify-content:center;margin-top:1.25rem;padding:1rem 1.5rem;border-radius:10px;box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
+.rq-fine{margin:.85rem 0 0;font-size:.78rem;line-height:1.5;text-align:center;color:#8a8580}
+.rq-card .form-status{margin-top:1rem}
+
+/* inbound journey (two lanes) */
+.jr-wrap{border-radius:24px;background:#fff;border:1px solid #e6e1dc;overflow:hidden}
+.jr-grid{display:grid;grid-template-columns:150px repeat(5,minmax(0,1fr));margin:0}
+.jr-lane{display:flex;align-items:center;padding:1.1rem 1.25rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580;border-top:1px solid #f0ece8}
+.jr-lane.is-motm{color:var(--brand-accent,#cd3e2d);background:#fdf8f7}
+.jr-head{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;padding:1.5rem 1.25rem 1.25rem}
+.jr-head::after{content:'';position:absolute;left:calc(1.25rem + 36px);right:0;top:calc(1.5rem + 17px);height:2px;background:repeating-linear-gradient(90deg,#e3d6d2 0 6px,transparent 6px 12px)}
+.jr-head.is-last::after{display:none}
+.jr-num{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#111;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.82rem;font-weight:700;color:#fff}
+.jr-head.is-first .jr-num{background:var(--brand-accent,#cd3e2d)}
+.jr-head h3{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:700;letter-spacing:-0.02em;color:var(--brand-fg,#111)}
+.jr-cell{padding:1.1rem 1.25rem;border-top:1px solid #f0ece8;font-size:.92rem;line-height:1.55;color:#3d3d3d}
+.jr-cell.is-motm{background:#fdf8f7;color:var(--brand-fg,#111);font-weight:500}
+.jr-corner{grid-row:1;grid-column:1;border-top:0}
+.jr-lane{grid-column:1;grid-row:2}
+.jr-lane.is-motm{grid-row:3}
+.jr-head{grid-row:1;grid-column:var(--c)}
+.jr-cell{grid-row:2;grid-column:var(--c)}
+.jr-cell.is-motm{grid-row:3}
+.jr-label{display:none;margin-bottom:.25rem;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.jr-cell.is-motm .jr-label{color:var(--brand-accent,#cd3e2d)}
+
+/* research cards */
+.rc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.rc-card{display:flex;gap:1.1rem;padding:1.6rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc}
+.rc-card h3{margin:.1rem 0 .45rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.15rem;font-weight:700;color:var(--brand-fg,#111)}
+.rc-card p{margin:0;font-size:.95rem;line-height:1.65;color:#4a4a4a}
+.rc-card a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px}
+.rc-foot{display:flex;align-items:center;gap:.75rem;margin:1.5rem 0 0;font-size:.95rem;color:#4a4a4a}
+.rc-foot b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.4rem;color:var(--brand-accent,#cd3e2d)}
+
+/* workstreams */
+.ws2-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.ws2-card{display:flex;flex-direction:column;padding:1.6rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc;transition:transform .3s,box-shadow .3s,border-color .3s}
+.ws2-card:hover{transform:translateY(-4px);border-color:#e0c9c4;box-shadow:0 26px 50px -32px rgba(17,17,17,0.35)}
+.ws2-card small{display:block;margin:1.1rem 0 .3rem;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.ws2-card h3{margin:0 0 .5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:700;color:var(--brand-fg,#111)}
+.ws2-card p{margin:0 0 1.25rem;font-size:.94rem;line-height:1.6;color:#4a4a4a}
+.ab-sec .ws2-card a{display:inline-flex;align-items:center;gap:.45rem;margin-top:auto;font-size:.9rem;font-weight:600;color:var(--brand-accent,#cd3e2d);text-decoration:none}
+.ws2-card a svg{width:16px;height:16px;transition:transform .25s}
+.ws2-card a:hover svg{transform:translateX(4px)}
+.ws2-here{margin-top:auto;align-self:flex-start;padding:.3rem .65rem;border-radius:999px;background:#111;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.ws2-card.is-here{background:#fdf5f3;border:1px dashed #e2bfb8}
+
+/* qualify steps (dark) */
+.qs-steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.qs-step{position:relative;padding:1.6rem;border-radius:20px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12)}
+.qs-num{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(205,62,45,0.22);font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.95rem;font-weight:700;color:#ff8a7a}
+.qs-step h3{margin:1.2rem 0 .5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.12rem;font-weight:700;color:#fff}
+.qs-step p{margin:0;font-size:.92rem;line-height:1.65;color:rgba(255,255,255,0.7)}
+.qs-step.is-loop{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d)}
+.qs-step.is-loop .qs-num{background:rgba(255,255,255,0.2);color:#fff}
+.qs-step.is-loop p{color:rgba(255,255,255,0.88)}
+.qs-loop{display:flex;align-items:center;gap:.6rem;margin:1.5rem 0 0;font-size:.9rem;color:rgba(255,255,255,0.65)}
+.qs-loop svg{width:18px;height:18px;flex:none;fill:none;stroke:#ff8a7a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* international */
+.in-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.in-card{padding:1.75rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -50px rgba(17,17,17,0.4)}
+.in-card > small{display:block;margin-bottom:1rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.in-markets{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.5rem;padding:0;list-style:none}
+.in-markets li{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .85rem;border-radius:999px;background:#f7f6f4;border:1px solid #ebe5df;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.92rem;font-weight:600;color:var(--brand-fg,#111)}
+.in-markets li::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--brand-accent,#cd3e2d)}
+.in-checks{display:flex;flex-direction:column;gap:.6rem;margin:0;padding:1.25rem 0 0;list-style:none;border-top:1px solid #f0ece8}
+.in-checks li{display:flex;align-items:center;gap:.7rem;font-size:.95rem;color:#3d3d3d}
+.in-checks .ab-svg{width:18px;height:18px;flex:none;color:#2f9a5a}
+
+/* timing + measurement */
+.tm-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,4vw,3.5rem);align-items:stretch}
+.tm-img{margin:0;border-radius:22px;overflow:hidden;min-height:100%}
+.tm-img img{width:100%;height:100%;object-fit:cover}
+.tm-list{position:relative;display:flex;flex-direction:column;gap:.75rem;margin:0;padding:0;list-style:none}
+.tm-list::before{content:'';position:absolute;left:21px;top:1.5rem;bottom:1.5rem;width:2px;background:linear-gradient(var(--brand-accent,#cd3e2d),#e3d6d2)}
+.tm-item{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:1rem;align-items:start}
+.tm-dot{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--brand-accent,#cd3e2d);font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.85rem;font-weight:700;color:var(--brand-accent,#cd3e2d)}
+.tm-item:first-child .tm-dot{background:var(--brand-accent,#cd3e2d);color:#fff}
+.tm-body{padding:1.1rem 1.25rem;border-radius:16px;background:#fff;border:1px solid #e6e1dc}
+.tm-body h3{margin:0 0 .25rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:700;color:var(--brand-fg,#111)}
+.tm-body p{margin:0;font-size:.92rem;line-height:1.55;color:#4a4a4a}
+.tm-when{display:inline-block;margin-top:.6rem;padding:.25rem .6rem;border-radius:999px;background:#fdf3f1;font-size:.74rem;font-weight:700;color:var(--brand-accent,#cd3e2d)}
+
+/* deliverables */
+.dv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.dv-card{display:flex;flex-direction:column;gap:1rem;padding:1.6rem 1.4rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc}
+.dv-card h3{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.1rem;font-weight:700;line-height:1.3;color:var(--brand-fg,#111)}
+.dv-card p{margin:0;font-size:.92rem;line-height:1.6;color:#4a4a4a}
+.dv-card.is-key{background:#111;border-color:#111}
+.dv-card.is-key h3{color:#fff}
+.dv-card.is-key p{color:rgba(255,255,255,0.7)}
+.dv-card.is-key .ab-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
+
+/* proof stats */
+.pp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.pp-card{padding:2rem 1.75rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;border-top:3px solid var(--brand-accent,#cd3e2d)}
+.pp-card b{display:block;margin-bottom:.6rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.2rem,4vw,3rem);font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--brand-accent,#cd3e2d)}
+.pp-card p{margin:0;font-size:.98rem;line-height:1.55;color:#3d3d3d}
+
+/* what inbound cannot promise */
+.np-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.np-vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.np-col{padding:1.5rem;border-radius:20px;border:1px solid #e6e1dc;background:#fff}
+.np-col > small{display:block;margin-bottom:1rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.np-col ul{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none}
+.np-col li{display:flex;align-items:center;gap:.7rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;font-weight:600;color:var(--brand-fg,#111)}
+.np-col li span{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%}
+.np-col li svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.np-col.is-no li{color:#8a8580;text-decoration:line-through;text-decoration-color:rgba(138,133,128,0.5)}
+.np-col.is-no li span{background:#f5f2ef;color:#b5ada6}
+.np-col.is-yes{background:#111;border-color:#111}
+.np-col.is-yes > small{color:#ff8a7a}
+.np-col.is-yes li{color:#fff}
+.np-col.is-yes li span{background:var(--brand-accent,#cd3e2d);color:#fff}
+.np-alt{display:flex;align-items:center;gap:.75rem;grid-column:1/-1;padding:1rem 1.25rem;border-radius:14px;background:#fdf5f3;border:1px dashed #e2bfb8;font-size:.93rem;color:#3d3d3d}
+.ab-sec .np-alt a{color:var(--brand-accent,#cd3e2d);font-weight:600}
+.np-alt .ab-svg{flex:none;color:var(--brand-accent,#cd3e2d)}
+.rq-alt{margin:1.25rem 0 0;font-size:.92rem;color:rgba(255,255,255,0.65)}
+.ab-sec .rq-alt a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:1060px){
+  .jr-grid{grid-template-columns:1fr}
+  .jr-lane,.jr-corner{display:none}
+  .jr-head,.jr-cell,.jr-cell.is-motm{grid-row:auto;grid-column:auto}
+  .jr-head{flex-direction:row;align-items:center;padding:1.25rem 1.25rem .75rem;border-top:1px solid #f0ece8}
+  .jr-head.is-first{border-top:0}
+  .jr-head::after{display:none}
+  .jr-cell{border-top:0;padding:.5rem 1.25rem .5rem calc(1.25rem + 36px + .6rem)}
+  .jr-cell.is-motm{background:none;padding-bottom:1.25rem}
+  .jr-label{display:block}
+  .ws2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qs-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .ab-sec{padding:4rem 0}
+  .ab-hero{padding:calc(72px + 3rem) 0 4rem}
+  .ab-hero-grid,.ab-head,.in-grid,.tm-grid,.np-grid,.fq-wrap,.rq-grid{grid-template-columns:1fr}
+  .ab-head{align-items:start;margin-bottom:2rem}
+  .ih-visual{max-width:520px;width:100%;margin:0 auto}
+  .ih-frame{aspect-ratio:4/3.4}
+  .tm-img{aspect-ratio:16/9;min-height:0}
+  .pp-grid{grid-template-columns:1fr}
+  .fq-side{position:static}
+}
+@media (max-width:620px){
+  .ab-hero h1{font-size:clamp(2rem,8vw,2.4rem)}
+  .ab-actions .btn{width:100%;justify-content:center}
+  .ih-visual{padding:1.75rem .75rem 2rem 1.25rem}
+  .ih-search{width:78%}
+  .ih-answer{width:70%}
+  .ih-growth{bottom:30%}
+  .rc-grid,.ws2-grid,.qs-steps,.dv-grid,.np-vs,.rq-fields{grid-template-columns:1fr}
+  .rc-card{flex-direction:column}
+  .fq-a{padding-left:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .ih-card,.ih-frame img,.ih-caret{animation:none}
+  .ih-spark{animation:none;stroke-dashoffset:0}
+  .ws2-card,.fq-item,.fq-pm,.fq-pm::after{transition:none}
+  .ws2-card:hover{transform:none}
+}
+
+/* ─── OUTBOUND PAGE (redesign; outbound-specific components) ─────────── */
+#contact.ab-sec{background:#111;padding:6rem 0}
+.ob-hero-trust{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.75rem 0 0;padding:0;list-style:none}
+.ob-hero-trust li{display:flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:500;color:#5f5953}
+.ob-hero-trust .ab-svg{width:16px;height:16px;color:var(--brand-accent,#cd3e2d)}
+
+/* hero visual: sequence, reply, meeting */
+.ob-seq{gap:.45rem}
+.ob-seq .ih-ico{width:32px;height:32px}
+.ob-link{flex:1;min-width:10px;height:2px;background:repeating-linear-gradient(90deg,#d8cfc8 0 4px,transparent 4px 8px)}
+.ob-seq-label{flex:none;margin-left:.35rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.72rem;font-weight:700;letter-spacing:.04em;color:#5f5953;white-space:nowrap}
+.ob-meet b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.95rem;font-weight:700;color:var(--brand-fg,#111)}
+.ob-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.9rem}
+.ob-tags span{padding:.2rem .55rem;border-radius:999px;border:1px solid #e3ded9;background:#f7f5f3;font-size:.66rem;font-weight:700;letter-spacing:.04em;color:#5f5953}
+.ob-tags .is-on{border-color:var(--brand-accent,#cd3e2d);background:rgba(205,62,45,0.12);color:var(--brand-accent,#cd3e2d)}
+.ob-reply{padding:.7rem .95rem .7rem .7rem}
+.ob-reply b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.86rem;font-weight:700;line-height:1.2;color:var(--brand-fg,#111)}
+.ob-reply small{display:block;font-size:.72rem;color:#8a8580}
+
+/* research: image + four checks */
+.rs-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,3rem);align-items:stretch}
+.rs-img{position:relative;margin:0;border-radius:22px;overflow:hidden;min-height:100%}
+.rs-img img{width:100%;height:100%;object-fit:cover}
+.rs-img figcaption{position:absolute;left:1rem;right:1rem;bottom:1rem;padding:.85rem 1rem;border-radius:14px;background:rgba(255,255,255,0.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:.85rem;line-height:1.5;color:#3d3d3d}
+.rs-img figcaption b{color:var(--brand-accent,#cd3e2d);font-family:var(--font-display,'Space Grotesk',sans-serif)}
+.rs-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.rs-item{display:flex;flex-direction:column;padding:1.5rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc}
+.rs-item-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.rs-item-top small{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700;color:#b5ada6}
+.rs-item h3{margin:0 0 .4rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.15rem;font-weight:700;color:var(--brand-fg,#111)}
+.rs-item p{margin:0 0 1.1rem;font-size:.93rem;line-height:1.6;color:#4a4a4a}
+.rs-why{display:flex;align-items:flex-start;gap:.5rem;margin-top:auto;padding-top:.9rem;border-top:1px dashed #e6dcd7;font-size:.88rem;font-weight:600;line-height:1.45;color:var(--brand-fg,#111)}
+.rs-why .ab-svg{width:16px;height:16px;flex:none;margin-top:.1rem;color:var(--brand-accent,#cd3e2d)}
+
+/* channels */
+.ch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.ch-card{position:relative;display:flex;flex-direction:column;padding:1.75rem 1.6rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.ch-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--brand-accent,#cd3e2d);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-out,ease-out)}
+.ch-card:hover{transform:translateY(-4px);border-color:#e0c9c4;box-shadow:0 26px 50px -32px rgba(17,17,17,0.35)}
+.ch-card:hover::before{transform:scaleX(1)}
+.ch-card small{display:block;margin:1.1rem 0 .3rem;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.ch-card h3{margin:0 0 .5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.3rem;font-weight:700;color:var(--brand-fg,#111)}
+.ch-card p{margin:0 0 1.25rem;font-size:.95rem;line-height:1.65;color:#4a4a4a}
+.ch-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:auto 0 0;padding:0;list-style:none}
+.ch-chips li{padding:.3rem .65rem;border-radius:999px;background:#f7f6f4;border:1px solid #ebe5df;font-size:.75rem;font-weight:600;color:#3d3d3d}
+.ch-flow{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:1rem;padding:1.25rem 1.5rem;border-radius:20px;background:#111;color:#fff}
+.ch-flow p{flex:1 1 280px;margin:0;font-size:.95rem;line-height:1.6;color:rgba(255,255,255,0.75)}
+.ch-flow p b{color:#fff}
+.ch-steps{display:flex;align-items:center;gap:.5rem;margin:0;padding:0;list-style:none}
+.ch-steps li{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.88rem;font-weight:600}
+.ch-steps li + li::before{content:'';width:22px;height:2px;border-radius:2px;background:#ff8a7a}
+.ch-steps span{padding:.4rem .75rem;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16)}
+
+/* what good outbound looks like (dark) */
+.gd-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.gd-list{display:flex;flex-direction:column;gap:.7rem;margin:2rem 0 0;padding:0;list-style:none}
+.gd-list li{display:flex;align-items:center;gap:1rem;padding:1rem 1.15rem;border-radius:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);font-size:.98rem;line-height:1.5;color:rgba(255,255,255,0.88)}
+.gd-list li span{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff}
+.gd-list li svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.gd-mail{position:relative;padding:1.5rem;border-radius:22px;background:#fff;color:var(--brand-fg,#111);box-shadow:0 50px 100px -40px rgba(0,0,0,0.7)}
+.gd-mail-head{display:flex;align-items:center;gap:.75rem;padding-bottom:1rem;margin-bottom:1.1rem;border-bottom:1px solid #f0ece8}
+.gd-avatar{flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#f0d9d4,#e3ded9)}
+.gd-mail-head > div{flex:1}
+.gd-bar{display:block;height:8px;border-radius:8px;background:#ece8e4}
+.gd-bar + .gd-bar{margin-top:.45rem}
+.gd-row{position:relative;display:flex;align-items:center;gap:.6rem;margin-top:.75rem}
+.gd-row .gd-bar{flex:1;margin:0}
+.gd-row.is-mark .gd-bar{background:rgba(205,62,45,0.22)}
+.gd-tag{flex:none;padding:.2rem .55rem;border-radius:999px;background:var(--brand-accent,#cd3e2d);font-size:.66rem;font-weight:700;letter-spacing:.04em;color:#fff;white-space:nowrap}
+.gd-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.25rem;padding-top:1rem;border-top:1px solid #f0ece8;font-size:.74rem;font-weight:600;color:#8a8580}
+.gd-count{display:flex;align-items:center;gap:.5rem}
+.gd-meter{width:70px;height:6px;border-radius:6px;background:#ece8e4;overflow:hidden}
+.gd-meter i{display:block;width:72%;height:100%;background:#2f9a5a}
+
+/* international */
+.ix-list{display:flex;flex-direction:column;margin:2rem 0 0;padding:0;list-style:none;border-top:1px solid #f0ece8}
+.ix-list li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid #f0ece8}
+.ix-list b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.98rem;font-weight:700;color:var(--brand-fg,#111)}
+.ix-list span{font-size:.95rem;line-height:1.6;color:#4a4a4a}
+.ix-laws{display:flex;flex-direction:column;gap:.55rem;margin:0;padding:1.25rem 0 0;list-style:none;border-top:1px solid #f0ece8}
+.ix-laws li{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem .9rem;border-radius:12px;background:#faf9f8;border:1px solid #f0ece8}
+.ix-laws b{display:flex;align-items:center;gap:.55rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.95rem;color:var(--brand-fg,#111)}
+.ix-laws b .ab-svg{width:16px;height:16px;color:#2f9a5a}
+.ix-laws small{font-size:.8rem;font-weight:600;color:#8a8580;text-align:right}
+.ix-note{margin:1rem 0 0;font-size:.8rem;line-height:1.5;color:#8a8580}
+
+/* measurement funnel */
+.fn-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.fn-list{display:flex;flex-direction:column;gap:.6rem;margin:0;padding:0;list-style:none}
+.fn-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:center}
+.fn-bar{display:flex;align-items:center;gap:.75rem;justify-self:end;width:var(--w);min-height:64px;padding:0 1.1rem;border-radius:14px;background:var(--brand-accent,#cd3e2d);color:#fff;box-shadow:0 18px 30px -22px rgba(205,62,45,0.9)}
+.fn-item:nth-child(1) .fn-bar{background:#e6dcd7;color:var(--brand-fg,#111);box-shadow:none}
+.fn-item:nth-child(2) .fn-bar{background:#d98577}
+.fn-item:nth-child(3) .fn-bar{background:#cf5a49}
+.fn-bar b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.82rem;font-weight:700;opacity:.8}
+.fn-bar h3{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;font-weight:700;line-height:1.25;color:inherit}
+.fn-item > p{margin:0;font-size:.94rem;line-height:1.55;color:#4a4a4a}
+.fn-note{padding:1.6rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc}
+.fn-note .ab-ico{margin-bottom:1rem}
+.fn-note b{display:block;margin-bottom:.4rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.1rem;color:var(--brand-fg,#111)}
+.fn-note p{margin:0;font-size:.94rem;line-height:1.65;color:#4a4a4a}
+
+/* deliverables: five across */
+.dv-grid.is-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+
+@media (max-width:1060px){
+  .ch-grid{grid-template-columns:1fr}
+  .ch-card small{margin-top:.9rem}
+  .dv-grid.is-5{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  #contact.ab-sec{padding:4rem 0}
+  .rs-grid,.gd-grid,.fn-grid{grid-template-columns:1fr}
+  .rs-img{aspect-ratio:16/9;min-height:0}
+}
+@media (max-width:620px){
+  .rs-list,.dv-grid.is-5{grid-template-columns:1fr}
+  .ix-list li{grid-template-columns:1fr;gap:.25rem}
+  .fn-item{grid-template-columns:1fr;gap:.5rem}
+  .fn-bar{justify-self:start;width:100%;max-width:var(--w)}
+  .ch-steps{flex-wrap:wrap}
+  .ch-steps li + li::before{display:none}
+  .ih-growth.ob-reply{bottom:auto;top:30%}
+  .ob-seq-label{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .ch-card,.ch-card::before{transition:none}
+  .ch-card:hover{transform:none}
+}
+</style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
@@ -2069,11 +2439,30 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
       <div class="container ih-grid">
         <div class="ih-copy">
           <p class="ih-kicker"><span class="ih-kicker-dot" aria-hidden="true"></span>Outbound Lead Generation</p>
-          <h1 id="hero-heading">B2B Outbound Lead Generation: Start Conversations With the Right Companies</h1>
+          <h1 id="hero-heading">Start Conversations With the <span class="accent-word">Right Companies</span></h1>
           <p class="ih-lede">Many of your best buyers will never search for you. They have a problem, but not yet a vendor list. Outbound reaches them at the right moment, if you know who they are and why now. That is a research job before it is a messaging job, and it is what separates a useful approach from spam.</p>
           <div class="ih-actions"><a href="contact.html#book-call" class="btn btn-primary ih-primary">Book a Strategy Call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="audit.html" class="btn btn-outline ih-secondary">Get My Free Visibility Audit</a></div>
+          <ul class="ob-hero-trust">
+            <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Research on every account</li>
+            <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>You approve before we send</li>
+            <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>India and international</li>
+          </ul>
         </div>
-        <div class="ih-visual" aria-hidden="true"><div class="ih-frame"><img src="assets/outbound-hero-research.jpg" alt="" width="1376" height="768" fetchpriority="high"></div><div class="ih-card ih-search"><span class="ih-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="ih-bar ih-bar-q"></span><span class="ih-caret"></span></div><div class="ih-card ih-answer"><div class="ih-answer-head"><span class="ih-ico ih-ico-ai"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span class="ih-bar" style="width:46%"></span></div><span class="ih-bar ih-line" style="width:100%"></span><span class="ih-bar ih-line" style="width:84%"></span><span class="ih-bar ih-line" style="width:62%"></span><div class="ih-cites"><span></span><span class="is-you"></span><span></span></div></div><div class="ih-card ih-growth"><svg viewBox="0 0 64 32" class="ih-spark"><path d="M2 28 L14 22 L24 24 L36 14 L46 16 L62 4"/></svg><span class="ih-up"><svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span></div></div>
+        <div class="ih-visual" aria-hidden="true">
+          <div class="ih-frame"><img src="assets/outbound-hero-research.jpg" alt="" width="1376" height="768" fetchpriority="high"></div>
+          <div class="ih-card ih-search ob-seq">
+            <span class="ih-ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><i class="ob-link"></i>
+            <span class="ih-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></span><i class="ob-link"></i>
+            <span class="ih-ico ih-ico-ai"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <span class="ob-seq-label">3–6 touches</span>
+          </div>
+          <div class="ih-card ih-answer ob-meet">
+            <div class="ih-answer-head"><span class="ih-ico ih-ico-ai"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><b>Meeting booked</b></div>
+            <span class="ih-bar ih-line" style="width:100%"></span><span class="ih-bar ih-line" style="width:78%"></span><span class="ih-bar ih-line" style="width:56%"></span>
+            <div class="ob-tags"><span>Fit</span><span class="is-on">Trigger</span><span>Context</span></div>
+          </div>
+          <div class="ih-card ih-growth ob-reply"><span class="ih-up"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span><span><b>Positive reply</b><small>Answered by a person</small></span></div>
+        </div>
       </div>
     </section>
 
@@ -2111,103 +2500,218 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
       </div>
     </div>
 
+<section class="ab-sec" id="how-does-motm-run-outbound-lead-generation" aria-labelledby="how-does-motm-run-outbound-lead-generation-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">How it works</p><h2 class="ab-h2" id="how-does-motm-run-outbound-lead-generation-h">How does MOTM run outbound lead generation?</h2></div><p class="ab-lead">Five steps, from the first profile to a meeting your sales team can take. Each step ends with something you can review.</p></div>
+<div class="jr-wrap reveal">
+<div class="jr-grid">
+<div class="jr-corner" aria-hidden="true"></div>
+<div class="jr-lane" aria-hidden="true">What happens</div>
+<div class="jr-lane is-motm" aria-hidden="true">What you get</div>
+<div class="jr-head is-first" style="--c:2"><span class="jr-num" aria-hidden="true">1</span><h3>Define</h3></div>
+<div class="jr-cell" style="--c:2"><span class="jr-label">What happens</span>Agree the ideal customer profile, offer and markets</div>
+<div class="jr-cell is-motm" style="--c:2"><span class="jr-label">What you get</span>A one-page profile and target segments</div>
+<div class="jr-head" style="--c:3"><span class="jr-num" aria-hidden="true">2</span><h3>Research</h3></div>
+<div class="jr-cell" style="--c:3"><span class="jr-label">What happens</span>Build account lists, find decision-makers and note triggers</div>
+<div class="jr-cell is-motm" style="--c:3"><span class="jr-label">What you get</span>A researched account list with talking points</div>
+<div class="jr-head" style="--c:4"><span class="jr-num" aria-hidden="true">3</span><h3>Write</h3></div>
+<div class="jr-cell" style="--c:4"><span class="jr-label">What happens</span>Draft short sequences with your experts, in the buyer's language</div>
+<div class="jr-cell is-motm" style="--c:4"><span class="jr-label">What you get</span>Email, LinkedIn and call scripts for your approval</div>
+<div class="jr-head" style="--c:5"><span class="jr-num" aria-hidden="true">4</span><h3>Reach out</h3></div>
+<div class="jr-cell" style="--c:5"><span class="jr-label">What happens</span>Run sequences across channels and answer replies quickly</div>
+<div class="jr-cell is-motm" style="--c:5"><span class="jr-label">What you get</span>Conversations and booked meetings</div>
+<div class="jr-head is-last" style="--c:6"><span class="jr-num" aria-hidden="true">5</span><h3>Hand over and learn</h3></div>
+<div class="jr-cell" style="--c:6"><span class="jr-label">What happens</span>Pass meetings to your team with context, then refine</div>
+<div class="jr-cell is-motm" style="--c:6"><span class="jr-label">What you get</span>Weekly activity and monthly pipeline review</div>
+</div>
+</div>
+</div></section>
 
-    <!-- PDF CONTENT -->
-<section class="pc-section" id="how-does-motm-run-outbound-lead-generation" aria-labelledby="how-does-motm-run-outbound-lead-generation-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-does-motm-run-outbound-lead-generation-h">How does MOTM run outbound lead generation?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Step</th><th scope="col">What happens</th><th scope="col">What you get</th></tr></thead><tbody><tr><td>1. Define</td><td>Agree the ideal customer profile, offer and markets</td><td>A one-page profile and target segments</td></tr><tr><td>2. Research</td><td>Build account lists, find decision-makers and note triggers</td><td>A researched account list with talking points</td></tr><tr><td>3. Write</td><td>Draft short sequences with your experts, in the buyer's language</td><td>Email, LinkedIn and call scripts for your approval</td></tr><tr><td>4. Reach out</td><td>Run sequences across channels and answer replies quickly</td><td>Conversations and booked meetings</td></tr><tr><td>5. Hand over and learn</td><td>Pass meetings to your team with context, then refine</td><td>Weekly activity and monthly pipeline review</td></tr></tbody></table></div>
+<section class="ab-sec ab-warm" id="what-research-goes-into-every-account" aria-labelledby="what-research-goes-into-every-account-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Research first</p><h2 class="ab-h2" id="what-research-goes-into-every-account-h">What research goes into every account?</h2></div><p class="ab-lead">Four checks on every account before a single message is written. This is what gives each message a reason to exist.</p></div>
+<div class="rs-grid">
+<figure class="rs-img reveal"><img src="assets/outbound-research-base.jpg" alt="Research base behind every outbound account list" loading="lazy"><figcaption><b>4 checks</b> on every account: fit, people, trigger and context.</figcaption></figure>
+<ol class="rs-list reveal">
+<li class="rs-item"><div class="rs-item-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><small aria-hidden="true">01</small></div><h3>Fit</h3><p>Industry, size, products, markets and technology that match your best customers</p><span class="rs-why"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>We contact companies that can actually buy</span></li>
+<li class="rs-item"><div class="rs-item-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><small aria-hidden="true">02</small></div><h3>People</h3><p>The decision-maker, the influencers and the user, with verified contact details</p><span class="rs-why"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>The message reaches someone who cares</span></li>
+<li class="rs-item"><div class="rs-item-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span><small aria-hidden="true">03</small></div><h3>Trigger</h3><p>A new plant, tender, hire, funding, product launch, regulation or expansion</p><span class="rs-why"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>There is a real reason to write today</span></li>
+<li class="rs-item"><div class="rs-item-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span><small aria-hidden="true">04</small></div><h3>Context</h3><p>Their website, news, competitors and current suppliers where known</p><span class="rs-why"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>The first message shows we did our homework</span></li>
+</ol>
+</div>
 </div></section>
-<section class="pc-section pc-alt" id="what-research-goes-into-every-account" aria-labelledby="what-research-goes-into-every-account-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-research-goes-into-every-account-h">What research goes into every account?</h2>
-<figure class="pc-figure reveal"><img src="assets/outbound-research-base.jpg" alt="Research base behind every outbound account list" loading="lazy"></figure>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Research</th><th scope="col">What we look for</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><td>Fit</td><td>Industry, size, products, markets and technology that match your best customers</td><td>We contact companies that can actually buy</td></tr><tr><td>People</td><td>The decision-maker, the influencers and the user, with verified contact details</td><td>The message reaches someone who cares</td></tr><tr><td>Trigger</td><td>A new plant, tender, hire, funding, product launch, regulation or expansion</td><td>There is a real reason to write today</td></tr><tr><td>Context</td><td>Their website, news, competitors and current suppliers where known</td><td>The first message shows we did our homework</td></tr></tbody></table></div>
-</div></section>
-<section class="pc-section" id="which-channels-do-we-use" aria-labelledby="which-channels-do-we-use-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="which-channels-do-we-use-h">Which channels do we use?</h2>
-<h3 class="pc-h3 reveal">Email</h3>
-<p class="pc-p reveal">Short, specific messages sent from properly authenticated domains at sensible volumes. We set up SPF, DKIM and DMARC and watch deliverability so your messages reach inboxes.</p>
-<h3 class="pc-h3 reveal">LinkedIn</h3>
-<p class="pc-p reveal">Relevant connection notes and follow-ups, written by people, not automated blasts. We respect platform rules and your reputation.</p>
-<h3 class="pc-h3 reveal">Phone</h3>
-<p class="pc-p reveal">Calls to priority accounts to confirm interest, handle objections and book the meeting, at times that suit the buyer's time zone.</p>
-<p class="pc-p reveal">Channels support each other. A call follows an email, a LinkedIn note follows a call, and every touch refers to the one before.</p>
-</div></section>
-<section class="pc-section pc-alt" id="what-does-good-outbound-look-like" aria-labelledby="what-does-good-outbound-look-like-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-does-good-outbound-look-like-h">What does good outbound look like?</h2>
-<ul class="pc-list reveal"><li>Messages under 120 words with one clear question.</li><li>One reason to reach out, grounded in research, never a generic pitch.</li><li>Three to six touches across channels, then a polite stop.</li><li>Opt-out honored at once, with a suppression list kept up to date.</li><li>Every reply answered by a human, quickly.</li></ul>
-</div></section>
-<section class="pc-section" id="how-do-we-run-outbound-in-international-markets" aria-labelledby="how-do-we-run-outbound-in-international-markets-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-do-we-run-outbound-in-international-markets-h">How do we run outbound in international markets?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Factor</th><th scope="col">What we do in each market</th></tr></thead><tbody><tr><td>Language and tone</td><td>Write in the buyer's terms, with local spelling and, where needed, a local language</td></tr><tr><td>Timing</td><td>Schedule contact and calls for the buyer's working hours and local holidays</td></tr><tr><td>Lists</td><td>Use local directories, trade bodies and registries to find and verify accounts</td></tr><tr><td>Compliance</td><td>Follow the rules of the buyer's country, such as GDPR and PECR in the UK and EU, CAN-SPAM in the USA, CASL in Canada and the Spam Act in Australia</td></tr><tr><td>Proof</td><td>Lead with case studies and references relevant to that market</td></tr></tbody></table></div>
-<p class="pc-p reveal">This is a summary, not legal advice. We confirm the requirements for each campaign before it starts.</p>
-</div></section>
-<section class="pc-section pc-alt" id="how-do-we-measure-outbound" aria-labelledby="how-do-we-measure-outbound-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-do-we-measure-outbound-h">How do we measure outbound?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Measure</th><th scope="col">What it tells you</th></tr></thead><tbody><tr><td>Accounts contacted and contact coverage</td><td>Whether the right people are being reached</td></tr><tr><td>Positive reply rate</td><td>Whether the message and timing resonate</td></tr><tr><td>Meetings booked and held</td><td>Whether conversations become real appointments</td></tr><tr><td>Qualified opportunities and pipeline</td><td>Whether meetings match your ideal customer profile</td></tr></tbody></table></div>
-<p class="pc-p reveal">Opens and clicks are tracked for deliverability, but we judge outbound on replies, meetings and pipeline.</p>
-</div></section>
-<section class="pc-section" id="what-do-you-receive" aria-labelledby="what-do-you-receive-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-do-you-receive-h">What do you receive?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Deliverable</th><th scope="col">Description</th></tr></thead><tbody><tr><td>Ideal customer profile</td><td>A shared definition of the companies and roles worth pursuing</td></tr><tr><td>Researched account list</td><td>Companies, decision-makers, verified contacts and triggers</td></tr><tr><td>Outreach sequences</td><td>Email, LinkedIn and call scripts, tested and improved</td></tr><tr><td>Meeting hand-over</td><td>Each meeting passed to your team with notes and context</td></tr><tr><td>Reporting</td><td>Weekly activity and a monthly pipeline review</td></tr></tbody></table></div>
-</div></section>
-<section class="pc-section pc-alt" id="proof-points" aria-labelledby="proof-points-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="proof-points-h">Proof points</h2>
-<div class="pc-stats reveal"><div class="pc-stat"><div class="pc-stat-value">4</div><p>Research checks on every account: fit, people, trigger and context</p></div><div class="pc-stat"><div class="pc-stat-value">You approve</div><p>The list and the message, before anything is sent</p></div><div class="pc-stat"><div class="pc-stat-value">Weekly</div><p>Activity reports, with a monthly pipeline review</p></div></div>
-</div></section>
-<section class="pc-section" id="what-can-outbound-not-promise" aria-labelledby="what-can-outbound-not-promise-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-can-outbound-not-promise-h">What can outbound not promise?</h2>
-<p class="pc-p reveal">Outbound depends on timing, your offer and the buyer's priorities. We do not promise a fixed number of meetings or deals. We promise careful research, respectful outreach and transparent numbers, and we adjust quickly when the data shows what works.</p>
-</div></section>
-<section class="pc-section pc-alt" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="frequently-asked-questions-h">Frequently asked questions</h2>
-<div class="pc-faq"><details class="pc-faq-item reveal"><summary><h3>What is outbound lead generation?</h3></summary><div class="pc-faq-a"><p>It is reaching chosen companies directly, by email, LinkedIn and phone, to start sales conversations, rather than waiting for them to find you.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Is outbound the same as cold calling or spam?</h3></summary><div class="pc-faq-a"><p>No. Spam is generic and sent to everyone. Our outbound is researched, relevant to the recipient and limited to a few considerate touches, with an easy opt-out.</p></div></details><details class="pc-faq-item reveal"><summary><h3>How fast can outbound produce meetings?</h3></summary><div class="pc-faq-a"><p>First conversations usually begin within weeks of launch, once the list, messages and sending setup are approved. Results vary by market and offer.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Who writes the messages?</h3></summary><div class="pc-faq-a"><p>Our team drafts them with input from your experts. You approve tone and offer before anything is sent.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Can you run outbound for international markets?</h3></summary><div class="pc-faq-a"><p>Yes. We research and run campaigns for the UK and Europe, the UAE, Australia, the USA and Singapore, alongside India, following each country's rules.</p></div></details><details class="pc-faq-item reveal"><summary><h3>How does outbound work with SEO and AI visibility?</h3></summary><div class="pc-faq-a"><p>They share research. A page that ranks becomes the basis of a message, and a reply from a prospect becomes a new page. See <a href="services-inbound-lead-generation.html">inbound lead generation</a> and the <a href="revenue-engine.html">Revenue Engine</a>.</p></div></details></div>
-</div></section>
-<section class="pc-section pc-cta-band" id="start-conversations-with-the-companies-you-most-want" aria-labelledby="start-conversations-with-the-companies-you-most-want-h"><div class="pc-container pc-cta-inner"><h2 class="pc-h2 reveal" id="start-conversations-with-the-companies-you-most-want-h">Start conversations with the companies you most want</h2><p class="pc-p reveal">Book a strategy call and we will outline the accounts, roles and markets worth contacting first.</p>
-<div class="pc-btns reveal"><a href="contact.html#book-call" class="btn btn-primary">Book a Strategy Call</a><a href="services-inbound-lead-generation.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">Explore Inbound Lead Generation</a></div></div></section>
 
-    <!-- CONTACT FORM -->
-    <section id="contact" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="contact-layout">
-          <div class="contact-info reveal">
-            <span class="section-label">Get in Touch</span>
-            <h2 class="section-heading" id="contact-heading">Talk to the Team</h2>
-            <p class="section-body">Tell us about your business, your target market, and your current lead generation challenges. We will come back with a clear view of where outbound can help and what a research-led program would look like for your specific situation.</p>
-            <div style="margin-top:28px;">
-              <div class="contact-detail">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
-                <a href="mailto:hello@motm.tech">hello@motm.tech</a>
-              </div>
-              <div class="contact-detail">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 5.55 5.55l.91-.86a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 15z"/></svg>
-                <a href="tel:+918885831688">+91 88858 31688</a>
-              </div>
+<section class="ab-sec" id="which-channels-do-we-use" aria-labelledby="which-channels-do-we-use-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Channels</p><h2 class="ab-h2" id="which-channels-do-we-use-h">Which channels do we use?</h2></div><p class="ab-lead">Three channels, run as one sequence by people, not automated blasts.</p></div>
+<ul class="ch-grid reveal">
+<li class="ch-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><small>Inbox</small><h3>Email</h3><p>Short, specific messages sent from properly authenticated domains at sensible volumes. We set up SPF, DKIM and DMARC and watch deliverability so your messages reach inboxes.</p><ul class="ch-chips"><li>SPF</li><li>DKIM</li><li>DMARC</li><li>Deliverability checks</li></ul></li>
+<li class="ch-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></span><small>Network</small><h3>LinkedIn</h3><p>Relevant connection notes and follow-ups, written by people, not automated blasts. We respect platform rules and your reputation.</p><ul class="ch-chips"><li>Written by people</li><li>Platform rules respected</li></ul></li>
+<li class="ch-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><small>Voice</small><h3>Phone</h3><p>Calls to priority accounts to confirm interest, handle objections and book the meeting, at times that suit the buyer's time zone.</p><ul class="ch-chips"><li>Priority accounts</li><li>Buyer's time zone</li></ul></li>
+</ul>
+<div class="ch-flow reveal">
+<p><b>Channels support each other.</b> A call follows an email, a LinkedIn note follows a call, and every touch refers to the one before.</p>
+<ol class="ch-steps" aria-hidden="true"><li><span>Email</span></li><li><span>Call</span></li><li><span>LinkedIn note</span></li></ol>
+</div>
+</div></section>
+
+<section class="ab-sec ab-dark" id="what-does-good-outbound-look-like" aria-labelledby="what-does-good-outbound-look-like-h"><div class="ab-wrap gd-grid">
+<div class="reveal">
+<p class="ab-eyebrow">Standards</p>
+<h2 class="ab-h2" id="what-does-good-outbound-look-like-h">What does good outbound look like?</h2>
+<p class="ab-lead">Five rules every sequence follows, whatever the market.</p>
+<ul class="gd-list">
+<li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>Messages under 120 words with one clear question.</li>
+<li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>One reason to reach out, grounded in research, never a generic pitch.</li>
+<li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>Three to six touches across channels, then a polite stop.</li>
+<li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>Opt-out honored at once, with a suppression list kept up to date.</li>
+<li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>Every reply answered by a human, quickly.</li>
+</ul>
+</div>
+<div class="gd-mail reveal" aria-hidden="true">
+<div class="gd-mail-head"><span class="gd-avatar"></span><div><span class="gd-bar" style="width:55%;background:#d8d1ca"></span><span class="gd-bar" style="width:35%"></span></div></div>
+<div class="gd-row is-mark"><span class="gd-bar" style="max-width:62%"></span><span class="gd-tag">One researched reason</span></div>
+<div class="gd-row"><span class="gd-bar"></span></div>
+<div class="gd-row"><span class="gd-bar" style="max-width:84%"></span></div>
+<div class="gd-row"><span class="gd-bar" style="max-width:70%"></span></div>
+<div class="gd-row is-mark"><span class="gd-bar" style="max-width:48%"></span><span class="gd-tag">One clear question</span></div>
+<div class="gd-foot"><span>Unsubscribe in one click</span><span class="gd-count"><span class="gd-meter"><i></i></span>Under 120 words</span></div>
+</div>
+</div></section>
+
+<section class="ab-sec" id="how-do-we-run-outbound-in-international-markets" aria-labelledby="how-do-we-run-outbound-in-international-markets-h"><div class="ab-wrap in-grid">
+<div class="reveal">
+<p class="ab-eyebrow">International</p>
+<h2 class="ab-h2" id="how-do-we-run-outbound-in-international-markets-h">How do we run outbound in international markets?</h2>
+<p class="ab-lead">Each market gets its own list, language, timing and rules.</p>
+<ul class="ix-list">
+<li><b>Language and tone</b><span>Write in the buyer's terms, with local spelling and, where needed, a local language</span></li>
+<li><b>Timing</b><span>Schedule contact and calls for the buyer's working hours and local holidays</span></li>
+<li><b>Lists</b><span>Use local directories, trade bodies and registries to find and verify accounts</span></li>
+<li><b>Compliance</b><span>Follow the rules of the buyer's country, such as GDPR and PECR in the UK and EU, CAN-SPAM in the USA, CASL in Canada and the Spam Act in Australia</span></li>
+<li><b>Proof</b><span>Lead with case studies and references relevant to that market</span></li>
+</ul>
+</div>
+<div class="in-card reveal">
+<small>Markets we run outbound in</small>
+<ul class="in-markets"><li>India</li><li>UK &amp; Europe</li><li>UAE</li><li>Australia</li><li>USA</li><li>Canada</li><li>Singapore</li></ul>
+<ul class="ix-laws" aria-label="Rules we follow by market">
+<li><b><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>GDPR &amp; PECR</b><small>UK and EU</small></li>
+<li><b><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>CAN-SPAM</b><small>USA</small></li>
+<li><b><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>CASL</b><small>Canada</small></li>
+<li><b><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Spam Act</b><small>Australia</small></li>
+</ul>
+<p class="ix-note">This is a summary, not legal advice. We confirm the requirements for each campaign before it starts.</p>
+</div>
+</div></section>
+
+<section class="ab-sec ab-warm" id="how-do-we-measure-outbound" aria-labelledby="how-do-we-measure-outbound-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Measurement</p><h2 class="ab-h2" id="how-do-we-measure-outbound-h">How do we measure outbound?</h2></div><p class="ab-lead">Four measures, from first contact to pipeline. Each one answers a different question.</p></div>
+<div class="fn-grid">
+<ol class="fn-list reveal">
+<li class="fn-item" style="--w:100%"><div class="fn-bar"><b aria-hidden="true">01</b><h3>Accounts contacted and contact coverage</h3></div><p>Whether the right people are being reached</p></li>
+<li class="fn-item" style="--w:92%"><div class="fn-bar"><b aria-hidden="true">02</b><h3>Positive reply rate</h3></div><p>Whether the message and timing resonate</p></li>
+<li class="fn-item" style="--w:84%"><div class="fn-bar"><b aria-hidden="true">03</b><h3>Meetings booked and held</h3></div><p>Whether conversations become real appointments</p></li>
+<li class="fn-item" style="--w:76%"><div class="fn-bar"><b aria-hidden="true">04</b><h3>Qualified opportunities and pipeline</h3></div><p>Whether meetings match your ideal customer profile</p></li>
+</ol>
+<div class="fn-note reveal"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>What about opens and clicks?</b><p>Opens and clicks are tracked for deliverability, but we judge outbound on replies, meetings and pipeline.</p></div>
+</div>
+</div></section>
+
+<section class="ab-sec" id="what-do-you-receive" aria-labelledby="what-do-you-receive-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Deliverables</p><h2 class="ab-h2" id="what-do-you-receive-h">What do you receive?</h2></div><p class="ab-lead">Five things you can hold us to.</p></div>
+<ul class="dv-grid is-5 reveal">
+<li class="dv-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h3>Ideal customer profile</h3><p>A shared definition of the companies and roles worth pursuing</p></li>
+<li class="dv-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><h3>Researched account list</h3><p>Companies, decision-makers, verified contacts and triggers</p></li>
+<li class="dv-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span><h3>Outreach sequences</h3><p>Email, LinkedIn and call scripts, tested and improved</p></li>
+<li class="dv-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><h3>Meeting hand-over</h3><p>Each meeting passed to your team with notes and context</p></li>
+<li class="dv-card is-key"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></span><h3>Reporting</h3><p>Weekly activity and a monthly pipeline review</p></li>
+</ul>
+</div></section>
+
+<section class="ab-sec ab-warm" id="proof-points" aria-labelledby="proof-points-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Proof</p><h2 class="ab-h2" id="proof-points-h">Proof points</h2></div><p class="ab-lead">Commitments built into every outbound program.</p></div>
+<ul class="pp-grid reveal">
+<li class="pp-card"><b>4</b><p>Research checks on every account: fit, people, trigger and context</p></li>
+<li class="pp-card"><b>You approve</b><p>The list and the message, before anything is sent</p></li>
+<li class="pp-card"><b>Weekly</b><p>Activity reports, with a monthly pipeline review</p></li>
+</ul>
+</div></section>
+
+<section class="ab-sec" id="what-can-outbound-not-promise" aria-labelledby="what-can-outbound-not-promise-h"><div class="ab-wrap np-grid">
+<div class="reveal">
+<p class="ab-eyebrow">Honest limits</p>
+<h2 class="ab-h2" id="what-can-outbound-not-promise-h">What can outbound not promise?</h2>
+<p class="ab-lead">Outbound depends on timing, your offer and the buyer's priorities. We do not promise a fixed number of meetings or deals. We promise careful research, respectful outreach and transparent numbers, and we adjust quickly when the data shows what works.</p>
+</div>
+<div class="np-vs reveal">
+<div class="np-col is-no" aria-hidden="true"><small>We do not promise</small><ul><li><span><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span>A fixed number of meetings</li><li><span><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span>A fixed number of deals</li></ul></div>
+<div class="np-col is-yes" aria-hidden="true"><small>We promise</small><ul><li><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>Careful research</li><li><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>Respectful outreach</li><li><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>Transparent numbers</li></ul></div>
+<p class="np-alt"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Want demand that compounds over time? Pair outbound with <a href="services-inbound-lead-generation.html">inbound lead generation</a>.</span></p>
+</div>
+</div></section>
+
+<section class="ab-sec ab-warm" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
+<div class="fq-side reveal">
+<p class="ab-eyebrow">FAQ</p>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="fq-help"><b>Not sure outbound fits?</b><p>Talk it through with our team and we will tell you honestly which accounts and markets are worth contacting first.</p><a href="contact.html#book-call">Book a Strategy Call<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+</div>
+<div class="fq-list">
+<details class="fq-item reveal"><summary><h3>What is outbound lead generation?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>It is reaching chosen companies directly, by email, LinkedIn and phone, to start sales conversations, rather than waiting for them to find you.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Is outbound the same as cold calling or spam?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>No. Spam is generic and sent to everyone. Our outbound is researched, relevant to the recipient and limited to a few considerate touches, with an easy opt-out.</p></div></details>
+<details class="fq-item reveal"><summary><h3>How fast can outbound produce meetings?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>First conversations usually begin within weeks of launch, once the list, messages and sending setup are approved. Results vary by market and offer.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Who writes the messages?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Our team drafts them with input from your experts. You approve tone and offer before anything is sent.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Can you run outbound for international markets?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Yes. We research and run campaigns for the UK and Europe, the UAE, Australia, the USA and Singapore, alongside India, following each country's rules.</p></div></details>
+<details class="fq-item reveal"><summary><h3>How does outbound work with SEO and AI visibility?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>They share research. A page that ranks becomes the basis of a message, and a reply from a prospect becomes a new page. See <a href="services-inbound-lead-generation.html">inbound lead generation</a> and the <a href="revenue-engine.html">Revenue Engine</a>.</p></div></details>
+</div>
+</div></section>
+
+    <!-- CTA + CONTACT FORM -->
+    <section class="ab-sec ab-dark" id="contact" aria-labelledby="contact-heading"><div class="ab-wrap rq-grid">
+      <div class="reveal" id="start-conversations-with-the-companies-you-most-want">
+        <p class="ab-eyebrow">Book a strategy call</p>
+        <h2 class="ab-h2" id="contact-heading">Start conversations with the companies you most <em>want</em></h2>
+        <p class="ab-lead">Book a strategy call and we will outline the accounts, roles and markets worth contacting first.</p>
+        <ol class="rq-next" aria-label="What the strategy call covers">
+          <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg></span><span><b>Accounts</b><small>The companies worth contacting first</small></span></li>
+          <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><b>Roles</b><small>The decision-makers and influencers to reach</small></span></li>
+          <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><b>Markets</b><small>Where to start, in India and abroad</small></span></li>
+        </ol>
+        <div class="rq-contact">
+          <a href="mailto:hello@motm.tech"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>hello@motm.tech</a>
+          <a href="tel:+918885831688"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+91 88858 31688</a>
+        </div>
+        <p class="rq-alt">Prefer buyers to find you? <a href="services-inbound-lead-generation.html">Explore Inbound Lead Generation</a></p>
+      </div>
+      <div class="rq-card reveal">
+        <div class="rq-card-head"><b>Talk to the Team</b><span><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Free</span></div>
+        <form id="contact-form" novalidate>
+          <div class="rq-fields">
+            <div class="rq-field">
+              <label for="cf-name">Name</label>
+              <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name">
+            </div>
+            <div class="rq-field">
+              <label for="cf-email">Email</label>
+              <input type="email" id="cf-email" name="email" placeholder="you@company.com" autocomplete="email">
+            </div>
+            <div class="rq-field">
+              <label for="cf-phone">Phone <small>(optional)</small></label>
+              <input type="tel" id="cf-phone" name="phone" placeholder="+1 234 567 8900" autocomplete="tel">
+            </div>
+            <div class="rq-field">
+              <label for="cf-company">Company <small>(optional)</small></label>
+              <input type="text" id="cf-company" name="company" placeholder="Company name" autocomplete="organization">
+            </div>
+            <div class="rq-field full">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" rows="5" placeholder="Tell us about your target market and current lead generation challenges."></textarea>
             </div>
           </div>
-
-          <div class="contact-form-wrap reveal">
-            <form id="contact-form" novalidate>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="cf-name">Name</label>
-                  <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name">
-                </div>
-                <div class="form-group">
-                  <label for="cf-email">Email</label>
-                  <input type="email" id="cf-email" name="email" placeholder="you@company.com" autocomplete="email">
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="cf-phone">Phone</label>
-                  <input type="tel" id="cf-phone" name="phone" placeholder="+1 234 567 8900" autocomplete="tel">
-                </div>
-                <div class="form-group">
-                  <label for="cf-company">Company</label>
-                  <input type="text" id="cf-company" name="company" placeholder="Company name" autocomplete="organization">
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="cf-message">Message</label>
-                <textarea id="cf-message" name="message" rows="5" placeholder="Tell us about your target market and current lead generation challenges."></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary form-submit">Request a Free Audit</button>
-              <div class="form-message" id="form-msg" role="alert" aria-live="polite"></div>
-            </form>
-          </div>
-        </div>
+          <button type="submit" class="btn btn-primary form-submit">Book a Strategy Call</button>
+          <p class="rq-fine">We will come back with a clear view of where outbound can help and what a research-led program would look like for you.</p>
+          <div class="form-message" id="form-msg" role="alert" aria-live="polite"></div>
+        </form>
       </div>
-    </section>
+    </div></section>
 
   </main>
 
@@ -2388,7 +2892,7 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
           msgEl.style.display = 'block';
         })
         .finally(function () {
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Request a Free Audit'; }
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Book a Strategy Call'; }
         });
       });
     })();

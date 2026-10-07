@@ -1013,62 +1013,230 @@
 @media (max-width:768px){.pc-section{padding:3.5rem 0}.pc-container{padding:0 1.25rem}.pc-btns .btn{width:100%;justify-content:center}.page-hero:has(.pc-hero-quick) .page-hero-content{padding-top:6.5rem;padding-bottom:3rem}}
 @media (prefers-reduced-motion:reduce){.pc-faq-item summary::after{transition:none}}
 
-/* ─── ABOUT HERO (light split with team photo collage) ───────────────── */
-.page-hero.ax-hero{position:relative;display:block;min-height:0;overflow:hidden;isolation:isolate;padding:5rem 0 5.5rem;background:#f7f6f4;color:var(--brand-fg,#111)}
-.page-hero.ax-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(640px 480px at 82% 40%,rgba(205,62,45,0.12),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
-.page-hero.ax-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:linear-gradient(rgba(17,17,17,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,17,0.045) 1px,transparent 1px);background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 60% 70% at 75% 45%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 75% 45%,#000 15%,transparent 75%)}
-.page-hero.ax-hero .container.ax-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,4.5vw,4.5rem);align-items:center}
-.ax-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.5rem;padding:.4rem .9rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
-  font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111);box-shadow:0 1px 2px rgba(17,17,17,0.04)}
-.ax-kicker-dot{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15);animation:axPulse 2.4s ease-in-out infinite}
-@keyframes axPulse{50%{box-shadow:0 0 0 7px rgba(205,62,45,0.05)}}
-.page-hero.ax-hero h1{margin:0 0 1.5rem;max-width:17ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.3rem,4.4vw,3.6rem);font-weight:700;line-height:1.04;letter-spacing:-0.035em;color:var(--brand-fg,#111);text-shadow:none}
-.ax-lede{margin:0 0 2.25rem;max-width:54ch;font-size:1.0625rem;line-height:1.75;color:#4a4a4a}
-.ax-actions{display:flex;flex-wrap:wrap;gap:.85rem}
-.page-hero.ax-hero .ax-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
-.page-hero.ax-hero .ax-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
-.page-hero.ax-hero .ax-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease-out,ease-out)}
-.page-hero.ax-hero .ax-primary:hover svg{transform:translateX(4px)}
-.page-hero.ax-hero .ax-secondary{color:var(--brand-fg,#111);background:#fff;border-color:#d9d3cd}
-.page-hero.ax-hero .ax-secondary:hover{color:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d)}
+/* ─── ABOUT PAGE (redesign) ──────────────────────────────────────────── */
+main:has(> .ab-hero:first-child){padding-top:0}
+.ab-wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.ab-sec{padding:6rem 0;background:#fff;color:var(--brand-fg,#111)}
+.ab-sec.ab-warm{background:#f7f6f4}
+.ab-eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.ab-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
+.ab-h2{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;color:var(--brand-fg,#111);max-width:22ch}
+.ab-lead{margin:1rem 0 0;font-size:1.0625rem;line-height:1.75;color:#4a4a4a;max-width:58ch}
+.ab-lead a,.ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
+.ab-head .ab-lead{margin:0}
+.ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* Photo collage */
-.ax-visual{position:relative;min-height:460px}
-.ax-photo{position:absolute;overflow:hidden;border-radius:20px;border:1px solid #e3ded9;background:#ece8e4;box-shadow:0 40px 80px -40px rgba(17,17,17,0.4)}
-.ax-photo img{display:block;width:100%;height:100%;object-fit:cover}
-.ax-main{left:0;top:0;width:84%;aspect-ratio:4/3.3;animation:axIn 1s var(--ease-out,ease-out) both}
-.ax-main img{object-position:62% 50%;animation:axZoom 1.8s var(--ease-out,ease-out) both}
-.ax-second{right:0;bottom:0;width:42%;aspect-ratio:1;border:6px solid #fff;animation:axIn 1s var(--ease-out,ease-out) .3s both}
-@keyframes axIn{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
-@keyframes axZoom{from{transform:scale(1.08)}to{transform:none}}
-.ax-mission{position:absolute;left:6%;bottom:6%;z-index:2;display:flex;align-items:center;padding:.7rem .85rem;background:rgba(255,255,255,0.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  border:1px solid rgba(17,17,17,0.07);border-radius:14px;box-shadow:0 24px 50px -24px rgba(17,17,17,0.4);animation:axIn .9s var(--ease-out,ease-out) .6s both,axFloat 6s ease-in-out 1.6s infinite}
-@keyframes axFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.ax-ico{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
-.ax-ico:last-child{background:var(--brand-accent,#cd3e2d);color:#fff;box-shadow:0 8px 18px -8px rgba(205,62,45,0.7)}
-.ax-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ax-link{width:20px;height:2px;margin:0 .3rem;border-radius:2px;background:rgba(205,62,45,0.4)}
-.ax-dots{position:absolute;right:6%;top:-14px;z-index:-1;width:110px;height:110px;background-image:radial-gradient(rgba(205,62,45,0.4) 1.4px,transparent 1.6px);background-size:14px 14px}
+/* hero */
+.ab-hero{position:relative;overflow:hidden;isolation:isolate;padding:calc(72px + 4.5rem) 0 5rem;background:#f7f6f4}
+.ab-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 520px at 85% 40%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
+.ab-hero::after{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%)}
+.ab-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+.ab-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
+  font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
+.ab-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
+.ab-hero h1{margin:0 0 1.4rem;max-width:16ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.4rem,4.8vw,3.9rem);font-weight:700;line-height:1.03;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+.ab-hero h1 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-hero .ab-lead{margin:0}
+.ab-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
+.ab-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
+.ab-actions .btn-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
+.ab-actions .btn-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.ab-actions .btn-primary:hover svg{transform:translateX(4px)}
+.ab-actions .btn-outline{background:#fff;border-color:#d9d3cd}
+.ab-photo{position:relative;padding:0 0 3.5rem 0}
+.ab-photo-frame{overflow:hidden;border-radius:24px;border:1px solid #e3ded9;aspect-ratio:4/3.4;box-shadow:0 50px 90px -45px rgba(17,17,17,0.45)}
+.ab-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:55% 50%}
+.ab-mission{position:absolute;left:-1.5rem;right:2.5rem;bottom:0;padding:1.15rem 1.25rem;border-radius:18px;background:#fff;border:1px solid #ebe6e1;box-shadow:0 30px 60px -30px rgba(17,17,17,0.4)}
+.ab-mission small{display:block;margin-bottom:.75rem;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.ab-mission ol{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:0;padding:0;list-style:none}
+.ab-mission li{display:flex;flex-direction:column;gap:.45rem;padding:.7rem .75rem;border-radius:12px;background:#f7f6f4;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.9rem;font-weight:600;line-height:1.25}
+.ab-mission li span{font-family:var(--font-body,'Inter',sans-serif);font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8a8580}
+.ab-mission li:last-child{background:var(--brand-accent,#cd3e2d);color:#fff}
+.ab-mission li:last-child span{color:rgba(255,255,255,0.75)}
 
-@media (max-width:960px){
-  .page-hero.ax-hero{padding:3.5rem 0 4rem}
-  .page-hero.ax-hero .container.ax-grid{grid-template-columns:1fr;gap:2.5rem}
-  .page-hero.ax-hero h1{max-width:18ch}
-  .ax-visual{max-width:540px;width:100%;margin:0 auto}
+/* at a glance */
+.gl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.gl-card{padding:1.4rem 1.4rem 1.5rem;border-radius:18px;background:#fff;border:1px solid #e6e1dc}
+.gl-card.is-wide{grid-column:span 2}
+.gl-card dt{margin:0 0 .6rem;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.gl-card dd{margin:0}
+.gl-big{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.6rem,2.6vw,2.1rem);font-weight:700;letter-spacing:-0.03em;line-height:1.1;color:var(--brand-fg,#111)}
+.gl-big em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.gl-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.gl-chips li{padding:.35rem .7rem;border-radius:999px;background:#f7f6f4;border:1px solid #ebe6e1;font-size:.84rem;color:#3d3d3d}
+.gl-chips.is-accent li{background:#fdf5f3;border-color:#f2dcd7;color:var(--brand-fg,#111)}
+
+/* MOTM Technologies */
+.mt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+.mt-checks{display:flex;flex-direction:column;gap:.7rem;margin:2rem 0 0;padding:0;list-style:none}
+.mt-checks li{display:flex;align-items:center;gap:.8rem;padding:.85rem 1rem;border-radius:12px;background:#fff;border:1px solid #e6e1dc;font-size:.97rem;color:var(--brand-fg,#111)}
+.mt-checks li b{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff}
+.mt-checks li b svg{width:13px;height:13px;stroke-width:3}
+.mt-visual{position:relative}
+.mt-img{overflow:hidden;border-radius:22px;aspect-ratio:4/3.2;border:1px solid #e3ded9}
+.mt-img img{width:100%;height:100%;object-fit:cover}
+.mt-stack{position:absolute;right:-1rem;bottom:-1.75rem;width:min(300px,78%);padding:1rem;border-radius:18px;background:#111;color:#fff;box-shadow:0 30px 60px -25px rgba(17,17,17,0.6)}
+.mt-stack small{display:block;margin:0 0 .7rem;font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.55)}
+.mt-stack span{display:flex;align-items:center;justify-content:space-between;padding:.55rem .75rem;border-radius:9px;background:rgba(255,255,255,0.07);font-size:.84rem}
+.mt-stack span + span{margin-top:.4rem}
+.mt-stack span::after{content:'';width:7px;height:7px;border-radius:50%;background:#ff7a68}
+.mt-base{margin-top:.6rem;padding:.6rem .75rem;border-radius:9px;background:var(--brand-accent,#cd3e2d);font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.85rem;font-weight:700;text-align:center}
+
+/* beliefs (dark) */
+.ab-sec.ab-dark{position:relative;overflow:hidden;isolation:isolate;background:#111;color:#fff}
+.ab-dark::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 400px at 100% 0%,rgba(205,62,45,0.25),transparent 65%)}
+.ab-dark .ab-h2{color:#fff}
+.ab-dark .ab-lead{color:rgba(255,255,255,0.7)}
+.bl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.bl-card{position:relative;display:flex;flex-direction:column;padding:1.6rem 1.4rem;border-radius:18px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);transition:background .3s,border-color .3s,transform .3s}
+.bl-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(205,62,45,0.5);transform:translateY(-4px)}
+.bl-num{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:3rem;font-weight:700;line-height:1;letter-spacing:-0.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.3);margin-bottom:2.5rem}
+.bl-card h3{margin:0 0 .6rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:700;color:#fff}
+.bl-card p{margin:0;font-size:.93rem;line-height:1.6;color:rgba(255,255,255,0.68)}
+.bl-card:hover .bl-num{-webkit-text-stroke-color:#ff7a68}
+
+/* services */
+.sv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.sv-card{position:relative;display:flex;flex-direction:column;height:100%;padding:1.5rem;border-radius:18px;background:#fff;border:1px solid #e6e1dc;color:inherit;text-decoration:none;
+  transition:transform .3s,box-shadow .3s,border-color .3s}
+.sv-card:hover{transform:translateY(-4px);border-color:#e0c9c4;box-shadow:0 26px 50px -32px rgba(17,17,17,0.35)}
+.sv-card:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:3px}
+.sv-card h3{margin:1.25rem 0 .45rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.15rem;font-weight:700;color:var(--brand-fg,#111)}
+.sv-card p{margin:0 0 1.25rem;font-size:.93rem;line-height:1.6;color:#4a4a4a}
+.sv-more{display:inline-flex;align-items:center;gap:.4rem;margin-top:auto;font-size:.85rem;font-weight:600;color:var(--brand-accent,#cd3e2d)}
+.sv-more svg{width:15px;height:15px;transition:transform .3s}
+.sv-card:hover .sv-more svg{transform:translateX(4px)}
+.sv-card.is-feature{background:var(--brand-fg,#111);border-color:var(--brand-fg,#111)}
+.sv-card.is-feature h3{color:#fff}
+.sv-card.is-feature p{color:rgba(255,255,255,0.7)}
+.sv-card.is-feature .ab-ico{background:rgba(205,62,45,0.22);color:#ff8a7a}
+.sv-card.is-feature .sv-more{color:#ff8a7a}
+
+/* proof */
+.pr-strip{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr));border-radius:22px;overflow:hidden;border:1px solid #e6e1dc;background:#fff}
+.pr-intro{padding:2.25rem 2rem;background:#fdf5f3;border-right:1px solid #f2dcd7}
+.pr-intro .ab-h2{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+.pr-intro p{margin:.75rem 0 0;font-size:.95rem;line-height:1.6;color:#4a4a4a}
+.pr-item{padding:2.25rem 2rem;border-right:1px solid #eee9e4}
+.pr-item:last-child{border-right:0}
+.pr-val{display:block;margin-bottom:.8rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(3rem,5.5vw,4.5rem);font-weight:700;line-height:1;letter-spacing:-0.05em;color:var(--brand-fg,#111)}
+.pr-val em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.pr-item p{margin:0;max-width:26ch;font-size:.97rem;line-height:1.55;color:#4a4a4a}
+
+/* commitments */
+.cm-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.cm-list{margin:0;padding:0;list-style:none;border-radius:20px;background:#fff;border:1px solid #e6e1dc;overflow:hidden;counter-reset:cm}
+.cm-list li{display:flex;align-items:center;gap:1.1rem;padding:1.2rem 1.4rem;border-bottom:1px solid #f0ece8;font-size:1.02rem;line-height:1.5;color:var(--brand-fg,#111);counter-increment:cm;transition:background .25s}
+.cm-list li:last-child{border-bottom:0}
+.cm-list li:hover{background:#fdf8f7}
+.cm-list li::before{content:counter(cm,decimal-leading-zero);flex:none;width:38px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.85rem;font-weight:700;color:var(--brand-accent,#cd3e2d)}
+.cm-list li::after{content:'';flex:none;margin-left:auto;width:9px;height:5px;border-left:2px solid #c9c1b9;border-bottom:2px solid #c9c1b9;transform:rotate(-45deg)}
+.cm-list li:hover::after{border-color:var(--brand-accent,#cd3e2d)}
+
+/* team + why stay */
+.tm-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.25rem}
+.tm-card{position:relative;padding:2.25rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;overflow:hidden}
+.tm-card .ab-h2{font-size:clamp(1.5rem,2.4vw,1.9rem)}
+.tm-card > p{margin:.9rem 0 0;font-size:1rem;line-height:1.7;color:#4a4a4a;max-width:52ch}
+.tm-roles{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;margin:2rem 0 0;padding:0;list-style:none}
+.tm-roles li{display:flex;flex-direction:column;align-items:center;gap:.55rem;text-align:center;font-size:.8rem;font-weight:600;color:var(--brand-fg,#111)}
+.tm-av{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#f7f6f4;border:1px solid #e6e1dc;color:var(--brand-accent,#cd3e2d)}
+.tm-av svg{width:22px;height:22px}
+.tm-you{display:flex;align-items:center;gap:.75rem;margin-top:1.75rem;padding:.85rem 1rem;border-radius:12px;background:#fdf5f3;border:1px solid #f2dcd7;font-size:.9rem;font-weight:500;color:var(--brand-fg,#111)}
+.tm-you .ab-svg{width:18px;height:18px;color:var(--brand-accent,#cd3e2d)}
+.ws-card{background:#111;border-color:#111;color:#fff;display:flex;flex-direction:column}
+.ws-card::before{content:'\201C';position:absolute;right:1.5rem;top:-1.5rem;font-family:Georgia,serif;font-size:11rem;line-height:1;color:rgba(205,62,45,0.35)}
+.ws-card .ab-h2{color:#fff}
+.ws-card .ab-eyebrow{color:#ff7a68}
+.ws-card > p{color:rgba(255,255,255,0.75);font-size:1.15rem;line-height:1.6}
+.ws-tags{display:flex;flex-direction:column;gap:.5rem;margin:auto 0 0;padding:2rem 0 0;list-style:none}
+.ws-tags li{display:flex;align-items:center;gap:.7rem;padding:.75rem 1rem;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600}
+.ws-tags li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d)}
+
+/* faq */
+.fq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.fq-side{position:sticky;top:100px}
+.fq-help{margin-top:2rem;padding:1.4rem;border-radius:16px;background:var(--brand-fg,#111);color:#fff}
+.fq-help b{display:block;margin-bottom:.35rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem}
+.fq-help p{margin:0 0 1rem;font-size:.9rem;line-height:1.6;color:rgba(255,255,255,0.7)}
+.fq-help a{display:inline-flex;align-items:center;gap:.45rem;color:#fff;font-weight:600;text-decoration:none;font-size:.92rem}
+.fq-help a svg{width:16px;height:16px;transition:transform .25s}
+.fq-help a:hover svg{transform:translateX(4px)}
+.fq-list{display:flex;flex-direction:column;gap:.75rem;counter-reset:fq}
+.fq-item{border:1px solid #e6e1dc;border-radius:16px;background:#fff;transition:border-color .25s,box-shadow .25s;counter-increment:fq}
+.fq-item[open]{border-color:rgba(205,62,45,0.4);box-shadow:0 24px 50px -36px rgba(17,17,17,0.35)}
+.fq-item summary{display:flex;align-items:center;gap:1rem;list-style:none;cursor:pointer;padding:1.15rem 1.25rem;border-radius:16px}
+.fq-item summary::-webkit-details-marker{display:none}
+.fq-item summary::before{content:counter(fq,decimal-leading-zero);flex:none;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700;color:#b5ada6}
+.fq-item[open] summary::before{color:var(--brand-accent,#cd3e2d)}
+.fq-item summary h3{flex:1;margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+.fq-pm{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:#f5f2ef;transition:background .25s}
+.fq-pm::before,.fq-pm::after{content:'';position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:var(--brand-fg,#111)}
+.fq-pm::after{transform:rotate(90deg);transition:transform .3s}
+.fq-item[open] .fq-pm{background:var(--brand-accent,#cd3e2d)}
+.fq-item[open] .fq-pm::before,.fq-item[open] .fq-pm::after{background:#fff}
+.fq-item[open] .fq-pm::after{transform:rotate(0)}
+.fq-item summary:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.fq-a{padding:0 1.25rem 1.25rem calc(1.25rem + 1rem + 1.4rem)}
+.fq-a p{margin:0;font-size:.95rem;line-height:1.7;color:#4a4a4a}
+
+/* cta */
+.ct-panel{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:center;
+  padding:clamp(2rem,5vw,4rem);border-radius:28px;background:#111;color:#fff}
+.ct-panel::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(600px 400px at 90% 10%,rgba(205,62,45,0.35),transparent 65%),radial-gradient(400px 300px at 0% 100%,rgba(205,62,45,0.12),transparent 70%)}
+.ct-panel .ab-h2{color:#fff;font-size:clamp(1.9rem,3.6vw,2.8rem);max-width:16ch}
+.ct-panel .ab-h2 em{font-style:normal;color:#ff7a68}
+.ct-panel .ab-lead{color:rgba(255,255,255,0.75)}
+.ct-panel .btn-outline{color:#fff;border-color:rgba(255,255,255,0.3);background:transparent}
+.ct-panel .btn-outline:hover{border-color:#fff;color:#fff}
+.ct-steps{display:flex;flex-direction:column;gap:.6rem;margin:0;padding:0;list-style:none}
+.ct-steps li{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.15rem;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)}
+.ct-steps .ab-ico{background:rgba(205,62,45,0.22);color:#ff8a7a}
+.ct-steps b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem}
+.ct-steps small{display:block;margin-top:.15rem;font-size:.8rem;color:rgba(255,255,255,0.6)}
+
+@media (max-width:1060px){
+  .bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pr-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pr-intro{grid-column:1/-1;border-right:0;border-bottom:1px solid #f2dcd7}
+  .tm-roles{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:1.25rem}
 }
-@media (max-width:560px){
-  .page-hero.ax-hero h1{font-size:clamp(2rem,8vw,2.4rem)}
-  .ax-actions .btn{width:100%;justify-content:center}
-  .ax-visual{min-height:340px}
-  .ax-second{width:46%;border-width:4px}
-  .ax-ico{width:30px;height:30px}
-  .ax-link{width:12px}
+@media (max-width:960px){
+  .ab-sec{padding:4rem 0}
+  .ab-hero{padding:calc(72px + 3rem) 0 4rem}
+  .ab-hero-grid,.mt-grid,.cm-grid,.fq-wrap,.ct-panel,.tm-grid,.ab-head{grid-template-columns:1fr}
+  .ab-head{align-items:start;margin-bottom:2rem}
+  .ab-photo{max-width:560px;width:100%;margin:0 auto}
+  .ab-mission{left:1rem;right:1rem}
+  .fq-side{position:static}
+  .sv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mt-visual{margin-bottom:1.75rem}
+  .mt-stack{right:1rem}
+}
+@media (max-width:620px){
+  .gl-grid,.bl-grid,.sv-grid{grid-template-columns:1fr}
+  .gl-card.is-wide{grid-column:auto}
+  .pr-strip{grid-template-columns:1fr}
+  .pr-item{border-right:0;border-bottom:1px solid #eee9e4}
+  .pr-item:last-child{border-bottom:0}
+  .ab-actions .btn{width:100%;justify-content:center}
+  .ab-mission ol{grid-template-columns:1fr}
+  .ab-mission li{flex-direction:row;align-items:center;justify-content:space-between}
+  .ab-photo{padding-bottom:0}
+  .ab-mission{position:relative;left:auto;right:auto;margin:-2.5rem .75rem 0}
+  .tm-card{padding:1.6rem}
+  .fq-a{padding-left:1.25rem}
+  .ct-panel{border-radius:20px}
+  .ct-panel .btn{width:100%;justify-content:center}
+  .bl-num{margin-bottom:1.25rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .ax-main,.ax-main img,.ax-second,.ax-mission,.ax-kicker-dot{animation:none}
+  .bl-card,.sv-card,.fq-item,.fq-pm,.fq-pm::after,.cm-list li{transition:none}
+  .bl-card:hover,.sv-card:hover{transform:none}
 }
 </style>
 <script type="application/ld+json">{
@@ -2016,58 +2184,129 @@
   <!-- ─── MAIN ──────────────────────────────────────────────────────────── -->
   <main id="main" tabindex="-1">
 
-    <section class="page-hero ax-hero" id="home-hero" aria-labelledby="hero-heading">
-      <div class="container ax-grid">
-        <div class="ax-copy">
-          <p class="ax-kicker"><span class="ax-kicker-dot" aria-hidden="true"></span>About Us</p>
-          <h1 id="hero-heading">About MOTM: The Search and AI Visibility Team for B2B Buyers</h1>
-          <p class="ax-lede">We started MOTM because capable B2B companies kept losing to louder competitors online. They had real expertise, but buyers could not find it and AI tools could not describe it. Our mission is to make good companies easy to find, easy to understand and easy to trust.</p>
-          <div class="ax-actions"><a href="audit.html" class="btn btn-primary ax-primary">Get My Free Visibility Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="contact.html" class="btn btn-outline ax-secondary">Contact Us</a></div>
+    <section class="ab-hero" id="home-hero" aria-labelledby="hero-heading">
+      <div class="ab-wrap ab-hero-grid">
+        <div>
+          <p class="ab-kicker"><i aria-hidden="true"></i>About Us</p>
+          <h1 id="hero-heading">The Search and AI Visibility Team for <em>B2B Buyers</em></h1>
+          <p class="ab-lead">We started MOTM because capable B2B companies kept losing to louder competitors online. They had real expertise, but buyers could not find it and AI tools could not describe it. Our mission is to make good companies easy to find, easy to understand and easy to trust.</p>
+          <div class="ab-actions"><a href="audit.html" class="btn btn-primary">Get My Free Visibility Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="contact.html" class="btn btn-outline">Contact Us</a></div>
         </div>
-        <div class="ax-visual" aria-hidden="true"><div class="ax-photo ax-main"><img src="assets/wws-hero-bg.jpg" alt="" width="1376" height="768" fetchpriority="high"></div><div class="ax-photo ax-second"><img src="assets/expert-review-team.jpg" alt="" width="1200" height="896"></div><div class="ax-mission"><span class="ax-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="ax-link"></span><span class="ax-ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg></span><span class="ax-link"></span><span class="ax-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span></div><span class="ax-dots"></span></div>
+        <div class="ab-photo">
+          <div class="ab-photo-frame"><img src="assets/wws-hero-bg.jpg" alt="" width="1376" height="768" fetchpriority="high"></div>
+          <div class="ab-mission" aria-hidden="true"><small>Our mission: make good companies</small><ol><li><span>01</span>Easy to find</li><li><span>02</span>Easy to understand</li><li><span>03</span>Easy to trust</li></ol></div>
+        </div>
       </div>
     </section>
 
-    <!-- PDF CONTENT -->
-<section class="pc-section" id="motm-at-a-glance" aria-labelledby="motm-at-a-glance-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="motm-at-a-glance-h">MOTM at a glance</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Fact</th><th scope="col">Detail</th></tr></thead><tbody><tr><td>Brand name</td><td>MOTM</td></tr><tr><td>Parent</td><td>MOTM Technologies</td></tr><tr><td>Services</td><td>B2B SEO, semantic SEO, programmatic SEO, AI visibility (AEO and GEO), content and authority, Revenue Engine</td></tr><tr><td>Industries</td><td>SaaS and technology, IT and managed services, manufacturing, professional services, financial services, healthcare and life sciences, logistics, business services</td></tr></tbody></table></div>
+<section class="ab-sec" id="motm-at-a-glance" aria-labelledby="motm-at-a-glance-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Fact sheet</p><h2 class="ab-h2" id="motm-at-a-glance-h">MOTM at a glance</h2></div></div>
+<dl class="gl-grid reveal">
+<div class="gl-card"><dt>Brand name</dt><dd class="gl-big">MOTM</dd></div>
+<div class="gl-card"><dt>Parent</dt><dd class="gl-big">MOTM <em>Technologies</em></dd></div>
+<div class="gl-card is-wide"><dt>Services</dt><dd><ul class="gl-chips is-accent"><li>B2B SEO</li><li>Semantic SEO</li><li>Programmatic SEO</li><li>AI visibility (AEO and GEO)</li><li>Content and authority</li><li>Revenue Engine</li></ul></dd></div>
+<div class="gl-card is-wide" style="grid-column:1/-1"><dt>Industries</dt><dd><ul class="gl-chips"><li>SaaS and technology</li><li>IT and managed services</li><li>Manufacturing</li><li>Professional services</li><li>Financial services</li><li>Healthcare and life sciences</li><li>Logistics</li><li>Business services</li></ul></dd></div>
+</dl>
 </div></section>
-<section class="pc-section pc-alt" id="what-is-motm-technologies" aria-labelledby="what-is-motm-technologies-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-is-motm-technologies-h">What is MOTM Technologies?</h2>
-<p class="pc-p reveal">MOTM Technologies is the research and reporting layer behind every engagement. It powers our audits, prompt-basket tests, competitor comparisons and dashboards. Because the method is documented, you can inspect how we reached each conclusion. Read the method in our <a href="research/ai-visibility-benchmark.html">AI Visibility Benchmark</a>.</p>
-<ul class="pc-list reveal"><li>Audits run on a repeatable checklist.</li><li>AI visibility tested monthly across four tools.</li><li>Reports that link activity to leads and pipeline.</li></ul>
-</div></section>
-<section class="pc-section" id="what-do-we-believe" aria-labelledby="what-do-we-believe-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-do-we-believe-h">What do we believe?</h2>
-<h3 class="pc-h3 reveal">Buyers come first</h3>
-<p class="pc-p reveal">We write for the people who make decisions, not for algorithms alone.</p>
-<h3 class="pc-h3 reveal">Honesty over hype</h3>
-<p class="pc-p reveal">We never guarantee rankings or AI mentions. We show our method and our numbers.</p>
-<h3 class="pc-h3 reveal">Experts make better content</h3>
-<p class="pc-p reveal">Every technical claim is checked by a subject-matter expert.</p>
-<h3 class="pc-h3 reveal">Revenue is the scoreboard</h3>
-<p class="pc-p reveal">Traffic is useful only when it becomes conversations and customers.</p>
-</div></section>
-<section class="pc-section pc-alt" id="what-do-we-do" aria-labelledby="what-do-we-do-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-do-we-do-h">What do we do?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Service</th><th scope="col">In one line</th></tr></thead><tbody><tr><td><a href="solutions/b2b-seo.html">B2B SEO</a></td><td>Rank for the problems and searches buyers use</td></tr><tr><td><a href="solutions/semantic-seo.html">Semantic SEO</a></td><td>Organize content so machines understand your expertise</td></tr><tr><td><a href="solutions/programmatic-seo.html">Programmatic SEO</a></td><td>Scale useful pages for industries, products and places</td></tr><tr><td><a href="services-ai-visibility.html">AI Visibility</a></td><td>Get recommended by ChatGPT, Gemini and Perplexity</td></tr><tr><td><a href="solutions/content-authority.html">Content and Authority</a></td><td>Earn trust with expert content and mentions</td></tr><tr><td><a href="revenue-engine.html">Revenue Engine</a></td><td>Add outreach and follow-up to turn visibility into pipeline</td></tr></tbody></table></div>
-</div></section>
-<section class="pc-section" id="proof-points" aria-labelledby="proof-points-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="proof-points-h">Proof points</h2>
-<div class="pc-stats reveal"><div class="pc-stat"><div class="pc-stat-value">4</div><p>AI tools tested monthly for every client</p></div><div class="pc-stat"><div class="pc-stat-value">100%</div><p>Technical content reviewed by a subject-matter expert</p></div></div>
-</div></section>
-<section class="pc-section pc-alt" id="what-do-we-commit-to" aria-labelledby="what-do-we-commit-to-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-do-we-commit-to-h">What do we commit to?</h2>
-<ul class="pc-list reveal"><li>We explain every recommendation in plain English.</li><li>We never hide poor results or inflate good ones.</li><li>We tell you if something is not worth doing.</li><li>We share the method so you are never dependent on mystery.</li><li>We treat your data and your customers' data with care.</li></ul>
-</div></section>
-<section class="pc-section" id="who-is-on-the-team" aria-labelledby="who-is-on-the-team-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="who-is-on-the-team-h">Who is on the team?</h2>
-<p class="pc-p reveal">Behind every program is a small group of specialists in search, content, technical SEO, data and outreach. You will know who works on your account.</p>
-</div></section>
-<section class="pc-section pc-alt" id="why-do-clients-stay" aria-labelledby="why-do-clients-stay-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="why-do-clients-stay-h">Why do clients stay?</h2>
-<p class="pc-p reveal">Clients tell us they value clear reporting, honest advice and a team that understands their buyers.</p>
-</div></section>
-<section class="pc-section" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="frequently-asked-questions-h">Frequently asked questions</h2>
-<div class="pc-faq"><details class="pc-faq-item reveal"><summary><h3>Who is MOTM for?</h3></summary><div class="pc-faq-a"><p>Companies that sell to other businesses and whose buyers research before they enquire. MOTM is not built for quick consumer purchases.</p></div></details><details class="pc-faq-item reveal"><summary><h3>How is MOTM different from a traditional SEO agency?</h3></summary><div class="pc-faq-a"><p>We cover AI visibility as well as search, report on leads and pipeline, and can add outreach and follow-up through the <a href="revenue-engine.html">Revenue Engine</a>.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Do you work with startups and large companies?</h3></summary><div class="pc-faq-a"><p>Yes. We tailor the scope to your size, market and goals. Pricing is explained on the <a href="pricing.html">pricing page</a>.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Do you offer one-time projects or ongoing programs?</h3></summary><div class="pc-faq-a"><p>Both. Some clients begin with an audit or a 90-day sprint, while others prefer an ongoing partnership.</p></div></details><details class="pc-faq-item reveal"><summary><h3>How do you keep up with changes in search and AI?</h3></summary><div class="pc-faq-a"><p>We test continuously, follow official guidance from search engines and update our methods when the evidence changes.</p></div></details></div>
-</div></section>
-<section class="pc-section pc-cta-band" id="let-us-look-at-your-visibility" aria-labelledby="let-us-look-at-your-visibility-h"><div class="pc-container pc-cta-inner"><h2 class="pc-h2 reveal" id="let-us-look-at-your-visibility-h">Let us look at your visibility</h2><p class="pc-p reveal">Start with a free audit and a conversation with a real person.</p>
-<div class="pc-btns reveal"><a href="audit.html" class="btn btn-primary">Get My Free Visibility Audit</a><a href="contact.html#book-call" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">Talk to the Team</a></div></div></section>
 
-    
+<section class="ab-sec ab-warm" id="what-is-motm-technologies" aria-labelledby="what-is-motm-technologies-h"><div class="ab-wrap mt-grid">
+<div class="reveal">
+<p class="ab-eyebrow">Our research layer</p>
+<h2 class="ab-h2" id="what-is-motm-technologies-h">What is MOTM Technologies?</h2>
+<p class="ab-lead">MOTM Technologies is the research and reporting layer behind every engagement. It powers our audits, prompt-basket tests, competitor comparisons and dashboards. Because the method is documented, you can inspect how we reached each conclusion. Read the method in our <a href="research/ai-visibility-benchmark.html">AI Visibility Benchmark</a>.</p>
+<ul class="mt-checks"><li><b aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></b>Audits run on a repeatable checklist.</li><li><b aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></b>AI visibility tested monthly across four tools.</li><li><b aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></b>Reports that link activity to leads and pipeline.</li></ul>
+</div>
+<div class="mt-visual reveal" aria-hidden="true">
+<div class="mt-img"><img src="assets/reporting-unified-dashboard.jpg" alt="" width="1200" height="896" loading="lazy"></div>
+<div class="mt-stack"><small>Powers every engagement</small><span>Audits</span><span>Prompt-basket tests</span><span>Competitor comparisons</span><span>Dashboards</span><div class="mt-base">MOTM Technologies</div></div>
+</div>
+</div></section>
+
+<section class="ab-sec ab-dark" id="what-do-we-believe" aria-labelledby="what-do-we-believe-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Our principles</p><h2 class="ab-h2" id="what-do-we-believe-h">What do we believe?</h2></div><p class="ab-lead">Four principles shape how we plan, write and report on every engagement.</p></div>
+<ul class="bl-grid">
+<li class="bl-card reveal"><span class="bl-num" aria-hidden="true">01</span><h3>Buyers come first</h3><p>We write for the people who make decisions, not for algorithms alone.</p></li>
+<li class="bl-card reveal"><span class="bl-num" aria-hidden="true">02</span><h3>Honesty over hype</h3><p>We never guarantee rankings or AI mentions. We show our method and our numbers.</p></li>
+<li class="bl-card reveal"><span class="bl-num" aria-hidden="true">03</span><h3>Experts make better content</h3><p>Every technical claim is checked by a subject-matter expert.</p></li>
+<li class="bl-card reveal"><span class="bl-num" aria-hidden="true">04</span><h3>Revenue is the scoreboard</h3><p>Traffic is useful only when it becomes conversations and customers.</p></li>
+</ul>
+</div></section>
+
+<section class="ab-sec" id="what-do-we-do" aria-labelledby="what-do-we-do-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Services</p><h2 class="ab-h2" id="what-do-we-do-h">What do we do?</h2></div><p class="ab-lead">Six services that work on their own or together, from being found in search to turning visibility into pipeline.</p></div>
+<ul class="sv-grid">
+<li class="reveal"><a class="sv-card" href="solutions/b2b-seo.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><h3>B2B SEO</h3><p>Rank for the problems and searches buyers use</p><span class="sv-more">Explore<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+<li class="reveal"><a class="sv-card" href="solutions/semantic-seo.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 10.8 16M16 7.5 13.2 16M8.5 6h7"/></svg></span><h3>Semantic SEO</h3><p>Organize content so machines understand your expertise</p><span class="sv-more">Explore<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+<li class="reveal"><a class="sv-card" href="solutions/programmatic-seo.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h3>Programmatic SEO</h3><p>Scale useful pages for industries, products and places</p><span class="sv-more">Explore<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+<li class="reveal"><a class="sv-card is-feature" href="services-ai-visibility.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><h3>AI Visibility</h3><p>Get recommended by ChatGPT, Gemini and Perplexity</p><span class="sv-more">Explore<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+<li class="reveal"><a class="sv-card" href="solutions/content-authority.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Content and Authority</h3><p>Earn trust with expert content and mentions</p><span class="sv-more">Explore<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+<li class="reveal"><a class="sv-card" href="revenue-engine.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><h3>Revenue Engine</h3><p>Add outreach and follow-up to turn visibility into pipeline</p><span class="sv-more">Explore<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+</ul>
+</div></section>
+
+<section class="ab-sec ab-warm" id="proof-points" aria-labelledby="proof-points-h"><div class="ab-wrap">
+<div class="pr-strip reveal">
+<div class="pr-intro"><p class="ab-eyebrow">By the numbers</p><h2 class="ab-h2" id="proof-points-h">Proof points</h2><p>Two standards every client gets, whatever the scope.</p></div>
+<div class="pr-item"><span class="pr-val">4</span><p>AI tools tested monthly for every client</p></div>
+<div class="pr-item"><span class="pr-val">100<em>%</em></span><p>Technical content reviewed by a subject-matter expert</p></div>
+</div>
+</div></section>
+
+<section class="ab-sec" id="what-do-we-commit-to" aria-labelledby="what-do-we-commit-to-h"><div class="ab-wrap cm-grid">
+<div class="reveal"><p class="ab-eyebrow">Our promise</p><h2 class="ab-h2" id="what-do-we-commit-to-h">What do we commit to?</h2><p class="ab-lead">Five commitments we hold ourselves to with every client.</p></div>
+<ol class="cm-list reveal"><li>We explain every recommendation in plain English.</li><li>We never hide poor results or inflate good ones.</li><li>We tell you if something is not worth doing.</li><li>We share the method so you are never dependent on mystery.</li><li>We treat your data and your customers' data with care.</li></ol>
+</div></section>
+
+<div class="ab-sec ab-warm"><div class="ab-wrap tm-grid">
+<section class="tm-card reveal" id="who-is-on-the-team" aria-labelledby="who-is-on-the-team-h">
+<p class="ab-eyebrow">The team</p>
+<h2 class="ab-h2" id="who-is-on-the-team-h">Who is on the team?</h2>
+<p>Behind every program is a small group of specialists in search, content, technical SEO, data and outreach. You will know who works on your account.</p>
+<ul class="tm-roles" aria-label="Specialist areas">
+<li><span class="tm-av" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>Search</li>
+<li><span class="tm-av" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>Content</li>
+<li><span class="tm-av" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg></span>Technical SEO</li>
+<li><span class="tm-av" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-8"/></svg></span>Data</li>
+<li><span class="tm-av" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span>Outreach</li>
+</ul>
+<div class="tm-you"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Named people on your account, not a faceless queue</div>
+</section>
+<section class="tm-card ws-card reveal" id="why-do-clients-stay" aria-labelledby="why-do-clients-stay-h">
+<p class="ab-eyebrow">Retention</p>
+<h2 class="ab-h2" id="why-do-clients-stay-h">Why do clients stay?</h2>
+<p>Clients tell us they value clear reporting, honest advice and a team that understands their buyers.</p>
+<ul class="ws-tags" aria-hidden="true"><li>Clear reporting</li><li>Honest advice</li><li>A team that understands their buyers</li></ul>
+</section>
+</div></div>
+
+<section class="ab-sec" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
+<div class="fq-side reveal">
+<p class="ab-eyebrow">FAQ</p>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="fq-help"><b>Still have a question?</b><p>Talk it through with a real person on our team.</p><a href="contact.html#book-call">Talk to the Team<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+</div>
+<div class="fq-list">
+<details class="fq-item reveal"><summary><h3>Who is MOTM for?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Companies that sell to other businesses and whose buyers research before they enquire. MOTM is not built for quick consumer purchases.</p></div></details>
+<details class="fq-item reveal"><summary><h3>How is MOTM different from a traditional SEO agency?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>We cover AI visibility as well as search, report on leads and pipeline, and can add outreach and follow-up through the <a href="revenue-engine.html">Revenue Engine</a>.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Do you work with startups and large companies?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Yes. We tailor the scope to your size, market and goals. Pricing is explained on the <a href="pricing.html">pricing page</a>.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Do you offer one-time projects or ongoing programs?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Both. Some clients begin with an audit or a 90-day sprint, while others prefer an ongoing partnership.</p></div></details>
+<details class="fq-item reveal"><summary><h3>How do you keep up with changes in search and AI?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>We test continuously, follow official guidance from search engines and update our methods when the evidence changes.</p></div></details>
+</div>
+</div></section>
+
+<section class="ab-sec ab-warm" id="let-us-look-at-your-visibility" aria-labelledby="let-us-look-at-your-visibility-h"><div class="ab-wrap">
+<div class="ct-panel reveal">
+<div>
+<h2 class="ab-h2" id="let-us-look-at-your-visibility-h">Let us look at your <em>visibility</em></h2>
+<p class="ab-lead">Start with a free audit and a conversation with a real person.</p>
+<div class="ab-actions"><a href="audit.html" class="btn btn-primary">Get My Free Visibility Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="contact.html#book-call" class="btn btn-outline">Talk to the Team</a></div>
+</div>
+<ol class="ct-steps" aria-label="How it starts">
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg></span><span><b>A free audit</b><small>See where you stand in search and AI tools</small></span></li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>A conversation with a real person</b><small>Talk through the findings with our team</small></span></li>
+</ol>
+</div>
+</div></section>
 
   </main>
 

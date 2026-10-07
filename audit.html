@@ -1013,28 +1013,6 @@
 @media (max-width:768px){.pc-section{padding:3.5rem 0}.pc-container{padding:0 1.25rem}.pc-btns .btn{width:100%;justify-content:center}.page-hero:has(.pc-hero-quick) .page-hero-content{padding-top:6.5rem;padding-bottom:3rem}}
 @media (prefers-reduced-motion:reduce){.pc-faq-item summary::after{transition:none}}
 
-/* ─── AUDIT HERO (light split with audit-scorecard visual) ───────────── */
-.page-hero.ux-hero{position:relative;display:block;min-height:0;overflow:hidden;isolation:isolate;padding:5rem 0 5.5rem;background:#f7f6f4;color:var(--brand-fg,#111)}
-.page-hero.ux-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(640px 480px at 82% 40%,rgba(205,62,45,0.12),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
-.page-hero.ux-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:linear-gradient(rgba(17,17,17,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,17,0.045) 1px,transparent 1px);background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 60% 70% at 75% 45%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 75% 45%,#000 15%,transparent 75%)}
-.page-hero.ux-hero .container.ux-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,4.5vw,4.5rem);align-items:center}
-.ux-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.5rem;padding:.4rem .9rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
-  font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111);box-shadow:0 1px 2px rgba(17,17,17,0.04)}
-.ux-kicker-dot{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15);animation:uxPulse 2.4s ease-in-out infinite}
-@keyframes uxPulse{50%{box-shadow:0 0 0 7px rgba(205,62,45,0.05)}}
-.page-hero.ux-hero h1{margin:0 0 1.5rem;max-width:16ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.3rem,4.4vw,3.6rem);font-weight:700;line-height:1.04;letter-spacing:-0.035em;color:var(--brand-fg,#111);text-shadow:none}
-.ux-lede{margin:0 0 2.25rem;max-width:56ch;font-size:1.0625rem;line-height:1.75;color:#4a4a4a}
-.ux-actions{display:flex;flex-wrap:wrap;gap:.85rem}
-.page-hero.ux-hero .ux-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
-.page-hero.ux-hero .ux-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
-.page-hero.ux-hero .ux-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease-out,ease-out)}
-.page-hero.ux-hero .ux-primary:hover svg{transform:translateX(4px)}
-.page-hero.ux-hero .ux-secondary{color:var(--brand-fg,#111);background:#fff;border-color:#d9d3cd}
-.page-hero.ux-hero .ux-secondary:hover{color:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d)}
-
 /* Scorecard visual */
 .ux-visual{position:relative;padding:2.5rem 1.25rem 2.75rem 2rem}
 .ux-b{display:block;height:7px;border-radius:6px;background:#e7e2dd}
@@ -1077,23 +1055,233 @@
 .ux-cites span{width:40px;height:16px;border-radius:999px;border:1px solid #e3ded9;background:#f7f5f3}
 .ux-cites .is-miss{border-style:dashed;border-color:rgba(205,62,45,0.55);background:transparent}
 
-@media (max-width:960px){
-  .page-hero.ux-hero{padding:3.5rem 0 4rem}
-  .page-hero.ux-hero .container.ux-grid{grid-template-columns:1fr;gap:2.5rem}
-  .page-hero.ux-hero h1{max-width:18ch}
-  .ux-visual{max-width:540px;width:100%;margin:0 auto}
+/* ─── AUDIT PAGE (redesign; shares the about-page ab-* system) ───────── */
+main:has(> .ab-hero:first-child){padding-top:0}
+.ab-wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.ab-sec{padding:6rem 0;background:#fff;color:var(--brand-fg,#111)}
+.ab-sec.ab-warm{background:#f7f6f4}
+.ab-eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.ab-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
+.ab-h2{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;color:var(--brand-fg,#111);max-width:22ch}
+.ab-lead{margin:1rem 0 0;font-size:1.0625rem;line-height:1.75;color:#4a4a4a;max-width:58ch}
+.ab-lead a,.ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
+.ab-head .ab-lead{margin:0}
+.ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* hero */
+.ab-hero{position:relative;overflow:hidden;isolation:isolate;padding:calc(72px + 4.5rem) 0 5rem;background:#f7f6f4}
+.ab-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 520px at 85% 40%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
+.ab-hero::after{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%)}
+.ab-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+.ab-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
+  font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
+.ab-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
+.ab-hero h1{margin:0 0 1.4rem;max-width:17ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.3rem,4.6vw,3.7rem);font-weight:700;line-height:1.04;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+.ab-hero h1 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-hero .ab-lead{margin:0}
+.ab-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
+.ab-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
+.ab-actions .btn-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
+.ab-actions .btn-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.ab-actions .btn-primary:hover svg{transform:translateX(4px)}
+.ab-actions .btn-outline{background:#fff;border-color:#d9d3cd}
+.ab-trust{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.75rem 0 0;padding:0;list-style:none}
+.ab-trust li{display:flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:500;color:#5f5953}
+.ab-trust .ab-svg{width:16px;height:16px;color:var(--brand-accent,#cd3e2d)}
+.ab-sec.ab-dark{position:relative;overflow:hidden;isolation:isolate;background:#111;color:#fff}
+.ab-dark::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 400px at 100% 0%,rgba(205,62,45,0.25),transparent 65%)}
+.ab-dark .ab-h2{color:#fff}
+.ab-dark .ab-lead{color:rgba(255,255,255,0.7)}
+.ab-dark .ab-lead a,.ab-dark p a{color:#ff8a7a}
+
+/* proof strip */
+.pf-band{background:#fff;border-bottom:1px solid #eee9e4}
+.pf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.pf-grid li{display:flex;flex-direction:column;gap:.35rem;padding:2.25rem 1.75rem;border-left:1px solid #eee9e4}
+.pf-grid li:first-child{border-left:0;padding-left:0}
+.pf-grid b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.9rem,3.2vw,2.6rem);font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--brand-accent,#cd3e2d)}
+.pf-grid span{font-size:.92rem;line-height:1.5;color:#4a4a4a;max-width:24ch}
+
+/* coverage */
+.cv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none;counter-reset:cv}
+.cv-card{position:relative;display:flex;flex-direction:column;padding:1.5rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc;counter-increment:cv;transition:transform .3s,box-shadow .3s,border-color .3s}
+.cv-card:hover{transform:translateY(-4px);border-color:#e0c9c4;box-shadow:0 26px 50px -32px rgba(17,17,17,0.35)}
+.cv-card::after{content:counter(cv,decimal-leading-zero);position:absolute;top:1.6rem;right:1.5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700;color:#c9c1ba}
+.cv-card h3{margin:1.1rem 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.15rem;font-weight:700;letter-spacing:-0.02em;color:var(--brand-fg,#111)}
+.cv-card dl{display:grid;gap:.85rem;margin:0;padding-top:1rem;border-top:1px solid #f0ece8}
+.cv-card dt{margin-bottom:.15rem;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.cv-card dd{margin:0;font-size:.9rem;line-height:1.5;color:#3d3d3d}
+.cv-card dd a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px}
+.cv-card.is-cta{justify-content:space-between;background:#111;border-color:#111;color:#fff;counter-increment:none}
+.cv-card.is-cta::after{display:none}
+.cv-card.is-cta h3{margin:0 0 .5rem;color:#fff;font-size:1.3rem}
+.cv-card.is-cta p{margin:0;font-size:.92rem;line-height:1.55;color:rgba(255,255,255,0.7)}
+.cv-card.is-cta .btn{margin-top:1.5rem;justify-content:center;padding:.9rem 1rem;white-space:nowrap}
+
+/* why combine */
+.wc-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.wc-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #e6e1dc;border-radius:20px;overflow:hidden;background:#fff;font-size:.95rem}
+.wc-table th,.wc-table td{padding:1.1rem 1rem;text-align:center;border-bottom:1px solid #f0ece8}
+.wc-table thead th{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a8580;background:#faf9f8}
+.wc-table tbody th{text-align:left;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;font-weight:600;color:var(--brand-fg,#111)}
+.wc-table tbody tr:last-child th,.wc-table tbody tr:last-child td{border-bottom:0;background:#111;color:#fff}
+.wc-table tbody tr:last-child th small{display:block;margin-top:.15rem;font-family:var(--font-body,'Inter',sans-serif);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#ff8a7a}
+.wc-yes,.wc-no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%}
+.wc-yes{background:rgba(63,174,106,0.14);color:#2f9a5a}
+.wc-no{background:#f5f2ef;color:#b5ada6}
+.wc-table tbody tr:last-child .wc-yes{background:var(--brand-accent,#cd3e2d);color:#fff}
+.wc-yes svg,.wc-no svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* deliverables */
+.dl-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.dl-card{display:flex;flex-direction:column;gap:1.1rem;padding:1.5rem 1.35rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc}
+.dl-card p{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:600;line-height:1.35;color:var(--brand-fg,#111)}
+.dl-card.is-key{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d)}
+.dl-card.is-key p{color:#fff}
+.dl-card.is-key .ab-ico{background:rgba(255,255,255,0.18);color:#fff}
+
+/* how it works (dark) */
+.hw-steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.hw-steps::before{content:'';position:absolute;left:calc(1.5rem + 22px);right:calc((100% - 3rem) / 4 - 1.5rem - 22px);top:calc(1.5rem + 21px);height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.22) 0 6px,transparent 6px 12px)}
+.hw-step{position:relative;padding:1.5rem;border-radius:20px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12)}
+.hw-num{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#111;border:2px solid rgba(255,255,255,0.25);font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.95rem;font-weight:700;color:#fff}
+.hw-step:first-child .hw-num{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d)}
+.hw-step h3{margin:1.25rem 0 .5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.15rem;font-weight:700;color:#fff}
+.hw-step p{margin:0;font-size:.93rem;line-height:1.6;color:rgba(255,255,255,0.7)}
+.hw-tag{display:inline-block;margin-top:1rem;padding:.3rem .65rem;border-radius:999px;background:rgba(205,62,45,0.22);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ff8a7a}
+
+/* report anatomy */
+.rp-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.rp-doc{position:relative;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 50px 90px -45px rgba(17,17,17,0.4);overflow:hidden}
+.rp-doc-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem 1.5rem;background:#111;color:#fff}
+.rp-doc-top b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem}
+.rp-doc-top small{display:block;margin-top:.1rem;font-size:.75rem;color:rgba(255,255,255,0.6)}
+.rp-doc-top span{flex:none;padding:.3rem .65rem;border-radius:999px;background:var(--brand-accent,#cd3e2d);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.rp-doc ol{margin:0;padding:.5rem 0;list-style:none;counter-reset:rp}
+.rp-doc li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.1rem;align-items:start;padding:1.05rem 1.5rem;counter-increment:rp;transition:background .25s}
+.rp-doc li + li{border-top:1px dashed #ebe5df}
+.rp-doc li:hover{background:#fdf8f7}
+.rp-doc li::before{content:counter(rp,decimal-leading-zero);display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#fdf3f1;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.82rem;font-weight:700;color:var(--brand-accent,#cd3e2d)}
+.rp-doc h3{margin:0 0 .2rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.02rem;font-weight:700;color:var(--brand-fg,#111)}
+.rp-doc p{margin:0;font-size:.9rem;line-height:1.5;color:#5f5953}
+
+/* typical findings */
+.tf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.tf-card{display:flex;flex-direction:column;padding:1.5rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc;border-top:3px solid var(--brand-accent,#cd3e2d)}
+.tf-tag{align-self:flex-start;padding:.28rem .6rem;border-radius:999px;background:#fdf3f1;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.tf-card h3{margin:1rem 0 1.25rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.08rem;font-weight:700;line-height:1.35;color:var(--brand-fg,#111)}
+.tf-card ul{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin:auto 0 0;padding:1rem 0 0;list-style:none;border-top:1px solid #f0ece8}
+.tf-card ul li{display:flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:600;color:#5f5953}
+.tf-card ul .ab-svg{width:14px;height:14px;color:#2f9a5a}
+
+/* who should request */
+.ws-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.ws-list{margin:0;padding:0;list-style:none;border-radius:20px;background:#fff;border:1px solid #e6e1dc;overflow:hidden}
+.ws-list li{display:flex;align-items:center;gap:1.1rem;padding:1.25rem 1.4rem;border-bottom:1px solid #f0ece8;font-size:1.02rem;line-height:1.5;color:var(--brand-fg,#111);transition:background .25s}
+.ws-list li:last-child{border-bottom:0}
+.ws-list li:hover{background:#fdf8f7}
+.ws-list .ab-ico{width:38px;height:38px;border-radius:10px}
+.ws-list .ab-ico svg{width:17px;height:17px}
+
+/* faq */
+.fq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.fq-side{position:sticky;top:100px}
+.fq-help{margin-top:2rem;padding:1.4rem;border-radius:16px;background:var(--brand-fg,#111);color:#fff}
+.fq-help b{display:block;margin-bottom:.35rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem}
+.fq-help p{margin:0 0 1rem;font-size:.9rem;line-height:1.6;color:rgba(255,255,255,0.7)}
+.ab-sec .fq-help a{display:inline-flex;align-items:center;gap:.45rem;color:#fff;font-weight:600;text-decoration:none;font-size:.92rem}
+.fq-help a svg{width:16px;height:16px;transition:transform .25s}
+.fq-help a:hover svg{transform:translateX(4px)}
+.fq-list{display:flex;flex-direction:column;gap:.75rem;counter-reset:fq}
+.fq-item{border:1px solid #e6e1dc;border-radius:16px;background:#fff;transition:border-color .25s,box-shadow .25s;counter-increment:fq}
+.fq-item[open]{border-color:rgba(205,62,45,0.4);box-shadow:0 24px 50px -36px rgba(17,17,17,0.35)}
+.fq-item summary{display:flex;align-items:center;gap:1rem;list-style:none;cursor:pointer;padding:1.15rem 1.25rem;border-radius:16px}
+.fq-item summary::-webkit-details-marker{display:none}
+.fq-item summary::before{content:counter(fq,decimal-leading-zero);flex:none;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700;color:#b5ada6}
+.fq-item[open] summary::before{color:var(--brand-accent,#cd3e2d)}
+.fq-item summary h3{flex:1;margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+.fq-pm{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:#f5f2ef;transition:background .25s}
+.fq-pm::before,.fq-pm::after{content:'';position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:var(--brand-fg,#111)}
+.fq-pm::after{transform:rotate(90deg);transition:transform .3s}
+.fq-item[open] .fq-pm{background:var(--brand-accent,#cd3e2d)}
+.fq-item[open] .fq-pm::before,.fq-item[open] .fq-pm::after{background:#fff}
+.fq-item[open] .fq-pm::after{transform:rotate(0)}
+.fq-item summary:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.fq-a{padding:0 1.25rem 1.25rem calc(1.25rem + 1rem + 1.4rem)}
+.fq-a p{margin:0;font-size:.95rem;line-height:1.7;color:#4a4a4a}
+
+/* request form (dark) */
+.rq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.rq-grid .ab-h2{font-size:clamp(1.9rem,3.6vw,2.8rem);max-width:16ch}
+.rq-grid .ab-h2 em{font-style:normal;color:#ff7a68}
+.rq-next{display:flex;flex-direction:column;gap:.6rem;margin:2rem 0 0;padding:0;list-style:none}
+.rq-next li{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)}
+.rq-next .ab-ico{width:40px;height:40px;background:rgba(205,62,45,0.22);color:#ff8a7a}
+.rq-next b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem}
+.rq-next small{display:block;margin-top:.15rem;font-size:.8rem;color:rgba(255,255,255,0.6)}
+.rq-contact{display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;margin:1.75rem 0 0}
+.rq-contact a{display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:500;color:#fff;text-decoration:none}
+.rq-contact a:hover{color:#ff8a7a}
+.rq-contact .ab-svg{width:17px;height:17px;color:#ff8a7a}
+.rq-card{padding:clamp(1.5rem,3.5vw,2.25rem);border-radius:24px;background:#fff;color:var(--brand-fg,#111);box-shadow:0 50px 100px -40px rgba(0,0,0,0.6)}
+.rq-card-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid #f0ece8}
+.rq-card-head b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:700}
+.rq-card-head span{flex:none;display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .65rem;border-radius:999px;background:#fdf3f1;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.rq-card-head .ab-svg{width:13px;height:13px}
+.rq-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.rq-field{display:flex;flex-direction:column;gap:.4rem}
+.rq-field.full{grid-column:1/-1}
+.rq-field label{font-size:.82rem;font-weight:600;color:#3d3d3d}
+.rq-field label small{font-weight:400;color:#8a8580}
+.rq-field input,.rq-field textarea{width:100%;padding:.8rem .9rem;border-radius:10px;border:1px solid #ddd6cf;background:#faf9f8;color:var(--brand-fg,#111);font:inherit;font-size:.95rem;transition:border-color .2s,box-shadow .2s,background .2s}
+.rq-field textarea{min-height:110px;resize:vertical}
+.rq-field input::placeholder,.rq-field textarea::placeholder{color:#a39c96}
+.rq-field input:focus,.rq-field textarea:focus{outline:none;background:#fff;border-color:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 3px rgba(205,62,45,0.15)}
+.rq-card .btn-primary{width:100%;justify-content:center;margin-top:1.25rem;padding:1rem 1.5rem;border-radius:10px;box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
+.rq-fine{margin:.85rem 0 0;font-size:.78rem;line-height:1.5;text-align:center;color:#8a8580}
+.rq-card .form-status{margin-top:1rem}
+
+@media (max-width:1060px){
+  .cv-grid,.tf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hw-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hw-steps::before{display:none}
 }
-@media (max-width:560px){
-  .page-hero.ux-hero h1{font-size:clamp(2rem,8vw,2.4rem)}
-  .ux-actions .btn{width:100%;justify-content:center}
+@media (max-width:900px){
+  .ab-sec{padding:4rem 0}
+  .ab-hero{padding:calc(72px + 3rem) 0 4rem}
+  .ab-hero-grid,.ab-head,.wc-grid,.rp-grid,.ws-grid,.fq-wrap,.rq-grid{grid-template-columns:1fr}
+  .ab-head{align-items:start;margin-bottom:2rem}
+  .ux-visual{max-width:540px;width:100%;margin:0 auto}
+  .pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pf-grid li{padding:1.5rem 1.25rem}
+  .pf-grid li:nth-child(odd){border-left:0;padding-left:0}
+  .pf-grid li:nth-child(n+3){border-top:1px solid #eee9e4}
+  .fq-side{position:static}
+}
+@media (max-width:620px){
+  .cv-grid,.tf-grid,.dl-grid,.hw-steps,.rq-fields{grid-template-columns:1fr}
+  .ab-hero h1{font-size:clamp(2rem,8vw,2.4rem)}
+  .ab-actions .btn{width:100%;justify-content:center}
   .ux-visual{padding:2rem .5rem 2.25rem 1rem}
   .ux-gauge{width:68px;height:68px}
   .ux-lines{width:80px}
+  .wc-table th,.wc-table td{padding:.9rem .5rem}
+  .wc-table tbody th{font-size:.9rem}
+  .rp-doc li{padding:1rem 1.1rem}
+  .rp-doc-top{padding:1rem 1.1rem}
+  .fq-a{padding-left:1.25rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .ux-report,.ux-card,.ux-kicker-dot{animation:none}
+  .ux-report,.ux-card{animation:none}
   .ux-row{animation:none;opacity:1}
   .ux-g-fill{animation:none;stroke-dashoffset:58}
+  .cv-card,.ws-list li,.rp-doc li,.fq-item,.fq-pm,.fq-pm::after{transition:none}
+  .cv-card:hover{transform:none}
 }
 </style>
 <script type="application/ld+json">{
@@ -2056,111 +2244,192 @@
   <!-- ─── MAIN ──────────────────────────────────────────────────────────── -->
   <main id="main" tabindex="-1">
 
-    <section class="page-hero ux-hero" id="home-hero" aria-labelledby="hero-heading">
-      <div class="container ux-grid">
-        <div class="ux-copy">
-          <p class="ux-kicker"><span class="ux-kicker-dot" aria-hidden="true"></span>Free Search + AI Visibility Audit</p>
-          <h1 id="hero-heading">Free Search + AI Visibility Audit for B2B Companies</h1>
-          <p class="ux-lede">Most companies check their brand name, see their own site and assume all is well. But buyers do not search for your name. They search for problems, categories and comparisons, and ask AI tools for recommendations. This audit shows the truth in plain English, with no obligation.</p>
-          <div class="ux-actions"><a href="#contact" class="btn btn-primary ux-primary">Request My Free Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="contact.html#book-call" class="btn btn-outline ux-secondary">Talk to the Team</a></div>
+    <section class="ab-hero" id="home-hero" aria-labelledby="hero-heading">
+      <div class="ab-wrap ab-hero-grid">
+        <div>
+          <p class="ab-kicker"><i aria-hidden="true"></i>Free Search + AI Visibility Audit</p>
+          <h1 id="hero-heading">Free Search + AI Visibility Audit for <em>B2B Companies</em></h1>
+          <p class="ab-lead">Most companies check their brand name, see their own site and assume all is well. But buyers do not search for your name. They search for problems, categories and comparisons, and ask AI tools for recommendations. This audit shows the truth in plain English, with no obligation.</p>
+          <div class="ab-actions"><a href="#contact" class="btn btn-primary">Request My Free Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="contact.html#book-call" class="btn btn-outline">Talk to the Team</a></div>
+          <ul class="ab-trust">
+            <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>No cost</li>
+            <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>No obligation</li>
+            <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>A real person walks you through it</li>
+          </ul>
         </div>
         <div class="ux-visual" aria-hidden="true"><div class="ux-report"><div class="ux-top"><div class="ux-gauge"><svg viewBox="0 0 100 100"><circle class="ux-g-track" cx="50" cy="50" r="40"/><circle class="ux-g-fill" cx="50" cy="50" r="40" pathLength="100"/></svg><span class="ux-g-dot"></span></div><div class="ux-titles"><span class="ux-b ux-b-h" style="width:72%"></span><span class="ux-b ux-b-faint" style="width:48%"></span><span class="ux-tags"><span class="ux-tag"></span><span class="ux-tag is-ai"></span></span></div></div><div class="ux-rows"><div class="ux-row ux-ok" style="--d:0.70s"><span class="ux-mark"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span><span class="ux-b" style="width:62%"></span><span class="ux-pill"></span></div><div class="ux-row ux-ok" style="--d:0.88s"><span class="ux-mark"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span><span class="ux-b" style="width:48%"></span><span class="ux-pill"></span></div><div class="ux-row ux-warn" style="--d:1.06s"><span class="ux-mark"><svg viewBox="0 0 24 24"><path d="M12 7v6"/><path d="M12 17h.01"/></svg></span><span class="ux-b" style="width:70%"></span><span class="ux-pill"></span></div><div class="ux-row ux-bad" style="--d:1.24s"><span class="ux-mark"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span class="ux-b" style="width:54%"></span><span class="ux-pill"></span></div><div class="ux-row ux-bad" style="--d:1.42s"><span class="ux-mark"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span class="ux-b" style="width:66%"></span><span class="ux-pill"></span></div></div></div><div class="ux-card ux-lens"><span class="ux-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="ux-lines"><span class="ux-b" style="width:78%"></span><span class="ux-b ux-b-faint" style="width:50%"></span></span></div><div class="ux-card ux-ai"><span class="ux-ico ux-ico-solid"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span class="ux-cites"><span></span><span class="is-miss"></span><span></span></span></div></div>
       </div>
     </section>
 
-    <!-- PDF CONTENT -->
-<section class="pc-section" id="what-does-the-audit-cover" aria-labelledby="what-does-the-audit-cover-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-does-the-audit-cover-h">What does the audit cover?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Area</th><th scope="col">What we check</th><th scope="col">What you learn</th></tr></thead><tbody><tr><td>Google visibility</td><td>Rankings for buyer-intent searches</td><td>Where you win and where you are missing</td></tr><tr><td>Technical health</td><td>Speed, indexing, structure, mobile experience</td><td>Hidden errors holding you back</td></tr><tr><td>Content and topics</td><td>Coverage, gaps and overlaps</td><td>What pages to build or merge</td></tr><tr><td>Semantic structure</td><td>Entities, schema and internal links</td><td>How well machines understand you</td></tr><tr><td>AI visibility</td><td>A prompt basket tested across four AI tools, scored with the <a href="services-ai-visibility.html">AI Visibility Index</a></td><td>Mentions, accuracy and competitors</td></tr><tr><td>Competitors</td><td>Who ranks and is recommended instead</td><td>The gaps worth closing first</td></tr><tr><td>Conversion</td><td>Calls to action, forms and proof</td><td>Why visitors do not enquire</td></tr></tbody></table></div>
+<section class="pf-band" id="proof-points" aria-labelledby="proof-points-h"><div class="ab-wrap">
+<h2 class="visually-hidden" id="proof-points-h">Proof points</h2>
+<ul class="pf-grid reveal">
+<li><b>0</b><span>Cost and obligation for the audit</span></li>
+<li><b>4</b><span>AI tools tested in every audit</span></li>
+<li><b>90 days</b><span>Roadmap you can start using immediately</span></li>
+<li><b>1</b><span>Named specialist who walks you through results</span></li>
+</ul>
 </div></section>
-<section class="pc-section pc-alt" id="what-will-you-receive" aria-labelledby="what-will-you-receive-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-will-you-receive-h">What will you receive?</h2>
-<ul class="pc-list reveal"><li>A visibility scorecard for search and AI.</li><li>A list of quick wins you can fix within weeks.</li><li>A competitor comparison with clear gaps.</li><li>A prioritized 90-day roadmap.</li><li>A walkthrough call with a MOTM specialist.</li></ul>
-</div></section>
-<section class="pc-section" id="how-does-the-audit-work" aria-labelledby="how-does-the-audit-work-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-does-the-audit-work-h">How does the audit work?</h2>
-<h3 class="pc-h3 reveal">Step 1: Tell us the basics (about 2 minutes)</h3>
-<p class="pc-p reveal">Share your website, sector, main services and target markets.</p>
-<h3 class="pc-h3 reveal">Step 2: We run the diagnostic</h3>
-<p class="pc-p reveal">Our team tests your search presence and AI visibility using a documented method, published on the <a href="research/ai-visibility-benchmark.html">benchmark page</a>.</p>
-<h3 class="pc-h3 reveal">Step 3: We walk you through it</h3>
-<p class="pc-p reveal">You receive the findings and roadmap personally, not a generic PDF.</p>
-<h3 class="pc-h3 reveal">Step 4: You decide</h3>
-<p class="pc-p reveal">Use the roadmap yourself, with your team or with us. There is no pressure.</p>
-</div></section>
-<section class="pc-section pc-alt" id="proof-points" aria-labelledby="proof-points-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="proof-points-h">Proof points</h2>
-<div class="pc-stats reveal"><div class="pc-stat"><div class="pc-stat-value">0</div><p>Cost and obligation for the audit</p></div><div class="pc-stat"><div class="pc-stat-value">4</div><p>AI tools tested in every audit</p></div><div class="pc-stat"><div class="pc-stat-value">90 days</div><p>Roadmap you can start using immediately</p></div><div class="pc-stat"><div class="pc-stat-value">1</div><p>Named specialist who walks you through results</p></div></div>
-</div></section>
-<section class="pc-section" id="why-combine-search-and-ai-checks-in-one-audit" aria-labelledby="why-combine-search-and-ai-checks-in-one-audit-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="why-combine-search-and-ai-checks-in-one-audit-h">Why combine search and AI checks in one audit?</h2>
-<p class="pc-p reveal">A traditional SEO audit may show healthy rankings while AI tools never mention you. An AI check on its own cannot explain why, because the cause is often a technical or content problem on your site. Examining both at once finds the real cause and the quickest fix.</p>
-</div></section>
-<section class="pc-section pc-alt" id="who-should-request-an-audit" aria-labelledby="who-should-request-an-audit-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="who-should-request-an-audit-h">Who should request an audit?</h2>
-<ul class="pc-list reveal"><li>Leads from your website have slowed or become unpredictable.</li><li>Competitors seem to rank or be recommended above you.</li><li>You have never checked what AI tools say about your company.</li><li>You are planning a new website or content program.</li><li>You want a second opinion on your current agency's work.</li></ul>
-</div></section>
-<section class="pc-section" id="what-does-the-report-look-like" aria-labelledby="what-does-the-report-look-like-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-does-the-report-look-like-h">What does the report look like?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Section</th><th scope="col">Contents</th></tr></thead><tbody><tr><td>Executive summary</td><td>Three headline findings and the biggest opportunity</td></tr><tr><td>Scorecard</td><td>Ratings for technical health, content, authority and AI visibility</td></tr><tr><td>Competitor view</td><td>Side-by-side comparison with three rivals</td></tr><tr><td>Priority actions</td><td>Fixes ranked by impact and effort</td></tr><tr><td>90-day roadmap</td><td>A week-by-week plan to start</td></tr></tbody></table></div>
-</div></section>
-<section class="pc-section pc-alt" id="what-typical-findings-does-an-audit-reveal" aria-labelledby="what-typical-findings-does-an-audit-reveal-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-typical-findings-does-an-audit-reveal-h">What typical findings does an audit reveal?</h2>
-<p class="pc-p reveal">Pages that compete for the same search, important services with no dedicated page, slow or blocked pages that search engines cannot reach, and AI tools that describe your company using outdated or incorrect information. Each finding comes with a recommended fix and a priority.</p>
-</div></section>
-<section class="pc-section" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="frequently-asked-questions-h">Frequently asked questions</h2>
-<div class="pc-faq"><details class="pc-faq-item reveal"><summary><h3>Is the audit really free?</h3></summary><div class="pc-faq-a"><p>Yes. There is no charge and no obligation to hire MOTM. The roadmap is yours to keep and share with colleagues or your agency.</p></div></details><details class="pc-faq-item reveal"><summary><h3>What do you need from me?</h3></summary><div class="pc-faq-a"><p>Your website address, main services and markets, and optionally your top competitors. We do not need access to your systems for the first audit.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Will I get a real person or an automated report?</h3></summary><div class="pc-faq-a"><p>A real person. A team member explains the findings and answers your questions.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Is my information kept private?</h3></summary><div class="pc-faq-a"><p>Yes. We use your details only to prepare the audit and follow up, and we never sell them.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Can you audit a site in several languages or countries?</h3></summary><div class="pc-faq-a"><p>Yes. Tell us your priority markets and we will include them. For background, see <a href="blog/international-seo-b2b.html">International SEO for B2B</a>.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Do you audit paid campaigns?</h3></summary><div class="pc-faq-a"><p>The audit focuses on organic search and AI visibility, though we note where paid and organic efforts overlap.</p></div></details></div>
-</div></section>
-<section class="pc-section pc-cta-band" id="find-out-where-you-actually-stand" aria-labelledby="find-out-where-you-actually-stand-h"><div class="pc-container pc-cta-inner"><h2 class="pc-h2 reveal" id="find-out-where-you-actually-stand-h">Find out where you actually stand</h2><p class="pc-p reveal">Two minutes to submit. A clear picture in days.</p>
-<div class="pc-btns reveal"><a href="#contact" class="btn btn-primary">Request My Free Audit</a><a href="contact.html#book-call" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">Book a Call Instead</a></div></div></section>
 
-    <section class="section-contact section-pad" id="contact" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="contact-inner">
-          <div class="contact-info reveal">
-            <span class="kicker" style="display:block;margin-bottom:0.75rem;">Get in Touch</span>
-            <h2 class="display-3" id="contact-heading">Request Your Free Search and AI Visibility Audit</h2>
-            <p class="body-text" style="margin-top:1rem;margin-bottom:2rem;">
-              Fill in the form and we will be in touch to confirm the scope and get started. No obligation, no sales pressure — just a factual assessment of where you stand and what it would take to change it.
-            </p>
-            <div class="contact-details">
-              <div class="contact-detail">
-                <span class="contact-detail-label">Email</span>
-                <a href="mailto:hello@motm.tech">hello@motm.tech</a>
-              </div>
-              <div class="contact-detail">
-                <span class="contact-detail-label">Phone</span>
-                <a href="tel:+918885831688">+91 88858 31688</a>
-              </div>
-            </div>
-          </div>
-          <div class="contact-form-wrap reveal">
-            <form id="contact-form" novalidate>
-              <div class="form-grid">
-                <div class="form-field">
-                  <label for="f-name">Name</label>
-                  <input type="text" id="f-name" name="name" placeholder="Your full name" required autocomplete="name">
-                </div>
-                <div class="form-field">
-                  <label for="f-email">Email</label>
-                  <input type="email" id="f-email" name="email" placeholder="you@company.com" required autocomplete="email">
-                </div>
-                <div class="form-field">
-                  <label for="f-phone">Phone</label>
-                  <input type="tel" id="f-phone" name="phone" placeholder="+91 or international" autocomplete="tel">
-                </div>
-                <div class="form-field">
-                  <label for="f-company">Company</label>
-                  <input type="text" id="f-company" name="company" placeholder="Your company name" autocomplete="organization">
-                </div>
-                <div class="form-field full">
-                  <label for="f-message">Message</label>
-                  <textarea id="f-message" name="message" placeholder="Tell us briefly about your business and what you would like to understand about your search and AI visibility."></textarea>
-                </div>
-              </div>
-              <div class="form-submit-row">
-                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
-                  Request a Free Audit
-                </button>
-              </div>
-              <div class="form-status" id="form-status" role="alert" aria-live="polite"></div>
-            </form>
-          </div>
+<section class="ab-sec" id="what-does-the-audit-cover" aria-labelledby="what-does-the-audit-cover-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Coverage</p><h2 class="ab-h2" id="what-does-the-audit-cover-h">What does the audit cover?</h2></div><p class="ab-lead">Seven areas, checked together, so every gap is traced back to its cause. Here is what we check in each one and what you learn.</p></div>
+<ul class="cv-grid reveal">
+<li class="cv-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><h3>Google visibility</h3><dl><div><dt>We check</dt><dd>Rankings for buyer-intent searches</dd></div><div><dt>You learn</dt><dd>Where you win and where you are missing</dd></div></dl></li>
+<li class="cv-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><h3>Technical health</h3><dl><div><dt>We check</dt><dd>Speed, indexing, structure, mobile experience</dd></div><div><dt>You learn</dt><dd>Hidden errors holding you back</dd></div></dl></li>
+<li class="cv-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><h3>Content and topics</h3><dl><div><dt>We check</dt><dd>Coverage, gaps and overlaps</dd></div><div><dt>You learn</dt><dd>What pages to build or merge</dd></div></dl></li>
+<li class="cv-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.9 7.6-3.8M8.2 13.1l7.6 3.8"/></svg></span><h3>Semantic structure</h3><dl><div><dt>We check</dt><dd>Entities, schema and internal links</dd></div><div><dt>You learn</dt><dd>How well machines understand you</dd></div></dl></li>
+<li class="cv-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><h3>AI visibility</h3><dl><div><dt>We check</dt><dd>A prompt basket tested across four AI tools, scored with the <a href="services-ai-visibility.html">AI Visibility Index</a></dd></div><div><dt>You learn</dt><dd>Mentions, accuracy and competitors</dd></div></dl></li>
+<li class="cv-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><h3>Competitors</h3><dl><div><dt>We check</dt><dd>Who ranks and is recommended instead</dd></div><div><dt>You learn</dt><dd>The gaps worth closing first</dd></div></dl></li>
+<li class="cv-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>Conversion</h3><dl><div><dt>We check</dt><dd>Calls to action, forms and proof</dd></div><div><dt>You learn</dt><dd>Why visitors do not enquire</dd></div></dl></li>
+<li class="cv-card is-cta"><div><h3>All seven, one free audit</h3><p>No cost, no obligation and no access to your systems needed.</p></div><a href="#contact" class="btn btn-primary">Request My Free Audit</a></li>
+</ul>
+</div></section>
+
+<section class="ab-sec ab-warm" id="why-combine-search-and-ai-checks-in-one-audit" aria-labelledby="why-combine-search-and-ai-checks-in-one-audit-h"><div class="ab-wrap wc-grid">
+<div class="reveal">
+<p class="ab-eyebrow">Why both</p>
+<h2 class="ab-h2" id="why-combine-search-and-ai-checks-in-one-audit-h">Why combine search and AI checks in one audit?</h2>
+<p class="ab-lead">A traditional SEO audit may show healthy rankings while AI tools never mention you. An AI check on its own cannot explain why, because the cause is often a technical or content problem on your site. Examining both at once finds the real cause and the quickest fix.</p>
+</div>
+<div class="reveal">
+<table class="wc-table">
+<caption class="visually-hidden">What each type of audit can see</caption>
+<thead><tr><th scope="col"><span class="visually-hidden">Audit type</span></th><th scope="col">Rankings</th><th scope="col">AI mentions</th><th scope="col">Root cause</th></tr></thead>
+<tbody>
+<tr><th scope="row">SEO audit only</th><td><span class="wc-yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span class="visually-hidden">Yes</span></span></td><td><span class="wc-no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg><span class="visually-hidden">No</span></span></td><td><span class="wc-no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg><span class="visually-hidden">No</span></span></td></tr>
+<tr><th scope="row">AI check only</th><td><span class="wc-no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg><span class="visually-hidden">No</span></span></td><td><span class="wc-yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span class="visually-hidden">Yes</span></span></td><td><span class="wc-no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg><span class="visually-hidden">No</span></span></td></tr>
+<tr><th scope="row"><small>MOTM audit</small>Search + AI combined</th><td><span class="wc-yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span class="visually-hidden">Yes</span></span></td><td><span class="wc-yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span class="visually-hidden">Yes</span></span></td><td><span class="wc-yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span class="visually-hidden">Yes</span></span></td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section class="ab-sec" id="what-will-you-receive" aria-labelledby="what-will-you-receive-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Deliverables</p><h2 class="ab-h2" id="what-will-you-receive-h">What will you receive?</h2></div><p class="ab-lead">Five things you keep, whether or not you work with us afterwards.</p></div>
+<ul class="dl-grid reveal">
+<li class="dl-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.3 19a9 9 0 1 1 17.4 0"/></svg></span><p>A visibility scorecard for search and AI.</p></li>
+<li class="dl-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span><p>A list of quick wins you can fix within weeks.</p></li>
+<li class="dl-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></span><p>A competitor comparison with clear gaps.</p></li>
+<li class="dl-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><p>A prioritized 90-day roadmap.</p></li>
+<li class="dl-card is-key"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><p>A walkthrough call with a MOTM specialist.</p></li>
+</ul>
+</div></section>
+
+<section class="ab-sec ab-dark" id="how-does-the-audit-work" aria-labelledby="how-does-the-audit-work-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Process</p><h2 class="ab-h2" id="how-does-the-audit-work-h">How does the audit work?</h2></div><p class="ab-lead">Four steps from a two-minute form to a roadmap you own.</p></div>
+<ol class="hw-steps reveal">
+<li class="hw-step"><span class="hw-num" aria-hidden="true">1</span><h3><span class="visually-hidden">Step 1: </span>Tell us the basics</h3><p>Share your website, sector, main services and target markets.</p><span class="hw-tag">About 2 minutes</span></li>
+<li class="hw-step"><span class="hw-num" aria-hidden="true">2</span><h3><span class="visually-hidden">Step 2: </span>We run the diagnostic</h3><p>Our team tests your search presence and AI visibility using a documented method, published on the <a href="research/ai-visibility-benchmark.html">benchmark page</a>.</p></li>
+<li class="hw-step"><span class="hw-num" aria-hidden="true">3</span><h3><span class="visually-hidden">Step 3: </span>We walk you through it</h3><p>You receive the findings and roadmap personally, not a generic PDF.</p></li>
+<li class="hw-step"><span class="hw-num" aria-hidden="true">4</span><h3><span class="visually-hidden">Step 4: </span>You decide</h3><p>Use the roadmap yourself, with your team or with us. There is no pressure.</p></li>
+</ol>
+</div></section>
+
+<section class="ab-sec" id="what-does-the-report-look-like" aria-labelledby="what-does-the-report-look-like-h"><div class="ab-wrap rp-grid">
+<div class="reveal">
+<p class="ab-eyebrow">The report</p>
+<h2 class="ab-h2" id="what-does-the-report-look-like-h">What does the report look like?</h2>
+<p class="ab-lead">Five sections, written in plain English. It starts with what matters most and ends with a week-by-week plan, so you can act on it the day you receive it.</p>
+</div>
+<div class="rp-doc reveal">
+<div class="rp-doc-top"><div><b>Search + AI Visibility Audit</b><small>Prepared for your company</small></div><span>5 sections</span></div>
+<ol>
+<li><div><h3>Executive summary</h3><p>Three headline findings and the biggest opportunity</p></div></li>
+<li><div><h3>Scorecard</h3><p>Ratings for technical health, content, authority and AI visibility</p></div></li>
+<li><div><h3>Competitor view</h3><p>Side-by-side comparison with three rivals</p></div></li>
+<li><div><h3>Priority actions</h3><p>Fixes ranked by impact and effort</p></div></li>
+<li><div><h3>90-day roadmap</h3><p>A week-by-week plan to start</p></div></li>
+</ol>
+</div>
+</div></section>
+
+<section class="ab-sec ab-warm" id="what-typical-findings-does-an-audit-reveal" aria-labelledby="what-typical-findings-does-an-audit-reveal-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Typical findings</p><h2 class="ab-h2" id="what-typical-findings-does-an-audit-reveal-h">What typical findings does an audit reveal?</h2></div><p class="ab-lead">These four come up again and again. Each finding comes with a recommended fix and a priority.</p></div>
+<ul class="tf-grid reveal">
+<li class="tf-card"><span class="tf-tag">Content</span><h3>Pages that compete for the same search</h3><ul aria-label="Included with this finding"><li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Recommended fix</li><li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Priority</li></ul></li>
+<li class="tf-card"><span class="tf-tag">Coverage</span><h3>Important services with no dedicated page</h3><ul aria-label="Included with this finding"><li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Recommended fix</li><li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Priority</li></ul></li>
+<li class="tf-card"><span class="tf-tag">Technical</span><h3>Slow or blocked pages that search engines cannot reach</h3><ul aria-label="Included with this finding"><li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Recommended fix</li><li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Priority</li></ul></li>
+<li class="tf-card"><span class="tf-tag">AI accuracy</span><h3>AI tools that describe your company using outdated or incorrect information</h3><ul aria-label="Included with this finding"><li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Recommended fix</li><li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Priority</li></ul></li>
+</ul>
+</div></section>
+
+<section class="ab-sec" id="who-should-request-an-audit" aria-labelledby="who-should-request-an-audit-h"><div class="ab-wrap ws-grid">
+<div class="reveal">
+<p class="ab-eyebrow">Is it for you?</p>
+<h2 class="ab-h2" id="who-should-request-an-audit-h">Who should request an audit?</h2>
+<p class="ab-lead">If any of these sound familiar, the audit will show you why and what to do first.</p>
+</div>
+<ul class="ws-list reveal">
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 10v7h-7"/></svg></span>Leads from your website have slowed or become unpredictable.</li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>Competitors seem to rank or be recommended above you.</li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>You have never checked what AI tools say about your company.</li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>You are planning a new website or content program.</li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>You want a second opinion on your current agency's work.</li>
+</ul>
+</div></section>
+
+<section class="ab-sec ab-warm" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
+<div class="fq-side reveal">
+<p class="ab-eyebrow">FAQ</p>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="fq-help"><b>Prefer to talk it through?</b><p>Speak to the team about your goals before you request the audit.</p><a href="contact.html#book-call">Book a Call Instead<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+</div>
+<div class="fq-list">
+<details class="fq-item reveal"><summary><h3>Is the audit really free?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Yes. There is no charge and no obligation to hire MOTM. The roadmap is yours to keep and share with colleagues or your agency.</p></div></details>
+<details class="fq-item reveal"><summary><h3>What do you need from me?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Your website address, main services and markets, and optionally your top competitors. We do not need access to your systems for the first audit.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Will I get a real person or an automated report?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>A real person. A team member explains the findings and answers your questions.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Is my information kept private?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Yes. We use your details only to prepare the audit and follow up, and we never sell them.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Can you audit a site in several languages or countries?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Yes. Tell us your priority markets and we will include them. For background, see <a href="blog/international-seo-b2b.html">International SEO for B2B</a>.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Do you audit paid campaigns?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>The audit focuses on organic search and AI visibility, though we note where paid and organic efforts overlap.</p></div></details>
+</div>
+</div></section>
+
+    <section class="ab-sec ab-dark" id="contact" aria-labelledby="contact-heading"><div class="ab-wrap rq-grid">
+      <div class="reveal">
+        <p class="ab-eyebrow">Request your free audit</p>
+        <h2 class="ab-h2" id="contact-heading">Find out where you actually <em>stand</em></h2>
+        <p class="ab-lead">Two minutes to submit. A clear picture in days. No obligation, no sales pressure, just a factual assessment of where you stand and what it would take to change it.</p>
+        <ol class="rq-next" aria-label="What happens next">
+          <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span><span><b>We confirm the scope</b><small>We get in touch to agree markets and competitors</small></span></li>
+          <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span><b>We run the diagnostic</b><small>Search presence and AI visibility, tested together</small></span></li>
+          <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>We walk you through it</b><small>Findings and a 90-day roadmap, explained personally</small></span></li>
+        </ol>
+        <div class="rq-contact">
+          <a href="mailto:hello@motm.tech"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>hello@motm.tech</a>
+          <a href="tel:+918885831688"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+91 88858 31688</a>
         </div>
       </div>
-    </section>
+      <div class="rq-card reveal">
+        <div class="rq-card-head"><b>Tell us the basics</b><span><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 min</span></div>
+        <form id="contact-form" novalidate>
+          <div class="rq-fields">
+            <div class="rq-field">
+              <label for="f-name">Name</label>
+              <input type="text" id="f-name" name="name" placeholder="Your full name" required autocomplete="name">
+            </div>
+            <div class="rq-field">
+              <label for="f-email">Email</label>
+              <input type="email" id="f-email" name="email" placeholder="you@company.com" required autocomplete="email">
+            </div>
+            <div class="rq-field">
+              <label for="f-phone">Phone <small>(optional)</small></label>
+              <input type="tel" id="f-phone" name="phone" placeholder="+91 or international" autocomplete="tel">
+            </div>
+            <div class="rq-field">
+              <label for="f-company">Company <small>(optional)</small></label>
+              <input type="text" id="f-company" name="company" placeholder="Your company name" autocomplete="organization">
+            </div>
+            <div class="rq-field full">
+              <label for="f-message">Message <small>(optional)</small></label>
+              <textarea id="f-message" name="message" placeholder="Tell us briefly about your business and what you would like to understand about your search and AI visibility."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Request a Free Audit</button>
+          <p class="rq-fine">We use your details only to prepare the audit and follow up, and we never sell them.</p>
+          <div class="form-status" id="form-status" role="alert" aria-live="polite"></div>
+        </form>
+      </div>
+    </div></section>
 
   </main>
 

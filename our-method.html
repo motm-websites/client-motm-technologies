@@ -973,29 +973,6 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
     }
   </style>
 <style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}
-/* ─── OUR METHOD HERO (light split with research-gate visual) ────────── */
-.page-hero.mx-hero{position:relative;display:block;min-height:0;overflow:hidden;isolation:isolate;padding:calc(68px + 5rem) 0 5.5rem;background:#f7f6f4;color:var(--brand-fg,#111)}
-.page-hero.mx-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(640px 480px at 80% 45%,rgba(205,62,45,0.12),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
-.page-hero.mx-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:linear-gradient(rgba(17,17,17,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,17,0.045) 1px,transparent 1px);background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 60% 70% at 75% 45%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 75% 45%,#000 15%,transparent 75%)}
-.page-hero.mx-hero .container.mx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,4.5vw,4.5rem);align-items:center}
-.mx-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.5rem;padding:.4rem .9rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
-  font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111);box-shadow:0 1px 2px rgba(17,17,17,0.04)}
-.mx-kicker-dot{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15);animation:mxPulse 2.4s ease-in-out infinite}
-@keyframes mxPulse{50%{box-shadow:0 0 0 7px rgba(205,62,45,0.05)}}
-.page-hero.mx-hero h1{margin:0 0 1.5rem;max-width:20ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.1rem,3.8vw,3.15rem);font-weight:700;line-height:1.06;letter-spacing:-0.035em;color:var(--brand-fg,#111);text-shadow:none;animation:none}
-.page-hero.mx-hero h1 .accent-word{color:var(--brand-accent,#cd3e2d)}
-.mx-lede{margin:0 0 2.25rem;max-width:56ch;font-size:1.0625rem;line-height:1.75;color:#4a4a4a}
-.mx-actions{display:flex;flex-wrap:wrap;gap:.85rem}
-.page-hero.mx-hero .mx-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
-.page-hero.mx-hero .mx-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
-.page-hero.mx-hero .mx-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease-out,ease-out)}
-.page-hero.mx-hero .mx-primary:hover svg{transform:translateX(4px)}
-.page-hero.mx-hero .mx-secondary{color:var(--brand-fg,#111);background:#fff;border-color:#d9d3cd}
-.page-hero.mx-hero .mx-secondary:hover{color:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d)}
-
 /* Research → gate → output */
 .mx-visual{position:relative;width:min(100%,460px);margin:0 auto}
 .mx-panel{position:relative;padding:1.4rem 1.4rem 1.5rem;background:#fff;border:1px solid #e3ded9;border-radius:20px;
@@ -1024,19 +1001,215 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
 @keyframes mxReveal{to{opacity:1}}
 .mx-out-card{display:flex;align-items:center;gap:.6rem;padding:.65rem .7rem;border:1px solid rgba(205,62,45,0.3);border-radius:12px;background:linear-gradient(160deg,#fff,#fdf3f1)}
 
-@media (max-width:960px){
-  .page-hero.mx-hero{padding:calc(68px + 3.5rem) 0 4rem}
-  .page-hero.mx-hero .container.mx-grid{grid-template-columns:1fr;gap:2.5rem}
+/* ─── AUDIT PAGE (redesign; shares the about-page ab-* system) ───────── */
+main:has(> .ab-hero:first-child){padding-top:0}
+.ab-wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.ab-sec{padding:6rem 0;background:#fff;color:var(--brand-fg,#111)}
+.ab-sec.ab-warm{background:#f7f6f4}
+.ab-eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.ab-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
+.ab-h2{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;color:var(--brand-fg,#111);max-width:22ch}
+.ab-lead{margin:1rem 0 0;font-size:1.0625rem;line-height:1.75;color:#4a4a4a;max-width:58ch}
+.ab-lead a,.ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
+.ab-head .ab-lead{margin:0}
+.ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* hero */
+.ab-hero{position:relative;overflow:hidden;isolation:isolate;padding:calc(72px + 4.5rem) 0 5rem;background:#f7f6f4}
+.ab-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 520px at 85% 40%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
+.ab-hero::after{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%)}
+.ab-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+.ab-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
+  font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
+.ab-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
+.ab-hero h1{margin:0 0 1.4rem;max-width:17ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.3rem,4.6vw,3.7rem);font-weight:700;line-height:1.04;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+.ab-hero h1 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-hero .ab-lead{margin:0}
+.ab-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
+.ab-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
+.ab-actions .btn-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
+.ab-actions .btn-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.ab-actions .btn-primary:hover svg{transform:translateX(4px)}
+.ab-actions .btn-outline{background:#fff;border-color:#d9d3cd}
+.ab-trust{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.75rem 0 0;padding:0;list-style:none}
+.ab-trust li{display:flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:500;color:#5f5953}
+.ab-trust .ab-svg{width:16px;height:16px;color:var(--brand-accent,#cd3e2d)}
+.ab-sec.ab-dark{position:relative;overflow:hidden;isolation:isolate;background:#111;color:#fff}
+.ab-dark::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 400px at 100% 0%,rgba(205,62,45,0.25),transparent 65%)}
+.ab-dark .ab-h2{color:#fff}
+.ab-dark .ab-lead{color:rgba(255,255,255,0.7)}
+.ab-dark .ab-lead a,.ab-dark p a{color:#ff8a7a}
+
+/* foundation: shared research base */
+.fd-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.15fr) auto minmax(0,1fr);align-items:center;gap:1rem}
+.fd-col{display:flex;flex-direction:column}
+.fd-col ul{display:flex;flex-direction:column;gap:.6rem;margin:0;padding:0;list-style:none}
+.fd-label{margin:0 0 .6rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.fd-col li{display:flex;align-items:center;gap:.8rem;padding:.85rem 1rem;border-radius:14px;background:#fff;border:1px solid #e6e1dc;font-size:.95rem;line-height:1.4;color:var(--brand-fg,#111)}
+.fd-col li b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem}
+.fd-col li small{display:block;margin-top:.1rem;font-size:.82rem;color:#6b6560}
+.fd-col .ab-ico{width:36px;height:36px;border-radius:10px}
+.fd-col .ab-ico svg{width:17px;height:17px}
+.fd-out li{background:#fdf8f7;border-color:#f0dcd7}
+.fd-arrow{display:grid;place-items:center;color:#d0b3ad}
+.fd-arrow svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fd-core{position:relative;padding:2rem 1.75rem;border-radius:24px;background:#111;color:#fff;text-align:center;box-shadow:0 40px 80px -40px rgba(17,17,17,0.55);isolation:isolate;overflow:hidden}
+.fd-core::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(320px 220px at 50% 0%,rgba(205,62,45,0.4),transparent 70%)}
+.fd-core .ab-ico{margin:0 auto 1rem;width:52px;height:52px;border-radius:14px;background:var(--brand-accent,#cd3e2d);color:#fff}
+.fd-core b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.3rem;font-weight:700;letter-spacing:-0.02em}
+.fd-core p{margin:.6rem 0 0;font-size:.88rem;line-height:1.55;color:rgba(255,255,255,0.7)}
+.fd-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;margin-top:3rem;padding-top:2.5rem;border-top:1px solid #eee9e4}
+.fd-copy p{margin:0;font-size:1rem;line-height:1.75;color:#4a4a4a}
+
+/* method steps */
+.ms-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(2rem,4vw,3.5rem);align-items:start}
+.ms-nav{position:sticky;top:100px;padding:1.25rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc}
+.ms-nav > p{margin:0 0 .75rem .5rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.ms-nav ol{display:flex;flex-direction:column;gap:.25rem;margin:0;padding:0;list-style:none}
+.ms-nav-btn{display:flex;align-items:center;gap:.75rem;width:100%;padding:.65rem .75rem;border:0;border-radius:10px;background:transparent;font:inherit;font-size:.9rem;font-weight:500;line-height:1.3;text-align:left;color:#5f5953;cursor:pointer;transition:background .2s,color .2s}
+.ms-nav-btn span{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:#f5f2ef;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.72rem;font-weight:700;color:#8a8580;transition:background .2s,color .2s}
+.ms-nav-btn:hover{background:#faf7f5;color:var(--brand-fg,#111)}
+.ms-nav-btn.active{background:#fdf3f1;color:var(--brand-fg,#111);font-weight:600}
+.ms-nav-btn.active span{background:var(--brand-accent,#cd3e2d);color:#fff}
+.ms-nav-btn:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.ms-nav .btn{width:100%;justify-content:center;margin-top:1rem;padding:.8rem 1rem;font-size:.88rem}
+.ms-steps{display:flex;flex-direction:column;gap:1.5rem}
+.ms-step{scroll-margin-top:100px;padding:clamp(1.5rem,3.5vw,2.5rem);border-radius:24px;background:#fff;border:1px solid #e6e1dc}
+.ms-head{display:flex;align-items:flex-start;gap:1.25rem;margin-bottom:1.5rem}
+.ms-num{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:16px;background:#111;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.15rem;font-weight:700;color:#fff}
+.ms-step:first-child .ms-num{background:var(--brand-accent,#cd3e2d)}
+.ms-kicker{margin:.1rem 0 .35rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.ms-head h2{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.4rem,2.4vw,1.85rem);font-weight:700;line-height:1.2;letter-spacing:-0.025em;color:var(--brand-fg,#111)}
+.ms-head h2 small{display:block;margin-top:.35rem;font-family:var(--font-body,'Inter',sans-serif);font-size:1rem;font-weight:500;letter-spacing:0;color:#6b6560}
+.ms-body{max-width:70ch}
+.ms-body p{margin:0 0 1rem;font-size:1rem;line-height:1.75;color:#3d3d3d}
+.ms-body p:last-child{margin-bottom:0}
+.ms-body a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px}
+.ms-img{margin:0 0 1.75rem;border-radius:18px;overflow:hidden}
+.ms-img img{width:100%;height:260px;object-fit:cover}
+.ms-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:2rem 0 0;padding:0;list-style:none}
+.ms-facts:has(> li:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.ms-facts:has(> li:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+.ms-facts:has(> li:nth-child(5):last-child) > li{grid-column:span 2}
+.ms-facts:has(> li:nth-child(5):last-child) > li:nth-child(n+4){grid-column:span 3}
+.ms-fact{display:flex;flex-direction:column;padding:1.25rem;border-radius:16px;background:#faf9f8;border:1px solid #eee9e4}
+.ms-stat{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:2rem;font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--brand-accent,#cd3e2d)}
+.ms-fact .ab-ico{width:40px;height:40px;border-radius:11px}
+.ms-fact .ab-ico svg{width:18px;height:18px}
+.ms-fact h3{margin:.85rem 0 .4rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;font-weight:700;line-height:1.35;color:var(--brand-fg,#111)}
+.ms-fact p{margin:0;font-size:.88rem;line-height:1.6;color:#5f5953}
+.ms-fact a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px}
+.ms-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 0;padding:0;list-style:none}
+.ms-chips li{padding:.3rem .65rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;font-size:.78rem;line-height:1.4;color:#3d3d3d}
+.ms-chips b{font-weight:700;color:var(--brand-fg,#111)}
+.ms-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.ms-tools > li:first-child{margin-right:.35rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.ms-tools .ms-tool{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .85rem;border-radius:999px;background:#111;color:#fff;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.9rem;font-weight:600}
+.ms-tools .ms-tool::before{content:'';width:7px;height:7px;border-radius:50%;background:#ff7a68}
+.ms-report{margin:2rem 0 0;border-radius:18px;border:1px solid #e6e1dc;overflow:hidden}
+.ms-report-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1.25rem;background:#111;color:#fff}
+.ms-report-top b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.98rem}
+.ms-report-top span{padding:.25rem .6rem;border-radius:999px;background:var(--brand-accent,#cd3e2d);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ms-report ul{margin:0;padding:0;list-style:none}
+.ms-report li{display:flex;align-items:center;gap:1rem;padding:.9rem 1.25rem;font-size:.95rem;font-weight:500;color:var(--brand-fg,#111)}
+.ms-report li + li{border-top:1px dashed #ebe5df}
+.ms-report li .ab-ico{width:34px;height:34px;border-radius:9px}
+.ms-report li .ab-ico svg{width:16px;height:16px}
+.ms-report li em{margin-left:auto;display:inline-flex;align-items:center;gap:.35rem;font-style:normal;font-size:.75rem;font-weight:600;color:#2f9a5a}
+.ms-report li em svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ms-note{display:flex;gap:.9rem;margin:1.25rem 0 0;padding:1.1rem 1.25rem;border-radius:14px;background:#fdf5f3;border:1px dashed #e2bfb8}
+.ms-note .ab-svg{flex:none;margin-top:.15rem;color:var(--brand-accent,#cd3e2d)}
+.ms-note p{margin:0;font-size:.93rem;line-height:1.65;color:#3d3d3d}
+
+/* 90-day timeline card (dark) */
+.ms-step.ms-dark{position:relative;isolation:isolate;overflow:hidden;background:#111;border-color:#111;color:#fff}
+.ms-step.ms-dark::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(600px 360px at 100% 0%,rgba(205,62,45,0.3),transparent 65%)}
+.ms-dark .ms-num{background:var(--brand-accent,#cd3e2d)}
+.ms-dark .ms-num svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ms-dark .ms-kicker{color:#ff8a7a}
+.ms-dark .ms-head h2{color:#fff}
+.ms-dark .ms-body p{color:rgba(255,255,255,0.72)}
+.ms-track{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:2.25rem 0 0;padding:0;list-style:none}
+.ms-track::before{content:'';position:absolute;left:9px;right:calc((100% - 2rem) / 3 - 9px);top:9px;height:2px;background:linear-gradient(90deg,var(--brand-accent,#cd3e2d),rgba(255,255,255,0.25))}
+.ms-track li{position:relative;padding-top:2.1rem}
+.ms-track li::before{content:'';position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#111;border:2px solid var(--brand-accent,#cd3e2d);box-shadow:0 0 0 5px rgba(205,62,45,0.18)}
+.ms-track li:last-child::before{background:var(--brand-accent,#cd3e2d)}
+.ms-track span{display:inline-block;padding:.25rem .6rem;border-radius:999px;background:rgba(205,62,45,0.22);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ff8a7a}
+.ms-track h3{margin:.75rem 0 .4rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.1rem;font-weight:700;color:#fff}
+.ms-track p{margin:0;font-size:.9rem;line-height:1.6;color:rgba(255,255,255,0.65)}
+
+/* request form (dark) */
+.rq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.rq-grid .ab-h2{font-size:clamp(1.9rem,3.6vw,2.8rem);max-width:16ch}
+.rq-grid .ab-h2 em{font-style:normal;color:#ff7a68}
+.rq-next{display:flex;flex-direction:column;gap:.6rem;margin:2rem 0 0;padding:0;list-style:none}
+.rq-next li{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)}
+.rq-next .ab-ico{width:40px;height:40px;background:rgba(205,62,45,0.22);color:#ff8a7a}
+.rq-next b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem}
+.rq-next small{display:block;margin-top:.15rem;font-size:.8rem;color:rgba(255,255,255,0.6)}
+.rq-contact{display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;margin:1.75rem 0 0}
+.rq-contact a{display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:500;color:#fff;text-decoration:none}
+.rq-contact a:hover{color:#ff8a7a}
+.rq-contact .ab-svg{width:17px;height:17px;color:#ff8a7a}
+.rq-card{padding:clamp(1.5rem,3.5vw,2.25rem);border-radius:24px;background:#fff;color:var(--brand-fg,#111);box-shadow:0 50px 100px -40px rgba(0,0,0,0.6)}
+.rq-card-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid #f0ece8}
+.rq-card-head b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:700}
+.rq-card-head span{flex:none;display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .65rem;border-radius:999px;background:#fdf3f1;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.rq-card-head .ab-svg{width:13px;height:13px}
+.rq-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.rq-field{display:flex;flex-direction:column;gap:.4rem}
+.rq-field.full{grid-column:1/-1}
+.rq-field label{font-size:.82rem;font-weight:600;color:#3d3d3d}
+.rq-field label small{font-weight:400;color:#8a8580}
+.rq-field input,.rq-field textarea{width:100%;padding:.8rem .9rem;border-radius:10px;border:1px solid #ddd6cf;background:#faf9f8;color:var(--brand-fg,#111);font:inherit;font-size:.95rem;transition:border-color .2s,box-shadow .2s,background .2s}
+.rq-field textarea{min-height:110px;resize:vertical}
+.rq-field input::placeholder,.rq-field textarea::placeholder{color:#a39c96}
+.rq-field input:focus,.rq-field textarea:focus{outline:none;background:#fff;border-color:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 3px rgba(205,62,45,0.15)}
+.rq-card .btn-primary{width:100%;justify-content:center;margin-top:1.25rem;padding:1rem 1.5rem;border-radius:10px;box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
+.rq-fine{margin:.85rem 0 0;font-size:.78rem;line-height:1.5;text-align:center;color:#8a8580}
+.rq-card .form-status{margin-top:1rem}
+
+@media (max-width:1060px){
+  .fd-flow{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);row-gap:1.25rem}
+  .fd-in{grid-column:1/-1}
+  .fd-in ul{flex-direction:row;flex-wrap:wrap}
+  .fd-in li{flex:1 1 200px}
+  .fd-flow > .fd-arrow:nth-of-type(1){display:none}
 }
-@media (max-width:560px){
-  .page-hero.mx-hero h1{font-size:clamp(1.9rem,7.5vw,2.3rem)}
-  .mx-actions .btn{width:100%;justify-content:center}
+@media (max-width:900px){
+  .ab-sec{padding:4rem 0}
+  .ab-hero{padding:calc(72px + 3rem) 0 4rem}
+  .ab-hero-grid,.ab-head,.rq-grid,.fd-copy,.ms-layout{grid-template-columns:1fr}
+  .ab-head{align-items:start;margin-bottom:2rem}
+  .fd-flow{grid-template-columns:1fr}
+  .fd-flow > .fd-arrow,.fd-flow > .fd-arrow:nth-of-type(1){display:grid}
+  .fd-flow > .fd-arrow svg{transform:rotate(90deg)}
+  .ms-nav{display:none}
+}
+@media (max-width:620px){
+  .ab-hero h1{font-size:clamp(1.9rem,7.5vw,2.3rem)}
+  .ab-actions .btn{width:100%;justify-content:center}
   .mx-panel{padding:1.1rem}
+  .rq-fields{grid-template-columns:1fr}
+  .ms-head{gap:1rem}
+  .ms-num{width:46px;height:46px;border-radius:13px;font-size:1rem}
+  .ms-img img{height:200px}
+  .ms-track{grid-template-columns:1fr;gap:1.5rem}
+  .ms-track::before{left:9px;right:auto;top:9px;bottom:9px;width:2px;height:auto;background:linear-gradient(var(--brand-accent,#cd3e2d),rgba(255,255,255,0.25))}
+  .ms-track li{padding:0 0 0 2.25rem}
+  .ms-report li em{display:none}
+  .ms-facts,.ms-facts:has(> li:nth-child(4):last-child),.ms-facts:has(> li:nth-child(5):last-child){grid-template-columns:1fr}
+  .ms-facts > li,.ms-facts:has(> li:nth-child(5):last-child) > li,.ms-facts:has(> li:nth-child(5):last-child) > li:nth-child(n+4){grid-column:auto}
 }
 @media (prefers-reduced-motion:reduce){
-  .mx-panel,.mx-kicker-dot,.mx-shackle{animation:none}
+  .mx-panel,.mx-shackle{animation:none}
   .mx-step,.mx-out{animation:none;opacity:1}
   .mx-ok{animation:none;transform:none}
+  .ms-nav-btn,.ms-nav-btn span{transition:none}
 }
 </style>
 </head>
@@ -1891,17 +2064,22 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
 <main id="main" tabindex="-1">
 
   <!-- ── HERO ────────────────────────────────────────────────── -->
-  <section class="page-hero mx-hero" id="method-hero" aria-labelledby="hero-heading">
-      <div class="container mx-grid">
-        <div class="mx-copy">
-          <p class="mx-kicker"><span class="mx-kicker-dot" aria-hidden="true"></span>How MOTM Works</p>
-          <h1 id="hero-heading">Nothing Is Written or Sent Until We Know the <span class="accent-word">Buyer</span>, the Market and the Competition</h1>
-          <p class="mx-lede">Most B2B marketing starts with output: content written before the buyer is understood, outreach sent before a list is qualified, pages published before anyone asks what question they answer. MOTM Technologies works the other way — research first, every time.</p>
-          <div class="mx-actions"><a href="#contact" class="btn btn-primary mx-primary">Request a Free Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="#method-steps" class="btn btn-outline mx-secondary">See the Steps</a></div>
-        </div>
-        <div class="mx-visual" aria-hidden="true"><div class="mx-panel"><div class="mx-head"><span class="mx-tag"></span><span class="mx-b mx-b-h" style="width:42%"></span></div><div class="mx-step" style="--d:0.50s"><span class="mx-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="mx-lines"><span class="mx-b" style="width:76%"></span><span class="mx-b mx-b-faint" style="width:50%"></span></span><span class="mx-ok"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span></div><div class="mx-step" style="--d:0.80s"><span class="mx-ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14h3v4H7zM12 10h3v8h-3zM17 6h3v12h-3z"/></svg></span><span class="mx-lines"><span class="mx-b" style="width:68%"></span><span class="mx-b mx-b-faint" style="width:42%"></span></span><span class="mx-ok"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span></div><div class="mx-step" style="--d:1.10s"><span class="mx-ico"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="mx-lines"><span class="mx-b" style="width:82%"></span><span class="mx-b mx-b-faint" style="width:56%"></span></span><span class="mx-ok"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span></div><div class="mx-gate"><span class="mx-gate-line"></span><span class="mx-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="mx-shackle" d="M8 11V7a4 4 0 0 1 8 0"/></svg></span><span class="mx-gate-line"></span></div><div class="mx-out"><span class="mx-out-card"><span class="mx-ico mx-ico-solid"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="mx-b" style="width:60%"></span></span><span class="mx-out-card"><span class="mx-ico mx-ico-solid"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span><span class="mx-b" style="width:52%"></span></span></div></div></div>
+  <section class="ab-hero" id="method-hero" aria-labelledby="hero-heading">
+    <div class="ab-wrap ab-hero-grid">
+      <div>
+        <p class="ab-kicker"><i aria-hidden="true"></i>How MOTM Works</p>
+        <h1 id="hero-heading">Nothing Is Written or Sent Until We Know the <em>Buyer</em>, the Market and the Competition</h1>
+        <p class="ab-lead">Most B2B marketing starts with output: content written before the buyer is understood, outreach sent before a list is qualified, pages published before anyone asks what question they answer. MOTM Technologies works the other way — research first, every time.</p>
+        <div class="ab-actions"><a href="#contact" class="btn btn-primary">Request a Free Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="#method-steps" class="btn btn-outline">See the Steps</a></div>
+        <ul class="ab-trust">
+          <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Research before output</li>
+          <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>One base for every channel</li>
+          <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Method shown in every report</li>
+        </ul>
       </div>
-    </section>
+        <div class="mx-visual" aria-hidden="true"><div class="mx-panel"><div class="mx-head"><span class="mx-tag"></span><span class="mx-b mx-b-h" style="width:42%"></span></div><div class="mx-step" style="--d:0.50s"><span class="mx-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="mx-lines"><span class="mx-b" style="width:76%"></span><span class="mx-b mx-b-faint" style="width:50%"></span></span><span class="mx-ok"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span></div><div class="mx-step" style="--d:0.80s"><span class="mx-ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14h3v4H7zM12 10h3v8h-3zM17 6h3v12h-3z"/></svg></span><span class="mx-lines"><span class="mx-b" style="width:68%"></span><span class="mx-b mx-b-faint" style="width:42%"></span></span><span class="mx-ok"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span></div><div class="mx-step" style="--d:1.10s"><span class="mx-ico"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="mx-lines"><span class="mx-b" style="width:82%"></span><span class="mx-b mx-b-faint" style="width:56%"></span></span><span class="mx-ok"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span></div><div class="mx-gate"><span class="mx-gate-line"></span><span class="mx-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="mx-shackle" d="M8 11V7a4 4 0 0 1 8 0"/></svg></span><span class="mx-gate-line"></span></div><div class="mx-out"><span class="mx-out-card"><span class="mx-ico mx-ico-solid"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="mx-b" style="width:60%"></span></span><span class="mx-out-card"><span class="mx-ico mx-ico-solid"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span><span class="mx-b" style="width:52%"></span></span></div></div></div>
+    </div>
+  </section>
 
   <!-- ── MARQUEE ──────────────────────────────────────────────── -->
   <div class="marquee-strip" aria-label="What the method covers">
@@ -1931,319 +2109,210 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
     </div>
   </div>
 
-  <!-- ── METHOD INTRO ─────────────────────────────────────────── -->
-  <section class="method-intro" aria-labelledby="intro-heading">
-    <div class="container">
-      <div class="method-intro-grid">
-        <div class="method-intro-left">
-          <span class="section-label">The Foundation</span>
-          <h2 id="intro-heading" class="reveal">
-            Every channel starts from <span class="accent-word">one shared research base</span>
-          </h2>
-        </div>
-        <div class="method-intro-right reveal reveal-delay-1">
-          <p>Every engagement starts with research. That research feeds both inbound and outbound work from a single shared base. It shapes the keywords targeted, the content written, the prospects contacted, and the prompts tested in AI tools.</p>
-          <p>When research is shared across channels, each channel reinforces the other rather than operating in isolation. This page documents exactly how that works, step by step.</p>
-        </div>
+  <!-- ── FOUNDATION ───────────────────────────────────────────── -->
+  <section class="ab-sec" id="method-foundation" aria-labelledby="intro-heading"><div class="ab-wrap">
+    <div class="ab-head reveal"><div><p class="ab-eyebrow">The Foundation</p><h2 class="ab-h2" id="intro-heading">Every channel starts from one shared research base</h2></div><p class="ab-lead">Three things are mapped before anything is written or sent. Everything that follows draws from the same place.</p></div>
+    <div class="fd-flow reveal">
+      <div class="fd-col fd-in">
+        <p class="fd-label">We map</p>
+        <ul>
+        <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><b>The buyer</b><small>Who they are and what they ask</small></span></li>
+        <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></span><span><b>The market</b><small>Where demand exists and where it does not</small></span></li>
+        <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><span><b>The competition</b><small>What is being said and where gaps remain</small></span></li>
+        </ul>
+      </div>
+      <span class="fd-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+      <div class="fd-core">
+        <span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+        <b>One shared research base</b>
+        <p>Not a deck filed and forgotten. Sales replies, new rankings and AI tests keep updating it.</p>
+      </div>
+      <span class="fd-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+      <div class="fd-col fd-out">
+        <p class="fd-label">It shapes</p>
+        <ul>
+        <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>The keywords targeted</li>
+        <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>The content written</li>
+        <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span>The prospects contacted</li>
+        <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>The prompts tested in AI tools</li>
+        </ul>
       </div>
     </div>
-  </section>
-
-  <!-- ── METHOD BODY ──────────────────────────────────────────── -->
-  <section class="method-body" id="method-steps" aria-label="Method steps">
-    <div class="container">
-      <div class="method-layout">
-
-        <!-- Sidebar nav -->
-        <nav class="method-step-nav" aria-label="Method steps navigation">
-          <p class="method-step-nav-label">Steps</p>
-          <ol class="method-step-nav-list">
-            <li>
-              <button class="method-step-nav-item active" data-target="step-research">
-                <span class="step-num">01</span>Research First
-              </button>
-            </li>
-            <li>
-              <button class="method-step-nav-item" data-target="step-inbound">
-                <span class="step-num">02</span>Inbound Process
-              </button>
-            </li>
-            <li>
-              <button class="method-step-nav-item" data-target="step-outbound">
-                <span class="step-num">03</span>Outbound Process
-              </button>
-            </li>
-            <li>
-              <button class="method-step-nav-item" data-target="step-ai">
-                <span class="step-num">04</span>AI Testing
-              </button>
-            </li>
-            <li>
-              <button class="method-step-nav-item" data-target="step-reporting">
-                <span class="step-num">05</span>Reporting
-              </button>
-            </li>
-            <li>
-              <button class="method-step-nav-item" data-target="step-timeline">
-                <span class="step-num">90</span>Timeline
-              </button>
-            </li>
-          </ol>
-        </nav>
-
-        <!-- Steps content -->
-        <div class="method-steps">
-
-          <!-- Step 1: Research First -->
-          <article class="method-step" id="step-research" aria-labelledby="step-research-heading">
-            <div class="method-step-header">
-              <div class="step-badge" aria-hidden="true">1</div>
-              <h2 id="step-research-heading" class="reveal">Research First</h2>
-            </div>
-
-            <div class="split-band">
-              <div class="split-image-col reveal reveal-delay-1">
-                <img src="assets/method-research-process.jpg" alt="Overlapping research documents and analysis grids on a clean desk representing systematic buyer and market research" loading="lazy">
-              </div>
-              <div class="split-content-col">
-                <div class="method-step-body reveal reveal-delay-2">
-                  <p>Before any content is drafted or any outreach sequence is built, we map out three things: who the buyer is, what the market looks like, and where competitors stand.</p>
-                  <p>Buyer research goes beyond job titles. We identify the specific problems buyers are trying to solve at each stage of a purchase decision, the language they use to describe those problems, and the questions they ask before they are ready to speak to a sales team. We look at the full buying committee — not just the person who signs the contract, but the people who shortlist, evaluate, and recommend.</p>
-                  <p>Market analysis tells us where demand exists and where it does not. Competitive analysis tells us what is already being said and where gaps remain. Both shape every subsequent decision, from which keywords to target to which prospect types to include in outreach lists.</p>
-                  <p>The output is a shared research foundation. It is not a deck filed and forgotten. A finding from a sales reply updates the research base. A page that starts ranking for a new query informs the next outbound message. The two channels stay connected because they start from the same place.</p>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Step 2: Inbound -->
-          <article class="method-step" id="step-inbound" aria-labelledby="step-inbound-heading">
-            <div class="method-step-header">
-              <div class="step-badge" aria-hidden="true">2</div>
-              <h2 id="step-inbound-heading" class="reveal">Inbound — Keyword Maps, Pilot Pages and a Publishing Standard</h2>
-            </div>
-            <div class="method-step-body reveal reveal-delay-1">
-              <p>Inbound work at MOTM is built around one principle: every page answers a single question for a specific type of buyer at a specific point in their journey. No page competes with another page on the same site. No page is published without being reviewed.</p>
-              <p>We map keywords across six stages of the buying journey, from the moment a buyer first recognises a problem through to the point where they are comparing vendors and reading pricing signals. Different stages attract different roles within a buying committee, so the content angle, depth and format vary accordingly.</p>
-              <p>Before any large programmatic rollout, we launch a pilot of 20 to 50 pages, measure how they perform, and use that data to refine templates and angles before scaling. Every page goes through three checks before it is published: an accuracy review, a subject-matter expert review, and a plain-language review.</p>
-            </div>
-            <div class="method-items reveal reveal-delay-2">
-              <div class="method-item">
-                <span class="method-item-accent" aria-hidden="true"></span>
-                <div class="method-item-title">6 buying journey stages mapped</div>
-                <div class="method-item-text">From problem awareness through to vendor selection — keyword coverage that matches where buyers actually are when they start searching.</div>
-              </div>
-              <div class="method-item">
-                <span class="method-item-accent" aria-hidden="true"></span>
-                <div class="method-item-title">1 owner per question</div>
-                <div class="method-item-text">Every question is assigned to a single page. No competing pages, no diluted authority, no confusion for search engines or buyers.</div>
-              </div>
-              <div class="method-item">
-                <span class="method-item-accent" aria-hidden="true"></span>
-                <div class="method-item-title">20 to 50 pilot pages before rollout</div>
-                <div class="method-item-text">Programmatic work is measured at pilot scale first. Templates and angles are refined before any large rollout begins.</div>
-              </div>
-              <div class="method-item">
-                <span class="method-item-accent" aria-hidden="true"></span>
-                <div class="method-item-title">3 checks before every page goes live</div>
-                <div class="method-item-text">Accuracy review, subject-matter expert review, plain-language review. No page is published without passing all three.</div>
-              </div>
-              <div class="method-item">
-                <span class="method-item-accent" aria-hidden="true"></span>
-                <div class="method-item-title">100% expert review of technical claims</div>
-                <div class="method-item-text">Every factual or technical claim is reviewed by a subject-matter expert before it appears on a published page.</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Step 3: Outbound -->
-          <article class="method-step" id="step-outbound" aria-labelledby="step-outbound-heading">
-            <div class="method-step-header">
-              <div class="step-badge" aria-hidden="true">3</div>
-              <h2 id="step-outbound-heading" class="reveal">Outbound — Lists Built from Research, Sequences Built for the Buyer</h2>
-            </div>
-            <div class="method-step-body reveal reveal-delay-1">
-              <p>Outbound work that is not grounded in research wastes time on both sides. Sequences sent to companies that will never buy clog up sales pipelines with noise and damage sender reputation. MOTM builds prospect lists from the same research base that informs the inbound keyword work.</p>
-              <p>Prospect criteria are drawn from the buyer profiles developed during the research phase. Industry, company size, geography, technology stack, and recent signals of buying intent are used to narrow lists before any contact is made. Sequences are personalised to the buyer's situation, not just their name and company.</p>
-              <p>Compliance is handled per country. Outreach rules differ across markets, and following them is not optional.</p>
-            </div>
-            <div class="method-items reveal reveal-delay-2">
-              <div class="method-item">
-                <span class="method-item-accent" aria-hidden="true"></span>
-                <div class="method-item-title">Lists built from buyer research</div>
-                <div class="method-item-text">Prospect criteria come from the same research base that shapes inbound work. Every company on a list matches the profile of a buyer who has the problem you solve.</div>
-              </div>
-              <div class="method-item">
-                <span class="method-item-accent" aria-hidden="true"></span>
-                <div class="method-item-title">Sequences personalised to the buyer</div>
-                <div class="method-item-text">Messages reflect what buyers at each stage actually care about, drawn from the research phase rather than generic templates.</div>
-              </div>
-              <div class="method-item">
-                <span class="method-item-accent" aria-hidden="true"></span>
-                <div class="method-item-title">Compliance per country</div>
-                <div class="method-item-text">GDPR and PECR for UK and EU. CAN-SPAM for the USA. Spam Act for Australia. CASL for Canada. Outreach is built to the rules that apply in the buyer's market.</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Step 4: AI Testing -->
-          <article class="method-step" id="step-ai" aria-labelledby="step-ai-heading">
-            <div class="method-step-header">
-              <div class="step-badge" aria-hidden="true">4</div>
-              <h2 id="step-ai-heading" class="reveal">AI Visibility Testing — Four Tools, Real Buyer Prompts, Every Month</h2>
-            </div>
-            <div class="method-step-body reveal reveal-delay-1">
-              <p>When a buyer opens ChatGPT, Gemini, Perplexity or Claude and asks which vendors to consider, the answer they receive shapes their shortlist before they visit a single website. If your company is absent from those answers, or described inaccurately, you are losing consideration before the conversation with sales has started.</p>
-              <p>MOTM tests AI visibility every month using four tools: ChatGPT, Gemini, Perplexity and Claude. Testing uses a basket of 30 to 50 real buyer prompts — questions that reflect how buyers in each market actually phrase their searches when asking an AI tool for vendor recommendations, category explanations, or problem-solving guidance.</p>
-              <p>Results are measured against the MOTM AI Visibility Benchmark, a published measurement standard that documents exactly how AI mentions are counted, scored and tracked over time. This removes ambiguity from what it means to appear in an AI answer and gives clients a consistent basis for comparing performance month to month.</p>
-            </div>
-            <div class="method-items reveal reveal-delay-2">
-              <div class="method-item">
-                <span class="method-item-accent" aria-hidden="true"></span>
-                <div class="method-item-title">4 AI tools tested every month</div>
-                <div class="method-item-text">ChatGPT, Gemini, Perplexity and Claude — the tools buyers are already using to research vendors before they visit a website.</div>
-              </div>
-              <div class="method-item">
-                <span class="method-item-accent" aria-hidden="true"></span>
-                <div class="method-item-title">30 to 50 real buyer prompts per basket</div>
-                <div class="method-item-text">Prompts reflect how buyers in each market actually phrase their questions. Not generic queries — specific, purchase-relevant questions.</div>
-              </div>
-              <div class="method-item">
-                <span class="method-item-accent" aria-hidden="true"></span>
-                <div class="method-item-title">Per-market testing</div>
-                <div class="method-item-text">AI visibility varies by geography. Testing is adapted to the language and framing buyers use in each target market.</div>
-              </div>
-              <div class="method-item">
-                <span class="method-item-accent" aria-hidden="true"></span>
-                <div class="method-item-title">MOTM AI Visibility Benchmark</div>
-                <div class="method-item-text">A published measurement standard that defines exactly how AI mentions are counted and scored. The method is public, not a black box.</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Step 5: Reporting -->
-          <article class="method-step" id="step-reporting" aria-labelledby="step-reporting-heading">
-            <div class="method-step-header">
-              <div class="step-badge" aria-hidden="true">5</div>
-              <h2 id="step-reporting-heading" class="reveal">Reporting — One Report, Every Metric That Matters, Method Shown</h2>
-            </div>
-            <div class="method-step-body reveal reveal-delay-1">
-              <p>Reporting rankings and traffic without connecting them to leads or pipeline tells you how visible you are, not whether that visibility is generating revenue. MOTM uses one unified report that covers the metrics that matter at every level of the funnel.</p>
-              <p>The single report covers: search rankings, AI tool mentions across the four tools tested, inbound leads generated, meetings booked from outbound, and pipeline value attributed to both channels. Every metric is presented alongside the method used to measure it. There is no black box.</p>
-              <p>This unified view matters because it shows the relationship between channels. When an inbound page starts ranking and generates leads, and the same research base is also generating meetings through outbound, the report makes that connection visible. Clients can see what is working, what is not, and where the next effort should be directed.</p>
-              <p>MOTM does not promise specific rankings, AI citation rates or a fixed number of meetings. What is promised is a documented method applied consistently and honest reporting that reflects what is actually happening.</p>
-            </div>
-          </article>
-
-          <!-- Timeline -->
-          <article class="timeline-section" id="step-timeline" aria-labelledby="step-timeline-heading">
-            <div class="timeline-header">
-              <div class="timeline-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              </div>
-              <h2 id="step-timeline-heading" class="reveal">What to Expect in the First 90 Days</h2>
-            </div>
-            <div class="timeline-body reveal reveal-delay-1">
-              <p>The research phase, the inbound keyword map, the outbound prospect criteria, the AI prompt basket and the first round of fixes are all in place within 90 days. That is the point at which a working roadmap exists and the first changes are live and being measured.</p>
-              <p>This is not a slow-start model where months pass before anything is visible. The 90-day mark is when the foundation is built and the first results from early work begin to show. From that point, the programme moves into continuous execution: new content published, outreach running, AI visibility tested monthly, and a unified report produced on a regular cycle.</p>
-              <p>Clients who come in with existing content or outreach activity will see that work assessed during the research phase. What is worth keeping is kept. What is working against the programme is corrected. The 90-day target applies regardless of starting point.</p>
-            </div>
-            <div class="timeline-milestones reveal reveal-delay-2">
-              <div class="timeline-milestone">
-                <div class="milestone-day">Day 1</div>
-                <div class="milestone-title">Research begins</div>
-                <div class="milestone-desc">Buyer mapping, market analysis, competitive landscape — the shared foundation starts here.</div>
-              </div>
-              <div class="timeline-milestone">
-                <div class="milestone-day">Day 30</div>
-                <div class="milestone-title">Roadmap complete</div>
-                <div class="milestone-desc">Keyword map, prospect criteria, AI prompt basket and content angles are agreed and in place.</div>
-              </div>
-              <div class="timeline-milestone">
-                <div class="milestone-day">Day 90</div>
-                <div class="milestone-title">First results live</div>
-                <div class="milestone-desc">Pilot pages published, outreach running, AI visibility tested, first report delivered.</div>
-              </div>
-            </div>
-          </article>
-
-        </div><!-- /method-steps -->
-      </div><!-- /method-layout -->
+    <div class="fd-copy reveal">
+      <p>Every engagement starts with research. That research feeds both inbound and outbound work from a single shared base. It shapes the keywords targeted, the content written, the prospects contacted, and the prompts tested in AI tools.</p>
+      <p>When research is shared across channels, each channel reinforces the other rather than operating in isolation. This page documents exactly how that works, step by step.</p>
     </div>
-  </section>
+  </div></section>
 
-  <!-- ── CTA BAND ──────────────────────────────────────────────── -->
-  <section class="cta-band" id="method-cta" aria-labelledby="cta-heading">
-    <div class="container">
-      <div class="cta-band-inner">
-        <span class="kicker">Free Audit</span>
-        <h2 id="cta-heading" class="reveal">See the Method Applied to <span class="accent-word">Your Business</span></h2>
-        <p class="reveal reveal-delay-1">The free Search and AI Visibility Audit applies this research-first process to your current position. You will see where you rank for the searches buyers actually use, where you appear in AI-generated answers, and where the clearest opportunities for qualified lead generation sit. No obligation, no sales pitch before you have seen the findings.</p>
-        <div class="reveal reveal-delay-2">
-          <a href="#contact" class="btn btn-primary">Request a Free Audit</a>
+  <!-- ── METHOD STEPS ─────────────────────────────────────────── -->
+  <section class="ab-sec ab-warm" id="method-steps" aria-label="Method steps"><div class="ab-wrap ms-layout">
+
+    <nav class="ms-nav" aria-label="Method steps navigation">
+      <p>Steps</p>
+      <ol>
+        <li><button type="button" class="ms-nav-btn active" data-target="step-research"><span>01</span>Research First</button></li>
+        <li><button type="button" class="ms-nav-btn" data-target="step-inbound"><span>02</span>Inbound Process</button></li>
+        <li><button type="button" class="ms-nav-btn" data-target="step-outbound"><span>03</span>Outbound Process</button></li>
+        <li><button type="button" class="ms-nav-btn" data-target="step-ai"><span>04</span>AI Testing</button></li>
+        <li><button type="button" class="ms-nav-btn" data-target="step-reporting"><span>05</span>Reporting</button></li>
+        <li><button type="button" class="ms-nav-btn" data-target="step-timeline"><span>90</span>Timeline</button></li>
+      </ol>
+      <a href="#contact" class="btn btn-primary">Request a Free Audit</a>
+    </nav>
+
+    <div class="ms-steps">
+
+      <!-- Step 1: Research First -->
+      <article class="ms-step" id="step-research" aria-labelledby="step-research-heading">
+        <header class="ms-head"><span class="ms-num" aria-hidden="true">01</span><div><p class="ms-kicker">Step 1</p><h2 id="step-research-heading">Research First</h2></div></header>
+        <figure class="ms-img reveal"><img src="assets/method-research-process.jpg" alt="Overlapping research documents and analysis grids on a clean desk representing systematic buyer and market research" loading="lazy"></figure>
+        <div class="ms-body reveal">
+          <p>Before any content is drafted or any outreach sequence is built, we map out three things: who the buyer is, what the market looks like, and where competitors stand.</p>
+          <p>Buyer research goes beyond job titles. We identify the specific problems buyers are trying to solve at each stage of a purchase decision, the language they use to describe those problems, and the questions they ask before they are ready to speak to a sales team. We look at the full buying committee — not just the person who signs the contract, but the people who shortlist, evaluate, and recommend.</p>
+          <p>Market analysis tells us where demand exists and where it does not. Competitive analysis tells us what is already being said and where gaps remain. Both shape every subsequent decision, from which keywords to target to which prospect types to include in outreach lists.</p>
+          <p>The output is a shared research foundation. It is not a deck filed and forgotten. A finding from a sales reply updates the research base. A page that starts ranking for a new query informs the next outbound message. The two channels stay connected because they start from the same place.</p>
         </div>
+      </article>
+
+      <!-- Step 2: Inbound -->
+      <article class="ms-step" id="step-inbound" aria-labelledby="step-inbound-heading">
+        <header class="ms-head"><span class="ms-num" aria-hidden="true">02</span><div><p class="ms-kicker">Step 2</p><h2 id="step-inbound-heading">Inbound<span class="visually-hidden"> — </span><small>Keyword Maps, Pilot Pages and a Publishing Standard</small></h2></div></header>
+        <div class="ms-body reveal">
+          <p>Inbound work at MOTM is built around one principle: every page answers a single question for a specific type of buyer at a specific point in their journey. No page competes with another page on the same site. No page is published without being reviewed.</p>
+          <p>We map keywords across six stages of the buying journey, from the moment a buyer first recognises a problem through to the point where they are comparing vendors and reading pricing signals. Different stages attract different roles within a buying committee, so the content angle, depth and format vary accordingly.</p>
+          <p>Before any large programmatic rollout, we launch a pilot of 20 to 50 pages, measure how they perform, and use that data to refine templates and angles before scaling. Every page goes through three checks before it is published: an accuracy review, a subject-matter expert review, and a plain-language review.</p>
+        </div>
+        <ul class="ms-facts reveal">
+          <li class="ms-fact"><span class="ms-stat">6</span><h3>Buying journey stages mapped</h3><p>From problem awareness through to vendor selection — keyword coverage that matches where buyers actually are when they start searching.</p></li>
+          <li class="ms-fact"><span class="ms-stat">1</span><h3>Owner per question</h3><p>Every question is assigned to a single page. No competing pages, no diluted authority, no confusion for search engines or buyers.</p></li>
+          <li class="ms-fact"><span class="ms-stat">20–50</span><h3>Pilot pages before rollout</h3><p>Programmatic work is measured at pilot scale first. Templates and angles are refined before any large rollout begins.</p></li>
+          <li class="ms-fact"><span class="ms-stat">3</span><h3>Checks before every page goes live</h3><p>Accuracy review, subject-matter expert review, plain-language review. No page is published without passing all three.</p></li>
+          <li class="ms-fact"><span class="ms-stat">100%</span><h3>Expert review of technical claims</h3><p>Every factual or technical claim is reviewed by a subject-matter expert before it appears on a published page.</p></li>
+        </ul>
+      </article>
+
+      <!-- Step 3: Outbound -->
+      <article class="ms-step" id="step-outbound" aria-labelledby="step-outbound-heading">
+        <header class="ms-head"><span class="ms-num" aria-hidden="true">03</span><div><p class="ms-kicker">Step 3</p><h2 id="step-outbound-heading">Outbound<span class="visually-hidden"> — </span><small>Lists Built from Research, Sequences Built for the Buyer</small></h2></div></header>
+        <div class="ms-body reveal">
+          <p>Outbound work that is not grounded in research wastes time on both sides. Sequences sent to companies that will never buy clog up sales pipelines with noise and damage sender reputation. MOTM builds prospect lists from the same research base that informs the inbound keyword work.</p>
+          <p>Prospect criteria are drawn from the buyer profiles developed during the research phase. Industry, company size, geography, technology stack, and recent signals of buying intent are used to narrow lists before any contact is made. Sequences are personalised to the buyer's situation, not just their name and company.</p>
+          <p>Compliance is handled per country. Outreach rules differ across markets, and following them is not optional.</p>
+        </div>
+        <ul class="ms-facts reveal">
+          <li class="ms-fact"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><h3>Lists built from buyer research</h3><p>Prospect criteria come from the same research base that shapes inbound work. Every company on a list matches the profile of a buyer who has the problem you solve.</p></li>
+          <li class="ms-fact"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Sequences personalised to the buyer</h3><p>Messages reflect what buyers at each stage actually care about, drawn from the research phase rather than generic templates.</p></li>
+          <li class="ms-fact"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><h3>Compliance per country</h3><p>Outreach is built to the rules that apply in the buyer's market.</p>
+            <ul class="ms-chips"><li><b>UK &amp; EU</b> GDPR, PECR</li><li><b>USA</b> CAN-SPAM</li><li><b>Australia</b> Spam Act</li><li><b>Canada</b> CASL</li></ul></li>
+        </ul>
+      </article>
+
+      <!-- Step 4: AI Testing -->
+      <article class="ms-step" id="step-ai" aria-labelledby="step-ai-heading">
+        <header class="ms-head"><span class="ms-num" aria-hidden="true">04</span><div><p class="ms-kicker">Step 4</p><h2 id="step-ai-heading">AI Visibility Testing<span class="visually-hidden"> — </span><small>Four Tools, Real Buyer Prompts, Every Month</small></h2></div></header>
+        <div class="ms-body reveal">
+          <p>When a buyer opens ChatGPT, Gemini, Perplexity or Claude and asks which vendors to consider, the answer they receive shapes their shortlist before they visit a single website. If your company is absent from those answers, or described inaccurately, you are losing consideration before the conversation with sales has started.</p>
+          <p>MOTM tests AI visibility every month using four tools: ChatGPT, Gemini, Perplexity and Claude. Testing uses a basket of 30 to 50 real buyer prompts — questions that reflect how buyers in each market actually phrase their searches when asking an AI tool for vendor recommendations, category explanations, or problem-solving guidance.</p>
+          <p>Results are measured against the <a href="research/ai-visibility-benchmark.html">MOTM AI Visibility Benchmark</a>, a published measurement standard that documents exactly how AI mentions are counted, scored and tracked over time. This removes ambiguity from what it means to appear in an AI answer and gives clients a consistent basis for comparing performance month to month.</p>
+        </div>
+        <ul class="ms-tools reveal" aria-label="AI tools tested every month">
+          <li aria-hidden="true">Tested monthly</li>
+          <li class="ms-tool">ChatGPT</li><li class="ms-tool">Gemini</li><li class="ms-tool">Perplexity</li><li class="ms-tool">Claude</li>
+        </ul>
+        <ul class="ms-facts reveal">
+          <li class="ms-fact"><span class="ms-stat">4</span><h3>AI tools tested every month</h3><p>ChatGPT, Gemini, Perplexity and Claude — the tools buyers are already using to research vendors before they visit a website.</p></li>
+          <li class="ms-fact"><span class="ms-stat">30–50</span><h3>Real buyer prompts per basket</h3><p>Prompts reflect how buyers in each market actually phrase their questions. Not generic queries — specific, purchase-relevant questions.</p></li>
+          <li class="ms-fact"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3>Per-market testing</h3><p>AI visibility varies by geography. Testing is adapted to the language and framing buyers use in each target market.</p></li>
+          <li class="ms-fact"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg></span><h3>MOTM AI Visibility Benchmark</h3><p>A published measurement standard that defines exactly how AI mentions are counted and scored. The method is public, not a black box.</p></li>
+        </ul>
+      </article>
+
+      <!-- Step 5: Reporting -->
+      <article class="ms-step" id="step-reporting" aria-labelledby="step-reporting-heading">
+        <header class="ms-head"><span class="ms-num" aria-hidden="true">05</span><div><p class="ms-kicker">Step 5</p><h2 id="step-reporting-heading">Reporting<span class="visually-hidden"> — </span><small>One Report, Every Metric That Matters, Method Shown</small></h2></div></header>
+        <div class="ms-body reveal">
+          <p>Reporting rankings and traffic without connecting them to leads or pipeline tells you how visible you are, not whether that visibility is generating revenue. MOTM uses one unified report that covers the metrics that matter at every level of the funnel.</p>
+          <p>The single report covers: search rankings, AI tool mentions across the four tools tested, inbound leads generated, meetings booked from outbound, and pipeline value attributed to both channels. Every metric is presented alongside the method used to measure it. There is no black box.</p>
+          <p>This unified view matters because it shows the relationship between channels. When an inbound page starts ranking and generates leads, and the same research base is also generating meetings through outbound, the report makes that connection visible. Clients can see what is working, what is not, and where the next effort should be directed.</p>
+        </div>
+        <div class="ms-report reveal">
+          <div class="ms-report-top"><b>One unified report</b><span>5 metrics</span></div>
+          <ul>
+            <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>Search rankings<em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Method shown</em></li>
+            <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>AI tool mentions across four tools<em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Method shown</em></li>
+            <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg></span>Inbound leads generated<em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Method shown</em></li>
+            <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>Meetings booked from outbound<em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Method shown</em></li>
+            <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>Pipeline value from both channels<em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Method shown</em></li>
+          </ul>
+        </div>
+        <div class="ms-note reveal"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><p>MOTM does not promise specific rankings, AI citation rates or a fixed number of meetings. What is promised is a documented method applied consistently and honest reporting that reflects what is actually happening.</p></div>
+      </article>
+
+      <!-- Timeline -->
+      <article class="ms-step ms-dark" id="step-timeline" aria-labelledby="step-timeline-heading">
+        <header class="ms-head"><span class="ms-num" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div><p class="ms-kicker">Timeline</p><h2 id="step-timeline-heading">What to Expect in the First 90 Days</h2></div></header>
+        <div class="ms-body reveal">
+          <p>The research phase, the inbound keyword map, the outbound prospect criteria, the AI prompt basket and the first round of fixes are all in place within 90 days. That is the point at which a working roadmap exists and the first changes are live and being measured.</p>
+          <p>This is not a slow-start model where months pass before anything is visible. The 90-day mark is when the foundation is built and the first results from early work begin to show. From that point, the programme moves into continuous execution: new content published, outreach running, AI visibility tested monthly, and a unified report produced on a regular cycle.</p>
+          <p>Clients who come in with existing content or outreach activity will see that work assessed during the research phase. What is worth keeping is kept. What is working against the programme is corrected. The 90-day target applies regardless of starting point.</p>
+        </div>
+        <ol class="ms-track reveal">
+          <li><span>Day 1</span><h3>Research begins</h3><p>Buyer mapping, market analysis, competitive landscape — the shared foundation starts here.</p></li>
+          <li><span>Day 30</span><h3>Roadmap complete</h3><p>Keyword map, prospect criteria, AI prompt basket and content angles are agreed and in place.</p></li>
+          <li><span>Day 90</span><h3>First results live</h3><p>Pilot pages published, outreach running, AI visibility tested, first report delivered.</p></li>
+        </ol>
+      </article>
+
+    </div>
+  </div></section>
+
+  <!-- ── REQUEST / CONTACT ────────────────────────────────────── -->
+  <section class="ab-sec ab-dark" id="contact" aria-labelledby="contact-heading"><div class="ab-wrap rq-grid">
+    <div class="reveal">
+      <p class="ab-eyebrow">Free Audit</p>
+      <h2 class="ab-h2" id="contact-heading">See the Method Applied to <em>Your Business</em></h2>
+      <p class="ab-lead">The free Search and AI Visibility Audit applies this research-first process to your current position. No obligation, no sales pitch before you have seen the findings.</p>
+      <ol class="rq-next" aria-label="What the audit shows you">
+        <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span><b>Where you rank</b><small>For the searches buyers actually use</small></span></li>
+        <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span><b>Where you appear in AI answers</b><small>Across the tools buyers use to build shortlists</small></span></li>
+        <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span><b>Where the clearest opportunities sit</b><small>For qualified lead generation</small></span></li>
+      </ol>
+      <div class="rq-contact">
+        <a href="mailto:hello@motm.tech"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>hello@motm.tech</a>
+        <a href="tel:+918885831688"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+91 88858 31688</a>
       </div>
     </div>
-  </section>
-
-  <!-- ── CONTACT SECTION ──────────────────────────────────────── -->
-  <section class="contact-section" id="contact" aria-labelledby="contact-heading">
-    <div class="container">
-      <div class="contact-grid">
-        <div class="contact-info">
-          <span class="section-label">Get in Touch</span>
-          <h2 id="contact-heading" class="reveal">Ready to see what research-first looks like for your market?</h2>
-          <p class="reveal reveal-delay-1">Fill in the form and we will come back to you with the findings from your free Search and AI Visibility Audit — no sales pitch, just the data.</p>
-          <div class="contact-details reveal reveal-delay-2">
-            <div class="contact-detail">
-              <div class="contact-detail-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
-              </div>
-              <a href="mailto:hello@motm.tech">hello@motm.tech</a>
-            </div>
-            <div class="contact-detail">
-              <div class="contact-detail-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.35 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 5.5 5.5l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </div>
-              <a href="tel:+918885831688">+91 88858 31688</a>
-            </div>
+    <div class="rq-card reveal">
+      <div class="rq-card-head"><b>Request your free audit</b><span><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>No pitch</span></div>
+      <form id="contact-form" novalidate>
+        <div class="rq-fields">
+          <div class="rq-field">
+            <label for="cf-name">Name</label>
+            <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required>
+          </div>
+          <div class="rq-field">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <div class="rq-field">
+            <label for="cf-phone">Phone <small>(optional)</small></label>
+            <input type="tel" id="cf-phone" name="phone" placeholder="+44 7700 000000" autocomplete="tel">
+          </div>
+          <div class="rq-field">
+            <label for="cf-company">Company <small>(optional)</small></label>
+            <input type="text" id="cf-company" name="company" placeholder="Company name" autocomplete="organization">
+          </div>
+          <div class="rq-field full">
+            <label for="cf-message">Message <small>(optional)</small></label>
+            <textarea id="cf-message" name="message" placeholder="Tell us about your business and what you are trying to achieve…"></textarea>
           </div>
         </div>
-
-        <div class="contact-form-wrap reveal reveal-delay-1">
-          <h3>Request your free audit</h3>
-          <form id="contact-form" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="cf-name">Name</label>
-                <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required>
-              </div>
-              <div class="form-group">
-                <label for="cf-email">Email</label>
-                <input type="email" id="cf-email" name="email" placeholder="you@company.com" autocomplete="email" required>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="cf-phone">Phone</label>
-                <input type="tel" id="cf-phone" name="phone" placeholder="+44 7700 000000" autocomplete="tel">
-              </div>
-              <div class="form-group">
-                <label for="cf-company">Company</label>
-                <input type="text" id="cf-company" name="company" placeholder="Company name" autocomplete="organization">
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="cf-message">Message</label>
-              <textarea id="cf-message" name="message" placeholder="Tell us about your business and what you are trying to achieve…"></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Request a Free Audit</button>
-            <div class="form-message" id="form-msg" role="alert" aria-live="polite"></div>
-          </form>
-        </div>
-      </div>
+        <button type="submit" class="btn btn-primary">Request a Free Audit</button>
+        <p class="rq-fine">We will come back to you with the findings from your free audit — no sales pitch, just the data.</p>
+        <div class="form-message" id="form-msg" role="alert" aria-live="polite"></div>
+      </form>
     </div>
-  </section>
+  </div></section>
 
 </main>
 
@@ -2268,7 +2337,7 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
 
   // ── STEP NAV HIGHLIGHT ON SCROLL ─────────────────────────────
   try {
-    const stepNavBtns = document.querySelectorAll('.method-step-nav-item');
+    const stepNavBtns = document.querySelectorAll('.ms-nav-btn');
     const stepTargets = [
       { btn: stepNavBtns[0], el: document.getElementById('step-research') },
       { btn: stepNavBtns[1], el: document.getElementById('step-inbound') },

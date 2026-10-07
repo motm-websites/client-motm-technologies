@@ -366,9 +366,10 @@
     #home-hero{background:#0d0f14}
     #home-hero .page-hero-bg{background-image:url('assets/home-hero-team.jpg');background-size:cover;background-position:right center;transform:none}
     #home-hero .page-hero-scrim{display:block;background:linear-gradient(90deg,rgba(10,11,15,0.84) 0%,rgba(10,11,15,0.74) 34%,rgba(10,11,15,0.6) 48%,rgba(10,11,15,0.3) 58%,rgba(10,11,15,0) 68%)}
-    #home-hero .page-hero-inner{max-width:min(700px,46vw)}
+    #home-hero .page-hero-inner{max-width:min(720px,max(48vw,620px))}
     #home-hero .page-hero-inner h1{font-size:clamp(2.35rem,3.5vw,3.35rem)}
-    @media (max-width:1279px) and (min-width:961px){#home-hero .page-hero-inner{max-width:44vw}}
+    @media (max-width:1279px) and (min-width:961px){#home-hero .page-hero-inner{max-width:max(52vw,580px)}#home-hero .hh-actions a.btn{padding:.85rem 1rem;font-size:.85rem}}
+    @media (max-width:700px) and (min-width:561px){#home-hero .hh-actions a.btn{padding:.85rem .9rem;font-size:.82rem}}
     @media (max-width:960px){
       #home-hero .page-hero-inner{max-width:680px}
       #home-hero .page-hero-inner h1{font-size:clamp(1.9rem,6vw,2.6rem)}
@@ -390,15 +391,23 @@
 #home-hero .hh-rest{display:block;margin-top:.35em;font-size:.72em;font-weight:500;line-height:1.2;letter-spacing:-0.015em;
   background:linear-gradient(90deg,#ffffff 0%,#ffd2c9 55%,#ff8f78 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 #home-hero .hh-lede{margin:0 0 2.4rem;max-width:52ch;font-size:1.0625rem;line-height:1.75;color:rgba(255,255,255,0.78);animation:hhUp .8s var(--ease-out,ease-out) .3s both}
-#home-hero .hh-actions{display:flex;flex-wrap:wrap;gap:.85rem;animation:hhUp .8s var(--ease-out,ease-out) .5s both}
+#home-hero .hh-actions{display:flex;flex-wrap:nowrap;align-items:stretch;gap:.85rem;animation:hhUp .8s var(--ease-out,ease-out) .5s both}
 @keyframes hhUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-#home-hero .hh-actions .btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.5rem;border-radius:999px}
-#home-hero .hh-actions .btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease-out,ease-out)}
-#home-hero .hh-primary{box-shadow:0 0 0 1px rgba(255,255,255,0.08) inset,0 16px 36px -12px rgba(205,62,45,0.75)}
-#home-hero .hh-primary:hover svg{transform:translateX(4px)}
-#home-hero .hh-secondary{color:#fff;border-color:rgba(255,255,255,0.28);background:rgba(255,255,255,0.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-#home-hero .hh-secondary:hover{color:#fff;border-color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.12)}
-#home-hero .hh-secondary:hover svg{transform:translateY(3px)}
+#home-hero .hh-actions .btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;flex:0 1 auto;min-width:0;padding:1rem 1.6rem;border-radius:12px;
+  font-weight:600;letter-spacing:.005em;text-align:center;white-space:normal;line-height:1.25;transition:transform .25s var(--ease-out,ease-out),box-shadow .25s,background .25s,color .25s,border-color .25s,filter .25s}
+@media (max-width:1440px){#home-hero .hh-actions{gap:.65rem}#home-hero .hh-actions .btn{padding:.9rem 1.2rem;font-size:.9rem}}
+#home-hero .hh-actions .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#home-hero .hh-actions .btn:active{transform:translateY(0)}
+#home-hero .hh-primary{color:#fff;border:1px solid rgba(255,255,255,0.18);background:linear-gradient(180deg,#e2503d 0%,#cd3e2d 55%,#b53322 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),inset 0 -2px 0 rgba(0,0,0,0.14),0 18px 40px -14px rgba(205,62,45,0.85)}
+#home-hero .hh-primary::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:-75%;width:50%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,0.32),transparent);transform:skewX(-20deg);transition:left .7s var(--ease-out,ease-out)}
+#home-hero .hh-primary:hover{color:#fff;background:linear-gradient(180deg,#e2503d 0%,#cd3e2d 55%,#b53322 100%);filter:brightness(1.07);transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),inset 0 -2px 0 rgba(0,0,0,0.14),0 24px 48px -14px rgba(205,62,45,0.95)}
+#home-hero .hh-primary:hover::before{left:125%}
+#home-hero .hh-secondary{color:#fff;border:1px solid rgba(255,255,255,0.32);background:rgba(255,255,255,0.08);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12)}
+#home-hero .hh-secondary:hover{color:#111;border-color:#fff;background:#fff;transform:translateY(-2px);box-shadow:0 18px 40px -18px rgba(0,0,0,0.7)}
 .hh-scroll{position:absolute;left:50%;bottom:1.6rem;z-index:3;transform:translateX(-50%);animation:hhUp .8s var(--ease-out,ease-out) 1s both}
 .hh-mouse{display:block;width:24px;height:38px;border:1.5px solid rgba(255,255,255,0.45);border-radius:14px;position:relative}
 .hh-mouse span{position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--brand-accent,#cd3e2d);animation:hhWheel 1.8s ease-in-out infinite}
@@ -409,13 +418,17 @@
   #home-hero .hh-inner{padding-left:1.25rem}
 }
 @media (max-width:560px){
-  #home-hero .hh-actions .btn{width:100%;justify-content:center}
+  #home-hero .hh-actions{gap:.5rem}
+  #home-hero .hh-actions .btn{flex:1 1 0;padding:.85rem .8rem;font-size:.82rem;border-radius:10px}
   #home-hero .hh-rest{font-size:.78em}
   .hh-scroll{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   #home-hero .hh-inner::before{animation:none;transform:none}
   #home-hero .hh-inner h1,#home-hero .hh-lede,#home-hero .hh-actions,.hh-scroll,.hh-mouse span{animation:none}
+  #home-hero .hh-actions .btn{transition:none}
+  #home-hero .hh-actions .btn:hover{transform:none}
+  #home-hero .hh-primary::before{display:none}
 }
     .page-hero-content {
       position: relative;
@@ -1132,57 +1145,77 @@
 .wr-hard{color:var(--brand-accent,#cd3e2d)}
 .wr-now{color:inherit}
 @media (max-width:960px){.bj-section .pc-h2.wr-title{max-width:18ch}}
-/* ─── WHY CHOOSE MOTM (photo + four-quadrant pillars) ───────────────── */
+/* ─── WHY CHOOSE MOTM (bento: photo tile + four reason tiles) ───────── */
 .wq-section{position:relative;padding:7rem 0;overflow:hidden;isolation:isolate}
 .wq-section::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px 420px at 75% 50%,rgba(205,62,45,0.08),transparent 70%)}
-.wq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2.5rem,6vw,5rem);align-items:center}
-.wq-section .pc-h2{margin:0 0 2rem}
-.wq-photo{position:relative;margin:0;aspect-ratio:4/4.6;overflow:hidden;border-radius:18px;background:#ece8e4;box-shadow:0 30px 60px -34px rgba(17,17,17,0.45)}
-.wq-photo img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--ease-out,ease-out)}
-.wq-photo.in img{transform:none}
-.wq-photo::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(17,17,17,0.06);pointer-events:none}
+.wq-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;margin-bottom:2.75rem}
+.wq-eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.wq-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
+.wq-section .pc-h2{margin:0;padding-top:0}
+.wq-section .pc-h2::before{display:none}
+.wq-section a.wq-more{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.1rem;border-radius:10px;border:1px solid #ddd5ce;background:#fff;font-size:.92rem;font-weight:600;color:var(--brand-fg,#111);text-decoration:none;transition:border-color .2s,color .2s}
+.wq-section a.wq-more:hover{border-color:var(--brand-accent,#cd3e2d);color:var(--brand-accent,#cd3e2d)}
+.wq-more svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.wq-more:hover svg{transform:translateX(3px)}
+.wq-bento{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:1rem;margin:0;padding:0;list-style:none}
+.wq-photo{position:relative;grid-row:1 / span 2;margin:0;min-height:100%;overflow:hidden;border-radius:22px;background:#ece8e4;box-shadow:0 30px 60px -34px rgba(17,17,17,0.45)}
+.wq-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--ease-out,ease-out)}
+.wq-bento.in .wq-photo img{transform:none}
+.wq-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,11,15,0.75));pointer-events:none}
+.wq-badge{position:absolute;z-index:1;left:1.25rem;right:1.25rem;bottom:1.25rem;display:flex;align-items:center;gap:.8rem;padding:.85rem 1rem;border-radius:14px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff}
+.wq-badge b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.6rem;font-weight:700;line-height:1;letter-spacing:-0.03em}
+.wq-badge span{font-size:.84rem;line-height:1.35;color:rgba(255,255,255,0.85)}
+.wq-card{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;margin:0;padding:1.75rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;transition:transform .3s var(--ease-out,ease-out),box-shadow .3s}
+.wq-card::before{display:none}
+.wq-card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -32px rgba(17,17,17,0.4)}
+.wq-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.wq-ico{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.wq-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wq-num{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:2.4rem;font-weight:700;line-height:1;letter-spacing:-0.05em;color:#efe9e4}
+.wq-title{margin:0 0 .5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.25rem;font-weight:700;line-height:1.3;letter-spacing:-0.015em;color:var(--brand-fg,#111)}
+.wq-text{margin:0;font-size:.96rem;line-height:1.65;color:#555}
+.wq-chips{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:auto 0 0;padding:1.4rem 0 0;list-style:none}
+.wq-chips li{margin:0;padding:.32rem .7rem;border-radius:999px;background:#f7f6f4;border:1px solid #ebe5df;font-size:.78rem;font-weight:600;line-height:1.3;color:#3d3d3d}
+.wq-chips li::before{display:none}
+.wq-chips .wq-sep{padding:0;border:0;background:none;color:#c9c1ba}
+/* tile variants */
+.wq-card.is-dark{background:#111;border-color:#111}
+.wq-card.is-dark::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(360px 240px at 100% 0%,rgba(205,62,45,0.35),transparent 70%)}
+.wq-card.is-dark .wq-title{color:#fff}
+.wq-card.is-dark .wq-text{color:rgba(255,255,255,0.72)}
+.wq-card.is-dark .wq-num{color:rgba(255,255,255,0.12)}
+.wq-card.is-dark .wq-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
+.wq-card.is-dark .wq-chips li{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.14);color:#fff}
+.wq-card.is-dark .wq-chips .wq-sep{background:none;color:rgba(255,255,255,0.4)}
+.wq-card.is-red{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d)}
+.wq-card.is-red .wq-title{color:#fff}
+.wq-card.is-red .wq-text{color:rgba(255,255,255,0.85)}
+.wq-card.is-red .wq-num{color:rgba(255,255,255,0.2)}
+.wq-card.is-red .wq-ico{background:rgba(255,255,255,0.18);color:#fff}
+.wq-card.is-red .wq-chips li{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.22);color:#fff}
+/* staggered entrance */
+.wq-bento > *{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease-out,ease-out),transform .6s var(--ease-out,ease-out),box-shadow .3s}
+.wq-bento.in > *{opacity:1;transform:none}
+.wq-bento.in > :nth-child(2){transition-delay:.08s}.wq-bento.in > :nth-child(3){transition-delay:.16s}.wq-bento.in > :nth-child(4){transition-delay:.24s}.wq-bento.in > :nth-child(5){transition-delay:.32s}
+.wq-bento.in > .wq-card:hover{transform:translateY(-4px);transition-delay:0s}
+.wq-bento.reveal{opacity:1;transform:none}
 
-.wq-quad-wrap{position:relative;background:#fff;border:1px solid #e6e1dc;border-radius:22px;box-shadow:0 30px 60px -40px rgba(17,17,17,0.3)}
-.wq-quad-wrap.reveal{opacity:1;transform:none}
-.wq-quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0;list-style:none}
-.wq-item{position:relative;margin:0;padding:2.4rem 2.2rem 2.5rem;transition:background .35s}
-.wq-item::before{display:none}
-.wq-item:nth-child(1){border-right:1px solid #ece7e2;border-bottom:1px solid #ece7e2;border-top-left-radius:21px}
-.wq-item:nth-child(2){border-bottom:1px solid #ece7e2;border-top-right-radius:21px}
-.wq-item:nth-child(3){border-right:1px solid #ece7e2;border-bottom-left-radius:21px}
-.wq-item:nth-child(4){border-bottom-right-radius:21px}
-.wq-item:hover{background:#fcf8f6}
-.wq-num{position:absolute;top:1.6rem;right:1.8rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.8rem;font-weight:600;letter-spacing:.06em;color:#bdb6af;transition:color .3s}
-.wq-ico{display:grid;place-items:center;width:52px;height:52px;margin-bottom:1.4rem;border-radius:15px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d);transition:background .35s,color .35s,transform .45s var(--ease-out,ease-out)}
-.wq-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.wq-text{margin:0;font-size:.98rem;line-height:1.65;color:var(--brand-text-secondary,#555)}
-.wq-title{display:block;margin-bottom:.45rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:600;line-height:1.3;letter-spacing:-0.015em;color:var(--brand-fg,#111)}
-.wq-item:hover .wq-ico{background:var(--brand-accent,#cd3e2d);color:#fff;transform:rotate(-6deg) scale(1.05)}
-.wq-item:hover .wq-num{color:var(--brand-accent,#cd3e2d)}
-.wq-core{position:absolute;left:50%;top:50%;z-index:2;display:grid;place-items:center;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;
-  background:var(--brand-accent,#cd3e2d);color:#fff;box-shadow:0 0 0 8px #fff,0 14px 30px -10px rgba(205,62,45,0.7);animation:wqPulse 3s ease-in-out infinite}
-.wq-core svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@keyframes wqPulse{50%{box-shadow:0 0 0 8px #fff,0 0 0 16px rgba(205,62,45,0.1),0 14px 30px -10px rgba(205,62,45,0.7)}}
-.wq-quad .wq-item{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease-out,ease-out),transform .6s var(--ease-out,ease-out),background .35s}
-.wq-quad-wrap.in .wq-item{opacity:1;transform:none}
-.wq-quad-wrap.in .wq-item:nth-child(2){transition-delay:.1s,.1s,0s}.wq-quad-wrap.in .wq-item:nth-child(3){transition-delay:.2s,.2s,0s}.wq-quad-wrap.in .wq-item:nth-child(4){transition-delay:.3s,.3s,0s}
-
-@media (max-width:960px){
-  .wq-section{padding:5rem 0}
-  .wq-grid{grid-template-columns:1fr;gap:2.5rem}
-  .wq-photo{aspect-ratio:16/9}
+@media (max-width:1060px){
+  .wq-bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wq-photo{grid-row:auto;grid-column:1 / -1;min-height:0;aspect-ratio:16/7}
 }
-@media (max-width:640px){
-  .wq-quad{grid-template-columns:1fr}
-  .wq-item,.wq-item:nth-child(n){border-right:none;border-radius:0;padding:1.9rem 1.5rem}
-  .wq-item:nth-child(-n+3){border-bottom:1px solid #ece7e2}
-  .wq-item:first-child{border-radius:21px 21px 0 0}.wq-item:last-child{border-radius:0 0 21px 21px}
-  .wq-core{display:none}
+@media (max-width:900px){
+  .wq-section{padding:5rem 0}
+}
+@media (max-width:620px){
+  .wq-bento{grid-template-columns:1fr}
+  .wq-photo{aspect-ratio:4/3}
+  .wq-card{padding:1.5rem}
 }
 @media (prefers-reduced-motion:reduce){
   .wq-photo img{transform:none;transition:none}
-  .wq-quad .wq-item{opacity:1;transform:none;transition:none}
-  .wq-ico{transition:none}.wq-core{animation:none}
+  .wq-bento > *{opacity:1;transform:none;transition:none}
+  .wq-card:hover,.wq-bento.in > .wq-card:hover{transform:none}
 }
 
 /* ─── VISIBILITY AUDIT CTA (dark console layout) ──────────────────────── */
@@ -1968,49 +2001,72 @@
   .rr-bar{transform:none}.rr-ico{opacity:1}.rr-line path{opacity:.8}
 }
 
-/* ─── FREQUENTLY ASKED QUESTIONS (two-column question cards) ────────── */
+/* ─── FREQUENTLY ASKED QUESTIONS (question index + answer panel) ─────── */
 .fz-section{position:relative;padding:7rem 0;background:#fff;overflow:hidden;isolation:isolate}
 .fz-section::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(560px 360px at 50% 0%,rgba(205,62,45,0.07),transparent 70%)}
-.fz-head{text-align:center;margin:0 auto 3.25rem}
-.fz-section .pc-h2{margin:0 auto}
-.fz-section .pc-h2::before{left:50%;transform:translateX(-50%)}
-.fz-section .fz-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start;max-width:none;margin:0;counter-reset:fz}
-.fz-section .fz-item{counter-increment:fz;position:relative;border:1px solid #e8e4e0;border-radius:14px;background:#fbfaf9;overflow:hidden;
-  transition:background .35s,border-color .35s,box-shadow .35s,transform .35s var(--ease-out,ease-out)}
-.fz-section .fz-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand-accent,#cd3e2d);transform:scaleY(0);transform-origin:top;transition:transform .45s var(--ease-out,ease-out)}
-.fz-section .fz-item:hover{border-color:#dcd5cf;background:#fff;transform:translateY(-2px);box-shadow:0 18px 36px -26px rgba(17,17,17,0.3)}
-.fz-section .fz-item[open]{background:#fff;border-color:rgba(205,62,45,0.35);box-shadow:0 22px 44px -28px rgba(205,62,45,0.35)}
-.fz-section .fz-item[open]::before{transform:scaleY(1)}
-.fz-section .fz-item[open]{grid-column:1 / -1}
-.fz-section .fz-item[open] .pc-faq-a p{max-width:75ch}
-.fz-section .fz-item summary{display:flex;align-items:flex-start;gap:1rem;padding:1.4rem 3.6rem 1.4rem 1.4rem}
-.fz-section .fz-item summary::before{content:'Q' counter(fz);flex:none;display:grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .4rem;border-radius:10px;
-  background:#fdf3f1;color:var(--brand-accent,#cd3e2d);font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.8rem;font-weight:700;letter-spacing:.02em;transition:background .3s,color .3s}
-.fz-section .fz-item[open] summary::before,.fz-section .fz-item summary:hover::before{background:var(--brand-accent,#cd3e2d);color:#fff}
-.fz-section .fz-item summary h3{padding-top:.3rem;font-size:1.05rem;line-height:1.4;transition:color .3s}
-.fz-section .fz-item[open] summary h3{color:var(--brand-fg,#111)}
-.fz-section .fz-item summary::after{content:'';top:1.55rem;right:1.25rem;transform:none;width:28px;height:28px;border-radius:50%;border:1px solid #ddd7d1;font-size:0;
-  background:linear-gradient(var(--brand-accent,#cd3e2d),var(--brand-accent,#cd3e2d)) center/10px 1.5px no-repeat,linear-gradient(var(--brand-accent,#cd3e2d),var(--brand-accent,#cd3e2d)) center/1.5px 10px no-repeat;
-  transition:transform .4s var(--ease-out,ease-out),border-color .3s,background-color .3s}
-.fz-section .fz-item[open] summary::after{transform:rotate(45deg);border-color:var(--brand-accent,#cd3e2d);background-color:#fdf3f1}
-.fz-section .fz-item .pc-faq-a{padding:0 1.5rem 1.5rem calc(1.4rem + 2.4rem + 1rem)}
-.fz-section .fz-item[open] .pc-faq-a{animation:fzIn .45s var(--ease-out,ease-out)}
-@keyframes fzIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.fz-section .fz-item .pc-faq-a p{margin:0;font-size:.98rem;line-height:1.7;color:#4a4a4a}
+  background:radial-gradient(700px 420px at 100% 100%,rgba(205,62,45,0.07),transparent 70%)}
+.fz-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
+.fz-eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.fz-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
+.fz-section .pc-h2{margin:0;padding-top:0}
+.fz-section .pc-h2::before{display:none}
+.fz-lead{margin:0;max-width:48ch;font-size:1.0625rem;line-height:1.7;color:#4a4a4a}
+.fz-board{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.25rem;align-items:stretch}
+.fz-tabs{display:none;flex-direction:column;gap:.4rem;padding:.5rem;border-radius:22px;background:#f7f6f4;border:1px solid #eee9e4}
+.fz-board.is-ready .fz-tabs{display:flex}
+.fz-tab{display:flex;align-items:center;gap:.9rem;width:100%;padding:1rem 1.1rem;border:0;border-radius:16px;background:transparent;font:inherit;text-align:left;color:#3d3d3d;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.fz-tab:hover{background:#fff}
+.fz-tab .fz-n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#fff;border:1px solid #e6e1dc;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.76rem;font-weight:700;color:#8a8580;transition:background .2s,color .2s,border-color .2s}
+.fz-tab .fz-q{flex:1;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.98rem;font-weight:600;line-height:1.35}
+.fz-tab .fz-go{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s}
+.fz-tab[aria-selected="true"]{background:#111;color:#fff;box-shadow:0 18px 36px -22px rgba(17,17,17,0.6)}
+.fz-tab[aria-selected="true"] .fz-n{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d);color:#fff}
+.fz-tab[aria-selected="true"] .fz-go{opacity:1;transform:none;color:#ff8a7a}
+.fz-tab:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.fz-panels{display:grid;gap:1rem}
+.fz-board:not(.is-ready){grid-template-columns:1fr}
+.fz-board:not(.is-ready) .fz-panels{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fz-panel{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;padding:clamp(1.5rem,3.5vw,2.75rem);border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -50px rgba(17,17,17,0.4)}
+.fz-panel[hidden]{display:none}
+.fz-panel::before{content:attr(data-n);position:absolute;z-index:-1;right:1.5rem;top:.5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(5rem,10vw,8rem);font-weight:700;line-height:1;letter-spacing:-0.05em;color:#f6f1ee}
+.fz-board.is-ready .fz-panel{animation:fzIn .4s var(--ease-out,ease-out)}
+@keyframes fzIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fz-kicker{margin:0 0 .9rem;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.fz-panel h3{margin:0 0 1.25rem;max-width:22ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.35rem,2.2vw,1.75rem);font-weight:700;line-height:1.25;letter-spacing:-0.02em;color:var(--brand-fg,#111)}
+.fz-ans p{margin:0;font-size:1.05rem;line-height:1.8;color:#3d3d3d}
+.fz-ans a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.fz-foot{display:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:auto;padding-top:1.75rem}
+.fz-board.is-ready .fz-foot{display:flex}
+.fz-ans{margin-bottom:2rem}
+.fz-next{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1rem;border:1px solid #e6e1dc;border-radius:10px;background:#fff;font:inherit;font-size:.9rem;font-weight:600;color:var(--brand-fg,#111);cursor:pointer;transition:border-color .2s,background .2s}
+.fz-next:hover{border-color:var(--brand-fg,#111)}
+.fz-next svg,.fz-cta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.fz-next:hover svg,.fz-cta:hover svg{transform:translateX(3px)}
+.fz-next:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.fz-section a.fz-cta{display:inline-flex;align-items:center;gap:.45rem;font-size:.9rem;font-weight:600;color:var(--brand-accent,#cd3e2d);text-decoration:none}
+.fz-section a.fz-cta:hover{color:var(--brand-accent-2,#942d20)}
+.fz-count{font-size:.8rem;font-weight:600;color:#8a8580}
 @media (max-width:900px){
   .fz-section{padding:5rem 0}
-  .fz-section .fz-list{grid-template-columns:1fr}
+  .fz-head{grid-template-columns:1fr;align-items:start;margin-bottom:2rem}
+  .fz-board,.fz-board.is-ready{grid-template-columns:1fr}
+  .fz-board.is-ready .fz-tabs{display:none}
+  .fz-board.is-ready .fz-foot{display:none}
+  .fz-board .fz-panels,.fz-board:not(.is-ready) .fz-panels{grid-template-columns:1fr}
+  .fz-panel[hidden]{display:flex}
+  .fz-board.is-ready .fz-panel{animation:none}
+  .fz-panel{box-shadow:none}
+  .fz-panel::before{display:none}
+  .fz-ans{margin-bottom:0}
 }
 @media (max-width:560px){
-  .fz-section .fz-item summary{padding:1.2rem 3.2rem 1.2rem 1.1rem;gap:.8rem}
-  .fz-section .fz-item summary::before{min-width:2.1rem;height:2.1rem}
-  .fz-section .fz-item .pc-faq-a{padding:0 1.1rem 1.25rem}
+  .fz-panel{padding:1.4rem 1.25rem;border-radius:18px}
+  .fz-panel h3{font-size:1.15rem}
+  .fz-ans p{font-size:.98rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .fz-section .fz-item,.fz-section .fz-item::before,.fz-section .fz-item summary::after{transition:none}
-  .fz-section .fz-item:hover{transform:none}
-  .fz-section .fz-item[open] .pc-faq-a{animation:none}
+  .fz-tab,.fz-tab .fz-n,.fz-tab .fz-go{transition:none}
+  .fz-board.is-ready .fz-panel{animation:none}
 }
 /* ─── Section headings: shared simple accent style ─── */
 #what-results-do-real-programs-deliver .pc-h2.hx-title,#why-choose-motm .pc-h2.hx-title,#frequently-asked-questions .pc-h2.hx-title,#contact .hx-title{font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.08;letter-spacing:-0.03em}
@@ -2029,6 +2085,15 @@
   background-image:linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px);background-size:40px 40px;
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%)}
 .ct-kicker{display:inline-flex;align-items:center;gap:.55rem;margin-bottom:1.25rem;padding:.35rem .8rem;border-radius:999px;background:rgba(205,62,45,0.16);border:1px solid rgba(205,62,45,0.4);color:#ffb3a8}
+/* ─── Section eyebrows (shared; same style as "Why MOTM") ─── */
+.hx-eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.hx-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
+.hx-eyebrow.is-center{display:flex;justify-content:center}
+.hx-eyebrow.is-dark{color:#ff8a7a}
+.hx-eyebrow + .pc-h2,.hx-eyebrow + h2{padding-top:0}
+.hx-eyebrow + .pc-h2::before{display:none}
+.hx-headgroup{min-width:0}
+.hx-headgroup .pc-h2{margin-bottom:0}
 .ct-kicker::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 10px rgba(205,62,45,0.9)}
 .ct-section .contact-info h2{color:#fff}
 .ct-section .contact-info .hx-word{color:#ff7a66}
@@ -3063,7 +3128,7 @@
           <div class="page-hero-inner hh-inner">
             <h1 id="hero-heading"><span class="hh-lead">B2B Lead Generation That Starts With Research:</span> <span class="hh-rest">Inbound, Outbound and AI Search, in India and Abroad</span></h1>
             <p class="hero-lede hh-lede">Some buyers are searching for a supplier like you today. Others will not search until a project lands on their desk. MOTM reaches both. We make you easy to find when buyers research, and we research and approach the right companies before they do.</p>
-            <div class="page-hero-actions hh-actions"><a href="audit.html" class="btn btn-primary hh-primary">Get My Free Visibility Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="#inbound-outbound" class="btn btn-outline hh-secondary">See Inbound and Outbound Services<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a></div>
+            <div class="page-hero-actions hh-actions"><a href="audit.html" class="btn btn-primary hh-primary">Get My Free Visibility Audit</a><a href="#inbound-outbound" class="btn btn-outline hh-secondary">See Inbound and Outbound Services</a></div>
           </div>
         </div>
       </div>
@@ -3105,7 +3170,7 @@
 
     <!-- PDF CONTENT -->
 <section class="pc-section bj-section" id="why-are-b2b-buyers-harder-to-reach-now" aria-labelledby="why-are-b2b-buyers-harder-to-reach-now-h"><div class="pc-container">
-<div class="bj-head"><h2 class="pc-h2 reveal wr-title" id="why-are-b2b-buyers-harder-to-reach-now-h">Why are B2B buyers <span class="wr-hard">harder to reach</span> <span class="wr-now">now?</span></h2>
+<div class="bj-head"><div class="hx-headgroup"><p class="hx-eyebrow reveal">The challenge</p><h2 class="pc-h2 reveal wr-title" id="why-are-b2b-buyers-harder-to-reach-now-h">Why are B2B buyers <span class="wr-hard">harder to reach</span> <span class="wr-now">now?</span></h2></div>
 <p class="pc-p bj-intro reveal">Buyers compare vendors and study pricing signals before they speak to sales. That research happens in traditional search and in AI-generated answers, and many good prospects do neither until a need becomes urgent.</p></div>
 <div class="bj-journey reveal"><svg class="bj-path" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="bj-path-base" d="M0 70 C 90 70, 110 30, 125 30 S 250 95, 375 95 S 500 30, 625 30 S 750 95, 875 95 S 960 60, 1000 60"/><path class="bj-path-draw" d="M0 70 C 90 70, 110 30, 125 30 S 250 95, 375 95 S 500 30, 625 30 S 750 95, 875 95 S 960 60, 1000 60" pathLength="1"/></svg>
 <ul class="bj-list" role="list">
@@ -3115,7 +3180,7 @@
 <li class="bj-item"><div class="bj-node"><span class="bj-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="bj-num" aria-hidden="true">04</span></div><p class="bj-text"><strong class="bj-title">Trust wins the enquiry.</strong> Named experts, clear facts and real results decide who gets the call.</p></li>
 </ul></div>
 </div></section>
-<section class="pc-section pc-alt io-section" id="inbound-outbound" aria-labelledby="inbound-outbound-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="inbound-outbound-h">How does MOTM generate B2B leads?</h2>
+<section class="pc-section pc-alt io-section" id="inbound-outbound" aria-labelledby="inbound-outbound-h"><div class="pc-container"><p class="hx-eyebrow reveal is-center is-dark">Our approach</p><h2 class="pc-h2 reveal" id="inbound-outbound-h">How does MOTM generate B2B leads?</h2>
 <div class="pc-table-wrap io-table-wrap reveal"><table class="pc-table io-table" role="table">
 <colgroup><col class="io-col-label"><col><col></colgroup>
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"></th>
@@ -3130,7 +3195,7 @@
 </tbody></table></div>
 </div></section>
 <section class="pc-section rs-section" id="why-does-every-program-start-with-research" aria-labelledby="why-does-every-program-start-with-research-h"><div class="pc-container">
-<div class="rs-intro"><div class="rs-intro-copy"><h2 class="pc-h2 reveal rs-title" id="why-does-every-program-start-with-research-h">Why does every program start with <span class="rs-word">research</span>?</h2>
+<div class="rs-intro"><div class="rs-intro-copy"><p class="hx-eyebrow reveal">Research first</p><h2 class="pc-h2 reveal rs-title" id="why-does-every-program-start-with-research-h">Why does every program start with <span class="rs-word">research</span>?</h2>
 <p class="pc-p reveal">Research costs less than guessing. It stops outreach to companies that will never buy and pages written for searches nobody makes. Before we publish or send anything, we study five things.</p></div>
 <div class="rs-visual reveal" aria-hidden="true"><svg viewBox="0 0 360 300" focusable="false"><circle class="row-dot" cx="52" cy="49" r="6"/><rect class="row-bar" x="72" y="43" width="200" height="11" rx="5.5"/><rect class="row-sub" x="72" y="59" width="150" height="6" rx="3"/><circle class="row-dot r2" cx="52" cy="95" r="6"/><rect class="row-bar r2" x="72" y="89" width="170" height="11" rx="5.5"/><rect class="row-sub" x="72" y="105" width="120" height="6" rx="3"/><circle class="row-dot r3" cx="52" cy="141" r="6"/><rect class="row-bar r3" x="72" y="135" width="210" height="11" rx="5.5"/><rect class="row-sub" x="72" y="151" width="160" height="6" rx="3"/><circle class="row-dot r4" cx="52" cy="187" r="6"/><rect class="row-bar r4" x="72" y="181" width="180" height="11" rx="5.5"/><rect class="row-sub" x="72" y="197" width="110" height="6" rx="3"/><circle class="row-dot r5" cx="52" cy="233" r="6"/><rect class="row-bar r5" x="72" y="227" width="195" height="11" rx="5.5"/><rect class="row-sub" x="72" y="243" width="140" height="6" rx="3"/><g class="lens"><circle class="lens-ring" cx="262" cy="52" r="40"/><line class="lens-handle" x1="284" y1="74" x2="306" y2="96"/><circle class="lens-glass" cx="262" cy="52" r="28"/><path class="lens-shine" d="M248 42a16 16 0 0 1 12-8"/></g></svg></div></div>
 <div class="pc-table-wrap rs-table-wrap reveal"><table class="pc-table rs-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Research</th><th scope="col" role="columnheader">What we find</th><th scope="col" role="columnheader">What it changes</th></tr></thead><tbody role="rowgroup">
@@ -3142,7 +3207,7 @@
 </tbody></table></div>
 </div></section>
 <section class="pc-section mt-section" id="which-markets-does-motm-serve" aria-labelledby="which-markets-does-motm-serve-h"><div class="pc-container">
-<div class="mt-head"><h2 class="pc-h2 reveal mt-title" id="which-markets-does-motm-serve-h">Which <span class="mt-word">markets</span> does MOTM serve?</h2>
+<div class="mt-head"><div class="hx-headgroup"><p class="hx-eyebrow reveal is-dark">Markets</p><h2 class="pc-h2 reveal mt-title" id="which-markets-does-motm-serve-h">Which <span class="mt-word">markets</span> does MOTM serve?</h2></div>
 <p class="pc-p mt-intro reveal">We serve B2B companies in India and companies that sell to international buyers. Search habits, language and buying rules differ by country, so we research and write market by market instead of translating one master page.</p></div>
 <p class="mt-legend reveal"><span>Market</span><span>What we adapt</span></p>
 <ol class="mt-grid reveal" role="list">
@@ -3156,7 +3221,7 @@
 <p class="pc-p mt-note reveal"><span class="mt-note-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span><span>Another market in mind? Tell us. See <a href="blog/international-seo-b2b.html">International SEO for B2B</a> for how we choose priorities.</span></p>
 </div></section>
 <section class="pc-section sl-section" id="what-does-motm-do" aria-labelledby="what-does-motm-do-h"><div class="pc-container">
-<div class="sl-head"><span class="sl-watermark" aria-hidden="true">MOTM</span><h2 class="pc-h2 reveal sl-title-h" id="what-does-motm-do-h">What does <span class="sl-pill">MOTM</span> do?</h2>
+<div class="sl-head"><span class="sl-watermark" aria-hidden="true">MOTM</span><div class="hx-headgroup"><p class="hx-eyebrow reveal">Services</p><h2 class="pc-h2 reveal sl-title-h" id="what-does-motm-do-h">What does <span class="sl-pill">MOTM</span> do?</h2></div>
 <p class="sl-legend reveal"><span id="sl-label-service">Service</span><span>The problem it solves</span><span>Page</span></p></div>
 <ol class="sl-list reveal" role="list" aria-labelledby="sl-label-service">
 <li class="sl-row"><span class="sl-num" aria-hidden="true">01</span><h3 class="sl-title">Inbound lead generation</h3><p class="sl-desc">Qualified buyers search for what you sell but do not find you</p><span class="sl-thumb" aria-hidden="true"><img src="assets/insights-hero-bg.jpg" alt="" loading="lazy"></span><a href="services-inbound-lead-generation.html" class="sl-link" aria-label="Learn More about Inbound lead generation"><span class="sl-link-text">Learn More</span><span class="sl-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
@@ -3170,7 +3235,7 @@
 </ol>
 </div></section>
 <section class="pc-section pw-section" id="how-does-the-motm-process-work" aria-labelledby="how-does-the-motm-process-work-h"><div class="pc-container pw-grid" data-pw>
-<div class="pw-aside"><div class="pw-aside-inner"><h2 class="pc-h2 reveal pw-title" id="how-does-the-motm-process-work-h">How does the MOTM <span class="pw-word">process</span> work?</h2>
+<div class="pw-aside"><div class="pw-aside-inner"><p class="hx-eyebrow reveal is-dark">Process</p><h2 class="pc-h2 reveal pw-title" id="how-does-the-motm-process-work-h">How does the MOTM <span class="pw-word">process</span> work?</h2>
 <p class="pw-legend reveal"><span>Step</span><span>What happens</span><span>What you get</span></p>
 <div class="pw-meter" aria-hidden="true"><span class="pw-count"><span data-pw-count>01</span><span class="pw-total">/05</span></span><span class="pw-track"><span class="pw-fill" data-pw-fill></span></span><span class="pw-ticks"><span class="pw-tick is-on"></span><span class="pw-tick"></span><span class="pw-tick"></span><span class="pw-tick"></span><span class="pw-tick"></span></span></div>
 </div></div>
@@ -3205,7 +3270,7 @@
 })();
 </script>
 <section class="pc-section pv-section" id="proof-you-can-check" aria-labelledby="proof-you-can-check-h"><div class="pc-container">
-<div class="pv-head"><h2 class="pc-h2 reveal pv-title" id="proof-you-can-check-h"><span class="pv-word">Proof</span> you can <span class="pv-check">check</span></h2></div>
+<div class="pv-head"><p class="hx-eyebrow reveal is-center">Proof</p><h2 class="pc-h2 reveal pv-title" id="proof-you-can-check-h"><span class="pv-word">Proof</span> you can <span class="pv-check">check</span></h2></div>
 <div class="pv-board reveal">
 <ul class="pv-list" role="list">
 <li class="pv-item pv-l pv-i1"><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.5 6.5c4 .5 5 3 7 4.5M8.5 17.5c4-.5 5-3 7-4.5"/></svg></span><p class="pv-value"><span class="pk-big">2</span> <span class="pk-unit">channels</span></p><p class="pv-text">Inbound and outbound run from one research base, one team and one report</p><span class="pv-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span></li>
@@ -3218,7 +3283,7 @@
 <p class="pc-p pv-note reveal"><span class="pv-note-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span>We never promise rankings, AI citations or a fixed number of meetings. We promise a documented method and honest reporting. Our measurement method is public: read the <a href="research/ai-visibility-benchmark.html">MOTM AI Visibility Benchmark</a> and the definitions in our <a href="glossary.html">glossary</a>.</span></p>
 </div></section>
 <section class="pc-section pc-alt st-section" id="which-b2b-sectors-does-motm-serve" aria-labelledby="which-b2b-sectors-does-motm-serve-h"><div class="pc-container st-grid">
-<div class="st-copy"><h2 class="pc-h2 reveal st-title" id="which-b2b-sectors-does-motm-serve-h">Which B2B <span class="st-word">sectors</span> does MOTM serve?</h2>
+<div class="st-copy"><p class="hx-eyebrow reveal">Industries</p><h2 class="pc-h2 reveal st-title" id="which-b2b-sectors-does-motm-serve-h">Which B2B <span class="st-word">sectors</span> does MOTM serve?</h2>
 <p class="st-lead reveal">We run dedicated programs for</p></div>
 <ol class="st-tiles reveal" role="list">
 <li class="st-tile"><a href="industries/saas-technology.html" class="st-link"><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.5 18z"/></svg></span><span class="st-name">SaaS and technology</span><span class="st-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a><span class="sc-sr">,</span></li>
@@ -3234,28 +3299,81 @@
 </div></section>
 <section class="pc-section rr-section" id="what-results-do-real-programs-deliver" aria-labelledby="what-results-do-real-programs-deliver-h"><div class="pc-container">
 <div class="rr-panel reveal">
-<div class="rr-copy"><h2 class="pc-h2 reveal hx-title" id="what-results-do-real-programs-deliver-h">What <span class="hx-word hx-word-dark">results</span> do real programs deliver?</h2>
+<div class="rr-copy"><p class="hx-eyebrow reveal is-dark">Results</p><h2 class="pc-h2 reveal hx-title" id="what-results-do-real-programs-deliver-h">What <span class="hx-word hx-word-dark">results</span> do real programs deliver?</h2>
 <p class="pc-p rr-text">Our <a href="case-studies.html">case studies</a> show the challenge, the work and the outcome in plain numbers. For cost and scope, see <a href="pricing.html">pricing</a>.</p>
 <div class="pc-btns rr-btns"><a href="case-studies.html" class="btn btn-primary rr-btn">Read Our Case Studies<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
 </div>
 <div class="rr-visual" aria-hidden="true"><div class="rr-chart"><div class="rr-step" style="--h:28%;--d:0.30s"><span class="rr-bar"></span><span class="rr-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></span></div><div class="rr-step" style="--h:55%;--d:0.55s"><span class="rr-bar"></span><span class="rr-ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span></div><div class="rr-step is-out" style="--h:100%;--d:0.80s"><span class="rr-bar"></span><span class="rr-ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M16 8h4v4"/></svg></span></div></div><svg class="rr-line" viewBox="0 0 300 100" preserveAspectRatio="none"><path d="M10 86 C80 80 120 60 150 52 S240 20 290 8"/></svg></div>
 </div>
 </div></section>
-<section class="pc-section pc-alt wq-section" id="why-choose-motm" aria-labelledby="why-choose-motm-h"><div class="pc-container wq-grid">
-<div class="wq-side"><h2 class="pc-h2 reveal hx-title" id="why-choose-motm-h">Why choose <span class="hx-word">MOTM</span>?</h2>
-<figure class="wq-photo reveal"><img src="assets/expert-review-team.jpg" alt="Expert reviewer annotating a research report, representing MOTM&#x27;s 100% expert review process" loading="lazy"></figure></div>
-<div class="wq-quad-wrap reveal"><ul class="wq-quad" role="list">
-<li class="wq-item"><span class="wq-num" aria-hidden="true">01</span><span class="wq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M11 8v6"/></svg></span><p class="wq-text"><strong class="wq-title">Research before action.</strong> Nothing is written or sent until we know the buyer, the market and the competition.</p></li>
-<li class="wq-item"><span class="wq-num" aria-hidden="true">02</span><span class="wq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2"/><path d="M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18.5 2v4h-4"/><path d="M5.5 22v-4h4"/></svg></span><p class="wq-text"><strong class="wq-title">One partner for inbound and outbound.</strong> A sales reply improves the next page, and a page that ranks improves the next message.</p></li>
-<li class="wq-item"><span class="wq-num" aria-hidden="true">03</span><span class="wq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span><p class="wq-text"><strong class="wq-title">Built for international markets.</strong> Language, directories and outreach rules are handled per country.</p></li>
-<li class="wq-item"><span class="wq-num" aria-hidden="true">04</span><span class="wq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M16 8h4v4"/></svg></span><p class="wq-text"><strong class="wq-title">Commercial metrics first.</strong> We report qualified leads, meetings and pipeline alongside rankings.</p></li>
-</ul><span class="wq-core" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span></div>
+<section class="pc-section pc-alt wq-section" id="why-choose-motm" aria-labelledby="why-choose-motm-h"><div class="pc-container">
+<div class="wq-head reveal"><div><p class="wq-eyebrow">Why MOTM</p><h2 class="pc-h2 hx-title" id="why-choose-motm-h">Why choose <span class="hx-word">MOTM</span>?</h2></div><a href="our-method.html" class="wq-more">See how the method works<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+<ul class="wq-bento reveal" role="list">
+<li class="wq-photo"><img src="assets/expert-review-team.jpg" alt="Expert reviewer annotating a research report, representing MOTM&#x27;s 100% expert review process" loading="lazy"><div class="wq-badge"><b>100%</b><span>expert review of technical claims before publishing</span></div></li>
+<li class="wq-card is-dark"><div class="wq-top"><span class="wq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M11 8v6"/></svg></span><span class="wq-num" aria-hidden="true">01</span></div><h3 class="wq-title">Research before action</h3><p class="wq-text">Nothing is written or sent until we know the buyer, the market and the competition.</p><ul class="wq-chips" aria-hidden="true"><li>Buyer</li><li class="wq-sep" aria-hidden="true">→</li><li>Market</li><li class="wq-sep" aria-hidden="true">→</li><li>Competition</li></ul></li>
+<li class="wq-card"><div class="wq-top"><span class="wq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2"/><path d="M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18.5 2v4h-4"/><path d="M5.5 22v-4h4"/></svg></span><span class="wq-num" aria-hidden="true">02</span></div><h3 class="wq-title">One partner for inbound and outbound</h3><p class="wq-text">A sales reply improves the next page, and a page that ranks improves the next message.</p><ul class="wq-chips" aria-hidden="true"><li>Sales reply</li><li class="wq-sep" aria-hidden="true">→</li><li>Page</li><li class="wq-sep" aria-hidden="true">→</li><li>Message</li></ul></li>
+<li class="wq-card"><div class="wq-top"><span class="wq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span><span class="wq-num" aria-hidden="true">03</span></div><h3 class="wq-title">Built for international markets</h3><p class="wq-text">Language, directories and outreach rules are handled per country.</p><ul class="wq-chips" aria-hidden="true"><li>India</li><li>UK &amp; EU</li><li>UAE</li><li>USA</li><li>Australia</li><li>Singapore</li></ul></li>
+<li class="wq-card is-red"><div class="wq-top"><span class="wq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M16 8h4v4"/></svg></span><span class="wq-num" aria-hidden="true">04</span></div><h3 class="wq-title">Commercial metrics first</h3><p class="wq-text">We report qualified leads, meetings and pipeline alongside rankings.</p><ul class="wq-chips" aria-hidden="true"><li>Qualified leads</li><li>Meetings</li><li>Pipeline</li><li>Rankings</li></ul></li>
+</ul>
 </div></section>
-<section class="pc-section fz-section" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container"><div class="fz-head"><h2 class="pc-h2 reveal hx-title" id="frequently-asked-questions-h">Frequently asked <span class="hx-word">questions</span></h2></div>
-<div class="pc-faq fz-list"><details class="pc-faq-item fz-item reveal"><summary><h3>What is the difference between inbound and outbound lead generation?</h3></summary><div class="pc-faq-a"><p>Inbound brings buyers to you: they find your pages on Google or in an AI answer and get in touch. Outbound goes to them: we research target accounts and start conversations by email, LinkedIn and phone. Inbound compounds over time, outbound produces conversations sooner, and the two share the same research. See the <a href="revenue-engine.html">Revenue Engine</a>.</p></div></details><details class="pc-faq-item fz-item reveal"><summary><h3>How does MOTM research prospects for outbound?</h3></summary><div class="pc-faq-a"><p>We start from your ideal customer profile, then build account lists from company websites, trade directories, industry news and professional networks. For each account we identify decision-makers, verify contacts and note a real reason to reach out, such as a new plant, a tender or a hire. You approve the list and the message before anything is sent.</p></div></details><details class="pc-faq-item fz-item reveal"><summary><h3>Does MOTM generate leads in international markets?</h3></summary><div class="pc-faq-a"><p>Yes. We run research, content and outreach for India and for markets such as the UK and Europe, the UAE, Australia, the USA and Singapore. Each market gets its own keyword, prompt and account research and, where needed, its own regional pages. Outreach follows the rules of the buyer's country, such as GDPR and PECR in the UK and EU, CAN-SPAM in the USA and the Spam Act in Australia, with an easy opt-out.</p></div></details><details class="pc-faq-item fz-item reveal"><summary><h3>What is the difference between SEO, AEO and GEO?</h3></summary><div class="pc-faq-a"><p>SEO earns rankings in search results. <a href="solutions/aeo.html">AEO</a> (answer engine optimization) structures content so AI Overviews, featured snippets and voice assistants can quote it. <a href="solutions/geo.html">GEO</a> (generative engine optimization) builds your presence across tools like ChatGPT, Gemini and Perplexity. They overlap heavily, so MOTM runs them as one program. The full comparison is in <a href="blog/seo-vs-aeo-vs-geo.html">SEO vs AEO vs GEO</a>.</p></div></details><details class="pc-faq-item fz-item reveal"><summary><h3>How does MOTM measure success?</h3></summary><div class="pc-faq-a"><p>We track qualified leads, meetings and pipeline influence first, for both inbound and outbound. Then come rankings, citations and AI mention rate. AI visibility is scored with the MOTM AI Visibility Index, a 0 to 100 score defined on the <a href="services-ai-visibility.html">AI Visibility page</a>.</p></div></details><details class="pc-faq-item fz-item reveal"><summary><h3>Can MOTM work alongside our current agency or in-house team?</h3></summary><div class="pc-faq-a"><p>Yes. We can lead the program, take over one workstream such as outbound or AI visibility, or advise and train your team. The free <a href="audit.html">audit</a> is useful as an independent second opinion.</p></div></details></div>
-</div></section>
+<section class="pc-section fz-section" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container">
+<div class="fz-head reveal"><div><p class="fz-eyebrow">FAQ</p><h2 class="pc-h2 hx-title" id="frequently-asked-questions-h">Frequently asked <span class="hx-word">questions</span></h2></div><p class="fz-lead">Straight answers about how inbound, outbound and AI visibility work together.</p></div>
+<div class="fz-board reveal" data-fz>
+<div class="fz-tabs" role="tablist" aria-orientation="vertical" aria-label="Questions">
+<button type="button" class="fz-tab" role="tab" id="fz-t1" aria-controls="fz-p1" aria-selected="true" tabindex="0"><span class="fz-n">01</span><span class="fz-q">What is the difference between inbound and outbound lead generation?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+<button type="button" class="fz-tab" role="tab" id="fz-t2" aria-controls="fz-p2" aria-selected="false" tabindex="-1"><span class="fz-n">02</span><span class="fz-q">How does MOTM research prospects for outbound?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+<button type="button" class="fz-tab" role="tab" id="fz-t3" aria-controls="fz-p3" aria-selected="false" tabindex="-1"><span class="fz-n">03</span><span class="fz-q">Does MOTM generate leads in international markets?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+<button type="button" class="fz-tab" role="tab" id="fz-t4" aria-controls="fz-p4" aria-selected="false" tabindex="-1"><span class="fz-n">04</span><span class="fz-q">What is the difference between SEO, AEO and GEO?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+<button type="button" class="fz-tab" role="tab" id="fz-t5" aria-controls="fz-p5" aria-selected="false" tabindex="-1"><span class="fz-n">05</span><span class="fz-q">How does MOTM measure success?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+<button type="button" class="fz-tab" role="tab" id="fz-t6" aria-controls="fz-p6" aria-selected="false" tabindex="-1"><span class="fz-n">06</span><span class="fz-q">Can MOTM work alongside our current agency or in-house team?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+</div>
+<div class="fz-panels">
+<div class="fz-panel" id="fz-p1" aria-labelledby="fz-t1" data-n="01"><p class="fz-kicker">Question 01</p><h3>What is the difference between inbound and outbound lead generation?</h3><div class="fz-ans"><p>Inbound brings buyers to you: they find your pages on Google or in an AI answer and get in touch. Outbound goes to them: we research target accounts and start conversations by email, LinkedIn and phone. Inbound compounds over time, outbound produces conversations sooner, and the two share the same research. See the <a href="revenue-engine.html">Revenue Engine</a>.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="2">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
+<div class="fz-panel" id="fz-p2" aria-labelledby="fz-t2" data-n="02"><p class="fz-kicker">Question 02</p><h3>How does MOTM research prospects for outbound?</h3><div class="fz-ans"><p>We start from your ideal customer profile, then build account lists from company websites, trade directories, industry news and professional networks. For each account we identify decision-makers, verify contacts and note a real reason to reach out, such as a new plant, a tender or a hire. You approve the list and the message before anything is sent.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="3">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
+<div class="fz-panel" id="fz-p3" aria-labelledby="fz-t3" data-n="03"><p class="fz-kicker">Question 03</p><h3>Does MOTM generate leads in international markets?</h3><div class="fz-ans"><p>Yes. We run research, content and outreach for India and for markets such as the UK and Europe, the UAE, Australia, the USA and Singapore. Each market gets its own keyword, prompt and account research and, where needed, its own regional pages. Outreach follows the rules of the buyer's country, such as GDPR and PECR in the UK and EU, CAN-SPAM in the USA and the Spam Act in Australia, with an easy opt-out.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="4">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
+<div class="fz-panel" id="fz-p4" aria-labelledby="fz-t4" data-n="04"><p class="fz-kicker">Question 04</p><h3>What is the difference between SEO, AEO and GEO?</h3><div class="fz-ans"><p>SEO earns rankings in search results. <a href="solutions/aeo.html">AEO</a> (answer engine optimization) structures content so AI Overviews, featured snippets and voice assistants can quote it. <a href="solutions/geo.html">GEO</a> (generative engine optimization) builds your presence across tools like ChatGPT, Gemini and Perplexity. They overlap heavily, so MOTM runs them as one program. The full comparison is in <a href="blog/seo-vs-aeo-vs-geo.html">SEO vs AEO vs GEO</a>.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="5">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
+<div class="fz-panel" id="fz-p5" aria-labelledby="fz-t5" data-n="05"><p class="fz-kicker">Question 05</p><h3>How does MOTM measure success?</h3><div class="fz-ans"><p>We track qualified leads, meetings and pipeline influence first, for both inbound and outbound. Then come rankings, citations and AI mention rate. AI visibility is scored with the MOTM AI Visibility Index, a 0 to 100 score defined on the <a href="services-ai-visibility.html">AI Visibility page</a>.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="6">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
+<div class="fz-panel" id="fz-p6" aria-labelledby="fz-t6" data-n="06"><p class="fz-kicker">Question 06</p><h3>Can MOTM work alongside our current agency or in-house team?</h3><div class="fz-ans"><p>Yes. We can lead the program, take over one workstream such as outbound or AI visibility, or advise and train your team. The free <a href="audit.html">audit</a> is useful as an independent second opinion.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="1">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
+</div>
+</div>
+</div>
+<script>
+(function () {
+  var board = document.querySelector("[data-fz]");
+  if (!board) return;
+  var tabs = Array.prototype.slice.call(board.querySelectorAll(".fz-tab"));
+  var panels = Array.prototype.slice.call(board.querySelectorAll(".fz-panel"));
+  function select(i, focus) {
+    tabs.forEach(function (t, j) {
+      var on = j === i;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      panels[j].hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  }
+  panels.forEach(function (p) { p.setAttribute("role", "tabpanel"); p.tabIndex = 0; });
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { select(i); });
+    t.addEventListener("keydown", function (e) {
+      var k = e.key, n = tabs.length, to = null;
+      if (k === "ArrowDown" || k === "ArrowRight") to = (i + 1) % n;
+      else if (k === "ArrowUp" || k === "ArrowLeft") to = (i - 1 + n) % n;
+      else if (k === "Home") to = 0;
+      else if (k === "End") to = n - 1;
+      if (to !== null) { e.preventDefault(); select(to, true); }
+    });
+  });
+  board.querySelectorAll(".fz-next").forEach(function (b) {
+    b.addEventListener("click", function () { select(parseInt(b.getAttribute("data-next"), 10) - 1, true); });
+  });
+  board.classList.add("is-ready");
+  select(0);
+})();
+</script>
+</section>
 <section class="pc-section pc-cta-band vis-cta" id="find-out-where-you-stand-in-google-ai-answers-and-your-targe" aria-labelledby="find-out-where-you-stand-in-google-ai-answers-and-your-targe-h"><div class="pc-container pc-cta-inner">
-<div class="vis-cta-copy"><h2 class="pc-h2 reveal" id="find-out-where-you-stand-in-google-ai-answers-and-your-targe-h">Find out where you stand in Google, AI answers and your target market</h2><p class="pc-p reveal">Your free Search + AI Visibility Audit shows your visibility, your competitors and a prioritized 90-day roadmap. Tell us your target markets and we will outline the accounts worth contacting. No obligation.</p>
+<div class="vis-cta-copy"><p class="hx-eyebrow reveal is-dark">Free audit</p><h2 class="pc-h2 reveal" id="find-out-where-you-stand-in-google-ai-answers-and-your-targe-h">Find out where you stand in Google, AI answers and your target market</h2><p class="pc-p reveal">Your free Search + AI Visibility Audit shows your visibility, your competitors and a prioritized 90-day roadmap. Tell us your target markets and we will outline the accounts worth contacting. No obligation.</p>
 <div class="pc-btns reveal"><a href="audit.html" class="btn btn-primary">Get My Free Visibility Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="contact.html#book-call" class="btn btn-outline">Talk to the Team</a></div></div>
 <div class="vis-cta-visual reveal" aria-hidden="true">
   <div class="vis-panel vis-search">
@@ -3283,7 +3401,7 @@
       <div class="container">
         <div class="contact-inner ct-card">
           <div class="contact-info reveal">
-            <span class="kicker ct-kicker">Get in Touch</span>
+            <p class="hx-eyebrow is-dark">Get in Touch</p>
             <h2 class="display-3 hx-title hx-contact" id="contact-heading">Request Your <span class="hx-word">Free</span> Search and AI Visibility Audit</h2>
             <p class="body-text ct-text">
               Fill in the form and we will be in touch to confirm the scope and get started. No obligation, no sales pressure — just a factual assessment of where you stand and what it would take to change it.

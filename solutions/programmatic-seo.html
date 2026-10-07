@@ -1099,6 +1099,375 @@
 main:has(> .page-hero.ih-hero:first-child){padding-top:0}
 .ih-hero h1 .accent-word{color:var(--brand-accent,#cd3e2d)}
 </style>
+<style id="ab-kit">
+/* ─── SHARED SECTION SYSTEM (same ab-* components as the inbound page) ─── */
+main:has(> .ab-hero:first-child){padding-top:0}
+.ab-wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.ab-sec{padding:6rem 0;background:#fff;color:var(--brand-fg,#111)}
+.ab-sec.ab-warm{background:#f7f6f4}
+.ab-eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.ab-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
+.ab-h2{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;color:var(--brand-fg,#111);max-width:22ch}
+.ab-lead{margin:1rem 0 0;font-size:1.0625rem;line-height:1.75;color:#4a4a4a;max-width:58ch}
+.ab-lead a,.ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
+.ab-head .ab-lead{margin:0}
+.ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.ab-sec.ab-dark{position:relative;overflow:hidden;isolation:isolate;background:#111;color:#fff}
+.ab-dark::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 400px at 100% 0%,rgba(205,62,45,0.25),transparent 65%)}
+.ab-dark .ab-h2{color:#fff}
+.ab-dark .ab-lead{color:rgba(255,255,255,0.7)}
+.ab-dark .ab-lead a,.ab-dark p a{color:#ff8a7a}
+/* faq */
+.fq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.fq-side{position:sticky;top:100px}
+.fq-help{margin-top:2rem;padding:1.4rem;border-radius:16px;background:var(--brand-fg,#111);color:#fff}
+.fq-help b{display:block;margin-bottom:.35rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem}
+.fq-help p{margin:0 0 1rem;font-size:.9rem;line-height:1.6;color:rgba(255,255,255,0.7)}
+.ab-sec .fq-help a{display:inline-flex;align-items:center;gap:.45rem;color:#fff;font-weight:600;text-decoration:none;font-size:.92rem}
+.fq-help a svg{width:16px;height:16px;transition:transform .25s}
+.fq-help a:hover svg{transform:translateX(4px)}
+.fq-list{display:flex;flex-direction:column;gap:.75rem;counter-reset:fq}
+.fq-item{border:1px solid #e6e1dc;border-radius:16px;background:#fff;transition:border-color .25s,box-shadow .25s;counter-increment:fq}
+.fq-item[open]{border-color:rgba(205,62,45,0.4);box-shadow:0 24px 50px -36px rgba(17,17,17,0.35)}
+.fq-item summary{display:flex;align-items:center;gap:1rem;list-style:none;cursor:pointer;padding:1.15rem 1.25rem;border-radius:16px}
+.fq-item summary::-webkit-details-marker{display:none}
+.fq-item summary::before{content:counter(fq,decimal-leading-zero);flex:none;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700;color:#b5ada6}
+.fq-item[open] summary::before{color:var(--brand-accent,#cd3e2d)}
+.fq-item summary h3{flex:1;margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+.fq-pm{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:#f5f2ef;transition:background .25s}
+.fq-pm::before,.fq-pm::after{content:'';position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:var(--brand-fg,#111)}
+.fq-pm::after{transform:rotate(90deg);transition:transform .3s}
+.fq-item[open] .fq-pm{background:var(--brand-accent,#cd3e2d)}
+.fq-item[open] .fq-pm::before,.fq-item[open] .fq-pm::after{background:#fff}
+.fq-item[open] .fq-pm::after{transform:rotate(0)}
+.fq-item summary:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.fq-a{padding:0 1.25rem 1.25rem calc(1.25rem + 1rem + 1.4rem)}
+.fq-a p{margin:0;font-size:.95rem;line-height:1.7;color:#4a4a4a}
+/* request form (dark) */
+.rq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.rq-grid .ab-h2{font-size:clamp(1.9rem,3.6vw,2.8rem);max-width:16ch}
+.rq-grid .ab-h2 em{font-style:normal;color:#ff7a68}
+.rq-next{display:flex;flex-direction:column;gap:.6rem;margin:2rem 0 0;padding:0;list-style:none}
+.rq-next li{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)}
+.rq-next .ab-ico{width:40px;height:40px;background:rgba(205,62,45,0.22);color:#ff8a7a}
+.rq-next b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem}
+.rq-next small{display:block;margin-top:.15rem;font-size:.8rem;color:rgba(255,255,255,0.6)}
+.rq-contact{display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;margin:1.75rem 0 0}
+.rq-contact a{display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:500;color:#fff;text-decoration:none}
+.rq-contact a:hover{color:#ff8a7a}
+.rq-contact .ab-svg{width:17px;height:17px;color:#ff8a7a}
+.rq-card{padding:clamp(1.5rem,3.5vw,2.25rem);border-radius:24px;background:#fff;color:var(--brand-fg,#111);box-shadow:0 50px 100px -40px rgba(0,0,0,0.6)}
+.rq-card-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid #f0ece8}
+.rq-card-head b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:700}
+.rq-card-head span{flex:none;display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .65rem;border-radius:999px;background:#fdf3f1;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.rq-card-head .ab-svg{width:13px;height:13px}
+.rq-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.rq-field{display:flex;flex-direction:column;gap:.4rem}
+.rq-field.full{grid-column:1/-1}
+.rq-field label{font-size:.82rem;font-weight:600;color:#3d3d3d}
+.rq-field label small{font-weight:400;color:#8a8580}
+.rq-field input,.rq-field textarea{width:100%;padding:.8rem .9rem;border-radius:10px;border:1px solid #ddd6cf;background:#faf9f8;color:var(--brand-fg,#111);font:inherit;font-size:.95rem;transition:border-color .2s,box-shadow .2s,background .2s}
+.rq-field textarea{min-height:110px;resize:vertical}
+.rq-field input::placeholder,.rq-field textarea::placeholder{color:#a39c96}
+.rq-field input:focus,.rq-field textarea:focus{outline:none;background:#fff;border-color:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 3px rgba(205,62,45,0.15)}
+.rq-card .btn-primary{width:100%;justify-content:center;margin-top:1.25rem;padding:1rem 1.5rem;border-radius:10px;box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
+.rq-fine{margin:.85rem 0 0;font-size:.78rem;line-height:1.5;text-align:center;color:#8a8580}
+.rq-card .form-status{margin-top:1rem}
+
+/* inbound journey (two lanes) */
+.jr-wrap{border-radius:24px;background:#fff;border:1px solid #e6e1dc;overflow:hidden}
+.jr-grid{display:grid;grid-template-columns:150px repeat(5,minmax(0,1fr));margin:0}
+.jr-lane{display:flex;align-items:center;padding:1.1rem 1.25rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580;border-top:1px solid #f0ece8}
+.jr-lane.is-motm{color:var(--brand-accent,#cd3e2d);background:#fdf8f7}
+.jr-head{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;padding:1.5rem 1.25rem 1.25rem}
+.jr-head::after{content:'';position:absolute;left:calc(1.25rem + 36px);right:0;top:calc(1.5rem + 17px);height:2px;background:repeating-linear-gradient(90deg,#e3d6d2 0 6px,transparent 6px 12px)}
+.jr-head.is-last::after{display:none}
+.jr-num{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#111;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.82rem;font-weight:700;color:#fff}
+.jr-head.is-first .jr-num{background:var(--brand-accent,#cd3e2d)}
+.jr-head h3{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:700;letter-spacing:-0.02em;color:var(--brand-fg,#111)}
+.jr-cell{padding:1.1rem 1.25rem;border-top:1px solid #f0ece8;font-size:.92rem;line-height:1.55;color:#3d3d3d}
+.jr-cell.is-motm{background:#fdf8f7;color:var(--brand-fg,#111);font-weight:500}
+.jr-corner{grid-row:1;grid-column:1;border-top:0}
+.jr-lane{grid-column:1;grid-row:2}
+.jr-lane.is-motm{grid-row:3}
+.jr-head{grid-row:1;grid-column:var(--c)}
+.jr-cell{grid-row:2;grid-column:var(--c)}
+.jr-cell.is-motm{grid-row:3}
+.jr-label{display:none;margin-bottom:.25rem;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.jr-cell.is-motm .jr-label{color:var(--brand-accent,#cd3e2d)}
+
+/* research cards */
+.rc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.rc-card{display:flex;gap:1.1rem;padding:1.6rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc}
+.rc-card h3{margin:.1rem 0 .45rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.15rem;font-weight:700;color:var(--brand-fg,#111)}
+.rc-card p{margin:0;font-size:.95rem;line-height:1.65;color:#4a4a4a}
+.rc-card a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px}
+.rc-foot{display:flex;align-items:center;gap:.75rem;margin:1.5rem 0 0;font-size:.95rem;color:#4a4a4a}
+.rc-foot b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.4rem;color:var(--brand-accent,#cd3e2d)}
+
+/* workstreams */
+.ws2-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.ws2-card{display:flex;flex-direction:column;padding:1.6rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc;transition:transform .3s,box-shadow .3s,border-color .3s}
+.ws2-card:hover{transform:translateY(-4px);border-color:#e0c9c4;box-shadow:0 26px 50px -32px rgba(17,17,17,0.35)}
+.ws2-card small{display:block;margin:1.1rem 0 .3rem;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.ws2-card h3{margin:0 0 .5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:700;color:var(--brand-fg,#111)}
+.ws2-card p{margin:0 0 1.25rem;font-size:.94rem;line-height:1.6;color:#4a4a4a}
+.ab-sec .ws2-card a{display:inline-flex;align-items:center;gap:.45rem;margin-top:auto;font-size:.9rem;font-weight:600;color:var(--brand-accent,#cd3e2d);text-decoration:none}
+.ws2-card a svg{width:16px;height:16px;transition:transform .25s}
+.ws2-card a:hover svg{transform:translateX(4px)}
+.ws2-here{margin-top:auto;align-self:flex-start;padding:.3rem .65rem;border-radius:999px;background:#111;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.ws2-card.is-here{background:#fdf5f3;border:1px dashed #e2bfb8}
+
+/* qualify steps (dark) */
+.qs-steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.qs-step{position:relative;padding:1.6rem;border-radius:20px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12)}
+.qs-num{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(205,62,45,0.22);font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.95rem;font-weight:700;color:#ff8a7a}
+.qs-step h3{margin:1.2rem 0 .5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.12rem;font-weight:700;color:#fff}
+.qs-step p{margin:0;font-size:.92rem;line-height:1.65;color:rgba(255,255,255,0.7)}
+.qs-step.is-loop{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d)}
+.qs-step.is-loop .qs-num{background:rgba(255,255,255,0.2);color:#fff}
+.qs-step.is-loop p{color:rgba(255,255,255,0.88)}
+.qs-loop{display:flex;align-items:center;gap:.6rem;margin:1.5rem 0 0;font-size:.9rem;color:rgba(255,255,255,0.65)}
+.qs-loop svg{width:18px;height:18px;flex:none;fill:none;stroke:#ff8a7a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* international */
+.in-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.in-card{padding:1.75rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -50px rgba(17,17,17,0.4)}
+.in-card > small{display:block;margin-bottom:1rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.in-markets{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.5rem;padding:0;list-style:none}
+.in-markets li{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .85rem;border-radius:999px;background:#f7f6f4;border:1px solid #ebe5df;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.92rem;font-weight:600;color:var(--brand-fg,#111)}
+.in-markets li::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--brand-accent,#cd3e2d)}
+.in-checks{display:flex;flex-direction:column;gap:.6rem;margin:0;padding:1.25rem 0 0;list-style:none;border-top:1px solid #f0ece8}
+.in-checks li{display:flex;align-items:center;gap:.7rem;font-size:.95rem;color:#3d3d3d}
+.in-checks .ab-svg{width:18px;height:18px;flex:none;color:#2f9a5a}
+
+/* timing + measurement */
+.tm-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,4vw,3.5rem);align-items:stretch}
+.tm-img{margin:0;border-radius:22px;overflow:hidden;min-height:100%}
+.tm-img img{width:100%;height:100%;object-fit:cover}
+.tm-list{position:relative;display:flex;flex-direction:column;gap:.75rem;margin:0;padding:0;list-style:none}
+.tm-list::before{content:'';position:absolute;left:21px;top:1.5rem;bottom:1.5rem;width:2px;background:linear-gradient(var(--brand-accent,#cd3e2d),#e3d6d2)}
+.tm-item{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:1rem;align-items:start}
+.tm-dot{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--brand-accent,#cd3e2d);font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.85rem;font-weight:700;color:var(--brand-accent,#cd3e2d)}
+.tm-item:first-child .tm-dot{background:var(--brand-accent,#cd3e2d);color:#fff}
+.tm-body{padding:1.1rem 1.25rem;border-radius:16px;background:#fff;border:1px solid #e6e1dc}
+.tm-body h3{margin:0 0 .25rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:700;color:var(--brand-fg,#111)}
+.tm-body p{margin:0;font-size:.92rem;line-height:1.55;color:#4a4a4a}
+.tm-when{display:inline-block;margin-top:.6rem;padding:.25rem .6rem;border-radius:999px;background:#fdf3f1;font-size:.74rem;font-weight:700;color:var(--brand-accent,#cd3e2d)}
+
+/* deliverables */
+.dv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.dv-card{display:flex;flex-direction:column;gap:1rem;padding:1.6rem 1.4rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc}
+.dv-card h3{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.1rem;font-weight:700;line-height:1.3;color:var(--brand-fg,#111)}
+.dv-card p{margin:0;font-size:.92rem;line-height:1.6;color:#4a4a4a}
+.dv-card.is-key{background:#111;border-color:#111}
+.dv-card.is-key h3{color:#fff}
+.dv-card.is-key p{color:rgba(255,255,255,0.7)}
+.dv-card.is-key .ab-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
+
+/* proof stats */
+.pp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.pp-card{padding:2rem 1.75rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;border-top:3px solid var(--brand-accent,#cd3e2d)}
+.pp-card b{display:block;margin-bottom:.6rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.2rem,4vw,3rem);font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--brand-accent,#cd3e2d)}
+.pp-card p{margin:0;font-size:.98rem;line-height:1.55;color:#3d3d3d}
+
+/* what inbound cannot promise */
+.np-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.np-vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.np-col{padding:1.5rem;border-radius:20px;border:1px solid #e6e1dc;background:#fff}
+.np-col > small{display:block;margin-bottom:1rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.np-col ul{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none}
+.np-col li{display:flex;align-items:center;gap:.7rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;font-weight:600;color:var(--brand-fg,#111)}
+.np-col li span{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%}
+.np-col li svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.np-col.is-no li{color:#8a8580;text-decoration:line-through;text-decoration-color:rgba(138,133,128,0.5)}
+.np-col.is-no li span{background:#f5f2ef;color:#b5ada6}
+.np-col.is-yes{background:#111;border-color:#111}
+.np-col.is-yes > small{color:#ff8a7a}
+.np-col.is-yes li{color:#fff}
+.np-col.is-yes li span{background:var(--brand-accent,#cd3e2d);color:#fff}
+.np-alt{display:flex;align-items:center;gap:.75rem;grid-column:1/-1;padding:1rem 1.25rem;border-radius:14px;background:#fdf5f3;border:1px dashed #e2bfb8;font-size:.93rem;color:#3d3d3d}
+.ab-sec .np-alt a{color:var(--brand-accent,#cd3e2d);font-weight:600}
+.np-alt .ab-svg{flex:none;color:var(--brand-accent,#cd3e2d)}
+.rq-alt{margin:1.25rem 0 0;font-size:.92rem;color:rgba(255,255,255,0.65)}
+.ab-sec .rq-alt a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:1060px){
+  .jr-grid{grid-template-columns:1fr}
+  .jr-lane,.jr-corner{display:none}
+  .jr-head,.jr-cell,.jr-cell.is-motm{grid-row:auto;grid-column:auto}
+  .jr-head{flex-direction:row;align-items:center;padding:1.25rem 1.25rem .75rem;border-top:1px solid #f0ece8}
+  .jr-head.is-first{border-top:0}
+  .jr-head::after{display:none}
+  .jr-cell{border-top:0;padding:.5rem 1.25rem .5rem calc(1.25rem + 36px + .6rem)}
+  .jr-cell.is-motm{background:none;padding-bottom:1.25rem}
+  .jr-label{display:block}
+  .ws2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qs-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .ab-sec{padding:4rem 0}
+  .ab-hero{padding:calc(72px + 3rem) 0 4rem}
+  .ab-hero-grid,.ab-head,.in-grid,.tm-grid,.np-grid,.fq-wrap,.rq-grid{grid-template-columns:1fr}
+  .ab-head{align-items:start;margin-bottom:2rem}
+  .ih-visual{max-width:520px;width:100%;margin:0 auto}
+  .ih-frame{aspect-ratio:4/3.4}
+  .tm-img{aspect-ratio:16/9;min-height:0}
+  .pp-grid{grid-template-columns:1fr}
+  .fq-side{position:static}
+}
+@media (max-width:620px){
+  .ab-hero h1{font-size:clamp(2rem,8vw,2.4rem)}
+  .ab-actions .btn{width:100%;justify-content:center}
+  .ih-visual{padding:1.75rem .75rem 2rem 1.25rem}
+  .ih-search{width:78%}
+  .ih-answer{width:70%}
+  .ih-growth{bottom:30%}
+  .rc-grid,.ws2-grid,.qs-steps,.dv-grid,.np-vs,.rq-fields{grid-template-columns:1fr}
+  .rc-card{flex-direction:column}
+  .fq-a{padding-left:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .ih-card,.ih-frame img,.ih-caret{animation:none}
+  .ih-spark{animation:none;stroke-dashoffset:0}
+  .ws2-card,.fq-item,.fq-pm,.fq-pm::after{transition:none}
+  .ws2-card:hover{transform:none}
+}
+
+/* ─── PROGRAMMATIC SEO PAGE (redesign; page-specific components) ─────── */
+.sr-trust{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.75rem 0 0;padding:0;list-style:none}
+.sr-trust li{display:flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:500;color:#5f5953}
+.sr-trust .ab-svg{width:16px;height:16px;color:var(--brand-accent,#cd3e2d)}
+.var{padding:.05rem .3rem;border-radius:5px;background:rgba(205,62,45,0.12);color:var(--brand-accent,#cd3e2d);font-weight:700}
+
+/* hero visual: pattern → batch of pages */
+.pg-pat{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.74rem;font-weight:600;color:#3d3d3d;white-space:nowrap}
+.pg-stack{display:flex;flex-direction:column;gap:.4rem}
+.pg-row{display:flex;align-items:center;gap:.5rem;padding:.4rem .5rem;border-radius:9px;background:#faf9f8;border:1px solid #f0ece8}
+.pg-row i{flex:none;width:14px;height:14px;border-radius:4px;background:#e7e2dd}
+.pg-row .ih-bar{flex:1;height:6px}
+.pg-row b{flex:none;font-size:.6rem;font-weight:700;color:#2f9a5a}
+.pg-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a8580}
+.pg-head span{color:var(--brand-accent,#cd3e2d)}
+.pg-ok b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.82rem;font-weight:700;line-height:1.2;color:var(--brand-fg,#111)}
+.pg-ok small{display:block;font-size:.68rem;color:#8a8580}
+.pg-ok{padding:.7rem .95rem .7rem .7rem}
+
+/* how it works: four-step flow */
+.pw-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.pw-step{position:relative;padding:1.6rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc}
+.pw-step + .pw-step::before{content:'';position:absolute;left:-1rem;top:2.6rem;width:1rem;height:2px;background:repeating-linear-gradient(90deg,#d9a59b 0 4px,transparent 4px 7px)}
+.pw-top{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem;margin-bottom:.75rem}
+.pw-num{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#111;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.82rem;font-weight:700;color:#fff}
+.pw-step:first-child .pw-num{background:var(--brand-accent,#cd3e2d)}
+.pw-step h3{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.12rem;font-weight:700;line-height:1.25;color:var(--brand-fg,#111)}
+.pw-step p{margin:0;font-size:.93rem;line-height:1.65;color:#4a4a4a}
+
+/* page types */
+.pt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.pt-card{display:flex;flex-direction:column;padding:1.5rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc;transition:transform .3s,box-shadow .3s,border-color .3s}
+.pt-card:hover{transform:translateY(-4px);border-color:#e0c9c4;box-shadow:0 26px 50px -32px rgba(17,17,17,0.35)}
+.pt-card h3{margin:1rem 0 .75rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.15rem;font-weight:700;color:var(--brand-fg,#111)}
+.pt-pattern{display:flex;align-items:center;gap:.5rem;margin:0 0 1rem;padding:.65rem .8rem;border-radius:12px;background:#f7f6f4;border:1px solid #ebe5df;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.5;color:#3d3d3d}
+.pt-use{margin:auto 0 0;padding-top:.9rem;border-top:1px dashed #e6dcd7;font-size:.9rem;line-height:1.5;color:#3d3d3d}
+.pt-use small{display:block;margin-bottom:.2rem;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+
+/* quality rules (dark) */
+.gd-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.gd-list{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none}
+.gd-list li{display:flex;align-items:center;gap:1rem;padding:1rem 1.15rem;border-radius:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);font-size:.98rem;line-height:1.5;color:rgba(255,255,255,0.85)}
+.gd-list li strong{color:#fff}
+.gd-list li > span{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff}
+.gd-list li > span svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.gd-list li.is-key{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d);color:rgba(255,255,255,0.92)}
+.gd-list li.is-key > span{background:#fff;color:var(--brand-accent,#cd3e2d)}
+.gd-shield{display:flex;align-items:center;gap:.9rem;margin-top:1.75rem;padding:1rem 1.15rem;border-radius:16px;border:1px dashed rgba(255,255,255,0.22);font-size:.9rem;line-height:1.5;color:rgba(255,255,255,0.7)}
+.gd-shield .ab-ico{background:rgba(205,62,45,0.22);color:#ff8a7a}
+
+/* deliverables timeline: four columns */
+.jr-grid.is-4{grid-template-columns:150px repeat(4,minmax(0,1fr))}
+
+/* build example: one template, many pages */
+.tp-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.tp-vis{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.8fr);gap:1rem;align-items:center}
+.tp-card{padding:1.25rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -50px rgba(17,17,17,0.4)}
+.tp-card > small,.tp-out > small{display:block;margin-bottom:.4rem;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.tp-title{margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;font-weight:700;line-height:1.35;color:var(--brand-fg,#111)}
+.tp-secs{display:flex;flex-direction:column;gap:.45rem;margin:0;padding:0;list-style:none;counter-reset:tp}
+.tp-secs li{display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;border-radius:10px;background:#faf9f8;border:1px solid #f0ece8;font-size:.85rem;font-weight:600;color:#3d3d3d;counter-increment:tp}
+.tp-secs li::before{content:counter(tp);display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:6px;background:#111;font-size:.66rem;font-weight:700;color:#fff}
+.tp-secs li.is-cta{background:rgba(205,62,45,0.08);border-color:rgba(205,62,45,0.3);color:var(--brand-accent,#cd3e2d)}
+.tp-secs li.is-cta::before{background:var(--brand-accent,#cd3e2d)}
+.tp-arrow{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff;box-shadow:0 14px 30px -12px rgba(205,62,45,0.7)}
+.tp-arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tp-out{text-align:center}
+.tp-deck{position:relative;height:190px;margin:0 auto;max-width:180px}
+.tp-deck span{position:absolute;left:0;right:0;height:120px;border-radius:14px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 10px 24px -16px rgba(17,17,17,0.4)}
+.tp-deck span:nth-child(1){top:0;transform:scale(.86);opacity:.6}
+.tp-deck span:nth-child(2){top:22px;transform:scale(.93);opacity:.85}
+.tp-deck span:nth-child(3){top:44px;padding:.9rem;text-align:left}
+.tp-deck i{display:block;height:6px;border-radius:6px;background:#ece8e4;margin-top:.45rem}
+.tp-deck i:first-child{width:70%;height:8px;margin-top:0;background:rgba(205,62,45,0.4)}
+.tp-count{margin:.75rem 0 0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:2.4rem;font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--brand-accent,#cd3e2d)}
+.tp-count + p{margin:.35rem 0 0;font-size:.85rem;font-weight:600;color:#3d3d3d}
+
+/* why companies fail: failure → fix */
+.fx-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.fx-table{border-radius:22px;background:#fff;border:1px solid #e6e1dc;overflow:hidden}
+.fx-headrow,.fx-row{display:grid;grid-template-columns:minmax(0,1.4fr) 40px minmax(0,1fr);align-items:center;gap:.75rem;padding:1rem 1.25rem}
+.fx-headrow{background:#faf9f8;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.fx-headrow span:last-child{color:var(--brand-accent,#cd3e2d)}
+.fx-row{border-top:1px solid #f0ece8}
+.fx-bad{display:flex;align-items:center;gap:.65rem;font-size:.93rem;line-height:1.5;color:#6b655f}
+.fx-bad b{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#f5f2ef;color:#b5ada6}
+.fx-bad svg,.fx-good svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fx-to{display:grid;place-items:center;color:#d9a59b}
+.fx-to svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fx-good{display:flex;align-items:center;gap:.6rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;font-weight:700;color:var(--brand-fg,#111)}
+.fx-good b{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff}
+.fx-grid .np-alt{margin-top:1rem}
+
+/* closing CTA (dark) */
+.ct-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.ct-grid .ab-h2{font-size:clamp(1.9rem,3.6vw,2.8rem);max-width:16ch}
+.ct-grid .ab-h2 em{font-style:normal;color:#ff7a68}
+.ct-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
+.ct-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
+.ct-actions .btn-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.7)}
+.ct-actions .btn-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.ct-actions .btn-primary:hover svg{transform:translateX(4px)}
+.ct-actions .btn-outline{color:#fff;border-color:rgba(255,255,255,0.35);background:transparent}
+.ct-actions .btn-outline:hover{background:#fff;color:#111;border-color:#fff}
+.ct-grid .rq-next{margin:0}
+
+@media (max-width:1060px){
+  .pw-steps,.pt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pw-step + .pw-step::before{display:none}
+  .jr-grid.is-4{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .gd-grid,.tp-grid,.fx-grid,.ct-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .pw-steps,.pt-grid{grid-template-columns:1fr}
+  .tp-vis{grid-template-columns:1fr;justify-items:stretch}
+  .tp-arrow{justify-self:center;transform:rotate(90deg)}
+  .fx-headrow{display:none}
+  .fx-row{grid-template-columns:1fr;gap:.5rem}
+  .fx-to{justify-content:start;padding-left:4px;transform:rotate(90deg);width:24px}
+  .ct-actions .btn{width:100%;justify-content:center}
+  .ih-growth{bottom:auto;top:22%}
+}
+@media (prefers-reduced-motion:reduce){
+  .pt-card{transition:none}
+  .pt-card:hover{transform:none}
+}
+</style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
@@ -2058,45 +2427,169 @@ main:has(> .page-hero.ih-hero:first-child){padding-top:0}
       <div class="container ih-grid">
         <div class="ih-copy">
           <p class="ih-kicker"><span class="ih-kicker-dot" aria-hidden="true"></span>Programmatic SEO Services</p>
-          <h1 id="hero-heading">Programmatic SEO: Hundreds of Useful Pages, Built the Smart Way</h1>
+          <h1 id="hero-heading">Hundreds of Useful Pages, Built the <span class="accent-word">Smart Way</span></h1>
           <p class="ih-lede">You may serve twenty industries, offer fifty product variants or operate in dozens of cities. Writing each page by hand is slow and expensive, so those buyers never find you. MOTM builds programmatic systems where every page is useful to a real buyer, accurate and clearly different from the others.</p>
           <div class="ih-actions"><a href="../audit.html" class="btn btn-primary ih-primary">Get My Free Opportunity Report<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="../contact.html#book-call" class="btn btn-outline ih-secondary">Book a Strategy Call</a></div>
+          <ul class="sr-trust">
+            <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Pilot before scaling</li>
+            <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Expert-reviewed templates</li>
+            <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Unique data on every page</li>
+          </ul>
         </div>
-        <div class="ih-visual" aria-hidden="true"><div class="ih-frame"><img src="../assets/method-research-process.jpg" alt="" width="1200" height="896" fetchpriority="high"></div><div class="ih-card ih-search"><span class="ih-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="ih-bar ih-bar-q"></span><span class="ih-caret"></span></div><div class="ih-card ih-answer"><div class="ih-answer-head"><span class="ih-ico ih-ico-ai"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span class="ih-bar" style="width:46%"></span></div><span class="ih-bar ih-line" style="width:100%"></span><span class="ih-bar ih-line" style="width:84%"></span><span class="ih-bar ih-line" style="width:62%"></span><div class="ih-cites"><span></span><span class="is-you"></span><span></span></div></div><div class="ih-card ih-growth"><svg viewBox="0 0 64 32" class="ih-spark"><path d="M2 28 L14 22 L24 24 L36 14 L46 16 L62 4"/></svg><span class="ih-up"><svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span></div></div>
+        <div class="ih-visual" aria-hidden="true">
+          <div class="ih-frame"><img src="../assets/method-research-process.jpg" alt="" width="1200" height="896" fetchpriority="high"></div>
+          <div class="ih-card ih-search"><span class="ih-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="pg-pat">[service] for <span class="var">[industry]</span></span></div>
+          <div class="ih-card ih-answer">
+            <div class="pg-head">Pilot batch <span>20–50 pages</span></div>
+            <div class="pg-stack">
+              <div class="pg-row"><i></i><span class="ih-bar" style="max-width:80%"></span><b>Live</b></div>
+              <div class="pg-row"><i></i><span class="ih-bar" style="max-width:66%"></span><b>Live</b></div>
+              <div class="pg-row"><i></i><span class="ih-bar" style="max-width:74%"></span><b>Live</b></div>
+            </div>
+          </div>
+          <div class="ih-card ih-growth pg-ok"><span class="ih-up"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Every page unique</b><small>real data, human review</small></span></div>
+        </div>
       </div>
     </section>
 
-    <!-- PDF CONTENT -->
-<section class="pc-section" id="how-does-programmatic-seo-work" aria-labelledby="how-does-programmatic-seo-work-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-does-programmatic-seo-work-h">How does programmatic SEO work?</h2>
-<ul class="pc-list reveal"><li><strong>Find a pattern.</strong> Buyers search the same way many times, such as "[service] for [industry]".</li><li><strong>Gather the data.</strong> We collect real, unique information for each variation: specifications, pricing ranges, regulations, case examples and local details.</li><li><strong>Design the template.</strong> A flexible layout holds the data and adds unique, human-written guidance.</li><li><strong>Publish in controlled batches.</strong> We launch, measure and improve before scaling.</li></ul>
+<section class="ab-sec" id="how-does-programmatic-seo-work" aria-labelledby="how-does-programmatic-seo-work-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">How it works</p><h2 class="ab-h2" id="how-does-programmatic-seo-work-h">How does programmatic SEO work?</h2></div><p class="ab-lead">Four steps, from spotting a repeated search to publishing pages in measured batches.</p></div>
+<ol class="pw-steps reveal">
+<li class="pw-step"><div class="pw-top"><span class="pw-num" aria-hidden="true">1</span><h3>Find a pattern.</h3></div><p>Buyers search the same way many times, such as <span style="white-space:nowrap">"[service] for [industry]"</span>.</p></li>
+<li class="pw-step"><div class="pw-top"><span class="pw-num" aria-hidden="true">2</span><h3>Gather the data.</h3></div><p>We collect real, unique information for each variation: specifications, pricing ranges, regulations, case examples and local details.</p></li>
+<li class="pw-step"><div class="pw-top"><span class="pw-num" aria-hidden="true">3</span><h3>Design the template.</h3></div><p>A flexible layout holds the data and adds unique, human-written guidance.</p></li>
+<li class="pw-step"><div class="pw-top"><span class="pw-num" aria-hidden="true">4</span><h3>Publish in controlled batches.</h3></div><p>We launch, measure and improve before scaling.</p></li>
+</ol>
 </div></section>
-<section class="pc-section pc-alt" id="where-does-programmatic-seo-work-best" aria-labelledby="where-does-programmatic-seo-work-best-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="where-does-programmatic-seo-work-best-h">Where does programmatic SEO work best?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Page type</th><th scope="col">Example pattern</th><th scope="col">Typical B2B use</th></tr></thead><tbody><tr><td>Industry pages</td><td>[Solution] for [industry]</td><td>Software, services, manufacturing</td></tr><tr><td>Use-case pages</td><td>How to [task] with [product]</td><td>Technology and platforms</td></tr><tr><td>Location pages</td><td>[Service] in [city or region]</td><td>Logistics, IT, professional services</td></tr><tr><td>Comparison pages</td><td>[Product A] vs [Product B]</td><td>Any considered purchase</td></tr><tr><td>Specification pages</td><td>[Product] [size or grade] details</td><td>Industrial and technical products</td></tr><tr><td>Glossary pages</td><td>What is [term]</td><td>Top-of-funnel traffic</td></tr></tbody></table></div>
-</div></section>
-<section class="pc-section" id="what-quality-rules-protect-your-site" aria-labelledby="what-quality-rules-protect-your-site-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-quality-rules-protect-your-site-h">What quality rules protect your site?</h2>
-<p class="pc-p reveal">Google's spam policies target scaled content produced mainly to manipulate rankings. We design against that from the start.</p>
-<ul class="pc-list reveal"><li><strong>Unique value on every page:</strong> real data, original insight or specific guidance, never a swapped keyword.</li><li>Human review of every template and a sample of every batch.</li><li>Clear internal links so pages support each other and the main site.</li><li>Indexing rules so only strong pages compete in search.</li><li>Ongoing pruning of pages that do not perform.</li></ul>
-</div></section>
-<section class="pc-section pc-alt" id="what-do-you-receive" aria-labelledby="what-do-you-receive-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-do-you-receive-h">What do you receive?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Stage</th><th scope="col">What happens</th><th scope="col">Outcome</th></tr></thead><tbody><tr><td>Opportunity research</td><td>We size the patterns and demand in your market</td><td>A ranked list of page types</td></tr><tr><td>Data and template design</td><td>We source data and build the layout</td><td>A tested page blueprint</td></tr><tr><td>Pilot launch</td><td>We publish 20 to 50 pages and track results</td><td>Proof before scaling</td></tr><tr><td>Scale and optimize</td><td>We expand winners and improve weak pages</td><td>A growing library of lead-generating pages</td></tr></tbody></table></div>
-</div></section>
-<section class="pc-section" id="proof-points" aria-labelledby="proof-points-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="proof-points-h">Proof points</h2>
-<div class="pc-stats reveal"><div class="pc-stat"><div class="pc-stat-value">20 to 50</div><p>Pilot pages launched and measured before any large rollout</p></div><div class="pc-stat"><div class="pc-stat-value">100%</div><p>Templates reviewed by a subject-matter expert</p></div><div class="pc-stat"><div class="pc-stat-value">0</div><p>Thin or duplicate pages knowingly published</p></div></div>
-</div></section>
-<section class="pc-section pc-alt" id="what-does-a-programmatic-build-look-like" aria-labelledby="what-does-a-programmatic-build-look-like-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-does-a-programmatic-build-look-like-h">What does a programmatic build look like?</h2>
-<p class="pc-p reveal">Take compliance software sold to 15 industries. Buyers search "compliance software for [industry]" again and again. We build a template with sections for industry regulations, common risks, a feature checklist, a short customer example and a call to action. The data and writing for each industry are unique, so fifteen pages become fifteen entry points. Our own <a href="../who-we-serve.html">industry pages</a> follow this method.</p>
-</div></section>
-<section class="pc-section" id="why-do-companies-fail-at-programmatic-seo" aria-labelledby="why-do-companies-fail-at-programmatic-seo-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="why-do-companies-fail-at-programmatic-seo-h">Why do companies fail at programmatic SEO?</h2>
-<ul class="pc-list reveal"><li>They publish thousands of near-identical pages in one go.</li><li>They use AI-generated text with no data or expert input.</li><li>They ignore crawling and indexing, so search engines never see the good pages.</li><li>They never review performance, so weak pages drag down strong ones.</li></ul>
-<p class="pc-p reveal">Our process answers each with pilots, expert input, technical planning and regular pruning. If you have one core offer, <a href="semantic-seo.html">semantic SEO</a> and strong solution pages are a better first step, and we will say so.</p>
-</div></section>
-<section class="pc-section pc-alt" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="frequently-asked-questions-h">Frequently asked questions</h2>
-<div class="pc-faq"><details class="pc-faq-item reveal"><summary><h3>Is programmatic SEO against Google's guidelines?</h3></summary><div class="pc-faq-a"><p>No. Google targets low-quality content created mainly to manipulate rankings. Original, accurate and helpful pages are welcome however they are produced.</p></div></details><details class="pc-faq-item reveal"><summary><h3>How many programmatic pages do we need?</h3></summary><div class="pc-faq-a"><p>It depends on the pattern. Some companies start with fifty pages, others with several thousand. We pilot first and scale only what works.</p></div></details><details class="pc-faq-item reveal"><summary><h3>What data do we need to provide?</h3></summary><div class="pc-faq-a"><p>Product details, service descriptions, customer examples and anything unique to your business. We help gather and organize the rest.</p></div></details><details class="pc-faq-item reveal"><summary><h3>How is this different from using AI to write lots of pages?</h3></summary><div class="pc-faq-a"><p>AI can help draft, but quality comes from unique data, expert review and strong templates. We use technology for speed and people for accuracy.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Does programmatic SEO help AI visibility?</h3></summary><div class="pc-faq-a"><p>Yes. Structured, consistent, factual pages are easy for AI tools to read and quote, especially for comparison, specification and "best for" questions.</p></div></details><details class="pc-faq-item reveal"><summary><h3>When do we see results from a pilot batch?</h3></summary><div class="pc-faq-a"><p>Pilot pages often start appearing within weeks. Meaningful lead growth usually follows over three to six months.</p></div></details></div>
-</div></section>
-<section class="pc-section pc-cta-band" id="scale-your-reach-without-losing-quality" aria-labelledby="scale-your-reach-without-losing-quality-h"><div class="pc-container pc-cta-inner"><h2 class="pc-h2 reveal" id="scale-your-reach-without-losing-quality-h">Scale your reach without losing quality</h2><p class="pc-p reveal">Request a free opportunity report and see which page patterns could bring you leads.</p>
-<div class="pc-btns reveal"><a href="../audit.html" class="btn btn-primary">Get My Free Opportunity Report</a><a href="semantic-seo.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">Explore Semantic SEO</a></div></div></section>
 
-    
+<section class="ab-sec ab-warm" id="where-does-programmatic-seo-work-best" aria-labelledby="where-does-programmatic-seo-work-best-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Page types</p><h2 class="ab-h2" id="where-does-programmatic-seo-work-best-h">Where does programmatic SEO work best?</h2></div><p class="ab-lead">Six page types that follow a repeatable search pattern, and where each one fits in B2B.</p></div>
+<ul class="pt-grid reveal">
+<li class="pt-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l5 3V10l5 3V6h6v14"/></svg></span><h3>Industry pages</h3><p class="pt-pattern">[Solution] for <span class="var">[industry]</span></p><p class="pt-use"><small>Typical B2B use</small>Software, services, manufacturing</p></li>
+<li class="pt-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>Use-case pages</h3><p class="pt-pattern">How to <span class="var">[task]</span> with [product]</p><p class="pt-use"><small>Typical B2B use</small>Technology and platforms</p></li>
+<li class="pt-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><h3>Location pages</h3><p class="pt-pattern">[Service] in <span class="var">[city or region]</span></p><p class="pt-use"><small>Typical B2B use</small>Logistics, IT, professional services</p></li>
+<li class="pt-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M8 3H3v5M21 3l-7 7M3 3l7 7M16 21h5v-5M8 21H3v-5"/></svg></span><h3>Comparison pages</h3><p class="pt-pattern"><span class="var">[Product A]</span> vs <span class="var">[Product B]</span></p><p class="pt-use"><small>Typical B2B use</small>Any considered purchase</p></li>
+<li class="pt-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.3 15.3 15.3 21.3a2.4 2.4 0 0 1-3.4 0L2.7 12.1a2.4 2.4 0 0 1 0-3.4L8.7 2.7a2.4 2.4 0 0 1 3.4 0l9.2 9.2a2.4 2.4 0 0 1 0 3.4z"/><path d="m7.5 10.5 2 2M10.5 7.5l2 2M13.5 13.5l2 2"/></svg></span><h3>Specification pages</h3><p class="pt-pattern">[Product] <span class="var">[size or grade]</span> details</p><p class="pt-use"><small>Typical B2B use</small>Industrial and technical products</p></li>
+<li class="pt-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span><h3>Glossary pages</h3><p class="pt-pattern">What is <span class="var">[term]</span></p><p class="pt-use"><small>Typical B2B use</small>Top-of-funnel traffic</p></li>
+</ul>
+</div></section>
+
+<section class="ab-sec ab-dark" id="what-quality-rules-protect-your-site" aria-labelledby="what-quality-rules-protect-your-site-h"><div class="ab-wrap gd-grid">
+<div class="reveal">
+<p class="ab-eyebrow">Quality rules</p>
+<h2 class="ab-h2" id="what-quality-rules-protect-your-site-h">What quality rules protect your site?</h2>
+<p class="ab-lead">Google's spam policies target scaled content produced mainly to manipulate rankings. We design against that from the start.</p>
+<p class="gd-shield"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>Five rules apply to every template and every batch.</p>
+</div>
+<ul class="gd-list reveal">
+<li class="is-key"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span><div><strong>Unique value on every page:</strong> real data, original insight or specific guidance, never a swapped keyword.</div></li>
+<li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>Human review of every template and a sample of every batch.</li>
+<li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>Clear internal links so pages support each other and the main site.</li>
+<li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>Indexing rules so only strong pages compete in search.</li>
+<li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>Ongoing pruning of pages that do not perform.</li>
+</ul>
+</div></section>
+
+<section class="ab-sec" id="what-do-you-receive" aria-labelledby="what-do-you-receive-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Deliverables</p><h2 class="ab-h2" id="what-do-you-receive-h">What do you receive?</h2></div><p class="ab-lead">Four stages, each with an outcome you can see before the next one starts.</p></div>
+<div class="jr-wrap reveal">
+<div class="jr-grid is-4">
+<div class="jr-corner" aria-hidden="true"></div>
+<div class="jr-lane" aria-hidden="true">What happens</div>
+<div class="jr-lane is-motm" aria-hidden="true">Outcome</div>
+<div class="jr-head is-first" style="--c:2"><span class="jr-num" aria-hidden="true">1</span><h3>Opportunity research</h3></div>
+<div class="jr-cell" style="--c:2"><span class="jr-label">What happens</span>We size the patterns and demand in your market</div>
+<div class="jr-cell is-motm" style="--c:2"><span class="jr-label">Outcome</span>A ranked list of page types</div>
+<div class="jr-head" style="--c:3"><span class="jr-num" aria-hidden="true">2</span><h3>Data and template design</h3></div>
+<div class="jr-cell" style="--c:3"><span class="jr-label">What happens</span>We source data and build the layout</div>
+<div class="jr-cell is-motm" style="--c:3"><span class="jr-label">Outcome</span>A tested page blueprint</div>
+<div class="jr-head" style="--c:4"><span class="jr-num" aria-hidden="true">3</span><h3>Pilot launch</h3></div>
+<div class="jr-cell" style="--c:4"><span class="jr-label">What happens</span>We publish 20 to 50 pages and track results</div>
+<div class="jr-cell is-motm" style="--c:4"><span class="jr-label">Outcome</span>Proof before scaling</div>
+<div class="jr-head is-last" style="--c:5"><span class="jr-num" aria-hidden="true">4</span><h3>Scale and optimize</h3></div>
+<div class="jr-cell" style="--c:5"><span class="jr-label">What happens</span>We expand winners and improve weak pages</div>
+<div class="jr-cell is-motm" style="--c:5"><span class="jr-label">Outcome</span>A growing library of lead-generating pages</div>
+</div>
+</div>
+</div></section>
+
+<section class="ab-sec ab-warm" id="proof-points" aria-labelledby="proof-points-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Proof</p><h2 class="ab-h2" id="proof-points-h">Proof points</h2></div><p class="ab-lead">Standards built into every programmatic build.</p></div>
+<ul class="pp-grid reveal">
+<li class="pp-card"><b>20 to 50</b><p>Pilot pages launched and measured before any large rollout</p></li>
+<li class="pp-card"><b>100%</b><p>Templates reviewed by a subject-matter expert</p></li>
+<li class="pp-card"><b>0</b><p>Thin or duplicate pages knowingly published</p></li>
+</ul>
+</div></section>
+
+<section class="ab-sec" id="what-does-a-programmatic-build-look-like" aria-labelledby="what-does-a-programmatic-build-look-like-h"><div class="ab-wrap tp-grid">
+<div class="reveal">
+<p class="ab-eyebrow">Example</p>
+<h2 class="ab-h2" id="what-does-a-programmatic-build-look-like-h">What does a programmatic build look like?</h2>
+<p class="ab-lead">Take compliance software sold to 15 industries. Buyers search "compliance software for [industry]" again and again. We build a template with sections for industry regulations, common risks, a feature checklist, a short customer example and a call to action. The data and writing for each industry are unique, so fifteen pages become fifteen entry points. Our own <a href="../who-we-serve.html">industry pages</a> follow this method.</p>
+</div>
+<div class="tp-vis reveal" aria-hidden="true">
+<div class="tp-card">
+<small>One template</small>
+<p class="tp-title">Compliance software for <span class="var">[industry]</span></p>
+<ol class="tp-secs"><li>Industry regulations</li><li>Common risks</li><li>Feature checklist</li><li>Customer example</li><li class="is-cta">Call to action</li></ol>
+</div>
+<span class="tp-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+<div class="tp-out">
+<small>Unique data per industry</small>
+<div class="tp-deck"><span></span><span></span><span><i></i><i></i><i style="width:80%"></i><i style="width:60%"></i></span></div>
+<p class="tp-count">15</p><p>pages, 15 entry points</p>
+</div>
+</div>
+</div></section>
+
+<section class="ab-sec ab-warm" id="why-do-companies-fail-at-programmatic-seo" aria-labelledby="why-do-companies-fail-at-programmatic-seo-h"><div class="ab-wrap fx-grid">
+<div class="reveal">
+<p class="ab-eyebrow">Common failures</p>
+<h2 class="ab-h2" id="why-do-companies-fail-at-programmatic-seo-h">Why do companies fail at programmatic SEO?</h2>
+<p class="ab-lead">Four mistakes, and how our process answers each one.</p>
+</div>
+<div class="reveal">
+<div class="fx-table">
+<div class="fx-headrow" aria-hidden="true"><span>Where it goes wrong</span><span></span><span>How we answer it</span></div>
+<div class="fx-row"><p class="fx-bad"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></b>They publish thousands of near-identical pages in one go.</p><span class="fx-to" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><p class="fx-good"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></b>Pilots</p></div>
+<div class="fx-row"><p class="fx-bad"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></b>They use AI-generated text with no data or expert input.</p><span class="fx-to" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><p class="fx-good"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></b>Expert input</p></div>
+<div class="fx-row"><p class="fx-bad"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></b>They ignore crawling and indexing, so search engines never see the good pages.</p><span class="fx-to" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><p class="fx-good"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></b>Technical planning</p></div>
+<div class="fx-row"><p class="fx-bad"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></b>They never review performance, so weak pages drag down strong ones.</p><span class="fx-to" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><p class="fx-good"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></b>Regular pruning</p></div>
+</div>
+<p class="np-alt"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span>If you have one core offer, <a href="semantic-seo.html">semantic SEO</a> and strong solution pages are a better first step, and we will say so.</span></p>
+</div>
+</div></section>
+
+<section class="ab-sec" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
+<div class="fq-side reveal">
+<p class="ab-eyebrow">FAQ</p>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="fq-help"><b>Is programmatic right for you?</b><p>Book a strategy call and we will tell you honestly whether your market has the patterns to support it.</p><a href="../contact.html#book-call">Book a Strategy Call<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+</div>
+<div class="fq-list">
+<details class="fq-item reveal"><summary><h3>Is programmatic SEO against Google's guidelines?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>No. Google targets low-quality content created mainly to manipulate rankings. Original, accurate and helpful pages are welcome however they are produced.</p></div></details>
+<details class="fq-item reveal"><summary><h3>How many programmatic pages do we need?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>It depends on the pattern. Some companies start with fifty pages, others with several thousand. We pilot first and scale only what works.</p></div></details>
+<details class="fq-item reveal"><summary><h3>What data do we need to provide?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Product details, service descriptions, customer examples and anything unique to your business. We help gather and organize the rest.</p></div></details>
+<details class="fq-item reveal"><summary><h3>How is this different from using AI to write lots of pages?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>AI can help draft, but quality comes from unique data, expert review and strong templates. We use technology for speed and people for accuracy.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Does programmatic SEO help AI visibility?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Yes. Structured, consistent, factual pages are easy for AI tools to read and quote, especially for comparison, specification and "best for" questions.</p></div></details>
+<details class="fq-item reveal"><summary><h3>When do we see results from a pilot batch?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Pilot pages often start appearing within weeks. Meaningful lead growth usually follows over three to six months.</p></div></details>
+</div>
+</div></section>
+
+<section class="ab-sec ab-dark" id="scale-your-reach-without-losing-quality" aria-labelledby="scale-your-reach-without-losing-quality-h"><div class="ab-wrap ct-grid">
+<div class="reveal">
+<p class="ab-eyebrow">Free opportunity report</p>
+<h2 class="ab-h2" id="scale-your-reach-without-losing-quality-h">Scale your reach without losing <em>quality</em></h2>
+<p class="ab-lead">Request a free opportunity report and see which page patterns could bring you leads.</p>
+<div class="ct-actions"><a href="../audit.html" class="btn btn-primary">Get My Free Opportunity Report<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="semantic-seo.html" class="btn btn-outline">Explore Semantic SEO</a></div>
+</div>
+<ol class="rq-next reveal" aria-label="What the report shows">
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span><b>Page patterns</b><small>The repeated searches in your market</small></span></li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></span><span><b>Demand</b><small>How much search each pattern carries</small></span></li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span><span><b>Where to start</b><small>The page types worth piloting first</small></span></li>
+</ol>
+</div></section>
 
   </main>
 

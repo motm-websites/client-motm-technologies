@@ -1099,6 +1099,334 @@
 main:has(> .page-hero.ih-hero:first-child){padding-top:0}
 .ih-hero h1 .accent-word{color:var(--brand-accent,#cd3e2d)}
 </style>
+<style id="ab-kit">
+/* ─── SHARED SECTION SYSTEM (same ab-* components as the inbound page) ─── */
+main:has(> .ab-hero:first-child){padding-top:0}
+.ab-wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.ab-sec{padding:6rem 0;background:#fff;color:var(--brand-fg,#111)}
+.ab-sec.ab-warm{background:#f7f6f4}
+.ab-eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.ab-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
+.ab-h2{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;color:var(--brand-fg,#111);max-width:22ch}
+.ab-lead{margin:1rem 0 0;font-size:1.0625rem;line-height:1.75;color:#4a4a4a;max-width:58ch}
+.ab-lead a,.ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
+.ab-head .ab-lead{margin:0}
+.ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.ab-sec.ab-dark{position:relative;overflow:hidden;isolation:isolate;background:#111;color:#fff}
+.ab-dark::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 400px at 100% 0%,rgba(205,62,45,0.25),transparent 65%)}
+.ab-dark .ab-h2{color:#fff}
+.ab-dark .ab-lead{color:rgba(255,255,255,0.7)}
+.ab-dark .ab-lead a,.ab-dark p a{color:#ff8a7a}
+/* faq */
+.fq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.fq-side{position:sticky;top:100px}
+.fq-help{margin-top:2rem;padding:1.4rem;border-radius:16px;background:var(--brand-fg,#111);color:#fff}
+.fq-help b{display:block;margin-bottom:.35rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem}
+.fq-help p{margin:0 0 1rem;font-size:.9rem;line-height:1.6;color:rgba(255,255,255,0.7)}
+.ab-sec .fq-help a{display:inline-flex;align-items:center;gap:.45rem;color:#fff;font-weight:600;text-decoration:none;font-size:.92rem}
+.fq-help a svg{width:16px;height:16px;transition:transform .25s}
+.fq-help a:hover svg{transform:translateX(4px)}
+.fq-list{display:flex;flex-direction:column;gap:.75rem;counter-reset:fq}
+.fq-item{border:1px solid #e6e1dc;border-radius:16px;background:#fff;transition:border-color .25s,box-shadow .25s;counter-increment:fq}
+.fq-item[open]{border-color:rgba(205,62,45,0.4);box-shadow:0 24px 50px -36px rgba(17,17,17,0.35)}
+.fq-item summary{display:flex;align-items:center;gap:1rem;list-style:none;cursor:pointer;padding:1.15rem 1.25rem;border-radius:16px}
+.fq-item summary::-webkit-details-marker{display:none}
+.fq-item summary::before{content:counter(fq,decimal-leading-zero);flex:none;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700;color:#b5ada6}
+.fq-item[open] summary::before{color:var(--brand-accent,#cd3e2d)}
+.fq-item summary h3{flex:1;margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+.fq-pm{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:#f5f2ef;transition:background .25s}
+.fq-pm::before,.fq-pm::after{content:'';position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:var(--brand-fg,#111)}
+.fq-pm::after{transform:rotate(90deg);transition:transform .3s}
+.fq-item[open] .fq-pm{background:var(--brand-accent,#cd3e2d)}
+.fq-item[open] .fq-pm::before,.fq-item[open] .fq-pm::after{background:#fff}
+.fq-item[open] .fq-pm::after{transform:rotate(0)}
+.fq-item summary:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.fq-a{padding:0 1.25rem 1.25rem calc(1.25rem + 1rem + 1.4rem)}
+.fq-a p{margin:0;font-size:.95rem;line-height:1.7;color:#4a4a4a}
+/* request form (dark) */
+.rq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.rq-grid .ab-h2{font-size:clamp(1.9rem,3.6vw,2.8rem);max-width:16ch}
+.rq-grid .ab-h2 em{font-style:normal;color:#ff7a68}
+.rq-next{display:flex;flex-direction:column;gap:.6rem;margin:2rem 0 0;padding:0;list-style:none}
+.rq-next li{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)}
+.rq-next .ab-ico{width:40px;height:40px;background:rgba(205,62,45,0.22);color:#ff8a7a}
+.rq-next b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem}
+.rq-next small{display:block;margin-top:.15rem;font-size:.8rem;color:rgba(255,255,255,0.6)}
+.rq-contact{display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;margin:1.75rem 0 0}
+.rq-contact a{display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:500;color:#fff;text-decoration:none}
+.rq-contact a:hover{color:#ff8a7a}
+.rq-contact .ab-svg{width:17px;height:17px;color:#ff8a7a}
+.rq-card{padding:clamp(1.5rem,3.5vw,2.25rem);border-radius:24px;background:#fff;color:var(--brand-fg,#111);box-shadow:0 50px 100px -40px rgba(0,0,0,0.6)}
+.rq-card-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid #f0ece8}
+.rq-card-head b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:700}
+.rq-card-head span{flex:none;display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .65rem;border-radius:999px;background:#fdf3f1;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.rq-card-head .ab-svg{width:13px;height:13px}
+.rq-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.rq-field{display:flex;flex-direction:column;gap:.4rem}
+.rq-field.full{grid-column:1/-1}
+.rq-field label{font-size:.82rem;font-weight:600;color:#3d3d3d}
+.rq-field label small{font-weight:400;color:#8a8580}
+.rq-field input,.rq-field textarea{width:100%;padding:.8rem .9rem;border-radius:10px;border:1px solid #ddd6cf;background:#faf9f8;color:var(--brand-fg,#111);font:inherit;font-size:.95rem;transition:border-color .2s,box-shadow .2s,background .2s}
+.rq-field textarea{min-height:110px;resize:vertical}
+.rq-field input::placeholder,.rq-field textarea::placeholder{color:#a39c96}
+.rq-field input:focus,.rq-field textarea:focus{outline:none;background:#fff;border-color:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 3px rgba(205,62,45,0.15)}
+.rq-card .btn-primary{width:100%;justify-content:center;margin-top:1.25rem;padding:1rem 1.5rem;border-radius:10px;box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
+.rq-fine{margin:.85rem 0 0;font-size:.78rem;line-height:1.5;text-align:center;color:#8a8580}
+.rq-card .form-status{margin-top:1rem}
+
+/* inbound journey (two lanes) */
+.jr-wrap{border-radius:24px;background:#fff;border:1px solid #e6e1dc;overflow:hidden}
+.jr-grid{display:grid;grid-template-columns:150px repeat(5,minmax(0,1fr));margin:0}
+.jr-lane{display:flex;align-items:center;padding:1.1rem 1.25rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580;border-top:1px solid #f0ece8}
+.jr-lane.is-motm{color:var(--brand-accent,#cd3e2d);background:#fdf8f7}
+.jr-head{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;padding:1.5rem 1.25rem 1.25rem}
+.jr-head::after{content:'';position:absolute;left:calc(1.25rem + 36px);right:0;top:calc(1.5rem + 17px);height:2px;background:repeating-linear-gradient(90deg,#e3d6d2 0 6px,transparent 6px 12px)}
+.jr-head.is-last::after{display:none}
+.jr-num{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#111;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.82rem;font-weight:700;color:#fff}
+.jr-head.is-first .jr-num{background:var(--brand-accent,#cd3e2d)}
+.jr-head h3{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:700;letter-spacing:-0.02em;color:var(--brand-fg,#111)}
+.jr-cell{padding:1.1rem 1.25rem;border-top:1px solid #f0ece8;font-size:.92rem;line-height:1.55;color:#3d3d3d}
+.jr-cell.is-motm{background:#fdf8f7;color:var(--brand-fg,#111);font-weight:500}
+.jr-corner{grid-row:1;grid-column:1;border-top:0}
+.jr-lane{grid-column:1;grid-row:2}
+.jr-lane.is-motm{grid-row:3}
+.jr-head{grid-row:1;grid-column:var(--c)}
+.jr-cell{grid-row:2;grid-column:var(--c)}
+.jr-cell.is-motm{grid-row:3}
+.jr-label{display:none;margin-bottom:.25rem;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.jr-cell.is-motm .jr-label{color:var(--brand-accent,#cd3e2d)}
+
+/* research cards */
+.rc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.rc-card{display:flex;gap:1.1rem;padding:1.6rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc}
+.rc-card h3{margin:.1rem 0 .45rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.15rem;font-weight:700;color:var(--brand-fg,#111)}
+.rc-card p{margin:0;font-size:.95rem;line-height:1.65;color:#4a4a4a}
+.rc-card a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px}
+.rc-foot{display:flex;align-items:center;gap:.75rem;margin:1.5rem 0 0;font-size:.95rem;color:#4a4a4a}
+.rc-foot b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.4rem;color:var(--brand-accent,#cd3e2d)}
+
+/* workstreams */
+.ws2-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.ws2-card{display:flex;flex-direction:column;padding:1.6rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc;transition:transform .3s,box-shadow .3s,border-color .3s}
+.ws2-card:hover{transform:translateY(-4px);border-color:#e0c9c4;box-shadow:0 26px 50px -32px rgba(17,17,17,0.35)}
+.ws2-card small{display:block;margin:1.1rem 0 .3rem;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.ws2-card h3{margin:0 0 .5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:700;color:var(--brand-fg,#111)}
+.ws2-card p{margin:0 0 1.25rem;font-size:.94rem;line-height:1.6;color:#4a4a4a}
+.ab-sec .ws2-card a{display:inline-flex;align-items:center;gap:.45rem;margin-top:auto;font-size:.9rem;font-weight:600;color:var(--brand-accent,#cd3e2d);text-decoration:none}
+.ws2-card a svg{width:16px;height:16px;transition:transform .25s}
+.ws2-card a:hover svg{transform:translateX(4px)}
+.ws2-here{margin-top:auto;align-self:flex-start;padding:.3rem .65rem;border-radius:999px;background:#111;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.ws2-card.is-here{background:#fdf5f3;border:1px dashed #e2bfb8}
+
+/* qualify steps (dark) */
+.qs-steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.qs-step{position:relative;padding:1.6rem;border-radius:20px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12)}
+.qs-num{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(205,62,45,0.22);font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.95rem;font-weight:700;color:#ff8a7a}
+.qs-step h3{margin:1.2rem 0 .5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.12rem;font-weight:700;color:#fff}
+.qs-step p{margin:0;font-size:.92rem;line-height:1.65;color:rgba(255,255,255,0.7)}
+.qs-step.is-loop{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d)}
+.qs-step.is-loop .qs-num{background:rgba(255,255,255,0.2);color:#fff}
+.qs-step.is-loop p{color:rgba(255,255,255,0.88)}
+.qs-loop{display:flex;align-items:center;gap:.6rem;margin:1.5rem 0 0;font-size:.9rem;color:rgba(255,255,255,0.65)}
+.qs-loop svg{width:18px;height:18px;flex:none;fill:none;stroke:#ff8a7a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* international */
+.in-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.in-card{padding:1.75rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -50px rgba(17,17,17,0.4)}
+.in-card > small{display:block;margin-bottom:1rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.in-markets{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.5rem;padding:0;list-style:none}
+.in-markets li{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .85rem;border-radius:999px;background:#f7f6f4;border:1px solid #ebe5df;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.92rem;font-weight:600;color:var(--brand-fg,#111)}
+.in-markets li::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--brand-accent,#cd3e2d)}
+.in-checks{display:flex;flex-direction:column;gap:.6rem;margin:0;padding:1.25rem 0 0;list-style:none;border-top:1px solid #f0ece8}
+.in-checks li{display:flex;align-items:center;gap:.7rem;font-size:.95rem;color:#3d3d3d}
+.in-checks .ab-svg{width:18px;height:18px;flex:none;color:#2f9a5a}
+
+/* timing + measurement */
+.tm-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,4vw,3.5rem);align-items:stretch}
+.tm-img{margin:0;border-radius:22px;overflow:hidden;min-height:100%}
+.tm-img img{width:100%;height:100%;object-fit:cover}
+.tm-list{position:relative;display:flex;flex-direction:column;gap:.75rem;margin:0;padding:0;list-style:none}
+.tm-list::before{content:'';position:absolute;left:21px;top:1.5rem;bottom:1.5rem;width:2px;background:linear-gradient(var(--brand-accent,#cd3e2d),#e3d6d2)}
+.tm-item{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:1rem;align-items:start}
+.tm-dot{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--brand-accent,#cd3e2d);font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.85rem;font-weight:700;color:var(--brand-accent,#cd3e2d)}
+.tm-item:first-child .tm-dot{background:var(--brand-accent,#cd3e2d);color:#fff}
+.tm-body{padding:1.1rem 1.25rem;border-radius:16px;background:#fff;border:1px solid #e6e1dc}
+.tm-body h3{margin:0 0 .25rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:700;color:var(--brand-fg,#111)}
+.tm-body p{margin:0;font-size:.92rem;line-height:1.55;color:#4a4a4a}
+.tm-when{display:inline-block;margin-top:.6rem;padding:.25rem .6rem;border-radius:999px;background:#fdf3f1;font-size:.74rem;font-weight:700;color:var(--brand-accent,#cd3e2d)}
+
+/* deliverables */
+.dv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.dv-card{display:flex;flex-direction:column;gap:1rem;padding:1.6rem 1.4rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc}
+.dv-card h3{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.1rem;font-weight:700;line-height:1.3;color:var(--brand-fg,#111)}
+.dv-card p{margin:0;font-size:.92rem;line-height:1.6;color:#4a4a4a}
+.dv-card.is-key{background:#111;border-color:#111}
+.dv-card.is-key h3{color:#fff}
+.dv-card.is-key p{color:rgba(255,255,255,0.7)}
+.dv-card.is-key .ab-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
+
+/* proof stats */
+.pp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.pp-card{padding:2rem 1.75rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;border-top:3px solid var(--brand-accent,#cd3e2d)}
+.pp-card b{display:block;margin-bottom:.6rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.2rem,4vw,3rem);font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--brand-accent,#cd3e2d)}
+.pp-card p{margin:0;font-size:.98rem;line-height:1.55;color:#3d3d3d}
+
+/* what inbound cannot promise */
+.np-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.np-vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.np-col{padding:1.5rem;border-radius:20px;border:1px solid #e6e1dc;background:#fff}
+.np-col > small{display:block;margin-bottom:1rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.np-col ul{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none}
+.np-col li{display:flex;align-items:center;gap:.7rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;font-weight:600;color:var(--brand-fg,#111)}
+.np-col li span{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%}
+.np-col li svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.np-col.is-no li{color:#8a8580;text-decoration:line-through;text-decoration-color:rgba(138,133,128,0.5)}
+.np-col.is-no li span{background:#f5f2ef;color:#b5ada6}
+.np-col.is-yes{background:#111;border-color:#111}
+.np-col.is-yes > small{color:#ff8a7a}
+.np-col.is-yes li{color:#fff}
+.np-col.is-yes li span{background:var(--brand-accent,#cd3e2d);color:#fff}
+.np-alt{display:flex;align-items:center;gap:.75rem;grid-column:1/-1;padding:1rem 1.25rem;border-radius:14px;background:#fdf5f3;border:1px dashed #e2bfb8;font-size:.93rem;color:#3d3d3d}
+.ab-sec .np-alt a{color:var(--brand-accent,#cd3e2d);font-weight:600}
+.np-alt .ab-svg{flex:none;color:var(--brand-accent,#cd3e2d)}
+.rq-alt{margin:1.25rem 0 0;font-size:.92rem;color:rgba(255,255,255,0.65)}
+.ab-sec .rq-alt a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:1060px){
+  .jr-grid{grid-template-columns:1fr}
+  .jr-lane,.jr-corner{display:none}
+  .jr-head,.jr-cell,.jr-cell.is-motm{grid-row:auto;grid-column:auto}
+  .jr-head{flex-direction:row;align-items:center;padding:1.25rem 1.25rem .75rem;border-top:1px solid #f0ece8}
+  .jr-head.is-first{border-top:0}
+  .jr-head::after{display:none}
+  .jr-cell{border-top:0;padding:.5rem 1.25rem .5rem calc(1.25rem + 36px + .6rem)}
+  .jr-cell.is-motm{background:none;padding-bottom:1.25rem}
+  .jr-label{display:block}
+  .ws2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qs-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .ab-sec{padding:4rem 0}
+  .ab-hero{padding:calc(72px + 3rem) 0 4rem}
+  .ab-hero-grid,.ab-head,.in-grid,.tm-grid,.np-grid,.fq-wrap,.rq-grid{grid-template-columns:1fr}
+  .ab-head{align-items:start;margin-bottom:2rem}
+  .ih-visual{max-width:520px;width:100%;margin:0 auto}
+  .ih-frame{aspect-ratio:4/3.4}
+  .tm-img{aspect-ratio:16/9;min-height:0}
+  .pp-grid{grid-template-columns:1fr}
+  .fq-side{position:static}
+}
+@media (max-width:620px){
+  .ab-hero h1{font-size:clamp(2rem,8vw,2.4rem)}
+  .ab-actions .btn{width:100%;justify-content:center}
+  .ih-visual{padding:1.75rem .75rem 2rem 1.25rem}
+  .ih-search{width:78%}
+  .ih-answer{width:70%}
+  .ih-growth{bottom:30%}
+  .rc-grid,.ws2-grid,.qs-steps,.dv-grid,.np-vs,.rq-fields{grid-template-columns:1fr}
+  .rc-card{flex-direction:column}
+  .fq-a{padding-left:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .ih-card,.ih-frame img,.ih-caret{animation:none}
+  .ih-spark{animation:none;stroke-dashoffset:0}
+  .ws2-card,.fq-item,.fq-pm,.fq-pm::after{transition:none}
+  .ws2-card:hover{transform:none}
+}
+
+/* ─── SEMANTIC SEO PAGE (redesign; page-specific components) ─────────── */
+.sr-trust{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.75rem 0 0;padding:0;list-style:none}
+.sr-trust li{display:flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:500;color:#5f5953}
+.sr-trust .ab-svg{width:16px;height:16px;color:var(--brand-accent,#cd3e2d)}
+
+/* hero visual: topic graph */
+.sg-label{font-size:.78rem;font-weight:600;color:#3d3d3d;white-space:nowrap}
+.sg-dots{display:flex;gap:.3rem;margin-left:auto}
+.sg-dots i{width:8px;height:8px;border-radius:50%;background:#e3ded9}
+.sg-dots i:first-child{background:var(--brand-accent,#cd3e2d)}
+.sg-graph{display:block;width:100%;height:auto}
+.sg-graph line{stroke:#e0d6d1;stroke-width:1.5}
+.sg-graph circle{fill:#f2eeea;stroke:#e3ded9;stroke-width:1}
+.sg-graph circle.hub{fill:var(--brand-accent,#cd3e2d);stroke:none}
+.sg-cap{display:block;margin-top:.5rem;font-size:.7rem;font-weight:600;color:#8a8580;text-align:center}
+.sg-ai b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.82rem;font-weight:700;line-height:1.2;color:var(--brand-fg,#111)}
+.sg-ai small{display:block;font-size:.68rem;color:#8a8580}
+.sg-ai{padding:.7rem .95rem .7rem .7rem}
+
+
+/* why it matters */
+.up-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.up-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.up-card{display:flex;flex-direction:column;gap:1rem;padding:1.5rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc}
+.up-card > span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--brand-accent,#cd3e2d);font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.8rem;font-weight:700;color:#fff}
+.up-card p{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:600;line-height:1.45;color:var(--brand-fg,#111)}
+
+/* deliverables: benefit line */
+.ws2-card .ws2-benefit{display:flex;align-items:center;gap:.45rem;margin-top:auto;padding-top:1rem;border-top:1px dashed #e6dcd7;font-size:.88rem;font-weight:600;color:var(--brand-fg,#111)}
+.ws2-card .ws2-benefit svg{width:16px;height:16px;flex:none;color:var(--brand-accent,#cd3e2d)}
+
+/* project steps: five across */
+.qs-steps.is-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+
+/* cluster diagram */
+.cl-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.cl-map{position:relative;aspect-ratio:1/0.86;border-radius:24px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -50px rgba(17,17,17,0.4);
+  background-image:radial-gradient(rgba(17,17,17,0.08) 1px,transparent 1.2px);background-size:20px 20px}
+.cl-lines{position:absolute;inset:0;width:100%;height:100%}
+.cl-lines line{stroke:#e2bfb8;stroke-width:.5;stroke-dasharray:1.6 1.2;vector-effect:non-scaling-stroke}
+.cl-lines line{stroke-width:2}
+.cl-node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);max-width:30%;padding:.6rem .8rem;border-radius:12px;background:#fff;border:1px solid #e6e1dc;
+  box-shadow:0 14px 30px -20px rgba(17,17,17,0.4);font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.85rem;font-weight:600;line-height:1.3;text-align:center;color:var(--brand-fg,#111)}
+.cl-node small{display:block;margin-bottom:.15rem;font-family:var(--font-body,'Inter',sans-serif);font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a8580}
+.cl-node.is-hub{max-width:36%;padding:1rem 1.1rem;background:#111;border-color:#111;color:#fff;font-size:1rem;box-shadow:0 24px 40px -20px rgba(17,17,17,0.6)}
+.cl-node.is-hub small{color:#ff8a7a}
+.cl-key{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1.5rem 0 0;padding:0;list-style:none;font-size:.88rem;color:#4a4a4a}
+.cl-key li{display:flex;align-items:center;gap:.5rem}
+.cl-key i{width:18px;height:2px;background:repeating-linear-gradient(90deg,#d9a59b 0 4px,transparent 4px 7px)}
+.cl-key b{width:12px;height:12px;border-radius:4px;background:#111}
+
+/* who should invest */
+.fit-card{padding:1.75rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -50px rgba(17,17,17,0.4)}
+.fit-card > small{display:block;margin-bottom:1rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.sig-list{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none}
+.sig-list li{display:flex;align-items:center;gap:.9rem;padding:1rem 1.1rem;border-radius:14px;background:#faf9f8;border:1px solid #f0ece8;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+.sig-list .ab-ico{width:40px;height:40px}
+
+/* closing CTA (dark) */
+.ct-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.ct-grid .ab-h2{font-size:clamp(1.9rem,3.6vw,2.8rem);max-width:16ch}
+.ct-grid .ab-h2 em{font-style:normal;color:#ff7a68}
+.ct-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
+.ct-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
+.ct-actions .btn-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.7)}
+.ct-actions .btn-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.ct-actions .btn-primary:hover svg{transform:translateX(4px)}
+.ct-actions .btn-outline{color:#fff;border-color:rgba(255,255,255,0.35);background:transparent}
+.ct-actions .btn-outline:hover{background:#fff;color:#111;border-color:#fff}
+.ct-grid .rq-next{margin:0}
+
+@media (max-width:1060px){
+  .qs-steps.is-5{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .up-grid,.cl-grid,.ct-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .up-list,.qs-steps.is-5{grid-template-columns:1fr}
+  .ct-actions .btn{width:100%;justify-content:center}
+  .cl-map{aspect-ratio:auto;display:flex;flex-direction:column;gap:.6rem;padding:1rem}
+  .cl-lines{display:none}
+  .cl-node,.cl-node.is-hub{position:static;transform:none;max-width:none;text-align:left}
+  .cl-node:not(.is-hub){margin-left:1.25rem;position:relative;left:auto;top:auto}
+  .cl-node:not(.is-hub)::before{content:'';position:absolute;left:-1.25rem;top:50%;width:1rem;height:2px;background:#e2bfb8}
+  .ih-growth{bottom:auto;top:22%}
+}
+</style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
@@ -2058,44 +2386,146 @@ main:has(> .page-hero.ih-hero:first-child){padding-top:0}
       <div class="container ih-grid">
         <div class="ih-copy">
           <p class="ih-kicker"><span class="ih-kicker-dot" aria-hidden="true"></span>Semantic SEO Services</p>
-          <h1 id="hero-heading">Semantic SEO Services: Be the Authority Search Engines and AI Tools Trust</h1>
+          <h1 id="hero-heading">Be the <span class="accent-word">Authority</span> Search Engines and AI Tools Trust</h1>
           <p class="ih-lede">Google and AI assistants now try to understand meaning: who you are, what you offer and how your expertise connects to buyer questions. If your site is a collection of loosely related pages, that meaning is lost. MOTM gives your website a clear structure of topics and relationships so both people and machines see what you are expert in.</p>
           <div class="ih-actions"><a href="../audit.html" class="btn btn-primary ih-primary">Get My Free Content Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="../contact.html#book-call" class="btn btn-outline ih-secondary">Book a Strategy Call</a></div>
+          <ul class="sr-trust">
+            <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>One page per question</li>
+            <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Structured data where relevant</li>
+            <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Three-step review</li>
+          </ul>
         </div>
-        <div class="ih-visual" aria-hidden="true"><div class="ih-frame"><img src="../assets/method-hero-bg.jpg" alt="" width="1376" height="768" fetchpriority="high"></div><div class="ih-card ih-search"><span class="ih-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="ih-bar ih-bar-q"></span><span class="ih-caret"></span></div><div class="ih-card ih-answer"><div class="ih-answer-head"><span class="ih-ico ih-ico-ai"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span class="ih-bar" style="width:46%"></span></div><span class="ih-bar ih-line" style="width:100%"></span><span class="ih-bar ih-line" style="width:84%"></span><span class="ih-bar ih-line" style="width:62%"></span><div class="ih-cites"><span></span><span class="is-you"></span><span></span></div></div><div class="ih-card ih-growth"><svg viewBox="0 0 64 32" class="ih-spark"><path d="M2 28 L14 22 L24 24 L36 14 L46 16 L62 4"/></svg><span class="ih-up"><svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span></div></div>
+        <div class="ih-visual" aria-hidden="true">
+          <div class="ih-frame"><img src="../assets/method-hero-bg.jpg" alt="" width="1376" height="768" fetchpriority="high"></div>
+          <div class="ih-card ih-search"><span class="ih-ico"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="sg-label">Topic cluster</span><span class="sg-dots"><i></i><i></i><i></i><i></i></span></div>
+          <div class="ih-card ih-answer">
+            <svg class="sg-graph" viewBox="0 0 200 110"><line x1="100" y1="55" x2="30" y2="22"/><line x1="100" y1="55" x2="170" y2="22"/><line x1="100" y1="55" x2="35" y2="92"/><line x1="100" y1="55" x2="165" y2="92"/><line x1="30" y1="22" x2="35" y2="92"/><line x1="170" y1="22" x2="165" y2="92"/><circle cx="30" cy="22" r="10"/><circle cx="170" cy="22" r="10"/><circle cx="35" cy="92" r="10"/><circle cx="165" cy="92" r="10"/><circle class="hub" cx="100" cy="55" r="16"/></svg>
+            <span class="sg-cap">Pillar page + linked supporting pages</span>
+          </div>
+          <div class="ih-card ih-growth sg-ai"><span class="ih-up"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span><b>Described correctly</b><small>by search and AI tools</small></span></div>
+        </div>
       </div>
     </section>
 
-    <!-- PDF CONTENT -->
-<section class="pc-section" id="what-does-semantic-seo-mean-in-plain-english" aria-labelledby="what-does-semantic-seo-mean-in-plain-english-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-does-semantic-seo-mean-in-plain-english-h">What does semantic SEO mean in plain English?</h2>
-<p class="pc-p reveal">Think of your website as a library. Keyword SEO labels each book with one word. Semantic SEO organizes the library by subject, links related books and adds a clear catalog.</p>
-<ul class="pc-list reveal"><li><strong>Topics:</strong> broad areas where you want to be known as an expert.</li><li><strong>Entities:</strong> the specific things search engines recognize, such as your company, products, standards, people and places.</li><li><strong>Intent:</strong> the reason behind a search: to learn, compare or buy.</li><li><strong>Relationships:</strong> how your pages connect, so each supports the others.</li></ul>
+<section class="ab-sec" id="what-does-semantic-seo-mean-in-plain-english" aria-labelledby="what-does-semantic-seo-mean-in-plain-english-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">In plain English</p><h2 class="ab-h2" id="what-does-semantic-seo-mean-in-plain-english-h">What does semantic SEO mean in plain English?</h2></div><p class="ab-lead">Think of your website as a library. Keyword SEO labels each book with one word. Semantic SEO organizes the library by subject, links related books and adds a clear catalog.</p></div>
+<ul class="rc-grid reveal">
+<li class="rc-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span><div><h3>Topics</h3><p>Broad areas where you want to be known as an expert.</p></div></li>
+<li class="rc-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></svg></span><div><h3>Entities</h3><p>The specific things search engines recognize, such as your company, products, standards, people and places.</p></div></li>
+<li class="rc-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><div><h3>Intent</h3><p>The reason behind a search: to learn, compare or buy.</p></div></li>
+<li class="rc-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><div><h3>Relationships</h3><p>How your pages connect, so each supports the others.</p></div></li>
+</ul>
 </div></section>
-<section class="pc-section pc-alt" id="why-does-semantic-seo-matter-for-b2b" aria-labelledby="why-does-semantic-seo-matter-for-b2b-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="why-does-semantic-seo-matter-for-b2b-h">Why does semantic SEO matter for B2B?</h2>
-<ul class="pc-list reveal"><li>Buying committees ask many related questions, and one page cannot answer them all.</li><li>AI tools prefer sources that cover a subject completely and consistently.</li><li>Topical authority helps new pages rank faster once a cluster is established.</li><li>Clear structure reduces the risk of AI tools describing your company incorrectly.</li></ul>
-</div></section>
-<section class="pc-section" id="what-does-motm-deliver" aria-labelledby="what-does-motm-deliver-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-does-motm-deliver-h">What does MOTM deliver?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Deliverable</th><th scope="col">What it is</th><th scope="col">Why it helps</th></tr></thead><tbody><tr><td>Topic map</td><td>A plan of the subjects and questions your buyers care about</td><td>Focuses content on real demand</td></tr><tr><td>Content clusters</td><td>A pillar page plus supporting articles, linked together</td><td>Builds topical authority</td></tr><tr><td>Entity optimization</td><td>Consistent naming of your company, products and experts</td><td>Helps machines recognize you</td></tr><tr><td>Structured data</td><td>Schema markup that labels your content</td><td>Supports rich results and AI understanding</td></tr><tr><td>Internal linking</td><td>Logical links between related pages</td><td>Passes authority and guides buyers</td></tr><tr><td>Content refresh</td><td>Updating pages that are thin, outdated or overlapping</td><td>Lifts existing rankings</td></tr></tbody></table></div>
-</div></section>
-<section class="pc-section pc-alt" id="how-does-a-semantic-seo-project-run" aria-labelledby="how-does-a-semantic-seo-project-run-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-does-a-semantic-seo-project-run-h">How does a semantic SEO project run?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Step</th><th scope="col">What we do</th></tr></thead><tbody><tr><td>1. Audit coverage</td><td>Map existing pages against the topics buyers search, and find gaps and overlaps</td></tr><tr><td>2. Design the structure</td><td>Group subjects into clusters and decide which page owns each question</td></tr><tr><td>3. Write and optimize</td><td>Expert-reviewed content answers each question early, with examples and evidence</td></tr><tr><td>4. Mark up and connect</td><td>Add structured data and internal links so structure is visible to machines</td></tr><tr><td>5. Measure and expand</td><td>Track rankings, AI mentions and leads, then extend the clusters that perform</td></tr></tbody></table></div>
-</div></section>
-<section class="pc-section" id="proof-points" aria-labelledby="proof-points-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="proof-points-h">Proof points</h2>
-<div class="pc-stats reveal"><div class="pc-stat"><div class="pc-stat-value">1 owner</div><p>Every question assigned to a single page, which removes competing pages</p></div><div class="pc-stat"><div class="pc-stat-value">100%</div><p>Pages with structured data where it is relevant</p></div><div class="pc-stat"><div class="pc-stat-value">3 checks</div><p>Accuracy, expert and plain-language review before publishing</p></div></div>
-</div></section>
-<section class="pc-section pc-alt" id="what-does-a-semantic-cluster-look-like" aria-labelledby="what-does-a-semantic-cluster-look-like-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-does-a-semantic-cluster-look-like-h">What does a semantic cluster look like?</h2>
-<p class="pc-p reveal">Take a company that sells industrial automation software. Instead of one page for "automation software", we build a cluster: a main guide to automation, supporting pages on integration, safety standards, return on investment and buyer questions, and comparison pages for each use case. Each page links to the others and uses consistent names for products and standards. The same method works in every sector. See our <a href="../blog/semantic-seo-for-b2b.html">step-by-step cluster guide</a>.</p>
-</div></section>
-<section class="pc-section" id="who-should-invest-in-semantic-seo" aria-labelledby="who-should-invest-in-semantic-seo-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="who-should-invest-in-semantic-seo-h">Who should invest in semantic SEO?</h2>
-<p class="pc-p reveal">It pays off most for companies with several services, industries or products, because clarity matters when there is a lot to explain. It also helps when competitors outrank you despite less experience, or when AI tools describe your company inaccurately or ignore it.</p>
-</div></section>
-<section class="pc-section pc-alt" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="frequently-asked-questions-h">Frequently asked questions</h2>
-<div class="pc-faq"><details class="pc-faq-item reveal"><summary><h3>How is semantic SEO different from keyword SEO?</h3></summary><div class="pc-faq-a"><p>Keyword SEO targets individual phrases. Semantic SEO targets whole topics and the meaning behind them, so one well-built page can rank for many related searches.</p></div></details><details class="pc-faq-item reveal"><summary><h3>What is topical authority?</h3></summary><div class="pc-faq-a"><p>Topical authority is the trust a search engine places in your site for a subject, based on how completely and consistently you cover it.</p></div></details><details class="pc-faq-item reveal"><summary><h3>What is schema markup?</h3></summary><div class="pc-faq-a"><p>Schema markup is code that labels content, such as your organization, services, authors and articles, so search engines can interpret it accurately. It does not guarantee rich results.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Do we need to rewrite our whole website?</h3></summary><div class="pc-faq-a"><p>Rarely. We usually keep what works, merge pages that compete and rewrite only what is weak or missing.</p></div></details><details class="pc-faq-item reveal"><summary><h3>How long does a topic cluster take to mature?</h3></summary><div class="pc-faq-a"><p>Most clients see improved rankings for related searches within three to six months as the cluster is published, linked and recognized.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Does semantic SEO help AI search?</h3></summary><div class="pc-faq-a"><p>Yes. AI tools look for clear, consistent sources, and clusters, entity clarity and structured data make content easier to cite. See <a href="../services-ai-visibility.html">AI Visibility</a>.</p></div></details></div>
-</div></section>
-<section class="pc-section pc-cta-band" id="make-your-expertise-easy-to-understand" aria-labelledby="make-your-expertise-easy-to-understand-h"><div class="pc-container pc-cta-inner"><h2 class="pc-h2 reveal" id="make-your-expertise-easy-to-understand-h">Make your expertise easy to understand</h2><p class="pc-p reveal">Start with a free audit of your topics, content gaps and structure.</p>
-<div class="pc-btns reveal"><a href="../audit.html" class="btn btn-primary">Get My Free Content Audit</a><a href="programmatic-seo.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">Explore Programmatic SEO</a></div></div></section>
 
-    
+<section class="ab-sec ab-warm" id="why-does-semantic-seo-matter-for-b2b" aria-labelledby="why-does-semantic-seo-matter-for-b2b-h"><div class="ab-wrap up-grid">
+<div class="reveal">
+<p class="ab-eyebrow">Why it matters</p>
+<h2 class="ab-h2" id="why-does-semantic-seo-matter-for-b2b-h">Why does semantic SEO matter for B2B?</h2>
+<p class="ab-lead">Four reasons structure pays off more in B2B than anywhere else.</p>
+</div>
+<ul class="up-list reveal">
+<li class="up-card"><span aria-hidden="true">01</span><p>Buying committees ask many related questions, and one page cannot answer them all.</p></li>
+<li class="up-card"><span aria-hidden="true">02</span><p>AI tools prefer sources that cover a subject completely and consistently.</p></li>
+<li class="up-card"><span aria-hidden="true">03</span><p>Topical authority helps new pages rank faster once a cluster is established.</p></li>
+<li class="up-card"><span aria-hidden="true">04</span><p>Clear structure reduces the risk of AI tools describing your company incorrectly.</p></li>
+</ul>
+</div></section>
+
+<section class="ab-sec" id="what-does-motm-deliver" aria-labelledby="what-does-motm-deliver-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Deliverables</p><h2 class="ab-h2" id="what-does-motm-deliver-h">What does MOTM deliver?</h2></div><p class="ab-lead">Six deliverables. Each one makes your expertise easier for people and machines to follow.</p></div>
+<ul class="ws2-grid reveal">
+<li class="ws2-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16M16 6v16"/></svg></span><small>Plan</small><h3>Topic map</h3><p>A plan of the subjects and questions your buyers care about</p><span class="ws2-benefit"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>Focuses content on real demand</span></li>
+<li class="ws2-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="m6 6.5 4 3.5M18 6.5l-4 3.5M6 17.5l4-3.5M18 17.5l-4-3.5"/></svg></span><small>Structure</small><h3>Content clusters</h3><p>A pillar page plus supporting articles, linked together</p><span class="ws2-benefit"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>Builds topical authority</span></li>
+<li class="ws2-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></svg></span><small>Entities</small><h3>Entity optimization</h3><p>Consistent naming of your company, products and experts</p><span class="ws2-benefit"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>Helps machines recognize you</span></li>
+<li class="ws2-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><small>Markup</small><h3>Structured data</h3><p>Schema markup that labels your content</p><span class="ws2-benefit"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>Supports rich results and AI understanding</span></li>
+<li class="ws2-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><small>Links</small><h3>Internal linking</h3><p>Logical links between related pages</p><span class="ws2-benefit"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>Passes authority and guides buyers</span></li>
+<li class="ws2-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2"/><path d="M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18.5 2v4h-4"/><path d="M5.5 22v-4h4"/></svg></span><small>Refresh</small><h3>Content refresh</h3><p>Updating pages that are thin, outdated or overlapping</p><span class="ws2-benefit"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>Lifts existing rankings</span></li>
+</ul>
+</div></section>
+
+<section class="ab-sec ab-dark" id="how-does-a-semantic-seo-project-run" aria-labelledby="how-does-a-semantic-seo-project-run-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">The project</p><h2 class="ab-h2" id="how-does-a-semantic-seo-project-run-h">How does a semantic SEO project run?</h2></div><p class="ab-lead">Five steps, from auditing what you have to growing the clusters that perform.</p></div>
+<ol class="qs-steps is-5 reveal">
+<li class="qs-step"><span class="qs-num" aria-hidden="true">01</span><h3><span class="visually-hidden">1. </span>Audit coverage</h3><p>Map existing pages against the topics buyers search, and find gaps and overlaps</p></li>
+<li class="qs-step"><span class="qs-num" aria-hidden="true">02</span><h3><span class="visually-hidden">2. </span>Design the structure</h3><p>Group subjects into clusters and decide which page owns each question</p></li>
+<li class="qs-step"><span class="qs-num" aria-hidden="true">03</span><h3><span class="visually-hidden">3. </span>Write and optimize</h3><p>Expert-reviewed content answers each question early, with examples and evidence</p></li>
+<li class="qs-step"><span class="qs-num" aria-hidden="true">04</span><h3><span class="visually-hidden">4. </span>Mark up and connect</h3><p>Add structured data and internal links so structure is visible to machines</p></li>
+<li class="qs-step is-loop"><span class="qs-num" aria-hidden="true">05</span><h3><span class="visually-hidden">5. </span>Measure and expand</h3><p>Track rankings, AI mentions and leads, then extend the clusters that perform</p></li>
+</ol>
+</div></section>
+
+<section class="ab-sec ab-warm" id="proof-points" aria-labelledby="proof-points-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Proof</p><h2 class="ab-h2" id="proof-points-h">Proof points</h2></div><p class="ab-lead">Standards built into every semantic SEO program.</p></div>
+<ul class="pp-grid reveal">
+<li class="pp-card"><b>1 owner</b><p>Every question assigned to a single page, which removes competing pages</p></li>
+<li class="pp-card"><b>100%</b><p>Pages with structured data where it is relevant</p></li>
+<li class="pp-card"><b>3 checks</b><p>Accuracy, expert and plain-language review before publishing</p></li>
+</ul>
+</div></section>
+
+<section class="ab-sec" id="what-does-a-semantic-cluster-look-like" aria-labelledby="what-does-a-semantic-cluster-look-like-h"><div class="ab-wrap cl-grid">
+<div class="reveal">
+<p class="ab-eyebrow">Example</p>
+<h2 class="ab-h2" id="what-does-a-semantic-cluster-look-like-h">What does a semantic cluster look like?</h2>
+<p class="ab-lead">Take a company that sells industrial automation software. Instead of one page for "automation software", we build a cluster: a main guide to automation, supporting pages on integration, safety standards, return on investment and buyer questions, and comparison pages for each use case. Each page links to the others and uses consistent names for products and standards. The same method works in every sector. See our <a href="../blog/semantic-seo-for-b2b.html">step-by-step cluster guide</a>.</p>
+<ul class="cl-key" aria-hidden="true"><li><b></b>Pillar page</li><li><i></i>Internal links</li></ul>
+</div>
+<div class="cl-map reveal" aria-hidden="true">
+<svg class="cl-lines" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="50" x2="50" y2="13"/><line x1="50" y1="50" x2="79" y2="33"/><line x1="50" y1="50" x2="73" y2="84"/><line x1="50" y1="50" x2="27" y2="84"/><line x1="50" y1="50" x2="21" y2="33"/><line x1="21" y1="33" x2="50" y2="13"/><line x1="50" y1="13" x2="79" y2="33"/><line x1="27" y1="84" x2="73" y2="84"/></svg>
+<div class="cl-node is-hub" style="--x:50%;--y:50%"><small>Pillar</small>Main guide to automation</div>
+<div class="cl-node" style="--x:50%;--y:13%"><small>Supporting</small>Integration</div>
+<div class="cl-node" style="--x:79%;--y:33%"><small>Supporting</small>Safety standards</div>
+<div class="cl-node" style="--x:73%;--y:84%"><small>Supporting</small>Return on investment</div>
+<div class="cl-node" style="--x:27%;--y:84%"><small>Supporting</small>Buyer questions</div>
+<div class="cl-node" style="--x:21%;--y:33%"><small>Comparison</small>One page per use case</div>
+</div>
+</div></section>
+
+<section class="ab-sec ab-warm" id="who-should-invest-in-semantic-seo" aria-labelledby="who-should-invest-in-semantic-seo-h"><div class="ab-wrap in-grid">
+<div class="reveal">
+<p class="ab-eyebrow">Fit</p>
+<h2 class="ab-h2" id="who-should-invest-in-semantic-seo-h">Who should invest in semantic SEO?</h2>
+<p class="ab-lead">It pays off most for companies with several services, industries or products, because clarity matters when there is a lot to explain. It also helps when competitors outrank you despite less experience, or when AI tools describe your company inaccurately or ignore it.</p>
+</div>
+<div class="fit-card reveal" aria-hidden="true">
+<small>Signs it is time</small>
+<ul class="sig-list">
+<li><span class="ab-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>You have several services, industries or products</li>
+<li><span class="ab-ico"><svg viewBox="0 0 24 24"><path d="M23 18 13.5 8.5l-5 5L1 6"/><path d="M17 18h6v-6"/></svg></span>Competitors outrank you despite less experience</li>
+<li><span class="ab-ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>AI tools describe you inaccurately, or ignore you</li>
+</ul>
+</div>
+</div></section>
+
+<section class="ab-sec" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
+<div class="fq-side reveal">
+<p class="ab-eyebrow">FAQ</p>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="fq-help"><b>Not sure where to start?</b><p>Book a strategy call and we will show you which topics and pages to fix first.</p><a href="../contact.html#book-call">Book a Strategy Call<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+</div>
+<div class="fq-list">
+<details class="fq-item reveal"><summary><h3>How is semantic SEO different from keyword SEO?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Keyword SEO targets individual phrases. Semantic SEO targets whole topics and the meaning behind them, so one well-built page can rank for many related searches.</p></div></details>
+<details class="fq-item reveal"><summary><h3>What is topical authority?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Topical authority is the trust a search engine places in your site for a subject, based on how completely and consistently you cover it.</p></div></details>
+<details class="fq-item reveal"><summary><h3>What is schema markup?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Schema markup is code that labels content, such as your organization, services, authors and articles, so search engines can interpret it accurately. It does not guarantee rich results.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Do we need to rewrite our whole website?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Rarely. We usually keep what works, merge pages that compete and rewrite only what is weak or missing.</p></div></details>
+<details class="fq-item reveal"><summary><h3>How long does a topic cluster take to mature?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Most clients see improved rankings for related searches within three to six months as the cluster is published, linked and recognized.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Does semantic SEO help AI search?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Yes. AI tools look for clear, consistent sources, and clusters, entity clarity and structured data make content easier to cite. See <a href="../services-ai-visibility.html">AI Visibility</a>.</p></div></details>
+</div>
+</div></section>
+
+<section class="ab-sec ab-dark" id="make-your-expertise-easy-to-understand" aria-labelledby="make-your-expertise-easy-to-understand-h"><div class="ab-wrap ct-grid">
+<div class="reveal">
+<p class="ab-eyebrow">Free content audit</p>
+<h2 class="ab-h2" id="make-your-expertise-easy-to-understand-h">Make your expertise easy to <em>understand</em></h2>
+<p class="ab-lead">Start with a free audit of your topics, content gaps and structure.</p>
+<div class="ct-actions"><a href="../audit.html" class="btn btn-primary">Get My Free Content Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="programmatic-seo.html" class="btn btn-outline">Explore Programmatic SEO</a></div>
+</div>
+<ol class="rq-next reveal" aria-label="What the audit covers">
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span><span><b>Your topics</b><small>Where you are, and are not, seen as expert</small></span></li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span><b>Content gaps</b><small>Buyer questions no page answers yet</small></span></li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="m6 6.5 4 3.5M18 6.5l-4 3.5M6 17.5l4-3.5M18 17.5l-4-3.5"/></svg></span><span><b>Structure</b><small>Pages that compete, overlap or stand alone</small></span></li>
+</ol>
+</div></section>
 
   </main>
 

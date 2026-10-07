@@ -1013,22 +1013,6 @@
 @media (max-width:768px){.pc-section{padding:3.5rem 0}.pc-container{padding:0 1.25rem}.pc-btns .btn{width:100%;justify-content:center}.page-hero:has(.pc-hero-quick) .page-hero-content{padding-top:6.5rem;padding-bottom:3rem}}
 @media (prefers-reduced-motion:reduce){.pc-faq-item summary::after{transition:none}}
 
-/* ─── AI VISIBILITY BENCHMARK HERO (light split with research-report visual) */
-.page-hero.rx-hero{position:relative;display:block;min-height:0;overflow:hidden;isolation:isolate;padding:5rem 0 5.5rem;background:#f7f6f4;color:var(--brand-fg,#111)}
-.page-hero.rx-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(640px 480px at 82% 40%,rgba(205,62,45,0.12),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
-.page-hero.rx-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:linear-gradient(rgba(17,17,17,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,17,0.045) 1px,transparent 1px);background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 60% 70% at 75% 45%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 75% 45%,#000 15%,transparent 75%)}
-.page-hero.rx-hero .container.rx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,4.5vw,4.5rem);align-items:center}
-
-.rx-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.5rem;padding:.4rem .9rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
-  font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111);box-shadow:0 1px 2px rgba(17,17,17,0.04)}
-.rx-kicker-dot{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15);animation:rxPulse 2.4s ease-in-out infinite}
-@keyframes rxPulse{50%{box-shadow:0 0 0 7px rgba(205,62,45,0.05)}}
-.page-hero.rx-hero h1{margin:0 0 1.5rem;max-width:14ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.4rem,4.6vw,3.9rem);font-weight:700;line-height:1.03;letter-spacing:-0.035em;color:var(--brand-fg,#111)}
-.rx-lede{position:relative;margin:0;max-width:52ch;padding-left:1.25rem;border-left:2px solid var(--brand-accent,#cd3e2d);font-size:1.0625rem;line-height:1.75;color:#4a4a4a}
-
 /* Report visual */
 .rx-visual{position:relative;min-height:420px;padding:1rem 0}
 .rx-sheet{position:absolute;background:#fff;border:1px solid #e3ded9;border-radius:14px;box-shadow:0 30px 60px -32px rgba(17,17,17,0.35),0 1px 2px rgba(17,17,17,0.05)}
@@ -1074,24 +1058,215 @@
 .rx-g-core{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
 .rx-g-core svg{position:static;width:20px;height:20px;transform:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 
-@media (max-width:960px){
-  .page-hero.rx-hero{padding:3.5rem 0 4rem}
-  .page-hero.rx-hero .container.rx-grid{grid-template-columns:1fr;gap:2.5rem}
-  .page-hero.rx-hero h1{max-width:18ch}
-  .rx-visual{max-width:540px;width:100%;margin:0 auto}
+/* ─── AUDIT PAGE (redesign; shares the about-page ab-* system) ───────── */
+main:has(> .ab-hero:first-child){padding-top:0}
+.ab-wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.ab-sec{padding:6rem 0;background:#fff;color:var(--brand-fg,#111)}
+.ab-sec.ab-warm{background:#f7f6f4}
+.ab-eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.ab-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
+.ab-h2{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;color:var(--brand-fg,#111);max-width:22ch}
+.ab-lead{margin:1rem 0 0;font-size:1.0625rem;line-height:1.75;color:#4a4a4a;max-width:58ch}
+.ab-lead a,.ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
+.ab-head .ab-lead{margin:0}
+.ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* hero */
+.ab-hero{position:relative;overflow:hidden;isolation:isolate;padding:calc(72px + 4.5rem) 0 5rem;background:#f7f6f4}
+.ab-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 520px at 85% 40%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
+.ab-hero::after{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%)}
+.ab-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+.ab-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
+  font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
+.ab-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
+.ab-hero h1{margin:0 0 1.4rem;max-width:17ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.3rem,4.6vw,3.7rem);font-weight:700;line-height:1.04;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+.ab-hero h1 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-hero .ab-lead{margin:0}
+.ab-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
+.ab-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
+.ab-actions .btn-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
+.ab-actions .btn-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.ab-actions .btn-primary:hover svg{transform:translateX(4px)}
+.ab-actions .btn-outline{background:#fff;border-color:#d9d3cd}
+.ab-trust{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.75rem 0 0;padding:0;list-style:none}
+.ab-trust li{display:flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:500;color:#5f5953}
+.ab-trust .ab-svg{width:16px;height:16px;color:var(--brand-accent,#cd3e2d)}
+.ab-sec.ab-dark{position:relative;overflow:hidden;isolation:isolate;background:#111;color:#fff}
+.ab-dark::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 400px at 100% 0%,rgba(205,62,45,0.25),transparent 65%)}
+.ab-dark .ab-h2{color:#fff}
+.ab-dark .ab-lead{color:rgba(255,255,255,0.7)}
+.ab-dark .ab-lead a,.ab-dark p a{color:#ff8a7a}
+
+/* proof strip */
+.pf-band{background:#fff;border-bottom:1px solid #eee9e4}
+.pf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.pf-grid li{display:flex;flex-direction:column;gap:.35rem;padding:2.25rem 1.75rem;border-left:1px solid #eee9e4}
+.pf-grid li:first-child{border-left:0;padding-left:0}
+.pf-grid b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.9rem,3.2vw,2.6rem);font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--brand-accent,#cd3e2d)}
+.pf-grid span{font-size:.92rem;line-height:1.5;color:#4a4a4a;max-width:24ch}
+/* faq */
+.fq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.fq-side{position:sticky;top:100px}
+.fq-help{margin-top:2rem;padding:1.4rem;border-radius:16px;background:var(--brand-fg,#111);color:#fff}
+.fq-help b{display:block;margin-bottom:.35rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem}
+.fq-help p{margin:0 0 1rem;font-size:.9rem;line-height:1.6;color:rgba(255,255,255,0.7)}
+.ab-sec .fq-help a{display:inline-flex;align-items:center;gap:.45rem;color:#fff;font-weight:600;text-decoration:none;font-size:.92rem}
+.fq-help a svg{width:16px;height:16px;transition:transform .25s}
+.fq-help a:hover svg{transform:translateX(4px)}
+.fq-list{display:flex;flex-direction:column;gap:.75rem;counter-reset:fq}
+.fq-item{border:1px solid #e6e1dc;border-radius:16px;background:#fff;transition:border-color .25s,box-shadow .25s;counter-increment:fq}
+.fq-item[open]{border-color:rgba(205,62,45,0.4);box-shadow:0 24px 50px -36px rgba(17,17,17,0.35)}
+.fq-item summary{display:flex;align-items:center;gap:1rem;list-style:none;cursor:pointer;padding:1.15rem 1.25rem;border-radius:16px}
+.fq-item summary::-webkit-details-marker{display:none}
+.fq-item summary::before{content:counter(fq,decimal-leading-zero);flex:none;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700;color:#b5ada6}
+.fq-item[open] summary::before{color:var(--brand-accent,#cd3e2d)}
+.fq-item summary h3{flex:1;margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+.fq-pm{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:#f5f2ef;transition:background .25s}
+.fq-pm::before,.fq-pm::after{content:'';position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:var(--brand-fg,#111)}
+.fq-pm::after{transform:rotate(90deg);transition:transform .3s}
+.fq-item[open] .fq-pm{background:var(--brand-accent,#cd3e2d)}
+.fq-item[open] .fq-pm::before,.fq-item[open] .fq-pm::after{background:#fff}
+.fq-item[open] .fq-pm::after{transform:rotate(0)}
+.fq-item summary:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.fq-a{padding:0 1.25rem 1.25rem calc(1.25rem + 1rem + 1.4rem)}
+.fq-a p{margin:0;font-size:.95rem;line-height:1.7;color:#4a4a4a}
+/* cta */
+.ct-panel{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:center;
+  padding:clamp(2rem,5vw,4rem);border-radius:28px;background:#111;color:#fff}
+.ct-panel::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(600px 400px at 90% 10%,rgba(205,62,45,0.35),transparent 65%),radial-gradient(400px 300px at 0% 100%,rgba(205,62,45,0.12),transparent 70%)}
+.ct-panel .ab-h2{color:#fff;font-size:clamp(1.9rem,3.6vw,2.8rem);max-width:16ch}
+.ct-panel .ab-h2 em{font-style:normal;color:#ff7a68}
+.ct-panel .ab-lead{color:rgba(255,255,255,0.75)}
+.ct-panel .btn-outline{color:#fff;border-color:rgba(255,255,255,0.3);background:transparent}
+.ct-panel .btn-outline:hover{border-color:#fff;color:#fff}
+.ct-steps{display:flex;flex-direction:column;gap:.6rem;margin:0;padding:0;list-style:none}
+.ct-steps li{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.15rem;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)}
+.ct-steps .ab-ico{background:rgba(205,62,45,0.22);color:#ff8a7a}
+.ct-steps b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem}
+.ct-steps small{display:block;margin-top:.15rem;font-size:.8rem;color:rgba(255,255,255,0.6)}
+.ab-dark .ab-lead strong{color:#fff}
+
+/* method strip (6 stats) */
+.pf-band .pf-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.pf-band .pf-grid li{padding:1.9rem 1.25rem}
+.pf-band .pf-grid li:first-child{padding-left:0}
+.pf-band .pf-grid b{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.pf-band .pf-grid span{font-size:.85rem}
+
+/* study design: prompt basket */
+.bk-bar{display:flex;gap:4px;height:46px;margin:0 0 1.25rem;padding:4px;border-radius:14px;background:#fff;border:1px solid #e6e1dc}
+.bk-bar span{display:flex;align-items:center;justify-content:center;flex:var(--n) 1 0;min-width:0;border-radius:10px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.82rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.bk-bar em{font-style:normal}
+.bk-bar span:nth-child(1){background:#111}
+.bk-bar span:nth-child(2){background:var(--brand-accent,#cd3e2d)}
+.bk-bar span:nth-child(3){background:#e0705f}
+.bk-bar span:nth-child(4){background:#eda89d;color:#5a1c13}
+.bk-bar span:nth-child(5){background:#f6d6d0;color:#5a1c13}
+.bk-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.75rem;margin:0;padding:0;list-style:none}
+.bk-card{position:relative;display:flex;flex-direction:column;padding:1.35rem 1.25rem 1.25rem;border-radius:18px;background:#fff;border:1px solid #e6e1dc;overflow:hidden}
+.bk-card::before{content:'';position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.bk-card b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:2.2rem;font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+.bk-card b small{margin-left:.3rem;font-family:var(--font-body,'Inter',sans-serif);font-size:.75rem;font-weight:600;letter-spacing:0;color:#8a8580}
+.bk-card h3{margin:.75rem 0 .9rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.1rem;font-weight:700;color:var(--brand-fg,#111)}
+.bk-card q{display:block;padding:.7rem .8rem;border-radius:10px;background:#f7f6f4;border:1px dashed #e3ddd7;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;line-height:1.5;color:#4a4a4a;quotes:none}
+.bk-card q::before,.bk-card q::after{content:none}
+.bk-card dt{margin:0 0 .35rem;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.bk-card dl{margin:0}
+.bk-card dd{margin:0}
+
+/* run protocol */
+.rp2-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.rp2-eq{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:2rem 0 0;padding:1.25rem;border-radius:20px;background:#111;color:#fff}
+.rp2-eq > div{display:flex;flex-direction:column;align-items:center;min-width:72px;padding:.6rem .5rem;border-radius:12px;background:rgba(255,255,255,0.06)}
+.rp2-eq b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.7rem;font-weight:700;line-height:1;letter-spacing:-0.03em}
+.rp2-eq small{margin-top:.3rem;font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,0.6)}
+.rp2-eq i{font-style:normal;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:700;color:rgba(255,255,255,0.4)}
+.rp2-eq > div.is-total{flex:1;min-width:110px;background:var(--brand-accent,#cd3e2d)}
+.rp2-eq > div.is-total small{color:rgba(255,255,255,0.85);white-space:nowrap}
+.rp2-list{margin:0;padding:0;list-style:none;border-radius:20px;background:#fff;border:1px solid #e6e1dc;overflow:hidden;counter-reset:rp2}
+.rp2-list li{display:flex;align-items:flex-start;gap:1.1rem;padding:1.25rem 1.4rem;border-bottom:1px solid #f0ece8;font-size:1rem;line-height:1.6;color:#3d3d3d;counter-increment:rp2}
+.rp2-list li:last-child{border-bottom:0}
+.rp2-list li::before{content:counter(rp2,decimal-leading-zero);flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#fdf3f1;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.82rem;font-weight:700;color:var(--brand-accent,#cd3e2d)}
+.rp2-list strong{color:var(--brand-fg,#111)}
+
+/* metrics: AVI formula (dark) */
+.av-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.av-formula{margin:2rem 0 0;padding:1.1rem 1.25rem;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;line-height:1.7;color:rgba(255,255,255,0.85)}
+.av-formula strong{color:#fff;font-weight:600}
+.av-card{padding:1.75rem;border-radius:22px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12)}
+.av-card > small{display:block;margin-bottom:1.25rem;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ff7a68}
+.av-card ul{display:flex;flex-direction:column;gap:1.1rem;margin:0;padding:0;list-style:none}
+.av-card li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1rem;align-items:baseline}
+.av-card li span{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.02rem;font-weight:600;color:#fff}
+.av-card li b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.3rem;font-weight:700;color:#ff8a7a}
+.av-card li i{grid-column:1/-1;display:block;height:10px;border-radius:6px;background:rgba(255,255,255,0.08);overflow:hidden}
+.av-card li i::before{content:'';display:block;height:100%;width:calc(var(--w) * 2.5);border-radius:6px;background:linear-gradient(90deg,rgba(205,62,45,0.6),var(--brand-accent,#cd3e2d))}
+.av-card .av-total{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.5rem;padding:1rem 1.15rem;border-radius:14px;background:var(--brand-accent,#cd3e2d)}
+.av-card .av-total span{font-size:.85rem;font-weight:600;color:rgba(255,255,255,0.9)}
+.av-card .av-total b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.4rem;font-weight:700;color:#fff}
+
+/* limits */
+.lm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.lm-card{display:flex;flex-direction:column;gap:1rem;padding:1.5rem;border-radius:18px;background:#fff;border:1px solid #e6e1dc}
+.lm-card .ab-ico{background:#fff6e6;color:#b7791f}
+.lm-card p{margin:0;font-size:.98rem;line-height:1.65;color:#3d3d3d}
+
+/* repeat it yourself */
+.rt-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none;counter-reset:rt}
+.rt-step{position:relative;padding:1.5rem;border-radius:18px;background:#fff;border:1px solid #e6e1dc;counter-increment:rt}
+.rt-step::before{content:counter(rt);display:grid;place-items:center;width:40px;height:40px;margin-bottom:1rem;border-radius:50%;background:#111;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.95rem;font-weight:700;color:#fff}
+.rt-step:last-child::before{background:var(--brand-accent,#cd3e2d)}
+.rt-step p{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.02rem;font-weight:600;line-height:1.45;color:var(--brand-fg,#111)}
+.rt-note{display:flex;align-items:center;gap:1.25rem;margin:1.25rem 0 0;padding:1.25rem 1.5rem;border-radius:18px;background:#fdf5f3;border:1px dashed #e2bfb8}
+.rt-note .ab-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
+.rt-note p{margin:0;font-size:1rem;line-height:1.65;color:#3d3d3d}
+.rt-note a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px}
+
+@media (max-width:1060px){
+  .pf-band .pf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pf-band .pf-grid li:nth-child(3n+1){border-left:0;padding-left:0}
+  .pf-band .pf-grid li:nth-child(n+4){border-top:1px solid #eee9e4}
+  .bk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rt-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:560px){
-  .page-hero.rx-hero h1{font-size:clamp(2rem,8vw,2.5rem)}
+@media (max-width:900px){
+  .ab-sec{padding:4rem 0}
+  .ab-hero{padding:calc(72px + 3rem) 0 4rem}
+  .ab-hero-grid,.ab-head,.rp2-grid,.av-grid,.fq-wrap,.ct-panel{grid-template-columns:1fr}
+  .ab-head{align-items:start;margin-bottom:2rem}
+  .rx-visual{max-width:540px;width:100%;margin:0 auto}
+  .lm-grid{grid-template-columns:1fr}
+  .fq-side{position:static}
+}
+@media (max-width:620px){
+  .ab-hero h1{font-size:clamp(2rem,8vw,2.5rem)}
+  .ab-actions .btn,.ct-panel .btn{width:100%;justify-content:center}
   .rx-visual{min-height:340px}
   .rx-report{width:88%;padding:1.1rem}
   .rx-method{width:60%}
   .rx-gauge{width:100px;height:100px;right:0}
+  .pf-band .pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pf-band .pf-grid li{border-left:1px solid #eee9e4;padding-left:1.25rem;border-top:0}
+  .pf-band .pf-grid li:nth-child(odd){border-left:0;padding-left:0}
+  .pf-band .pf-grid li:nth-child(n+3){border-top:1px solid #eee9e4}
+  .bk-bar span{font-size:.8rem}
+  .bk-bar em{display:none}
+  .bk-grid,.rt-steps{grid-template-columns:1fr}
+  .rp2-eq{justify-content:center}
+  .rt-note{flex-direction:column;align-items:flex-start}
+  .fq-a{padding-left:1.25rem}
+  .ct-panel{border-radius:20px}
 }
 @media (prefers-reduced-motion:reduce){
-  .rx-method,.rx-report,.rx-gauge,.rx-kicker-dot{animation:none}
+  .rx-method,.rx-report,.rx-gauge{animation:none}
   .rx-method{transform:rotate(4deg)}
   .rx-fill{animation:none;transform:none}
   .rx-g-fill{animation:none;stroke-dashoffset:32}
+  .fq-item,.fq-pm,.fq-pm::after{transition:none}
 }
 </style>
 <script type="application/ld+json">{
@@ -2008,41 +2183,125 @@
   <!-- ─── MAIN ──────────────────────────────────────────────────────────── -->
   <main id="main" tabindex="-1">
 
-    <section class="page-hero rx-hero" id="home-hero" aria-labelledby="hero-heading">
-      <div class="container rx-grid">
-        <div class="rx-copy">
-          <p class="rx-kicker"><span class="rx-kicker-dot" aria-hidden="true"></span>AI Visibility Benchmark (Research)</p>
-          <h1 id="hero-heading">MOTM B2B AI Visibility Benchmark</h1>
-          <p class="rx-lede">Most claims about AI visibility cannot be checked. We publish the method so you can inspect it, repeat it and challenge it. Published data is the kind of original source other sites and AI tools can cite.</p>
+    <section class="ab-hero" id="home-hero" aria-labelledby="hero-heading">
+      <div class="ab-wrap ab-hero-grid">
+        <div>
+          <p class="ab-kicker"><i aria-hidden="true"></i>AI Visibility Benchmark (Research)</p>
+          <h1 id="hero-heading">MOTM B2B AI Visibility <em>Benchmark</em></h1>
+          <p class="ab-lead">Most claims about AI visibility cannot be checked. We publish the method so you can inspect it, repeat it and challenge it. Published data is the kind of original source other sites and AI tools can cite.</p>
+          <div class="ab-actions"><a href="#how-was-the-study-designed" class="btn btn-primary">Inspect the Method<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a><a href="../audit.html" class="btn btn-outline">Get My Free AI Visibility Check</a></div>
         </div>
         <div class="rx-visual" aria-hidden="true"><div class="rx-sheet rx-method"><span class="rx-b rx-b-h"></span><ul class="rx-checks"><li><span class="rx-tick"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span><span class="rx-b" style="width:78%"></span></li><li><span class="rx-tick"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span><span class="rx-b" style="width:64%"></span></li><li><span class="rx-tick"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span><span class="rx-b" style="width:84%"></span></li><li><span class="rx-tick"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span><span class="rx-b" style="width:56%"></span></li></ul></div><div class="rx-sheet rx-report"><div class="rx-report-head"><span class="rx-badge"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="rx-titles"><span class="rx-b rx-b-h" style="width:70%"></span><span class="rx-b rx-b-faint" style="width:46%"></span></span></div><div class="rx-rows"><div class="rx-row"><span class="rx-dot"></span><span class="rx-track"><span class="rx-fill" style="--w:86%;--d:0.70s"></span></span><span class="rx-val"></span></div><div class="rx-row is-you"><span class="rx-dot"></span><span class="rx-track"><span class="rx-fill" style="--w:72%;--d:0.85s"></span></span><span class="rx-val"></span></div><div class="rx-row"><span class="rx-dot"></span><span class="rx-track"><span class="rx-fill" style="--w:58%;--d:1.00s"></span></span><span class="rx-val"></span></div><div class="rx-row"><span class="rx-dot"></span><span class="rx-track"><span class="rx-fill" style="--w:41%;--d:1.15s"></span></span><span class="rx-val"></span></div></div><div class="rx-foot"><span class="rx-b rx-b-faint" style="width:38%"></span><span class="rx-b rx-b-faint" style="width:22%"></span></div></div><div class="rx-gauge"><svg viewBox="0 0 100 100"><circle class="rx-g-track" cx="50" cy="50" r="40"/><circle class="rx-g-fill" cx="50" cy="50" r="40" pathLength="100"/></svg><span class="rx-g-core"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span></div></div>
       </div>
     </section>
 
-    <!-- PDF CONTENT -->
-<section class="pc-section" id="how-was-the-study-designed" aria-labelledby="how-was-the-study-designed-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-was-the-study-designed-h">How was the study designed?</h2>
-<p class="pc-p reveal">Each company in the study received a basket of 40 buyer questions in five types.</p>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Question type</th><th scope="col">Count</th><th scope="col">Example pattern</th></tr></thead><tbody><tr><td>Category</td><td>10</td><td>"Best [category] providers for [industry]"</td></tr><tr><td>Comparison</td><td>8</td><td>"[Vendor A] vs [Vendor B] for [use case]"</td></tr><tr><td>How-to</td><td>8</td><td>"How to choose a [service] supplier"</td></tr><tr><td>Proof</td><td>8</td><td>"Is [vendor] reliable for [use case]?"</td></tr><tr><td>Brand</td><td>6</td><td>"What does [company] do?"</td></tr></tbody></table></div>
+<section class="pf-band" aria-label="The method in numbers"><div class="ab-wrap">
+<ul class="pf-grid reveal">
+<li><b>40</b><span>Buyer questions per company</span></li>
+<li><b>5</b><span>Question types</span></li>
+<li><b>4</b><span>AI tools tested</span></li>
+<li><b>3</b><span>Runs per prompt, per tool</span></li>
+<li><b>480</b><span>Answers per company per cycle</span></li>
+<li><b>Monthly</b><span>Repeat runs, so trends are reported</span></li>
+</ul>
 </div></section>
-<section class="pc-section pc-alt" id="what-is-the-run-protocol" aria-labelledby="what-is-the-run-protocol-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-is-the-run-protocol-h">What is the run protocol?</h2>
-<ul class="pc-list reveal"><li>Every prompt is run <strong>3 times</strong> in each of <strong>4 tools</strong> (ChatGPT, Gemini, Perplexity, Claude). That gives 480 answers per company per cycle.</li><li>Prompts use identical wording across tools and runs.</li><li>Each answer is logged with the tool, model version, date and whether web search was on.</li><li>Two reviewers code each answer for mention, citation, accuracy and position. Disagreements are resolved by a third.</li><li>Runs are repeated monthly so trends, not single snapshots, are reported.</li></ul>
-</div></section>
-<section class="pc-section" id="which-metrics-are-reported" aria-labelledby="which-metrics-are-reported-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="which-metrics-are-reported-h">Which metrics are reported?</h2>
-<p class="pc-p reveal">Mention rate, citation rate, accuracy and position score are combined into the <a href="../services-ai-visibility.html">AI Visibility Index</a>: <strong>AVI = 0.40 × mention rate + 0.25 × citation rate + 0.20 × accuracy + 0.15 × position score.</strong></p>
-</div></section>
-<section class="pc-section pc-alt" id="what-are-the-limits-of-this-study" aria-labelledby="what-are-the-limits-of-this-study-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-are-the-limits-of-this-study-h">What are the limits of this study?</h2>
-<ul class="pc-list reveal"><li>AI answers vary between runs, tools and model versions, so every figure is a snapshot with a date.</li><li>Tools with live web search may answer differently from tools without it.</li><li>Correlation is not proof: pages that rank well may differ from competitors in many ways at once.</li></ul>
-</div></section>
-<section class="pc-section" id="how-can-you-repeat-this-for-your-own-company" aria-labelledby="how-can-you-repeat-this-for-your-own-company-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-can-you-repeat-this-for-your-own-company-h">How can you repeat this for your own company?</h2>
-<ul class="pc-list reveal"><li>Write 40 buyer questions using the five types above.</li><li>Run each three times in each tool and log every answer.</li><li>Score mention, citation, accuracy and position.</li><li>Calculate AVI and repeat monthly.</li></ul>
-<p class="pc-p reveal">Our free <a href="../audit.html">audit</a> does this for you and includes a competitor comparison. For the step-by-step version, read <a href="../blog/prompt-basket.html">What Is a Prompt Basket?</a></p>
-</div></section>
-<section class="pc-section pc-alt" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="frequently-asked-questions-h">Frequently asked questions</h2>
-<div class="pc-faq"><details class="pc-faq-item reveal"><summary><h3>Why run each prompt three times?</h3></summary><div class="pc-faq-a"><p>AI tools can give different answers to the same question. Three runs per tool reveal how stable a mention is, and the average is more reliable than a single answer.</p></div></details></div>
-</div></section>
-<section class="pc-section pc-cta-band" id="section-7"><div class="pc-container pc-cta-inner"><div class="pc-btns reveal"><a href="../audit.html" class="btn btn-primary">Get My Free AI Visibility Check</a><a href="../blog/prompt-basket.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">Read the Prompt Basket Guide</a></div></div></section>
 
-    
+<section class="ab-sec ab-warm" id="how-was-the-study-designed" aria-labelledby="how-was-the-study-designed-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Study design</p><h2 class="ab-h2" id="how-was-the-study-designed-h">How was the study designed?</h2></div><p class="ab-lead">Each company in the study received a basket of 40 buyer questions in five types.</p></div>
+<div class="bk-bar reveal" role="img" aria-label="Basket of 40 questions: 10 category, 8 comparison, 8 how-to, 8 proof, 6 brand"><span style="--n:10"><em>Category&nbsp;</em>10</span><span style="--n:8"><em>Comparison&nbsp;</em>8</span><span style="--n:8"><em>How-to&nbsp;</em>8</span><span style="--n:8"><em>Proof&nbsp;</em>8</span><span style="--n:6"><em>Brand&nbsp;</em>6</span></div>
+<ul class="bk-grid reveal">
+<li class="bk-card" style="--c:#111"><b>10<small>questions</small></b><h3>Category</h3><dl><dt>Example pattern</dt><dd><q>"Best [category] providers for [industry]"</q></dd></dl></li>
+<li class="bk-card" style="--c:#cd3e2d"><b>8<small>questions</small></b><h3>Comparison</h3><dl><dt>Example pattern</dt><dd><q>"[Vendor A] vs [Vendor B] for [use case]"</q></dd></dl></li>
+<li class="bk-card" style="--c:#e0705f"><b>8<small>questions</small></b><h3>How-to</h3><dl><dt>Example pattern</dt><dd><q>"How to choose a [service] supplier"</q></dd></dl></li>
+<li class="bk-card" style="--c:#eda89d"><b>8<small>questions</small></b><h3>Proof</h3><dl><dt>Example pattern</dt><dd><q>"Is [vendor] reliable for [use case]?"</q></dd></dl></li>
+<li class="bk-card" style="--c:#f6d6d0"><b>6<small>questions</small></b><h3>Brand</h3><dl><dt>Example pattern</dt><dd><q>"What does [company] do?"</q></dd></dl></li>
+</ul>
+</div></section>
+
+<section class="ab-sec" id="what-is-the-run-protocol" aria-labelledby="what-is-the-run-protocol-h"><div class="ab-wrap rp2-grid">
+<div class="reveal">
+<p class="ab-eyebrow">Run protocol</p>
+<h2 class="ab-h2" id="what-is-the-run-protocol-h">What is the run protocol?</h2>
+<p class="ab-lead">Same wording, every tool, every run, logged and double-coded.</p>
+<div class="rp2-eq" role="img" aria-label="40 prompts times 3 runs times 4 tools equals 480 answers per company per cycle">
+<div><b>40</b><small>Prompts</small></div><i aria-hidden="true">×</i>
+<div><b>3</b><small>Runs</small></div><i aria-hidden="true">×</i>
+<div><b>4</b><small>Tools</small></div><i aria-hidden="true">=</i>
+<div class="is-total"><b>480</b><small>Answers / cycle</small></div>
+</div>
+</div>
+<ol class="rp2-list reveal">
+<li><span>Every prompt is run <strong>3 times</strong> in each of <strong>4 tools</strong> (ChatGPT, Gemini, Perplexity, Claude). That gives 480 answers per company per cycle.</span></li>
+<li><span>Prompts use identical wording across tools and runs.</span></li>
+<li><span>Each answer is logged with the tool, model version, date and whether web search was on.</span></li>
+<li><span>Two reviewers code each answer for mention, citation, accuracy and position. Disagreements are resolved by a third.</span></li>
+<li><span>Runs are repeated monthly so trends, not single snapshots, are reported.</span></li>
+</ol>
+</div></section>
+
+<section class="ab-sec ab-dark" id="which-metrics-are-reported" aria-labelledby="which-metrics-are-reported-h"><div class="ab-wrap av-grid">
+<div class="reveal">
+<p class="ab-eyebrow">Metrics</p>
+<h2 class="ab-h2" id="which-metrics-are-reported-h">Which metrics are reported?</h2>
+<p class="ab-lead">Mention rate, citation rate, accuracy and position score are combined into the <a href="../services-ai-visibility.html">AI Visibility Index</a>:</p>
+<p class="av-formula"><strong>AVI = 0.40 × mention rate + 0.25 × citation rate + 0.20 × accuracy + 0.15 × position score.</strong></p>
+</div>
+<div class="av-card reveal" role="img" aria-label="AI Visibility Index weights: mention rate 40 percent, citation rate 25 percent, accuracy 20 percent, position score 15 percent">
+<small>How the index is weighted</small>
+<ul>
+<li><span>Mention rate</span><b>40%</b><i style="--w:40%"></i></li>
+<li><span>Citation rate</span><b>25%</b><i style="--w:25%"></i></li>
+<li><span>Accuracy</span><b>20%</b><i style="--w:20%"></i></li>
+<li><span>Position score</span><b>15%</b><i style="--w:15%"></i></li>
+</ul>
+<div class="av-total"><span>AI Visibility Index</span><b>100%</b></div>
+</div>
+</div></section>
+
+<section class="ab-sec" id="what-are-the-limits-of-this-study" aria-labelledby="what-are-the-limits-of-this-study-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Limits</p><h2 class="ab-h2" id="what-are-the-limits-of-this-study-h">What are the limits of this study?</h2></div><p class="ab-lead">Read every figure with these three caveats in mind.</p></div>
+<ul class="lm-grid reveal">
+<li class="lm-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><p>AI answers vary between runs, tools and model versions, so every figure is a snapshot with a date.</p></li>
+<li class="lm-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><p>Tools with live web search may answer differently from tools without it.</p></li>
+<li class="lm-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><p>Correlation is not proof: pages that rank well may differ from competitors in many ways at once.</p></li>
+</ul>
+</div></section>
+
+<section class="ab-sec ab-warm" id="how-can-you-repeat-this-for-your-own-company" aria-labelledby="how-can-you-repeat-this-for-your-own-company-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Do it yourself</p><h2 class="ab-h2" id="how-can-you-repeat-this-for-your-own-company-h">How can you repeat this for your own company?</h2></div><p class="ab-lead">Four steps, using the same method we publish here.</p></div>
+<ol class="rt-steps reveal">
+<li class="rt-step"><p>Write 40 buyer questions using the five types above.</p></li>
+<li class="rt-step"><p>Run each three times in each tool and log every answer.</p></li>
+<li class="rt-step"><p>Score mention, citation, accuracy and position.</p></li>
+<li class="rt-step"><p>Calculate AVI and repeat monthly.</p></li>
+</ol>
+<div class="rt-note reveal"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg></span><p>Our free <a href="../audit.html">audit</a> does this for you and includes a competitor comparison. For the step-by-step version, read <a href="../blog/prompt-basket.html">What Is a Prompt Basket?</a></p></div>
+</div></section>
+
+<section class="ab-sec" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
+<div class="fq-side reveal">
+<p class="ab-eyebrow">FAQ</p>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="fq-help"><b>Want the step-by-step version?</b><p>The guide walks through building and scoring your own prompt basket.</p><a href="../blog/prompt-basket.html">Read the Prompt Basket Guide<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+</div>
+<div class="fq-list">
+<details class="fq-item reveal" open><summary><h3>Why run each prompt three times?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>AI tools can give different answers to the same question. Three runs per tool reveal how stable a mention is, and the average is more reliable than a single answer.</p></div></details>
+</div>
+</div></section>
+
+<section class="ab-sec ab-warm" id="section-7" aria-labelledby="section-7-h"><div class="ab-wrap">
+<div class="ct-panel reveal">
+<div>
+<h2 class="ab-h2" id="section-7-h">See how your company <em>scores</em></h2>
+<p class="ab-lead">Our free audit runs this method for you and includes a competitor comparison.</p>
+<div class="ab-actions"><a href="../audit.html" class="btn btn-primary">Get My Free AI Visibility Check<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="../blog/prompt-basket.html" class="btn btn-outline">Read the Prompt Basket Guide</a></div>
+</div>
+<ol class="ct-steps" aria-label="What the check includes">
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span><b>A prompt basket for your market</b><small>Buyer questions across the five types</small></span></li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></span><span><b>Your AI Visibility Index</b><small>Compared with your competitors</small></span></li>
+</ol>
+</div>
+</div></section>
 
   </main>
 

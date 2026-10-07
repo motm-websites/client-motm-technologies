@@ -943,6 +943,110 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
   .kx-thread,.kx-msg,.kx-card,.kx-kicker-dot,.kx-typing span{animation:none}
 }
 </style>
+<style id="cx-page">
+/* ─── CONTACT PAGE SECTIONS ─── */
+.cx-lead{color:var(--text-secondary,#4a4a4a);font-size:1.0625rem;line-height:1.65;margin:0;max-width:40ch}
+.cx-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.cx-split .pc-h2{margin-bottom:1rem}
+.cx-ico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(205,62,45,.08);color:var(--brand-accent,#cd3e2d)}
+.cx-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cx-ico-lg{width:56px;height:56px;border-radius:16px}
+.cx-ico-lg svg{width:26px;height:26px}
+
+/* Form head */
+.fx-head{grid-area:head}
+.fx-head .pc-h2{margin:0 0 1rem}
+.fx-head p{margin:0;max-width:40ch;color:var(--text-secondary,#4a4a4a);font-size:1.0625rem;line-height:1.65}
+
+/* Company details */
+.cx-details{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0}
+.cx-detail{display:grid;grid-template-columns:auto 1fr;gap:.15rem 1rem;align-items:center;padding:1.5rem;background:#fff;border:1px solid var(--panel-border,rgba(17,17,17,.09));border-radius:16px}
+.cx-detail .cx-ico{grid-row:span 2}
+.cx-detail dt{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted,#7a7a7a)}
+.cx-detail dd{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:700;font-size:1.125rem;overflow-wrap:anywhere}
+.pc-section .cx-detail a:not(.btn){color:var(--brand-fg,#111);text-decoration:none}
+.pc-section .cx-detail a:not(.btn):hover{color:var(--brand-accent,#cd3e2d)}
+
+/* Book a call (dark band) */
+.pc-section.cx-dark{background:#111;color:#fff;position:relative;overflow:hidden}
+.cx-dark::before{content:'';position:absolute;right:-160px;top:-160px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(205,62,45,.35),transparent 70%);pointer-events:none}
+.cx-book{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.cx-dark .pc-h2{color:#fff}
+.cx-dark .pc-p{color:rgba(255,255,255,.78);margin:0}
+.cx-book-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:1.75rem}
+.cx-meta{list-style:none;margin:0 0 1.5rem;padding:0;display:flex;flex-direction:column;gap:1rem}
+.cx-meta li{display:flex;gap:.85rem;align-items:flex-start}
+.cx-meta svg{flex:none;width:22px;height:22px;margin-top:.1rem;fill:none;stroke:var(--brand-accent,#cd3e2d);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cx-meta span{font-size:.875rem;color:rgba(255,255,255,.65);line-height:1.45}
+.cx-meta strong{display:block;color:#fff;font-size:.9375rem}
+.cx-book-card .btn{width:100%;justify-content:center;border-radius:10px;padding-block:.95rem}
+
+/* Steps timeline */
+.cx-steps{list-style:none;margin:.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;position:relative}
+.cx-steps::before{content:'';position:absolute;top:20px;left:20px;right:calc(25% - 20px);height:2px;background:linear-gradient(90deg,var(--brand-accent,#cd3e2d),rgba(205,62,45,.15))}
+.cx-step{position:relative}
+.cx-step-dot{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;margin-bottom:1.25rem;background:#fff;border:2px solid var(--brand-accent,#cd3e2d);color:var(--brand-accent,#cd3e2d);font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:700;box-shadow:0 0 0 6px #fff}
+.cx-step h3{margin:0 0 .5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.125rem;font-weight:700;line-height:1.3;color:var(--brand-fg,#111)}
+.cx-step-n{display:block;font-family:var(--font-body,'Inter',sans-serif);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted,#7a7a7a);margin-bottom:.25rem}
+.cx-step p{margin:0;color:var(--text-secondary,#4a4a4a);font-size:.9375rem;line-height:1.6}
+
+/* Stats */
+.cx-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:.5rem}
+.cx-stat{background:#fff;border:1px solid var(--panel-border,rgba(17,17,17,.09));border-radius:16px;padding:1.75rem 1.5rem;transition:transform .35s var(--ease-out,ease),box-shadow .35s var(--ease-out,ease)}
+.cx-stat:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(17,17,17,.3)}
+.cx-stat-value{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2rem,3.2vw,2.6rem);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--brand-accent,#cd3e2d);margin-bottom:.85rem}
+.cx-stat p{margin:0;color:var(--text-secondary,#4a4a4a);font-size:.9375rem;line-height:1.55}
+
+/* Situation routes */
+.cx-routes{display:flex;flex-direction:column;gap:.6rem}
+.cx-route{display:grid;grid-template-columns:1fr 28px 1fr;gap:1rem;align-items:center;padding:1rem 1.25rem;background:#fff;border:1px solid var(--panel-border,rgba(17,17,17,.09));border-radius:12px;transition:border-color .25s,transform .25s var(--ease-out,ease)}
+.cx-route:not(.cx-route-head):hover{border-color:rgba(205,62,45,.35);transform:translateX(4px)}
+.cx-route>span:first-child{font-weight:600;color:var(--brand-fg,#111)}
+.cx-route>span:last-child{color:var(--text-secondary,#4a4a4a)}
+.cx-route-head{background:transparent;border-color:transparent;padding-block:0 .25rem}
+.cx-route.cx-route-head>span{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted,#7a7a7a)}
+.cx-arrow{width:28px;height:28px;border-radius:50%;background:rgba(205,62,45,.08);position:relative}
+.cx-arrow::after{content:'\2192';position:absolute;inset:0;display:grid;place-items:center;color:var(--brand-accent,#cd3e2d);font-size:.9rem}
+.pc-section:not(.pc-alt) .cx-route:not(.cx-route-head){background:#faf9f8}
+
+/* Callouts (privacy + where we work) */
+.cx-pair{padding-bottom:.75rem}
+.cx-pair-2{padding-top:.75rem}
+.cx-callout{display:flex;gap:1.5rem;align-items:flex-start;padding:clamp(1.5rem,3.5vw,2.25rem);background:#fff;border:1px solid var(--panel-border,rgba(17,17,17,.09));border-radius:18px}
+.cx-callout .pc-h2{margin-bottom:.75rem;font-size:clamp(1.3rem,2.2vw,1.65rem)}
+.cx-callout .pc-p{margin:0}
+
+/* FAQ */
+.cx-faq-intro .pc-h2{margin-bottom:1rem}
+#frequently-asked-questions .pc-faq{max-width:none;margin:0}
+#frequently-asked-questions .pc-faq-item{border-radius:14px;border-color:var(--panel-border,rgba(17,17,17,.09));background:#faf9f8;transition:background .25s,border-color .25s}
+#frequently-asked-questions .pc-faq-item[open]{background:#fff;border-color:rgba(205,62,45,.3);box-shadow:0 14px 32px -24px rgba(17,17,17,.3)}
+#frequently-asked-questions .pc-faq-item summary{padding:1.2rem 3.75rem 1.2rem 1.4rem}
+#frequently-asked-questions .pc-faq-item summary::after{right:1.1rem;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(205,62,45,.08);font-size:1.2rem}
+#frequently-asked-questions .pc-faq-a{padding:0 1.4rem 1.2rem}
+
+@media (max-width:960px){
+  .cx-stats{grid-template-columns:repeat(2,1fr)}
+  .cx-steps{grid-template-columns:repeat(2,1fr);row-gap:2rem}
+  .cx-steps::before{display:none}
+}
+@media (max-width:860px){
+  .cx-split,.cx-book{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .cx-details,.cx-stats,.cx-steps{grid-template-columns:1fr}
+  .cx-steps{gap:1.5rem}
+  .cx-step{display:grid;grid-template-columns:40px 1fr;column-gap:1rem}
+  .cx-step-dot{grid-row:span 2;margin:0}
+  .cx-route{grid-template-columns:1fr;gap:.35rem}
+  .cx-route .cx-arrow,.cx-route-head{display:none}
+  .cx-callout{flex-direction:column;gap:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .cx-stat,.cx-route{transition:none}
+  .cx-stat:hover,.cx-route:hover{transform:none}
+}
+</style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
@@ -1874,7 +1978,7 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
       <div class="container kx-grid">
         <div class="kx-copy">
           <p class="kx-kicker"><span class="kx-kicker-dot" aria-hidden="true"></span>Contact Us</p>
-          <h1 id="contact-hero-heading">Contact Us: Let's Find Out Where You Actually Stand</h1>
+          <h1 id="contact-hero-heading">Let's Find Out Where You Actually Stand</h1>
           <p class="kx-lede">Whether you want a full audit, have one question or want to talk to a person before committing, we are happy to help. No sales scripts and no pressure.</p>
           <div class="kx-actions"><a href="#contact-audit-form" class="btn btn-primary kx-primary">Request My Free Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="#book-call" class="btn btn-outline kx-secondary">Book a Call With the Team</a></div>
         </div>
@@ -1884,107 +1988,243 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
 
 
     <!-- PDF CONTENT -->
-<section class="pc-section" id="how-can-you-reach-us" aria-labelledby="how-can-you-reach-us-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-can-you-reach-us-h">How can you reach us?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">If you want to</th><th scope="col">Best option</th><th scope="col">What happens next</th></tr></thead><tbody><tr><td>See how visible you are</td><td><a href="audit.html">Request a free audit</a></td><td>We run the diagnostic and walk you through it</td></tr><tr><td>Discuss your sector</td><td><a href="#book-call">Book a strategy call</a></td><td>A specialist reviews your market and goals</td></tr><tr><td>Ask a quick question</td><td><a href="mailto:hello@motm.tech">Email us</a></td><td>A team member replies</td></tr><tr><td>Explore a partnership or careers</td><td><a href="mailto:hello@motm.tech">Email us</a></td><td>We route your message to the right person</td></tr><tr><td>Follow our insights</td><td>LinkedIn and the <a href="insights.html">blog</a></td><td>New guides and benchmark data</td></tr></tbody></table></div>
-</div></section>
-<section class="pc-section pc-alt" id="which-questions-can-we-help-with" aria-labelledby="which-questions-can-we-help-with-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="which-questions-can-we-help-with-h">Which questions can we help with?</h2>
-<ul class="pc-list reveal"><li>Why are our website leads falling or inconsistent?</li><li>Do AI tools mention us, and are they accurate?</li><li>Should we invest in semantic SEO or programmatic SEO first?</li><li>How do we combine inbound with outbound?</li><li>What would a realistic 90-day plan look like?</li></ul>
-</div></section>
-<section class="pc-section" id="contact-audit-form" aria-labelledby="contact-audit-form-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="contact-audit-form-h">What does the contact form ask?</h2>
-<p class="pc-p reveal">Fields: Name · Work email · Company website · Phone (optional) · Industry · What would you like to discuss? (Free audit, SEO, Semantic SEO, Programmatic SEO, AI Visibility, Revenue Engine, Something else) · Message · How did you hear about us? (Google, ChatGPT or another AI tool, LinkedIn, Referral, Other)</p>
+<section class="pc-section" id="contact-audit-form" aria-labelledby="contact-audit-form-h"><div class="pc-container">
+<style>
+#contact-audit-form .contact-form-card{border-radius:18px;padding:clamp(1.5rem,4vw,2.5rem);box-shadow:0 30px 60px -40px rgba(17,17,17,.35),0 4px 18px rgba(17,17,17,.04)}
+#contact-audit-form .contact-form-card::before{left:0;right:0;top:0;height:4px;border-radius:18px 18px 0 0}
+.fx-step{border:0;margin:0;padding:0 0 1.5rem;min-width:0}
+.fx-step+.fx-step{padding-top:1.5rem;border-top:1px solid #efeeec}
+.fx-step legend{display:flex;align-items:center;gap:.6rem;padding:0;margin-bottom:1.1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:700;font-size:1.0625rem;color:var(--brand-fg,#111)}
+.fx-step legend span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;background:var(--brand-fg,#111);color:#fff}
+#contact-audit-form .form-row{margin-bottom:1rem}
+#contact-audit-form .form-row input,#contact-audit-form .form-row textarea,#contact-audit-form .form-row select{border-radius:10px;background-color:#f7f6f4;border-color:transparent;padding:.8rem 1rem;transition:border-color .2s,box-shadow .2s,background-color .2s}
+#contact-audit-form .form-row input:hover,#contact-audit-form .form-row textarea:hover,#contact-audit-form .form-row select:hover{background-color:#f2f1ef}
+#contact-audit-form .form-row input:focus,#contact-audit-form .form-row textarea:focus,#contact-audit-form .form-row select:focus{background-color:#fff;border-color:var(--brand-accent,#cd3e2d)}
+#contact-audit-form .form-row select{padding-right:2.5rem;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a4a4a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;background-size:16px}
+#contact-audit-form .form-row label .fx-hint{font-weight:400;color:var(--text-muted,#7a7a7a)}
+#contact-audit-form .form-submit-row{margin-top:.5rem}
+#contact-audit-form .form-submit-row .btn{border-radius:10px}
+.fx-fine{margin:.85rem 0 0;font-size:.8125rem;color:var(--text-muted,#7a7a7a);text-align:center}
+.fx-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:'head form' 'contact form';grid-template-rows:auto 1fr;column-gap:clamp(2rem,5vw,4.5rem);row-gap:2rem;align-items:start}
+#contact-audit-form .contact-form-card{grid-area:form}
+.fx-contact{grid-area:contact;display:grid;grid-template-columns:1fr;gap:1rem}
+.pc-section .fx-contact a.fx-item{display:flex;align-items:center;gap:.9rem;padding:1.1rem 1.25rem;background:#fff;border:1px solid var(--panel-border,rgba(17,17,17,.09));border-radius:14px;text-decoration:none;color:var(--brand-fg,#111);transition:border-color .25s,box-shadow .25s}
+.pc-section .fx-contact a.fx-item:hover{border-color:rgba(205,62,45,.35);box-shadow:0 12px 28px -20px rgba(17,17,17,.3);color:var(--brand-fg,#111)}
+.fx-ico{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(205,62,45,.08);color:var(--brand-accent,#cd3e2d)}
+.fx-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fx-label{display:block;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted,#7a7a7a)}
+.fx-value{display:block;font-weight:600;font-size:1rem;overflow-wrap:anywhere}
+@media (max-width:900px){.fx-wrap{grid-template-columns:1fr;grid-template-areas:'head' 'form' 'contact';grid-template-rows:auto}}
+@media (min-width:561px) and (max-width:900px){.fx-contact{grid-template-columns:1fr 1fr}}
+</style>
+<div class="fx-wrap">
+<div class="fx-head reveal"><h2 class="pc-h2" id="contact-audit-form-h">What does the contact form ask?</h2><p>The form takes about two minutes. These details help us prepare before we reply.</p></div>
 <div class="contact-form-card reveal">
             <form id="audit-form" novalidate>
-              <div class="form-grid-2">
-                <div class="form-row">
-                  <label for="audit-name">Name <span class="req" aria-label="required">*</span></label>
-                  <input type="text" id="audit-name" name="name" autocomplete="name" placeholder="Jane Smith" required>
+              <fieldset class="fx-step">
+                <legend><span aria-hidden="true">1</span>About you</legend>
+                <div class="form-grid-2">
+                  <div class="form-row">
+                    <label for="audit-name">Name <span class="req" aria-label="required">*</span></label>
+                    <input type="text" id="audit-name" name="name" autocomplete="name" placeholder="Jane Smith" required>
+                  </div>
+                  <div class="form-row">
+                    <label for="audit-email">Work email <span class="req" aria-label="required">*</span></label>
+                    <input type="email" id="audit-email" name="email" autocomplete="email" placeholder="jane@company.com" required>
+                  </div>
                 </div>
                 <div class="form-row">
-                  <label for="audit-email">Work email <span class="req" aria-label="required">*</span></label>
-                  <input type="email" id="audit-email" name="email" autocomplete="email" placeholder="jane@company.com" required>
-                </div>
-              </div>
-              <div class="form-grid-2">
-                <div class="form-row">
-                  <label for="audit-website">Company website <span class="req" aria-label="required">*</span></label>
-                  <input type="url" id="audit-website" name="website" autocomplete="url" placeholder="https://your-site.com" required>
-                </div>
-                <div class="form-row">
-                  <label for="audit-phone">Phone (optional)</label>
+                  <label for="audit-phone">Phone <span class="fx-hint">(optional)</span></label>
                   <input type="tel" id="audit-phone" name="phone" autocomplete="tel" placeholder="+91 98765 43210">
                 </div>
-              </div>
-              <div class="form-grid-2">
-                <div class="form-row">
-                  <label for="audit-industry">Industry</label>
-                  <input type="text" id="audit-industry" name="industry" autocomplete="off">
+              </fieldset>
+              <fieldset class="fx-step">
+                <legend><span aria-hidden="true">2</span>Your company</legend>
+                <div class="form-grid-2">
+                  <div class="form-row">
+                    <label for="audit-website">Company website <span class="req" aria-label="required">*</span></label>
+                    <input type="url" id="audit-website" name="website" autocomplete="url" placeholder="https://your-site.com" required>
+                  </div>
+                  <div class="form-row">
+                    <label for="audit-industry">Industry</label>
+                    <input type="text" id="audit-industry" name="industry" autocomplete="off" placeholder="e.g. Industrial manufacturing">
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="fx-step">
+                <legend><span aria-hidden="true">3</span>Your enquiry</legend>
+                <div class="form-grid-2">
+                  <div class="form-row">
+                    <label for="audit-topic">What would you like to discuss?</label>
+                    <select id="audit-topic" name="topic">
+                      <option>Free audit</option>
+                      <option>SEO</option>
+                      <option>Semantic SEO</option>
+                      <option>Programmatic SEO</option>
+                      <option>AI Visibility</option>
+                      <option>Revenue Engine</option>
+                      <option>Something else</option>
+                    </select>
+                  </div>
+                  <div class="form-row">
+                    <label for="audit-source">How did you hear about us?</label>
+                    <select id="audit-source" name="source">
+                      <option value="">Select an option</option>
+                      <option>Google</option>
+                      <option>ChatGPT or another AI tool</option>
+                      <option>LinkedIn</option>
+                      <option>Referral</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
                 </div>
                 <div class="form-row">
-                  <label for="audit-topic">What would you like to discuss?</label>
-                  <select id="audit-topic" name="topic">
-                    <option>Free audit</option>
-                    <option>SEO</option>
-                    <option>Semantic SEO</option>
-                    <option>Programmatic SEO</option>
-                    <option>AI Visibility</option>
-                    <option>Revenue Engine</option>
-                    <option>Something else</option>
-                  </select>
+                  <label for="audit-message">Message <span class="req" aria-label="required">*</span></label>
+                  <textarea id="audit-message" name="message" rows="4" placeholder="Tell us about your goals or the challenge you're facing." required></textarea>
                 </div>
-              </div>
-              <div class="form-row">
-                <label for="audit-message">Message <span class="req" aria-label="required">*</span></label>
-                <textarea id="audit-message" name="message" rows="4" required></textarea>
-              </div>
-              <div class="form-row">
-                <label for="audit-source">How did you hear about us?</label>
-                <select id="audit-source" name="source">
-                  <option value="">Select an option</option>
-                  <option>Google</option>
-                  <option>ChatGPT or another AI tool</option>
-                  <option>LinkedIn</option>
-                  <option>Referral</option>
-                  <option>Other</option>
-                </select>
-              </div>
+              </fieldset>
               <div class="form-submit-row">
                 <button type="submit" class="btn btn-primary" id="audit-submit">Send My Message</button>
               </div>
+              <p class="fx-fine">We use your details only to reply and prepare your audit.</p>
               <div class="form-message" id="audit-msg" role="status" aria-live="polite"></div>
             </form>
           </div>
-
+<div class="fx-contact reveal">
+<a class="fx-item" href="mailto:hello@motm.tech"><span class="fx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><span class="fx-label">Email</span><span class="fx-value">hello@motm.tech</span></span></a>
+<a class="fx-item" href="tel:+918885831688"><span class="fx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><span class="fx-label">Phone</span><span class="fx-value">+91 88858 31688</span></span></a>
+</div>
+</div>
 </div></section>
-<section class="pc-section pc-alt" id="what-are-our-company-details" aria-labelledby="what-are-our-company-details-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-are-our-company-details-h">What are our company details?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Detail</th><th scope="col">Information</th></tr></thead><tbody><tr><td>Phone</td><td><a href="tel:+918885831688">+91 88858 31688</a></td></tr><tr><td>Email</td><td><a href="mailto:hello@motm.tech">hello@motm.tech</a></td></tr></tbody></table></div>
+<section class="pc-section pc-alt" id="how-can-you-reach-us" aria-labelledby="how-can-you-reach-us-h"><div class="pc-container">
+<style>
+.rx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2rem}
+.rx-head .pc-h2{margin-bottom:0}
+.rx-sub{max-width:38ch;color:var(--text-secondary,#4a4a4a);font-size:1rem;line-height:1.6;margin:0}
+.rx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;list-style:none;margin:0;padding:0}
+.rx-card{position:relative;display:flex;flex-direction:column;gap:0.85rem;padding:1.75rem;background:#fff;border:1px solid var(--panel-border,rgba(17,17,17,.09));border-radius:16px;transition:transform .35s var(--ease-out,ease),box-shadow .35s var(--ease-out,ease),border-color .35s}
+.rx-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(17,17,17,.28);border-color:rgba(205,62,45,.35)}
+.rx-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(205,62,45,.08);color:var(--brand-accent,#cd3e2d)}
+.rx-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rx-eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted,#7a7a7a);margin:0}
+.rx-title{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.25rem;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0;color:var(--brand-fg,#111)}
+.rx-next{display:flex;gap:.5rem;align-items:flex-start;margin:0;color:var(--text-secondary,#4a4a4a);font-size:.9375rem;line-height:1.55}
+.rx-next svg{flex:none;width:16px;height:16px;margin-top:.2rem;fill:none;stroke:var(--brand-accent,#cd3e2d);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rx-cta{margin-top:auto;padding-top:.5rem;display:flex;flex-wrap:wrap;gap:.25rem 1rem}
+.pc-section .rx-cta a:not(.btn){display:inline-flex;align-items:center;gap:.4rem;font-weight:600;text-decoration:none;color:var(--brand-accent,#cd3e2d)}
+.pc-section .rx-cta a:not(.btn)::after{content:'\2192';transition:transform .25s var(--ease-out,ease)}
+.pc-section .rx-cta a:not(.btn):hover::after{transform:translateX(4px)}
+.rx-cta .rx-plain{font-weight:600;color:var(--text-secondary,#4a4a4a)}
+.rx-card.rx-feature{grid-column:span 2;background:var(--brand-fg,#111);border-color:var(--brand-fg,#111);color:#fff;padding:2.25rem;overflow:hidden}
+.rx-feature::after{content:'';position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(205,62,45,.45),transparent 70%);pointer-events:none}
+.rx-feature .rx-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
+.rx-feature .rx-eyebrow{color:rgba(255,255,255,.6)}
+.rx-feature .rx-title{color:#fff;font-size:clamp(1.45rem,2.2vw,1.85rem)}
+.rx-feature .rx-next{color:rgba(255,255,255,.8);max-width:46ch}
+.rx-badge{position:absolute;top:1.5rem;right:1.5rem;z-index:1;font-size:.75rem;font-weight:600;padding:.3rem .7rem;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.pc-section .rx-feature .rx-cta a:not(.btn){background:var(--brand-accent,#cd3e2d);color:#fff;padding:.75rem 1.25rem;border-radius:10px;transition:background .25s}
+.pc-section .rx-feature .rx-cta a:not(.btn):hover{background:#b33424;color:#fff}
+@media (max-width:900px){.rx-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.rx-grid{grid-template-columns:1fr}.rx-card.rx-feature{grid-column:auto;padding:1.75rem}.rx-badge{position:static;align-self:flex-start;order:-1}}
+@media (prefers-reduced-motion:reduce){.rx-card,.rx-cta a::after{transition:none}.rx-card:hover{transform:none}}
+</style>
+<div class="rx-head reveal"><h2 class="pc-h2" id="how-can-you-reach-us-h">How can you reach us?</h2><p class="rx-sub">Choose what you need. Each route goes to the right person on our team.</p></div>
+<ul class="rx-grid">
+<li class="rx-card rx-feature reveal"><span class="rx-badge">Free</span><span class="rx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span><p class="rx-eyebrow">If you want to</p><h3 class="rx-title">See how visible you are</h3><p class="rx-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>We run the diagnostic and walk you through it.</p><div class="rx-cta"><a href="audit.html">Request a free audit</a></div></li>
+<li class="rx-card reveal reveal-delay-1"><span class="rx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><p class="rx-eyebrow">If you want to</p><h3 class="rx-title">Discuss your sector</h3><p class="rx-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>A specialist reviews your market and goals.</p><div class="rx-cta"><a href="#book-call">Book a strategy call</a></div></li>
+<li class="rx-card reveal"><span class="rx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><p class="rx-eyebrow">If you want to</p><h3 class="rx-title">Ask a quick question</h3><p class="rx-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>A team member replies.</p><div class="rx-cta"><a href="mailto:hello@motm.tech">Email us</a></div></li>
+<li class="rx-card reveal reveal-delay-1"><span class="rx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><p class="rx-eyebrow">If you want to</p><h3 class="rx-title">Explore a partnership or careers</h3><p class="rx-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>We route your message to the right person.</p><div class="rx-cta"><a href="mailto:hello@motm.tech">Email us</a></div></li>
+<li class="rx-card reveal reveal-delay-2"><span class="rx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></span><p class="rx-eyebrow">If you want to</p><h3 class="rx-title">Follow our insights</h3><p class="rx-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>New guides and benchmark data.</p><div class="rx-cta"><a href="insights.html">Read the blog</a><span class="rx-plain">LinkedIn</span></div></li>
+</ul>
 </div></section>
-<section class="pc-section" id="book-call" aria-labelledby="book-call-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="book-call-h">How do I book a call?</h2>
-<p class="pc-p reveal">Choose a time that suits you and a specialist will review your website beforehand so the call is practical. Calls usually last thirty minutes and cover your goals, your current visibility and the first steps worth taking.</p>
-<div class="pc-btns reveal"><a href="mailto:hello@motm.tech?subject=Strategy%20Call%20Request&amp;body=Hi%2C%20I&#x27;d%20like%20to%20book%20a%20strategy%20call%20to%20discuss%20our%20search%20and%20lead%20generation%20challenges." class="btn btn-primary">Book a Strategy Call</a></div>
+<section class="pc-section" id="which-questions-can-we-help-with" aria-labelledby="which-questions-can-we-help-with-h"><div class="pc-container">
+<style>
+.qx-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.qx-intro{position:sticky;top:6rem}
+.qx-intro .pc-h2{margin-bottom:1rem}
+.qx-lead{color:var(--text-secondary,#4a4a4a);font-size:1.0625rem;line-height:1.65;margin:0 0 1.75rem;max-width:36ch}
+.qx-note{margin:1rem 0 0;font-size:.875rem;color:var(--text-muted,#7a7a7a)}
+.qx-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.75rem;counter-reset:qx}
+.qx-item{counter-increment:qx;display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.25rem;align-items:start;padding:1.35rem 1.5rem;background:#fff;border:1px solid var(--panel-border,rgba(17,17,17,.09));border-radius:14px;position:relative;overflow:hidden;transition:transform .35s var(--ease-out,ease),box-shadow .35s var(--ease-out,ease),border-color .35s}
+.qx-item::before{content:counter(qx,decimal-leading-zero);grid-row:span 2;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:700;font-size:1.5rem;line-height:1;color:var(--brand-accent,#cd3e2d);padding-top:.15rem;min-width:2.2ch}
+.qx-item::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand-accent,#cd3e2d);transform:scaleY(0);transform-origin:top;transition:transform .35s var(--ease-out,ease)}
+.qx-item:hover{transform:translateX(4px);box-shadow:0 14px 32px -22px rgba(17,17,17,.3);border-color:rgba(205,62,45,.3)}
+.qx-item:hover::after{transform:scaleY(1)}
+.qx-tag{justify-self:start;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted,#7a7a7a)}
+.qx-q{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.125rem;font-weight:600;line-height:1.4;letter-spacing:-.01em;color:var(--brand-fg,#111)}
+@media (max-width:860px){.qx-wrap{grid-template-columns:1fr}.qx-intro{position:static}}
+@media (max-width:480px){.qx-item{padding:1.15rem 1.15rem;gap:.3rem .9rem}.qx-item::before{font-size:1.25rem}.qx-q{font-size:1.0625rem}}
+@media (prefers-reduced-motion:reduce){.qx-item,.qx-item::after{transition:none}.qx-item:hover{transform:none}}
+</style>
+<div class="qx-wrap">
+<div class="qx-intro reveal"><h2 class="pc-h2" id="which-questions-can-we-help-with-h">Which questions can we help with?</h2><p class="qx-lead">These are the questions we hear most often. If one of them sounds familiar, we can help you answer it.</p><a class="btn btn-primary" href="#book-call">Book a strategy call</a><p class="qx-note">Or <a href="mailto:hello@motm.tech">email us</a> your question.</p></div>
+<ol class="qx-list">
+<li class="qx-item reveal"><span class="qx-tag">Lead generation</span><p class="qx-q">Why are our website leads falling or inconsistent?</p></li>
+<li class="qx-item reveal reveal-delay-1"><span class="qx-tag">AI visibility</span><p class="qx-q">Do AI tools mention us, and are they accurate?</p></li>
+<li class="qx-item reveal reveal-delay-2"><span class="qx-tag">SEO strategy</span><p class="qx-q">Should we invest in semantic SEO or programmatic SEO first?</p></li>
+<li class="qx-item reveal reveal-delay-1"><span class="qx-tag">Inbound + outbound</span><p class="qx-q">How do we combine inbound with outbound?</p></li>
+<li class="qx-item reveal reveal-delay-2"><span class="qx-tag">Planning</span><p class="qx-q">What would a realistic 90-day plan look like?</p></li>
+</ol>
+</div>
 </div></section>
-<section class="pc-section pc-alt" id="what-happens-after-you-contact-us" aria-labelledby="what-happens-after-you-contact-us-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-happens-after-you-contact-us-h">What happens after you contact us?</h2>
-<h3 class="pc-h3 reveal">Step 1: We read your message</h3>
-<p class="pc-p reveal">A person reviews every enquiry. Nothing is lost in an automated queue.</p>
-<h3 class="pc-h3 reveal">Step 2: We reply</h3>
-<p class="pc-p reveal">You receive an answer or a proposed time to talk.</p>
-<h3 class="pc-h3 reveal">Step 3: We prepare</h3>
-<p class="pc-p reveal">For audits, we run the diagnostic before the call so the conversation is useful.</p>
-<h3 class="pc-h3 reveal">Step 4: You decide</h3>
-<p class="pc-p reveal">There is no obligation to continue after the first conversation.</p>
+<section class="pc-section pc-alt" id="what-are-our-company-details" aria-labelledby="what-are-our-company-details-h"><div class="pc-container cx-split">
+<div class="reveal"><h2 class="pc-h2" id="what-are-our-company-details-h">What are our company details?</h2><p class="cx-lead">Prefer to talk directly? Reach the team by phone or email.</p></div>
+<dl class="cx-details reveal reveal-delay-1">
+<div class="cx-detail"><span class="cx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><dt>Phone</dt><dd><a href="tel:+918885831688">+91 88858 31688</a></dd></div>
+<div class="cx-detail"><span class="cx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><dt>Email</dt><dd><a href="mailto:hello@motm.tech">hello@motm.tech</a></dd></div>
+</dl>
 </div></section>
-<section class="pc-section" id="why-do-companies-choose-to-talk-to-motm" aria-labelledby="why-do-companies-choose-to-talk-to-motm-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="why-do-companies-choose-to-talk-to-motm-h">Why do companies choose to talk to MOTM?</h2>
-<div class="pc-stats reveal"><div class="pc-stat"><div class="pc-stat-value">Free</div><p>Search and AI visibility audit with no obligation</p></div><div class="pc-stat"><div class="pc-stat-value">Real</div><p>Person reads and replies to every enquiry</p></div><div class="pc-stat"><div class="pc-stat-value">90 days</div><p>Roadmap delivered with the audit</p></div><div class="pc-stat"><div class="pc-stat-value">4</div><p>AI tools tested in every audit</p></div></div>
+<section class="pc-section cx-dark" id="book-call" aria-labelledby="book-call-h"><div class="pc-container cx-book">
+<div class="cx-book-copy reveal"><h2 class="pc-h2" id="book-call-h">How do I book a call?</h2>
+<p class="pc-p">Choose a time that suits you and a specialist will review your website beforehand so the call is practical. Calls usually last thirty minutes and cover your goals, your current visibility and the first steps worth taking.</p></div>
+<div class="cx-book-card reveal reveal-delay-1">
+<ul class="cx-meta">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>30 minutes</strong>Usual call length</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span><strong>Site reviewed first</strong>A specialist prepares beforehand</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg><span><strong>Practical agenda</strong>Goals, visibility and first steps</span></li>
+</ul>
+<a href="mailto:hello@motm.tech?subject=Strategy%20Call%20Request&amp;body=Hi%2C%20I&#x27;d%20like%20to%20book%20a%20strategy%20call%20to%20discuss%20our%20search%20and%20lead%20generation%20challenges." class="btn btn-primary">Book a Strategy Call</a>
+</div>
 </div></section>
-<section class="pc-section pc-alt" id="where-do-we-start-by-situation" aria-labelledby="where-do-we-start-by-situation-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="where-do-we-start-by-situation-h">Where do we start, by situation?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Situation</th><th scope="col">Where we usually start</th></tr></thead><tbody><tr><td>Leads have slowed</td><td>Audit and technical review</td></tr><tr><td>Competitors outrank us</td><td>Semantic SEO and content gaps</td></tr><tr><td>Not mentioned in AI answers</td><td>AI visibility baseline</td></tr><tr><td>Many industries or products</td><td>Programmatic SEO opportunity</td></tr><tr><td>Traffic but few enquiries</td><td>Conversion and Revenue Engine</td></tr></tbody></table></div>
+<section class="pc-section" id="what-happens-after-you-contact-us" aria-labelledby="what-happens-after-you-contact-us-h"><div class="pc-container">
+<h2 class="pc-h2 reveal" id="what-happens-after-you-contact-us-h">What happens after you contact us?</h2>
+<ol class="cx-steps">
+<li class="cx-step reveal"><span class="cx-step-dot" aria-hidden="true">1</span><h3><span class="cx-step-n">Step 1: </span>We read your message</h3><p>A person reviews every enquiry. Nothing is lost in an automated queue.</p></li>
+<li class="cx-step reveal reveal-delay-1"><span class="cx-step-dot" aria-hidden="true">2</span><h3><span class="cx-step-n">Step 2: </span>We reply</h3><p>You receive an answer or a proposed time to talk.</p></li>
+<li class="cx-step reveal reveal-delay-2"><span class="cx-step-dot" aria-hidden="true">3</span><h3><span class="cx-step-n">Step 3: </span>We prepare</h3><p>For audits, we run the diagnostic before the call so the conversation is useful.</p></li>
+<li class="cx-step reveal reveal-delay-3"><span class="cx-step-dot" aria-hidden="true">4</span><h3><span class="cx-step-n">Step 4: </span>You decide</h3><p>There is no obligation to continue after the first conversation.</p></li>
+</ol>
 </div></section>
-<section class="pc-section" id="how-is-your-information-used" aria-labelledby="how-is-your-information-used-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-is-your-information-used-h">How is your information used?</h2>
-<p class="pc-p reveal">We use your details only to reply and prepare your audit. We do not sell or share your information, and you can ask us to delete it at any time.</p>
+<section class="pc-section pc-alt" id="why-do-companies-choose-to-talk-to-motm" aria-labelledby="why-do-companies-choose-to-talk-to-motm-h"><div class="pc-container">
+<h2 class="pc-h2 reveal" id="why-do-companies-choose-to-talk-to-motm-h">Why do companies choose to talk to MOTM?</h2>
+<div class="cx-stats">
+<div class="cx-stat reveal"><div class="cx-stat-value">Free</div><p>Search and AI visibility audit with no obligation</p></div>
+<div class="cx-stat reveal reveal-delay-1"><div class="cx-stat-value">Real</div><p>Person reads and replies to every enquiry</p></div>
+<div class="cx-stat reveal reveal-delay-2"><div class="cx-stat-value">90 days</div><p>Roadmap delivered with the audit</p></div>
+<div class="cx-stat reveal reveal-delay-3"><div class="cx-stat-value">4</div><p>AI tools tested in every audit</p></div>
+</div>
 </div></section>
-<section class="pc-section pc-alt" id="where-do-we-work" aria-labelledby="where-do-we-work-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="where-do-we-work-h">Where do we work?</h2>
-<p class="pc-p reveal">We support B2B companies that sell locally, nationally and across borders. Our team works online, so distance is rarely an obstacle. Tell us your time zone and we will arrange calls at a convenient hour. For companies expanding abroad, see <a href="blog/international-seo-b2b.html">International SEO for B2B</a>.</p>
+<section class="pc-section" id="where-do-we-start-by-situation" aria-labelledby="where-do-we-start-by-situation-h"><div class="pc-container cx-split">
+<div class="reveal"><h2 class="pc-h2" id="where-do-we-start-by-situation-h">Where do we start, by situation?</h2><p class="cx-lead">Find the situation that sounds most like yours to see where we usually begin.</p></div>
+<div class="cx-routes reveal reveal-delay-1" role="table" aria-label="Where we start, by situation">
+<div class="cx-route cx-route-head" role="row"><span role="columnheader">Situation</span><span aria-hidden="true"></span><span role="columnheader">Where we usually start</span></div>
+<div class="cx-route" role="row"><span role="cell">Leads have slowed</span><span class="cx-arrow" aria-hidden="true"></span><span role="cell">Audit and technical review</span></div>
+<div class="cx-route" role="row"><span role="cell">Competitors outrank us</span><span class="cx-arrow" aria-hidden="true"></span><span role="cell">Semantic SEO and content gaps</span></div>
+<div class="cx-route" role="row"><span role="cell">Not mentioned in AI answers</span><span class="cx-arrow" aria-hidden="true"></span><span role="cell">AI visibility baseline</span></div>
+<div class="cx-route" role="row"><span role="cell">Many industries or products</span><span class="cx-arrow" aria-hidden="true"></span><span role="cell">Programmatic SEO opportunity</span></div>
+<div class="cx-route" role="row"><span role="cell">Traffic but few enquiries</span><span class="cx-arrow" aria-hidden="true"></span><span role="cell">Conversion and Revenue Engine</span></div>
+</div>
 </div></section>
-<section class="pc-section" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<section class="pc-section pc-alt cx-pair" id="how-is-your-information-used" aria-labelledby="how-is-your-information-used-h"><div class="pc-container">
+<div class="cx-callout reveal"><span class="cx-ico cx-ico-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h2 class="pc-h2" id="how-is-your-information-used-h">How is your information used?</h2>
+<p class="pc-p">We use your details only to reply and prepare your audit. We do not sell or share your information, and you can ask us to delete it at any time.</p></div></div>
+</div></section>
+<section class="pc-section pc-alt cx-pair-2" id="where-do-we-work" aria-labelledby="where-do-we-work-h"><div class="pc-container">
+<div class="cx-callout reveal"><span class="cx-ico cx-ico-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><h2 class="pc-h2" id="where-do-we-work-h">Where do we work?</h2>
+<p class="pc-p">We support B2B companies that sell locally, nationally and across borders. Our team works online, so distance is rarely an obstacle. Tell us your time zone and we will arrange calls at a convenient hour. For companies expanding abroad, see <a href="blog/international-seo-b2b.html">International SEO for B2B</a>.</p></div></div>
+</div></section>
+<section class="pc-section" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container cx-split">
+<div class="cx-faq-intro reveal"><h2 class="pc-h2" id="frequently-asked-questions-h">Frequently asked questions</h2><p class="cx-lead">Can&#x27;t find your answer? <a href="mailto:hello@motm.tech">Email us</a> and a person will reply.</p></div>
 <div class="pc-faq"><details class="pc-faq-item reveal"><summary><h3>What is the fastest way to get a response?</h3></summary><div class="pc-faq-a"><p>Request the free audit. It starts the diagnostic immediately and puts you in front of a team member when the findings are ready.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Will I talk to a real person?</h3></summary><div class="pc-faq-a"><p>Yes. Every enquiry is read by a member of the MOTM team, and audit findings are walked through personally.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Do I need a budget before contacting you?</h3></summary><div class="pc-faq-a"><p>No. The audit and first conversation help you understand what is worth doing. See <a href="pricing.html">pricing</a> for ranges and cost factors.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Can my team join the call?</h3></summary><div class="pc-faq-a"><p>Yes. Many clients bring colleagues from sales, marketing and leadership.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Can I speak to a past client?</h3></summary><div class="pc-faq-a"><p>Where clients agree, we can arrange references on request.</p></div></details></div>
 </div></section>
 <section class="pc-section pc-cta-band" id="prefer-to-start-with-reading" aria-labelledby="prefer-to-start-with-reading-h"><div class="pc-container pc-cta-inner"><h2 class="pc-h2 reveal" id="prefer-to-start-with-reading-h">Prefer to start with reading?</h2><p class="pc-p reveal">Our <a href="insights.html">blog</a> explains SEO, semantic SEO, programmatic SEO and AI visibility in plain English. Many visitors read a guide first and request an audit when ready.</p>

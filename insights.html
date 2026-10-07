@@ -1046,132 +1046,239 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
 @media (max-width:768px){.pc-section{padding:3.5rem 0}.pc-container{padding:0 1.25rem}.pc-btns .btn{width:100%;justify-content:center}.page-hero:has(.pc-hero-quick) .page-hero-content{padding-top:6.5rem;padding-bottom:3rem}}
 @media (prefers-reduced-motion:reduce){.pc-faq-item summary::after{transition:none}}
 
-/* ─── INSIGHTS HERO (light split with stacked-article visual) ────────── */
-.page-hero.nx-hero{position:relative;display:block;min-height:0;overflow:hidden;isolation:isolate;padding:calc(68px + 5rem) 0 5.5rem;background:#f7f6f4;color:var(--brand-fg,#111)}
-.page-hero.nx-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(640px 480px at 82% 40%,rgba(205,62,45,0.12),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
-.page-hero.nx-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:linear-gradient(rgba(17,17,17,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,17,0.045) 1px,transparent 1px);background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 60% 70% at 75% 45%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 75% 45%,#000 15%,transparent 75%)}
-.page-hero.nx-hero .container.nx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,4.5vw,4.5rem);align-items:center}
+/* ─── INSIGHTS PAGE (redesign; shares the about-page ab-* system) ─────── */
+main:has(> .ab-hero:first-child){padding-top:0}
+.ab-wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.ab-sec{padding:6rem 0;background:#fff;color:var(--brand-fg,#111)}
+.ab-sec.ab-warm{background:#f7f6f4}
+.ab-eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.ab-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
+.ab-h2{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;color:var(--brand-fg,#111);max-width:22ch}
+.ab-lead{margin:1rem 0 0;font-size:1.0625rem;line-height:1.75;color:#4a4a4a;max-width:58ch}
+.ab-lead a,.ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
+.ab-head .ab-lead{margin:0}
+.ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-.nx-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.5rem;padding:.4rem .9rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
-  font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111);box-shadow:0 1px 2px rgba(17,17,17,0.04)}
-.nx-kicker-dot{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15);animation:nxPulse 2.4s ease-in-out infinite}
-@keyframes nxPulse{50%{box-shadow:0 0 0 7px rgba(205,62,45,0.05)}}
-.page-hero.nx-hero h1{margin:0 0 1.5rem;max-width:16ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.3rem,4.4vw,3.6rem);font-weight:700;line-height:1.04;letter-spacing:-0.035em;color:var(--brand-fg,#111);text-shadow:none}
-.nx-lede{margin:0 0 2.25rem;max-width:54ch;font-size:1.0625rem;line-height:1.75;color:#4a4a4a}
-.nx-actions{display:flex;flex-wrap:wrap;gap:.85rem}
-.page-hero.nx-hero .nx-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
-.page-hero.nx-hero .nx-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
-.page-hero.nx-hero .nx-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease-out,ease-out)}
-.page-hero.nx-hero .nx-primary:hover svg{transform:translateX(4px)}
-.page-hero.nx-hero .nx-secondary{color:var(--brand-fg,#111);background:#fff;border-color:#d9d3cd}
-.page-hero.nx-hero .nx-secondary:hover{color:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d)}
+/* hero */
+.ab-hero{position:relative;overflow:hidden;isolation:isolate;padding:calc(72px + 4.5rem) 0 5rem;background:#f7f6f4}
+.ab-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 520px at 85% 40%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
+.ab-hero::after{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%)}
+.ab-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+.ab-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
+  font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
+.ab-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
+.ab-hero h1{margin:0 0 1.4rem;max-width:17ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.3rem,4.6vw,3.7rem);font-weight:700;line-height:1.04;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+.ab-hero h1 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-hero .ab-lead{margin:0}
+.ab-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
+.ab-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
+.ab-actions .btn-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
+.ab-actions .btn-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.ab-actions .btn-primary:hover svg{transform:translateX(4px)}
+.ab-actions .btn-outline{background:#fff;border-color:#d9d3cd}
+.in-facts{display:flex;flex-wrap:wrap;gap:0;margin:2.5rem 0 0;padding:0}
+.in-facts div{display:flex;flex-direction:column;padding:0 1.5rem;border-left:1px solid #e0dad4}
+.in-facts div:first-child{padding-left:0;border-left:0}
+.in-facts dt{order:2;font-size:.78rem;color:#6b6560}
+.in-facts dd{margin:0 0 .2rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.6rem;font-weight:700;letter-spacing:-0.03em;line-height:1.1;color:var(--brand-fg,#111)}
+.in-facts dd{order:1}
+.ab-photo{position:relative;padding:0 0 4rem 0}
+.ab-photo-frame{overflow:hidden;border-radius:24px;border:1px solid #e3ded9;aspect-ratio:4/3.3;box-shadow:0 50px 90px -45px rgba(17,17,17,0.45)}
+.ab-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.in-feature{position:absolute;left:-1.5rem;right:2.5rem;bottom:0;display:flex;align-items:center;gap:1rem;padding:1.15rem 1.25rem;border-radius:18px;background:#fff;border:1px solid #ebe6e1;
+  box-shadow:0 30px 60px -30px rgba(17,17,17,0.4);color:var(--brand-fg,#111);text-decoration:none;transition:transform .3s,border-color .3s}
+.in-feature:hover{transform:translateY(-3px);border-color:rgba(205,62,45,0.4)}
+.in-feature:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:3px}
+.in-feature .ab-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
+.in-feature small{display:block;margin-bottom:.3rem;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.in-feature b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;font-weight:600;line-height:1.35}
+.in-feature > .ab-svg{flex:none;margin-left:auto;color:var(--brand-accent,#cd3e2d);transition:transform .3s}
+.in-feature:hover > .ab-svg{transform:translateX(4px)}
 
-/* Stacked article cards */
-.nx-visual{position:relative;min-height:440px}
-.nx-card{position:absolute;display:grid;grid-template-rows:auto 1fr;width:62%;overflow:hidden;background:#fff;border:1px solid #e3ded9;border-radius:16px;
-  box-shadow:0 30px 60px -32px rgba(17,17,17,0.35),0 1px 2px rgba(17,17,17,0.05)}
-.nx-thumb{display:block;aspect-ratio:16/9;overflow:hidden;background:#ece8e4}
-.nx-thumb img{display:block;width:100%;height:100%;object-fit:cover}
-.nx-body{display:grid;gap:.55rem;padding:1rem 1.1rem 1.15rem}
-.nx-tag{width:62px;height:16px;border-radius:999px;background:rgba(205,62,45,0.12);border:1px solid rgba(205,62,45,0.3);margin-bottom:.15rem}
-.nx-b{display:block;height:7px;border-radius:6px;background:#e7e2dd}
-.nx-b-h{height:11px;background:#d9d2cb}
-.nx-b-faint{background:#efebe7}
-.nx-meta{display:flex;align-items:center;gap:.55rem;margin-top:.35rem}
-.nx-avatar{flex:none;width:20px;height:20px;border-radius:50%;background:#e7e2dd}
-.nx-c3{right:0;top:0;transform:rotate(5deg) scale(.9);transform-origin:top right;opacity:.85;animation:nxC3 1s var(--ease-out,ease-out) both}
-.nx-c2{right:10%;top:6%;transform:rotate(-3deg) scale(.95);animation:nxC2 1s var(--ease-out,ease-out) .1s both}
-.nx-c1{left:0;bottom:0;z-index:2;animation:nxC1 1s var(--ease-out,ease-out) .25s both}
-.nx-c1 .nx-tag{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d)}
-@keyframes nxC3{from{opacity:0;transform:rotate(0) scale(.9) translateY(14px)}to{opacity:.85;transform:rotate(5deg) scale(.9)}}
-@keyframes nxC2{from{opacity:0;transform:rotate(0) scale(.95) translateY(14px)}to{opacity:1;transform:rotate(-3deg) scale(.95)}}
-@keyframes nxC1{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* guide library */
+.lb-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1.75rem}
+.lb-filters{display:flex;flex-wrap:wrap;gap:.5rem}
+.lb-filters[hidden]{display:none}
+.lb-filters button{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1rem;border-radius:999px;border:1px solid #e0dad4;background:#fff;color:var(--brand-fg,#111);
+  font:600 .87rem/1 var(--font-body,'Inter',sans-serif);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.lb-filters button span{font-size:.75rem;font-weight:600;color:#9a938c}
+.lb-filters button:hover{border-color:var(--brand-accent,#cd3e2d)}
+.lb-filters button[aria-pressed="true"]{background:var(--brand-fg,#111);border-color:var(--brand-fg,#111);color:#fff}
+.lb-filters button[aria-pressed="true"] span{color:rgba(255,255,255,0.6)}
+.lb-filters button:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.lb-count{margin:0;font-size:.85rem;color:#6b6560}
+.lb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.lb-card{position:relative;display:flex;flex-direction:column;padding:1.5rem;border-radius:18px;background:#fff;border:1px solid #e6e1dc;transition:transform .3s,box-shadow .3s,border-color .3s}
+.lb-card[hidden]{display:none}
+.lb-card:hover{transform:translateY(-4px);border-color:#e0c9c4;box-shadow:0 26px 50px -32px rgba(17,17,17,0.35)}
+.lb-card:has(.lb-link:focus-visible){outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:3px}
+.lb-top{display:flex;align-items:center;gap:.75rem;margin-bottom:1.4rem}
+.lb-tag{padding:.3rem .65rem;border-radius:999px;background:#f7f6f4;border:1px solid #ebe6e1;font-size:.72rem;font-weight:600;letter-spacing:.04em;color:#5a544f}
+.lb-num{margin-left:auto;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.82rem;font-weight:700;color:#b5ada6}
+.lb-card h3{margin:0 0 .6rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.15rem;font-weight:700;line-height:1.3;letter-spacing:-0.015em}
+.lb-link{color:var(--brand-fg,#111);text-decoration:none}
+.lb-link::after{content:'';position:absolute;inset:0;border-radius:inherit}
+.lb-link:focus-visible{outline:none}
+.lb-card p{margin:0 0 1.4rem;font-size:.93rem;line-height:1.6;color:#4a4a4a}
+.lb-more{display:inline-flex;align-items:center;gap:.4rem;margin-top:auto;font-size:.85rem;font-weight:600;color:var(--brand-accent,#cd3e2d)}
+.lb-more svg{width:15px;height:15px;transition:transform .3s}
+.lb-card:hover .lb-more svg{transform:translateX(4px)}
+.lb-card.is-lead{grid-column:span 2;padding:2rem;background:#111;border-color:#111;overflow:hidden;isolation:isolate}
+.lb-card.is-lead::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(520px 320px at 100% 0%,rgba(205,62,45,0.35),transparent 65%)}
+.lb-card.is-lead .ab-ico{background:rgba(205,62,45,0.22);color:#ff8a7a}
+.lb-card.is-lead .lb-tag{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d);color:#fff}
+.lb-card.is-lead .lb-num{color:rgba(255,255,255,0.4)}
+.lb-card.is-lead h3{max-width:22ch;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.15;letter-spacing:-0.03em}
+.lb-card.is-lead .lb-link{color:#fff}
+.lb-card.is-lead p{color:rgba(255,255,255,0.7);font-size:1rem}
+.lb-card.is-lead .lb-more{color:#ff8a7a}
 
-.nx-progress{position:absolute;right:2%;bottom:12%;z-index:3;display:flex;align-items:center;gap:.7rem;padding:.75rem .9rem;width:44%;
-  background:rgba(255,255,255,0.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(17,17,17,0.07);border-radius:14px;
-  box-shadow:0 24px 50px -24px rgba(17,17,17,0.35);animation:nxC1 .9s var(--ease-out,ease-out) .6s both,nxFloat 6s ease-in-out 1.6s infinite}
-@keyframes nxFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
-.nx-p-ico{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:var(--brand-accent,#cd3e2d);color:#fff;box-shadow:0 8px 18px -8px rgba(205,62,45,0.7)}
-.nx-p-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.nx-p-body{flex:1;display:grid;gap:.55rem}
-.nx-p-track{display:block;height:5px;border-radius:5px;background:#efebe7;overflow:hidden}
-.nx-p-fill{display:block;height:100%;width:68%;border-radius:5px;background:var(--brand-accent,#cd3e2d);transform:scaleX(0);transform-origin:left;animation:nxFill 1.6s var(--ease-out,ease-out) 1.2s forwards}
-@keyframes nxFill{to{transform:scaleX(1)}}
+/* reading path (dark) */
+.ab-sec.ab-dark{position:relative;overflow:hidden;isolation:isolate;background:#111;color:#fff}
+.ab-dark::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 400px at 100% 0%,rgba(205,62,45,0.25),transparent 65%)}
+.ab-dark .ab-h2{color:#fff}
+.ab-dark .ab-lead{color:rgba(255,255,255,0.7)}
+.rp-steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.rp-steps::before{content:'';position:absolute;left:1.4rem;right:1.4rem;top:22px;height:2px;background:linear-gradient(90deg,var(--brand-accent,#cd3e2d),rgba(205,62,45,0.15))}
+.rp-step{position:relative;display:flex;flex-direction:column}
+.rp-dot{position:relative;display:grid;place-items:center;width:46px;height:46px;margin:0 0 1.25rem 0;border-radius:50%;background:#111;border:2px solid var(--brand-accent,#cd3e2d);
+  font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.85rem;font-weight:700;color:#fff}
+.rp-step:first-child .rp-dot{background:var(--brand-accent,#cd3e2d)}
+.rp-card{position:relative;display:flex;flex-direction:column;flex:1;padding:1.4rem;border-radius:18px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:#fff;text-decoration:none;
+  transition:background .3s,border-color .3s,transform .3s}
+.rp-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(205,62,45,0.5);transform:translateY(-4px)}
+.rp-card:focus-visible{outline:2px solid #ff7a68;outline-offset:3px}
+.rp-card small{display:block;margin-bottom:.6rem;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ff7a68}
+.rp-card b{display:block;margin-bottom:1.5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.1rem;font-weight:600;line-height:1.3}
+.rp-card span{display:inline-flex;align-items:center;gap:.4rem;margin-top:auto;font-size:.85rem;color:rgba(255,255,255,0.65)}
+.rp-card span svg{width:15px;height:15px;transition:transform .3s}
+.rp-card:hover span svg{transform:translateX(4px)}
+.rp-end{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-top:2rem;padding:1.15rem 1.4rem;border-radius:16px;background:rgba(205,62,45,0.14);border:1px solid rgba(205,62,45,0.35)}
+.rp-end strong{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.4rem;font-weight:700;color:#fff}
+.rp-end p{margin:0;font-size:.95rem;color:rgba(255,255,255,0.8)}
 
-@media (max-width:960px){
-  .page-hero.nx-hero{padding:calc(68px + 3.5rem) 0 4rem}
-  .page-hero.nx-hero .container.nx-grid{grid-template-columns:1fr;gap:2.5rem}
-  .page-hero.nx-hero h1{max-width:18ch}
-  .nx-visual{max-width:540px;width:100%;margin:0 auto}
+/* topics + research */
+.tp-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.25rem;align-items:stretch}
+.tp-card{padding:2.25rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc}
+.tp-card .ab-h2{font-size:clamp(1.5rem,2.4vw,1.9rem)}
+.tp-list{margin:1.75rem 0 0;padding:0;list-style:none;counter-reset:tp}
+.tp-list li{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-top:1px solid #f0ece8;font-size:1rem;line-height:1.5;color:var(--brand-fg,#111);counter-increment:tp}
+.tp-list li::before{content:counter(tp,decimal-leading-zero);flex:none;width:30px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.85rem;font-weight:700;color:var(--brand-accent,#cd3e2d)}
+.rs-card{display:flex;flex-direction:column;background:#fdf5f3;border-color:#f2dcd7}
+.rs-card > p:not(.ab-eyebrow){margin:.9rem 0 0;font-size:1rem;line-height:1.7;color:#4a4a4a}
+.rs-links{display:flex;flex-direction:column;gap:.6rem;margin:auto 0 0;padding:1.75rem 0 0;list-style:none}
+.rs-links a{display:flex;align-items:center;gap:.9rem;padding:1rem 1.1rem;border-radius:14px;background:#fff;border:1px solid #f0dcd7;color:var(--brand-fg,#111);text-decoration:none;transition:border-color .25s,transform .25s}
+.ab-sec .rs-links a{text-decoration:none}
+.rs-links a:hover{border-color:var(--brand-accent,#cd3e2d);transform:translateX(3px)}
+.rs-links a:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.rs-links b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem}
+.rs-links small{display:block;margin-top:.15rem;font-size:.8rem;color:#6b6560}
+.rs-links .ab-svg:last-child{margin-left:auto;color:var(--brand-accent,#cd3e2d)}
+
+/* checklists */
+.ck-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.ck-card{position:relative;display:flex;flex-direction:column;padding:1.5rem;border-radius:18px;background:#fff;border:1px solid #e6e1dc}
+.ck-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.ck-badge{padding:.3rem .65rem;border-radius:999px;border:1px dashed #d9c2bd;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#a0574c}
+.ck-card h3{margin:0 0 1.25rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.1rem;font-weight:700;line-height:1.3}
+.ck-pair{margin:auto 0 0;padding-top:1rem;border-top:1px solid #f0ece8;font-size:.82rem;line-height:1.5;color:#6b6560}
+.ck-pair a{display:block;margin-top:.2rem;font-weight:600}
+.ck-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:2rem;padding:1.25rem 1.5rem;border-radius:16px;background:#fff;border:1px solid #e6e1dc}
+.ck-cta p{margin:0;font-size:.97rem;color:#4a4a4a}
+.ck-cta .ab-actions{margin:0}
+
+/* trust */
+.pr-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:22px;overflow:hidden;border:1px solid #e6e1dc;background:#fff}
+.pr-item{display:flex;flex-direction:column;padding:2.25rem 1.75rem;border-right:1px solid #eee9e4}
+.pr-item:last-child{border-right:0}
+.pr-val{display:block;margin:1.75rem 0 .6rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2rem,3.2vw,2.6rem);font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+.pr-item p{margin:0;font-size:.95rem;line-height:1.55;color:#4a4a4a}
+
+/* faq */
+.fq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.fq-side{position:sticky;top:100px}
+.fq-help{margin-top:2rem;padding:1.4rem;border-radius:16px;background:var(--brand-fg,#111);color:#fff}
+.fq-help b{display:block;margin-bottom:.35rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem}
+.fq-help p{margin:0 0 1rem;font-size:.9rem;line-height:1.6;color:rgba(255,255,255,0.7)}
+.ab-sec .fq-help a{display:inline-flex;align-items:center;gap:.45rem;color:#fff;font-weight:600;text-decoration:none;font-size:.92rem}
+.fq-help a svg{width:16px;height:16px;transition:transform .25s}
+.fq-help a:hover svg{transform:translateX(4px)}
+.fq-list{display:flex;flex-direction:column;gap:.75rem;counter-reset:fq}
+.fq-item{border:1px solid #e6e1dc;border-radius:16px;background:#fff;transition:border-color .25s,box-shadow .25s;counter-increment:fq}
+.fq-item[open]{border-color:rgba(205,62,45,0.4);box-shadow:0 24px 50px -36px rgba(17,17,17,0.35)}
+.fq-item summary{display:flex;align-items:center;gap:1rem;list-style:none;cursor:pointer;padding:1.15rem 1.25rem;border-radius:16px}
+.fq-item summary::-webkit-details-marker{display:none}
+.fq-item summary::before{content:counter(fq,decimal-leading-zero);flex:none;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700;color:#b5ada6}
+.fq-item[open] summary::before{color:var(--brand-accent,#cd3e2d)}
+.fq-item summary h3{flex:1;margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+.fq-pm{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:#f5f2ef;transition:background .25s}
+.fq-pm::before,.fq-pm::after{content:'';position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:var(--brand-fg,#111)}
+.fq-pm::after{transform:rotate(90deg);transition:transform .3s}
+.fq-item[open] .fq-pm{background:var(--brand-accent,#cd3e2d)}
+.fq-item[open] .fq-pm::before,.fq-item[open] .fq-pm::after{background:#fff}
+.fq-item[open] .fq-pm::after{transform:rotate(0)}
+.fq-item summary:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.fq-a{padding:0 1.25rem 1.25rem calc(1.25rem + 1rem + 1.4rem)}
+.fq-a p{margin:0;font-size:.95rem;line-height:1.7;color:#4a4a4a}
+
+/* cta */
+.ct-panel{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:center;
+  padding:clamp(2rem,5vw,4rem);border-radius:28px;background:#111;color:#fff}
+.ct-panel::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(600px 400px at 90% 10%,rgba(205,62,45,0.35),transparent 65%),radial-gradient(400px 300px at 0% 100%,rgba(205,62,45,0.12),transparent 70%)}
+.ct-panel .ab-h2{color:#fff;font-size:clamp(1.9rem,3.6vw,2.8rem);max-width:16ch}
+.ct-panel .ab-h2 em{font-style:normal;color:#ff7a68}
+.ct-panel .ab-lead{color:rgba(255,255,255,0.75)}
+.ct-panel .btn-outline{color:#fff;border-color:rgba(255,255,255,0.3);background:transparent}
+.ct-panel .btn-outline:hover{border-color:#fff;color:#fff}
+.ct-steps{display:flex;flex-direction:column;gap:.6rem;margin:0;padding:0;list-style:none}
+.ct-steps li{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.15rem;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)}
+.ct-steps .ab-ico{background:rgba(205,62,45,0.22);color:#ff8a7a}
+.ct-steps b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem}
+.ct-steps small{display:block;margin-top:.15rem;font-size:.8rem;color:rgba(255,255,255,0.6)}
+
+@media (max-width:1060px){
+  .ck-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.5rem}
+  .rp-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.5rem}
+  .rp-steps::before{display:none}
+  .pr-item{padding:2rem 1.4rem}
 }
-@media (max-width:560px){
-  .page-hero.nx-hero h1{font-size:clamp(2rem,8vw,2.4rem)}
-  .nx-actions .btn{width:100%;justify-content:center}
-  .nx-visual{min-height:360px}
-  .nx-card{width:74%}
-  .nx-progress{width:58%;bottom:6%}
+@media (max-width:900px){
+  .ab-sec{padding:4rem 0}
+  .ab-hero{padding:calc(72px + 3rem) 0 4rem}
+  .ab-hero-grid,.tp-grid,.fq-wrap,.ct-panel,.ab-head{grid-template-columns:1fr}
+  .ab-head{align-items:start;margin-bottom:2rem}
+  .ab-photo{max-width:560px;width:100%;margin:0 auto}
+  .in-feature{left:1rem;right:1rem}
+  .fq-side{position:static}
+  .lb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .lb-grid,.ck-grid,.rp-steps{grid-template-columns:1fr}
+  .lb-card.is-lead{grid-column:auto;padding:1.5rem}
+  .pr-strip{grid-template-columns:1fr}
+  .pr-item{border-right:0;border-bottom:1px solid #eee9e4}
+  .pr-item:last-child{border-bottom:0}
+  .pr-val{margin-top:1.25rem}
+  .ab-actions .btn,.ct-panel .btn{width:100%;justify-content:center}
+  .ab-photo{padding-bottom:0}
+  .in-feature{position:relative;left:auto;right:auto;margin:-2.5rem .75rem 0}
+  .in-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .in-facts div{padding:0 .75rem}
+  .in-facts dd{font-size:1.2rem}
+  .in-facts dt{font-size:.72rem}
+  .tp-card{padding:1.6rem}
+  .fq-a{padding-left:1.25rem}
+  .ct-panel{border-radius:20px}
+  .ck-cta{padding:1.25rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .nx-c1,.nx-c2,.nx-c3,.nx-progress,.nx-kicker-dot{animation:none}
-  .nx-p-fill{animation:none;transform:none}
+  .lb-card,.rp-card,.in-feature,.rs-links a,.fq-item,.fq-pm,.fq-pm::after{transition:none}
+  .lb-card:hover,.rp-card:hover,.in-feature:hover,.rs-links a:hover{transform:none}
 }
-
-/* ─── WHICH GUIDES ARE AVAILABLE (editorial guide library) ────────────── */
-.gd-section{position:relative;padding:6.5rem 0;background:#fff}
-.gd-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:2.75rem}
-.gd-section .pc-h2{margin:0}
-.gd-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);
-  font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8a847e}
-.gd-legend span{display:inline-flex;align-items:center;gap:1rem}
-.gd-legend span + span::before{content:'';width:18px;height:1px;background:#cfc9c3}
-.gd-legend span:first-child{color:var(--brand-fg,#111)}
-
-.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin:0;padding:0;list-style:none;counter-reset:none}
-.gd-card{position:relative;display:flex;flex-direction:column;margin:0;padding:1.5rem 1.5rem 1.35rem;background:#fff;border:1px solid #e8e4e0;border-radius:10px;
-  transition:transform .35s var(--ease-out,ease-out),box-shadow .35s,border-color .35s}
-.gd-card::before{content:'';position:absolute;left:1.5rem;right:1.5rem;top:-1px;height:2px;background:var(--brand-accent,#cd3e2d);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-out,ease-out)}
-.gd-card:hover{transform:translateY(-4px);border-color:rgba(205,62,45,0.35);box-shadow:0 20px 40px -24px rgba(17,17,17,0.28)}
-.gd-card:hover::before{transform:scaleX(1)}
-.gd-card.is-lead{grid-column:span 2;background:linear-gradient(140deg,#fff 40%,#fdf3f1);border-color:rgba(205,62,45,0.3)}
-.gd-card.is-lead .gd-title{font-size:clamp(1.35rem,2vw,1.7rem);max-width:24ch}
-.gd-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
-.gd-ico{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d);transition:background .3s,color .3s}
-.gd-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.gd-card:hover .gd-ico,.gd-card.is-lead .gd-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
-.gd-num{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.8rem;font-weight:600;letter-spacing:.08em;color:#b3aca5}
-.gd-title{margin:0 0 .85rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.15rem;font-weight:600;line-height:1.3;letter-spacing:-0.015em}
-.gd-section .gd-title a.gd-link{color:var(--brand-fg,#111);text-decoration:none}
-.gd-section .gd-title a.gd-link::after{content:'';position:absolute;inset:0;z-index:1;border-radius:inherit}
-.gd-section .gd-title a.gd-link:focus-visible{outline:none}
-.gd-card:has(a.gd-link:focus-visible){outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:3px}
-.gd-card:hover a.gd-link{color:var(--brand-accent,#cd3e2d)}
-.gd-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.gd-learn{margin:0 0 1.25rem;font-size:.95rem;line-height:1.6;color:var(--brand-text-secondary,#555)}
-.gd-url{position:relative;z-index:2;display:flex;align-items:center;gap:.4rem;margin:auto 0 0;padding-top:1rem;border-top:1px solid #efebe7;font-size:.8rem;min-width:0}
-.gd-section .gd-url a{color:#8a847e;text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.gd-section .gd-url a:hover{color:var(--brand-accent,#cd3e2d)}
-.gd-url svg{flex:none;width:14px;height:14px;margin-left:auto;fill:none;stroke:var(--brand-accent,#cd3e2d);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease-out,ease-out)}
-.gd-card:hover .gd-url svg{transform:translate(2px,-2px)}
-
-.gd-section .gd-url a.gd-more{display:inline-flex;align-items:center;gap:.35rem;flex:none;margin-left:auto;font-family:var(--font-body,inherit);font-size:.85rem;font-weight:600;color:var(--brand-accent,#cd3e2d);overflow:visible;white-space:nowrap}
-.gd-section .gd-url a.gd-more:hover{color:var(--brand-accent-2,#942d20)}
-.gd-section .gd-url a.gd-more svg{margin-left:0}
-.gd-section .gd-url a.gd-more:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:3px;border-radius:3px}
-@media (max-width:1023px){
-  .gd-section{padding:5rem 0}
-  .gd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:640px){
-  .gd-grid{grid-template-columns:1fr}
-  .gd-card.is-lead{grid-column:auto}
-}
-@media (prefers-reduced-motion:reduce){
-  .gd-card,.gd-card::before,.gd-url svg{transition:none}
-  .gd-card:hover{transform:none}
-}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -2159,15 +2266,19 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
   <main id="main" tabindex="-1">
 
     <!-- ── HERO ── -->
-    <section class="page-hero nx-hero" id="insights-hero" aria-labelledby="insights-hero-heading">
-      <div class="container nx-grid">
-        <div class="nx-copy">
-          <p class="nx-kicker"><span class="nx-kicker-dot" aria-hidden="true"></span>Blog and Insights</p>
-          <h1 id="insights-hero-heading">Insights: B2B SEO and AI Visibility Guides in Plain English</h1>
-          <p class="nx-lede">Search and AI are changing quickly, and most advice online is either too technical or too promotional. Our guides explain what matters, show examples and tell you what to do next.</p>
-          <div class="nx-actions"><a href="audit.html" class="btn btn-primary nx-primary">Get My Free Visibility Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="contact.html" class="btn btn-outline nx-secondary">Subscribe for Updates</a></div>
+    <section class="ab-hero" id="insights-hero" aria-labelledby="insights-hero-heading">
+      <div class="ab-wrap ab-hero-grid">
+        <div>
+          <p class="ab-kicker"><i aria-hidden="true"></i>Blog and Insights</p>
+          <h1 id="insights-hero-heading">B2B SEO and AI Visibility Guides in <em>Plain English</em></h1>
+          <p class="ab-lead">Search and AI are changing quickly, and most advice online is either too technical or too promotional. Our guides explain what matters, show examples and tell you what to do next.</p>
+          <div class="ab-actions"><a href="audit.html" class="btn btn-primary">Get My Free Visibility Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="contact.html" class="btn btn-outline">Subscribe for Updates</a></div>
+          <dl class="in-facts"><div><dt>Practical guides</dt><dd>11</dd></div><div><dt>Free checklists planned</dt><dd>4</dd></div><div><dt>Core guides reviewed</dt><dd>2&times; a year</dd></div></dl>
         </div>
-        <div class="nx-visual" aria-hidden="true"><div class="nx-card nx-c3"><span class="nx-thumb"><img src="assets/method-research-process.jpg" alt="" width="1200" height="896"></span><span class="nx-body"><span class="nx-tag"></span><span class="nx-b nx-b-h" style="width:88%"></span><span class="nx-b nx-b-h" style="width:64%"></span><span class="nx-meta"><span class="nx-avatar"></span><span class="nx-b nx-b-faint" style="width:42%"></span></span></span></div><div class="nx-card nx-c2"><span class="nx-thumb"><img src="assets/aiviz-hero-bg.jpg" alt="" width="1376" height="768"></span><span class="nx-body"><span class="nx-tag"></span><span class="nx-b nx-b-h" style="width:88%"></span><span class="nx-b nx-b-h" style="width:64%"></span><span class="nx-meta"><span class="nx-avatar"></span><span class="nx-b nx-b-faint" style="width:42%"></span></span></span></div><div class="nx-card nx-c1"><span class="nx-thumb"><img src="assets/insights-hero-bg.jpg" alt="" width="1376" height="768"></span><span class="nx-body"><span class="nx-tag"></span><span class="nx-b nx-b-h" style="width:88%"></span><span class="nx-b nx-b-h" style="width:64%"></span><span class="nx-meta"><span class="nx-avatar"></span><span class="nx-b nx-b-faint" style="width:42%"></span></span></span></div><div class="nx-progress"><span class="nx-p-ico"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="nx-p-body"><span class="nx-b" style="width:70%"></span><span class="nx-p-track"><span class="nx-p-fill"></span></span></span></div></div>
+        <div class="ab-photo">
+          <div class="ab-photo-frame"><img src="assets/insights-hero-bg.jpg" alt="" width="1376" height="768" fetchpriority="high"></div>
+          <a class="in-feature" href="blog/seo-vs-aeo-vs-geo.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><path d="M11 12h2"/></svg></span><span><small>Start here</small><b>SEO vs AEO vs GEO: What Does a B2B Company Actually Need?</b></span><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        </div>
       </div>
     </section>
 
@@ -2253,45 +2364,131 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
 
 
     <!-- PDF CONTENT -->
-<section class="pc-section gd-section" id="which-guides-are-available" aria-labelledby="which-guides-are-available-h"><div class="pc-container">
-<div class="gd-head"><h2 class="pc-h2 reveal" id="which-guides-are-available-h">Which guides are available?</h2>
-<p class="gd-legend reveal"><span>Guide</span><span>What you will learn</span></p></div>
-<ol class="gd-grid reveal" role="list">
-<li class="gd-card is-lead"><div class="gd-top"><span class="gd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><path d="M11 12h2"/></svg></span><span class="gd-num" aria-hidden="true">01</span></div><h3 class="gd-title"><a href="blog/seo-vs-aeo-vs-geo.html" class="gd-link">SEO vs AEO vs GEO: What Does a B2B Company Actually Need?</a></h3><p class="gd-learn"><span class="gd-label">What you will learn</span>How the three differ and which to prioritize</p><p class="gd-url"><a href="blog/seo-vs-aeo-vs-geo.html" class="gd-more" aria-label="Learn More about SEO vs AEO vs GEO: What Does a B2B Company Actually Need?">Learn More<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p></li>
-<li class="gd-card"><div class="gd-top"><span class="gd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span class="gd-num" aria-hidden="true">02</span></div><h3 class="gd-title"><a href="blog/get-recommended-by-chatgpt.html" class="gd-link">How to Get Your B2B Company Recommended by ChatGPT</a></h3><p class="gd-learn"><span class="gd-label">What you will learn</span>Six steps that improve your chances</p><p class="gd-url"><a href="blog/get-recommended-by-chatgpt.html" class="gd-more" aria-label="Learn More about How to Get Your B2B Company Recommended by ChatGPT">Learn More<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p></li>
-<li class="gd-card"><div class="gd-top"><span class="gd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11"/><circle cx="5" cy="18" r="1.5"/></svg></span><span class="gd-num" aria-hidden="true">03</span></div><h3 class="gd-title"><a href="blog/how-ai-shortlists-b2b-vendors.html" class="gd-link">How AI Tools Shortlist B2B Vendors</a></h3><p class="gd-learn"><span class="gd-label">What you will learn</span>Which signals AI tools use to pick vendors</p><p class="gd-url"><a href="blog/how-ai-shortlists-b2b-vendors.html" class="gd-more" aria-label="Learn More about How AI Tools Shortlist B2B Vendors">Learn More<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p></li>
-<li class="gd-card"><div class="gd-top"><span class="gd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 9h14l-1.5 10a2 2 0 0 1-2 1.7h-7a2 2 0 0 1-2-1.7z"/><path d="m8 9 4-6 4 6"/></svg></span><span class="gd-num" aria-hidden="true">04</span></div><h3 class="gd-title"><a href="blog/prompt-basket.html" class="gd-link">What Is a Prompt Basket?</a></h3><p class="gd-learn"><span class="gd-label">What you will learn</span>How to track AI mentions with a fixed question set</p><p class="gd-url"><a href="blog/prompt-basket.html" class="gd-more" aria-label="Learn More about What Is a Prompt Basket?">Learn More<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p></li>
-<li class="gd-card"><div class="gd-top"><span class="gd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 10.9 16.7 6.1M7.3 13.1l9.4 4.8"/></svg></span><span class="gd-num" aria-hidden="true">05</span></div><h3 class="gd-title"><a href="blog/semantic-seo-for-b2b.html" class="gd-link">Semantic SEO for B2B: A Practical Guide to Topical Authority</a></h3><p class="gd-learn"><span class="gd-label">What you will learn</span>Topics, entities and clusters</p><p class="gd-url"><a href="blog/semantic-seo-for-b2b.html" class="gd-more" aria-label="Learn More about Semantic SEO for B2B: A Practical Guide to Topical Authority">Learn More<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p></li>
-<li class="gd-card"><div class="gd-top"><span class="gd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="gd-num" aria-hidden="true">06</span></div><h3 class="gd-title"><a href="blog/programmatic-seo-for-b2b.html" class="gd-link">Programmatic SEO for B2B: How to Scale Pages Without Spam</a></h3><p class="gd-learn"><span class="gd-label">What you will learn</span>When it works and how to avoid thin content</p><p class="gd-url"><a href="blog/programmatic-seo-for-b2b.html" class="gd-more" aria-label="Learn More about Programmatic SEO for B2B: How to Scale Pages Without Spam">Learn More<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p></li>
-<li class="gd-card"><div class="gd-top"><span class="gd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="gd-num" aria-hidden="true">07</span></div><h3 class="gd-title"><a href="blog/low-volume-keywords-b2b.html" class="gd-link">Low-Volume Keywords Are Worth More in B2B</a></h3><p class="gd-learn"><span class="gd-label">What you will learn</span>The arithmetic of niche, high-intent searches</p><p class="gd-url"><a href="blog/low-volume-keywords-b2b.html" class="gd-more" aria-label="Learn More about Low-Volume Keywords Are Worth More in B2B">Learn More<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p></li>
-<li class="gd-card"><div class="gd-top"><span class="gd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></span><span class="gd-num" aria-hidden="true">08</span></div><h3 class="gd-title"><a href="blog/technical-seo-checklist-b2b.html" class="gd-link">Technical SEO Checklist for B2B Websites</a></h3><p class="gd-learn"><span class="gd-label">What you will learn</span>What to fix first, in order</p><p class="gd-url"><a href="blog/technical-seo-checklist-b2b.html" class="gd-more" aria-label="Learn More about Technical SEO Checklist for B2B Websites">Learn More<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p></li>
-<li class="gd-card"><div class="gd-top"><span class="gd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span class="gd-num" aria-hidden="true">09</span></div><h3 class="gd-title"><a href="blog/use-case-pages-b2b.html" class="gd-link">How to Write Use-Case Pages That Convert Decision-Makers</a></h3><p class="gd-learn"><span class="gd-label">What you will learn</span>A page structure that turns evaluators into leads</p><p class="gd-url"><a href="blog/use-case-pages-b2b.html" class="gd-more" aria-label="Learn More about How to Write Use-Case Pages That Convert Decision-Makers">Learn More<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p></li>
-<li class="gd-card"><div class="gd-top"><span class="gd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span><span class="gd-num" aria-hidden="true">10</span></div><h3 class="gd-title"><a href="blog/international-seo-b2b.html" class="gd-link">International SEO for B2B: Where to Start</a></h3><p class="gd-learn"><span class="gd-label">What you will learn</span>Markets, hreflang and localization</p><p class="gd-url"><a href="blog/international-seo-b2b.html" class="gd-more" aria-label="Learn More about International SEO for B2B: Where to Start">Learn More<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p></li>
-<li class="gd-card"><div class="gd-top"><span class="gd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></span><span class="gd-num" aria-hidden="true">11</span></div><h3 class="gd-title"><a href="blog/choose-seo-ai-visibility-partner.html" class="gd-link">How to Choose an SEO and AI Visibility Partner</a></h3><p class="gd-learn"><span class="gd-label">What you will learn</span>Questions to ask and red flags to avoid</p><p class="gd-url"><a href="blog/choose-seo-ai-visibility-partner.html" class="gd-more" aria-label="Learn More about How to Choose an SEO and AI Visibility Partner">Learn More<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p></li>
+<section class="ab-sec" id="which-guides-are-available" aria-labelledby="which-guides-are-available-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">The library</p><h2 class="ab-h2" id="which-guides-are-available-h">Which guides are available?</h2></div><p class="ab-lead">Eleven practical guides for founders, sales leaders and marketers. Each one tells you what you will learn before you start.</p></div>
+<div class="lb-bar">
+<div class="lb-filters" role="group" aria-label="Filter guides by topic" hidden>
+<button type="button" data-filter="all" aria-pressed="true">All <span>11</span></button>
+<button type="button" data-filter="strategy" aria-pressed="false">Strategy <span>3</span></button>
+<button type="button" data-filter="ai" aria-pressed="false">AI visibility <span>3</span></button>
+<button type="button" data-filter="content" aria-pressed="false">Content <span>2</span></button>
+<button type="button" data-filter="technical" aria-pressed="false">Technical and scale <span>3</span></button>
+</div>
+<p class="lb-count" aria-live="polite">Showing all 11 guides</p>
+</div>
+<ol class="lb-grid reveal" role="list">
+<li class="lb-card is-lead" data-topic="strategy"><div class="lb-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><path d="M11 12h2"/></svg></span><span class="lb-tag">Start here &middot; Strategy</span><span class="lb-num" aria-hidden="true">01</span></div><h3><a href="blog/seo-vs-aeo-vs-geo.html" class="lb-link">SEO vs AEO vs GEO: What Does a B2B Company Actually Need?</a></h3><p><span class="visually-hidden">What you will learn: </span>How the three differ and which to prioritize</p><span class="lb-more" aria-hidden="true">Read the guide<svg class="ab-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></li>
+<li class="lb-card" data-topic="ai"><div class="lb-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span class="lb-tag">AI visibility</span><span class="lb-num" aria-hidden="true">02</span></div><h3><a href="blog/get-recommended-by-chatgpt.html" class="lb-link">How to Get Your B2B Company Recommended by ChatGPT</a></h3><p><span class="visually-hidden">What you will learn: </span>Six steps that improve your chances</p><span class="lb-more" aria-hidden="true">Read the guide<svg class="ab-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></li>
+<li class="lb-card" data-topic="ai"><div class="lb-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11"/><circle cx="5" cy="18" r="1.5"/></svg></span><span class="lb-tag">AI visibility</span><span class="lb-num" aria-hidden="true">03</span></div><h3><a href="blog/how-ai-shortlists-b2b-vendors.html" class="lb-link">How AI Tools Shortlist B2B Vendors</a></h3><p><span class="visually-hidden">What you will learn: </span>Which signals AI tools use to pick vendors</p><span class="lb-more" aria-hidden="true">Read the guide<svg class="ab-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></li>
+<li class="lb-card" data-topic="ai"><div class="lb-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9h14l-1.5 10a2 2 0 0 1-2 1.7h-7a2 2 0 0 1-2-1.7z"/><path d="m8 9 4-6 4 6"/></svg></span><span class="lb-tag">AI visibility</span><span class="lb-num" aria-hidden="true">04</span></div><h3><a href="blog/prompt-basket.html" class="lb-link">What Is a Prompt Basket?</a></h3><p><span class="visually-hidden">What you will learn: </span>How to track AI mentions with a fixed question set</p><span class="lb-more" aria-hidden="true">Read the guide<svg class="ab-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></li>
+<li class="lb-card" data-topic="content"><div class="lb-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 10.9 16.7 6.1M7.3 13.1l9.4 4.8"/></svg></span><span class="lb-tag">Content</span><span class="lb-num" aria-hidden="true">05</span></div><h3><a href="blog/semantic-seo-for-b2b.html" class="lb-link">Semantic SEO for B2B: A Practical Guide to Topical Authority</a></h3><p><span class="visually-hidden">What you will learn: </span>Topics, entities and clusters</p><span class="lb-more" aria-hidden="true">Read the guide<svg class="ab-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></li>
+<li class="lb-card" data-topic="technical"><div class="lb-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="lb-tag">Technical and scale</span><span class="lb-num" aria-hidden="true">06</span></div><h3><a href="blog/programmatic-seo-for-b2b.html" class="lb-link">Programmatic SEO for B2B: How to Scale Pages Without Spam</a></h3><p><span class="visually-hidden">What you will learn: </span>When it works and how to avoid thin content</p><span class="lb-more" aria-hidden="true">Read the guide<svg class="ab-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></li>
+<li class="lb-card" data-topic="strategy"><div class="lb-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="lb-tag">Strategy</span><span class="lb-num" aria-hidden="true">07</span></div><h3><a href="blog/low-volume-keywords-b2b.html" class="lb-link">Low-Volume Keywords Are Worth More in B2B</a></h3><p><span class="visually-hidden">What you will learn: </span>The arithmetic of niche, high-intent searches</p><span class="lb-more" aria-hidden="true">Read the guide<svg class="ab-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></li>
+<li class="lb-card" data-topic="technical"><div class="lb-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></span><span class="lb-tag">Technical and scale</span><span class="lb-num" aria-hidden="true">08</span></div><h3><a href="blog/technical-seo-checklist-b2b.html" class="lb-link">Technical SEO Checklist for B2B Websites</a></h3><p><span class="visually-hidden">What you will learn: </span>What to fix first, in order</p><span class="lb-more" aria-hidden="true">Read the guide<svg class="ab-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></li>
+<li class="lb-card" data-topic="content"><div class="lb-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span class="lb-tag">Content</span><span class="lb-num" aria-hidden="true">09</span></div><h3><a href="blog/use-case-pages-b2b.html" class="lb-link">How to Write Use-Case Pages That Convert Decision-Makers</a></h3><p><span class="visually-hidden">What you will learn: </span>A page structure that turns evaluators into leads</p><span class="lb-more" aria-hidden="true">Read the guide<svg class="ab-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></li>
+<li class="lb-card" data-topic="technical"><div class="lb-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span><span class="lb-tag">Technical and scale</span><span class="lb-num" aria-hidden="true">10</span></div><h3><a href="blog/international-seo-b2b.html" class="lb-link">International SEO for B2B: Where to Start</a></h3><p><span class="visually-hidden">What you will learn: </span>Markets, hreflang and localization</p><span class="lb-more" aria-hidden="true">Read the guide<svg class="ab-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></li>
+<li class="lb-card" data-topic="strategy"><div class="lb-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></span><span class="lb-tag">Strategy</span><span class="lb-num" aria-hidden="true">11</span></div><h3><a href="blog/choose-seo-ai-visibility-partner.html" class="lb-link">How to Choose an SEO and AI Visibility Partner</a></h3><p><span class="visually-hidden">What you will learn: </span>Questions to ask and red flags to avoid</p><span class="lb-more" aria-hidden="true">Read the guide<svg class="ab-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></li>
 </ol>
+<script>
+(function () {
+  var bar = document.querySelector('#which-guides-are-available .lb-filters');
+  if (!bar) return;
+  var cards = document.querySelectorAll('#which-guides-are-available .lb-card');
+  var count = document.querySelector('#which-guides-are-available .lb-count');
+  var buttons = bar.querySelectorAll('button');
+  bar.hidden = false;
+  bar.addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    var f = btn.getAttribute('data-filter'), shown = 0;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    cards.forEach(function (c) {
+      var match = f === 'all' || c.getAttribute('data-topic') === f;
+      c.hidden = !match;
+      if (match) shown++;
+    });
+    count.textContent = f === 'all' ? 'Showing all ' + cards.length + ' guides' : 'Showing ' + shown + ' of ' + cards.length + ' guides';
+  });
+})();
+</script>
 </div></section>
-<section class="pc-section pc-alt" id="what-is-the-best-order-to-read-them" aria-labelledby="what-is-the-best-order-to-read-them-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-is-the-best-order-to-read-them-h">What is the best order to read them?</h2>
-<p class="pc-p reveal">New to the subject? Start with <a href="blog/seo-vs-aeo-vs-geo.html">SEO vs AEO vs GEO</a>, then the <a href="blog/get-recommended-by-chatgpt.html">ChatGPT guide</a> to see why AI visibility matters. Continue with <a href="blog/semantic-seo-for-b2b.html">semantic SEO</a> for structure and <a href="blog/programmatic-seo-for-b2b.html">programmatic SEO</a> for scale. In about ninety minutes you will have a clear picture of how search and AI fit together for B2B.</p>
+
+<section class="ab-sec ab-dark" id="what-is-the-best-order-to-read-them" aria-labelledby="what-is-the-best-order-to-read-them-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Reading path</p><h2 class="ab-h2" id="what-is-the-best-order-to-read-them-h">What is the best order to read them?</h2></div><p class="ab-lead">New to the subject? Read these four in order: the landscape first, then why AI visibility matters, then structure and scale.</p></div>
+<ol class="rp-steps reveal">
+<li class="rp-step"><span class="rp-dot" aria-hidden="true">01</span><a class="rp-card" href="blog/seo-vs-aeo-vs-geo.html"><small>Start with the landscape</small><b>SEO vs AEO vs GEO</b><span>Read guide 01<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+<li class="rp-step"><span class="rp-dot" aria-hidden="true">02</span><a class="rp-card" href="blog/get-recommended-by-chatgpt.html"><small>See why AI visibility matters</small><b>The ChatGPT guide</b><span>Read guide 02<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+<li class="rp-step"><span class="rp-dot" aria-hidden="true">03</span><a class="rp-card" href="blog/semantic-seo-for-b2b.html"><small>Add structure</small><b>Semantic SEO</b><span>Read guide 05<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+<li class="rp-step"><span class="rp-dot" aria-hidden="true">04</span><a class="rp-card" href="blog/programmatic-seo-for-b2b.html"><small>Then scale</small><b>Programmatic SEO</b><span>Read guide 06<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+</ol>
+<div class="rp-end reveal"><strong>About 90 minutes</strong><p>In about ninety minutes you will have a clear picture of how search and AI fit together for B2B.</p></div>
 </div></section>
-<section class="pc-section" id="how-do-we-choose-topics" aria-labelledby="how-do-we-choose-topics-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-do-we-choose-topics-h">How do we choose topics?</h2>
-<ul class="pc-list reveal"><li>Questions our clients and their buyers ask most often.</li><li>Gaps where existing advice is outdated, vague or wrong.</li><li>Changes in search and AI that affect real lead generation.</li><li>Topics where we can add original data, examples or expert opinion.</li></ul>
+
+<div class="ab-sec"><div class="ab-wrap tp-grid">
+<section class="tp-card reveal" id="how-do-we-choose-topics" aria-labelledby="how-do-we-choose-topics-h">
+<p class="ab-eyebrow">Editorial approach</p>
+<h2 class="ab-h2" id="how-do-we-choose-topics-h">How do we choose topics?</h2>
+<ul class="tp-list"><li>Questions our clients and their buyers ask most often.</li><li>Gaps where existing advice is outdated, vague or wrong.</li><li>Changes in search and AI that affect real lead generation.</li><li>Topics where we can add original data, examples or expert opinion.</li></ul>
+</section>
+<section class="tp-card rs-card reveal" id="which-research-do-we-publish" aria-labelledby="which-research-do-we-publish-h">
+<p class="ab-eyebrow">Original research</p>
+<h2 class="ab-h2" id="which-research-do-we-publish-h">Which research do we publish?</h2>
+<p>Our AI Visibility Benchmark publishes the method and results of our prompt-basket runs. Definitions of every term are in the glossary.</p>
+<ul class="rs-links">
+<li><a href="research/ai-visibility-benchmark.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></span><span><b>AI Visibility Benchmark</b><small>Method and results of our prompt-basket runs</small></span><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+<li><a href="glossary.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span><span><b>Glossary</b><small>Definitions of every term we use</small></span><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+</ul>
+</section>
+</div></div>
+
+<section class="ab-sec ab-warm" id="which-free-checklists-are-planned" aria-labelledby="which-free-checklists-are-planned-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Free resources</p><h2 class="ab-h2" id="which-free-checklists-are-planned-h">Which free checklists are planned?</h2></div><p class="ab-lead">Practical templates to put the guides to work. Each one pairs with a guide you can read today.</p></div>
+<ul class="ck-grid reveal">
+<li class="ck-card"><div class="ck-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></span><span class="ck-badge">Planned</span></div><h3>B2B Technical SEO Checklist</h3><p class="ck-pair">Pairs with<a href="blog/technical-seo-checklist-b2b.html">Technical SEO Checklist for B2B Websites</a></p></li>
+<li class="ck-card"><div class="ck-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9h14l-1.5 10a2 2 0 0 1-2 1.7h-7a2 2 0 0 1-2-1.7z"/><path d="m8 9 4-6 4 6"/></svg></span><span class="ck-badge">Planned</span></div><h3>AI Visibility Prompt-Basket Template</h3><p class="ck-pair">Pairs with<a href="blog/prompt-basket.html">What Is a Prompt Basket?</a></p></li>
+<li class="ck-card"><div class="ck-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 10.9 16.7 6.1M7.3 13.1l9.4 4.8"/></svg></span><span class="ck-badge">Planned</span></div><h3>Topic Cluster Planning Sheet</h3><p class="ck-pair">Pairs with<a href="blog/semantic-seo-for-b2b.html">Semantic SEO for B2B</a></p></li>
+<li class="ck-card"><div class="ck-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="ck-badge">Planned</span></div><h3>Programmatic SEO Quality Checklist</h3><p class="ck-pair">Pairs with<a href="blog/programmatic-seo-for-b2b.html">Programmatic SEO for B2B</a></p></li>
+</ul>
+<div class="ck-cta reveal"><p>Want them as soon as they are ready? Let us know.</p><div class="ab-actions"><a href="contact.html" class="btn btn-primary">Get the Free Checklists<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
 </div></section>
-<section class="pc-section pc-alt" id="which-research-do-we-publish" aria-labelledby="which-research-do-we-publish-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="which-research-do-we-publish-h">Which research do we publish?</h2>
-<p class="pc-p reveal">Our <a href="research/ai-visibility-benchmark.html">AI Visibility Benchmark</a> publishes the method and results of our prompt-basket runs. Definitions of every term are in the <a href="glossary.html">glossary</a>.</p>
+
+<section class="ab-sec" id="why-trust-our-insights" aria-labelledby="why-trust-our-insights-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Our standards</p><h2 class="ab-h2" id="why-trust-our-insights-h">Why trust our insights?</h2></div><p class="ab-lead">Our articles are written by MOTM specialists in search, content and data, and reviewed by subject-matter experts before publication. When we share data, we explain how it was collected. When we are unsure, we say so.</p></div>
+<div class="pr-strip reveal">
+<div class="pr-item"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><span class="pr-val">Named</span><p>Expert author and reviewer on every article</p></div>
+<div class="pr-item"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="pr-val">Sourced</span><p>Statistics linked to their original source</p></div>
+<div class="pr-item"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="pr-val">Dated</span><p>Clear publication and update dates</p></div>
+</div>
 </div></section>
-<section class="pc-section" id="which-free-checklists-are-planned" aria-labelledby="which-free-checklists-are-planned-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="which-free-checklists-are-planned-h">Which free checklists are planned?</h2>
-<ul class="pc-list reveal"><li>B2B Technical SEO Checklist.</li><li>AI Visibility Prompt-Basket Template.</li><li>Topic Cluster Planning Sheet.</li><li>Programmatic SEO Quality Checklist.</li></ul>
-<div class="pc-btns reveal"><a href="contact.html" class="btn btn-primary">Get the Free Checklists</a></div>
+
+<section class="ab-sec ab-warm" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
+<div class="fq-side reveal">
+<p class="ab-eyebrow">FAQ</p>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="fq-help"><b>Have a topic in mind?</b><p>Send us your question and we will consider it for a future guide.</p><a href="contact.html">Request a Topic<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+</div>
+<div class="fq-list">
+<details class="fq-item reveal"><summary><h3>How often do you publish and update guides?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>We publish new guides regularly and review core guides at least twice a year, updating the date whenever the content changes.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Can I request a topic?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Yes. Send your question through the <a href="contact.html">contact page</a> and we will consider it.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Can I share or quote your articles?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Yes, with a link back to the original article.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Are the guides only for marketers?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>No. They are written for founders, sales leaders and marketers who want to understand the subject clearly.</p></div></details>
+</div>
 </div></section>
-<section class="pc-section pc-alt" id="why-trust-our-insights" aria-labelledby="why-trust-our-insights-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="why-trust-our-insights-h">Why trust our insights?</h2>
-<div class="pc-stats reveal"><div class="pc-stat"><div class="pc-stat-value">Named</div><p>Expert author and reviewer on every article</p></div><div class="pc-stat"><div class="pc-stat-value">Sourced</div><p>Statistics linked to their original source</p></div><div class="pc-stat"><div class="pc-stat-value">Dated</div><p>Clear publication and update dates</p></div></div>
-<p class="pc-p reveal">Our articles are written by MOTM specialists in search, content and data, and reviewed by subject-matter experts before publication. When we share data, we explain how it was collected. When we are unsure, we say so.</p>
+
+<section class="ab-sec" id="get-practical-advice-without-the-hype" aria-labelledby="get-practical-advice-without-the-hype-h"><div class="ab-wrap">
+<div class="ct-panel reveal">
+<div>
+<h2 class="ab-h2" id="get-practical-advice-without-the-hype-h">Get practical advice <em>without the hype</em></h2>
+<p class="ab-lead">Join our list for new guides, benchmark data and checklists. One useful email, no spam.</p>
+<div class="ab-actions"><a href="contact.html" class="btn btn-primary">Subscribe for Updates<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="audit.html" class="btn btn-outline">Get My Free Visibility Audit</a></div>
+</div>
+<ul class="ct-steps" aria-label="What you will receive">
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span><span><b>New guides</b><small>Plain-English explainers as they are published</small></span></li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></span><span><b>Benchmark data</b><small>Results from our AI visibility research</small></span></li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></span><span><b>Checklists</b><small>Practical templates to put the guides to work</small></span></li>
+</ul>
+</div>
 </div></section>
-<section class="pc-section" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="frequently-asked-questions-h">Frequently asked questions</h2>
-<div class="pc-faq"><details class="pc-faq-item reveal"><summary><h3>How often do you publish and update guides?</h3></summary><div class="pc-faq-a"><p>We publish new guides regularly and review core guides at least twice a year, updating the date whenever the content changes.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Can I request a topic?</h3></summary><div class="pc-faq-a"><p>Yes. Send your question through the contact page and we will consider it.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Can I share or quote your articles?</h3></summary><div class="pc-faq-a"><p>Yes, with a link back to the original article.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Are the guides only for marketers?</h3></summary><div class="pc-faq-a"><p>No. They are written for founders, sales leaders and marketers who want to understand the subject clearly.</p></div></details></div>
-</div></section>
-<section class="pc-section pc-cta-band" id="get-practical-advice-without-the-hype" aria-labelledby="get-practical-advice-without-the-hype-h"><div class="pc-container pc-cta-inner"><h2 class="pc-h2 reveal" id="get-practical-advice-without-the-hype-h">Get practical advice without the hype</h2><p class="pc-p reveal">Join our list for new guides, benchmark data and checklists. One useful email, no spam.</p>
-<div class="pc-btns reveal"><a href="contact.html" class="btn btn-primary">Subscribe for Updates</a><a href="audit.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">Get My Free Visibility Audit</a></div></div></section>
 
     <!-- ── CONTACT ── -->
     <section id="contact" aria-labelledby="contact-heading">
