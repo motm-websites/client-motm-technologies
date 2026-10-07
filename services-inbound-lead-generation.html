@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" type="image/png" href="assets/favicon-motm.png">
+<link rel="apple-touch-icon" href="assets/favicon-motm.png">
 <style id="hero-lock">
 @media (max-width: 768px) {
 
@@ -91,16 +93,276 @@
 
 
     .page-hero-actions { display: flex; flex-wrap: wrap; gap: 0.875rem; }
+
+/* ─── INBOUND HERO (light split with search → AI → growth visual) ─────── */
+#inbound-hero.ih-hero{position:relative;display:block;min-height:0;overflow:hidden;isolation:isolate;padding:calc(68px + 5rem) 0 5.5rem;
+  background:#f7f6f4;color:var(--brand-fg,#111)}
+#inbound-hero.ih-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(620px 460px at 88% 30%,rgba(205,62,45,0.12),transparent 70%),
+    radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
+#inbound-hero.ih-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(17,17,17,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,17,0.045) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 70% at 75% 40%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 75% 40%,#000 15%,transparent 75%)}
+.ih-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2.5rem,5vw,5rem);align-items:center}
+
+.ih-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.5rem;padding:.4rem .9rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
+  font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111);
+  box-shadow:0 1px 2px rgba(17,17,17,0.04)}
+.ih-kicker-dot{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15);animation:ihPulse 2.4s ease-in-out infinite}
+@keyframes ihPulse{50%{box-shadow:0 0 0 7px rgba(205,62,45,0.05)}}
+#inbound-hero h1{margin:0 0 1.5rem;max-width:17ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.3rem,4.4vw,3.6rem);font-weight:700;
+  line-height:1.04;letter-spacing:-0.035em;color:var(--brand-fg,#111)}
+.ih-lede{margin:0 0 2.25rem;max-width:56ch;font-size:1.0625rem;line-height:1.75;color:#4a4a4a}
+.ih-actions{display:flex;flex-wrap:wrap;gap:.85rem}
+#inbound-hero .ih-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
+#inbound-hero .ih-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
+#inbound-hero .ih-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease-out,ease-out)}
+#inbound-hero .ih-primary:hover svg{transform:translateX(4px)}
+#inbound-hero .ih-secondary{color:var(--brand-fg,#111);background:#fff;border-color:#d9d3cd}
+#inbound-hero .ih-secondary:hover{color:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d)}
+
+/* Visual */
+.ih-visual{position:relative;padding:2.5rem 1.5rem 2.75rem 2.5rem}
+.ih-frame{position:relative;aspect-ratio:4/4.6;overflow:hidden;border-radius:22px;border:1px solid #e3ded9;background:#ece8e4;
+  box-shadow:0 40px 80px -40px rgba(17,17,17,0.35)}
+.ih-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 50%;animation:ihZoom 1.6s var(--ease-out,ease-out) both}
+@keyframes ihZoom{from{transform:scale(1.08)}to{transform:none}}
+.ih-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(200deg,transparent 50%,rgba(17,17,17,0.18))}
+.ih-card{position:absolute;z-index:2;background:rgba(255,255,255,0.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(17,17,17,0.07);
+  border-radius:14px;box-shadow:0 24px 50px -24px rgba(17,17,17,0.35);animation:ihIn .9s var(--ease-out,ease-out) both,ihFloat 6s ease-in-out infinite}
+@keyframes ihIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes ihFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.ih-ico{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.ih-ico svg,.ih-up svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ih-bar{display:block;height:8px;border-radius:8px;background:#e7e2dd}
+
+.ih-search{top:0;left:0;width:64%;display:flex;align-items:center;gap:.7rem;padding:.7rem .9rem;animation-delay:.3s,.3s}
+.ih-bar-q{width:62%;background:#d8d1ca}
+.ih-caret{width:2px;height:16px;margin-left:-.35rem;background:var(--brand-accent,#cd3e2d);animation:ihBlink 1.1s steps(1) infinite}
+@keyframes ihBlink{50%{opacity:0}}
+
+.ih-answer{right:0;bottom:0;width:58%;padding:1rem 1.1rem 1.1rem;animation-delay:.55s,1.2s}
+.ih-answer-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.85rem}
+.ih-ico-ai{background:var(--brand-accent,#cd3e2d);color:#fff}
+.ih-line{height:6px;margin-top:.5rem;background:#ece8e4}
+.ih-cites{display:flex;gap:.4rem;margin-top:.9rem}
+.ih-cites span{height:18px;width:44px;border-radius:999px;border:1px solid #e3ded9;background:#f7f5f3}
+.ih-cites .is-you{width:56px;border-color:var(--brand-accent,#cd3e2d);background:rgba(205,62,45,0.12);box-shadow:0 0 0 3px rgba(205,62,45,0.08)}
+
+.ih-growth{left:0;bottom:22%;display:flex;align-items:center;gap:.7rem;padding:.75rem .85rem;animation-delay:.8s,2.2s}
+.ih-spark{width:70px;height:34px;fill:none;stroke:var(--brand-accent,#cd3e2d);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:90;stroke-dashoffset:90;animation:ihDraw 1.4s var(--ease-out,ease-out) 1.2s forwards}
+@keyframes ihDraw{to{stroke-dashoffset:0}}
+.ih-up{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff}
+
+@media (max-width:960px){
+  #inbound-hero.ih-hero{padding:calc(68px + 3.5rem) 0 4rem}
+  .ih-grid{grid-template-columns:1fr;gap:2.5rem}
+  .ih-visual{max-width:520px;width:100%;margin:0 auto}
+  .ih-frame{aspect-ratio:4/3.4}
+}
+@media (max-width:560px){
+  #inbound-hero h1{font-size:clamp(2rem,8vw,2.4rem)}
+  .ih-actions .btn{width:100%;justify-content:center}
+  .ih-visual{padding:1.75rem .75rem 2rem 1.25rem}
+  .ih-search{width:78%}
+  .ih-answer{width:70%}
+  .ih-growth{bottom:30%}
+}
+@media (prefers-reduced-motion:reduce){
+  .ih-card,.ih-frame img,.ih-kicker-dot,.ih-caret{animation:none}
+  .ih-spark{animation:none;stroke-dashoffset:0}
+}
 </style>
 
-<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
+<style>
+    /* ─── SHARED NAV ─────────────────────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.97);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+      backdrop-filter: blur(8px);
+    }
+    #nav.scrolled {
+      border-color: var(--brand-border);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .nav-logo-wrap {
+      flex-shrink: 0;
+      height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .nav-logo-wrap img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a,
+    .nav-links > li > button {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.5rem 0.875rem;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--brand-fg);
+      background: none;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links > li > a:hover,
+    .nav-links > li > button:hover { color: var(--brand-accent); background: rgba(205,62,45,0.06); }
+    .nav-links > li > a.active { color: var(--brand-accent); }
+    .dropdown-icon {
+      width: 14px; height: 14px;
+      fill: none; stroke: currentColor; stroke-width: 2;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .has-dropdown:hover .dropdown-icon,
+    .has-dropdown[aria-expanded="true"] .dropdown-icon { transform: rotate(180deg); }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 240px;
+      background: #fff;
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+      padding: 0.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+    }
+    .has-dropdown:hover .dropdown-menu,
+    .has-dropdown:focus-within .dropdown-menu {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 0.625rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--brand-fg);
+      border-radius: var(--radius);
+      transition: color 0.2s, background 0.2s;
+    }
+    .dropdown-menu a:hover { color: var(--brand-accent); background: rgba(205,62,45,0.06); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 1.25rem;
+      background: var(--brand-accent);
+      color: #fff !important;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--brand-accent-2); transform: translateY(-1px); }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px; height: 40px;
+      background: none; border: none; cursor: pointer;
+      border-radius: var(--radius);
+      padding: 0.5rem;
+    }
+    .nav-hamburger span {
+      display: block;
+      height: 2px;
+      background: var(--brand-fg);
+      border-radius: 2px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: #fff;
+      border-bottom: 1px solid var(--brand-border);
+      padding: 1rem;
+      z-index: 999;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a, .mobile-nav button {
+      display: block;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--brand-fg);
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: color 0.2s, background 0.2s;
+    }
+    .mobile-nav a:hover, .mobile-nav button:hover { color: var(--brand-accent); background: rgba(205,62,45,0.06); }
+    .mobile-nav .mobile-sub { padding-left: 1.5rem; }
+    .mobile-nav .mobile-sub a { font-size: 0.9rem; color: var(--brand-text-secondary); }
+    .mobile-nav-cta {
+      display: block;
+      margin-top: 0.5rem;
+      padding: 0.875rem 1.25rem;
+      background: var(--brand-accent);
+      color: #fff !important;
+      border-radius: var(--radius);
+      font-weight: 600;
+      text-align: center;
+      transition: background 0.2s;
+    }
+    .mobile-nav-cta:hover { background: var(--brand-accent-2); }
+
+img,svg,video{max-width:100%;height:auto;display:block}</style>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inbound Lead Generation | MOTM Technologies</title>
-  <meta name="description" content="B2B SEO, AEO, GEO and expert content from MOTM Technologies. Keyword maps across six buying stages, monthly AI visibility testing across four tools, and reporting measured in qualified leads and pipeline — not just rankings.">
-  <meta property="og:title" content="Inbound Lead Generation | MOTM Technologies">
-  <meta property="og:description" content="B2B SEO, AEO, GEO and expert content from MOTM Technologies. Keyword maps across six buying stages, monthly AI visibility testing across four tools, and reporting measured in qualified leads and pipeline — not just rankings.">
+  <title>B2B Inbound Lead Generation Services | MOTM</title>
+  <meta name="description" content="Research-led inbound lead generation for B2B: SEO, AEO and GEO that bring qualified buyers from Google and AI answers, in India and abroad.">
+  <meta name="keywords" content="B2B inbound lead generation, inbound lead generation services, inbound marketing for B2B, organic lead generation, SEO lead generation, lead generation from Google, AI search leads, international inbound leads, lead qualification">
+  <meta property="og:title" content="B2B Inbound Lead Generation Services | MOTM">
+  <meta property="og:description" content="Research-led inbound lead generation for B2B: SEO, AEO and GEO that bring qualified buyers from Google and AI answers, in India and abroad.">
   <meta property="og:type" content="website">
   <!-- DEPLOY STEP: set og:url and og:image to absolute live URL -->
   <meta property="og:url" content="">
@@ -324,233 +586,7 @@
       border-color: var(--text-tertiary);
     }
 
-    /* =============================================
-       HEADER / NAV — scoped entirely to #nav
-    ============================================= */
-    #nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
-      height: 68px;
-    }
-
-    #nav.scrolled {
-      border-bottom-color: var(--border);
-      box-shadow: 0 2px 20px rgba(0,0,0,0.07);
-      background: rgba(255, 255, 255, 0.97);
-    }
-
-    #nav .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-      gap: 2rem;
-    }
-
-    #nav .nav-logo-wrap {
-      flex-shrink: 0;
-      height: 36px;
-      display: flex;
-      align-items: center;
-    }
-
-    #nav .nav-logo-wrap img {
-      height: 36px;
-      width: auto;
-      max-width: 180px;
-      object-fit: contain;
-      display: block;
-    }
-
-    #nav .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    #nav .nav-links > li {
-      position: relative;
-    }
-
-    #nav .nav-links > li > a {
-      display: flex;
-      align-items: center;
-      gap: 0.28rem;
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 0.45rem 0.72rem;
-      border-radius: var(--radius-sm);
-      transition: color 0.2s, background 0.2s;
-      white-space: nowrap;
-      text-decoration: none;
-    }
-
-    #nav .nav-links > li > a:hover,
-    #nav .nav-links > li > a.active {
-      color: var(--brand-accent);
-      background: var(--brand-accent-muted);
-    }
-
-    #nav .nav-links > li > a .chevron {
-      width: 13px;
-      height: 13px;
-      opacity: 0.55;
-      transition: transform 0.2s var(--ease-out);
-      flex-shrink: 0;
-    }
-
-    #nav .nav-links > li:hover > a .chevron {
-      transform: rotate(180deg);
-    }
-
-    /* Dropdown */
-    #nav .dropdown {
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      min-width: 230px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-lg);
-      padding: 0.45rem;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(6px);
-      transition: opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
-      list-style: none;
-    }
-
-    #nav .nav-links > li:hover .dropdown,
-    #nav .nav-links > li:focus-within .dropdown {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
-    #nav .dropdown li a {
-      display: block;
-      font-family: var(--font-body);
-      font-size: 0.845rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 0.52rem 0.85rem;
-      border-radius: var(--radius-sm);
-      text-decoration: none;
-      transition: color 0.15s, background 0.15s;
-      white-space: nowrap;
-    }
-
-    #nav .dropdown li a:hover,
-    #nav .dropdown li a.active {
-      color: var(--brand-accent);
-      background: var(--brand-accent-muted);
-    }
-
-    #nav .nav-cta {
-      flex-shrink: 0;
-      font-size: 0.845rem;
-      padding: 0.6rem 1.2rem;
-    }
-
-    /* Hamburger */
-    #nav .nav-hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0.4rem;
-      border-radius: var(--radius-sm);
-      transition: background 0.15s;
-      min-height: 44px;
-      min-width: 44px;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #nav .nav-hamburger:hover { background: var(--panel-alt); }
-
-    #nav .nav-hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--text-primary);
-      border-radius: 2px;
-      transition: transform 0.25s var(--ease-out), opacity 0.2s;
-    }
-
-    #nav.menu-open .nav-hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    #nav.menu-open .nav-hamburger span:nth-child(2) { opacity: 0; }
-    #nav.menu-open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* Mobile nav */
-    #nav .nav-mobile {
-      display: none;
-      position: absolute;
-      top: 68px;
-      left: 0;
-      right: 0;
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-      padding: 1rem 0;
-    }
-
-    #nav.menu-open .nav-mobile { display: block; }
-
-    #nav .nav-mobile a {
-      display: block;
-      font-family: var(--font-body);
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 0.65rem 1.5rem;
-      text-decoration: none;
-      transition: color 0.15s, background 0.15s;
-    }
-
-    #nav .nav-mobile a:hover,
-    #nav .nav-mobile a.active {
-      color: var(--brand-accent);
-      background: var(--brand-accent-muted);
-    }
-
-    #nav .nav-mobile .mobile-sub a {
-      padding-left: 2.5rem;
-      font-size: 0.86rem;
-      color: var(--text-tertiary);
-    }
-
-    #nav .nav-mobile .mobile-cta-row {
-      padding: 0.75rem 1.5rem 0;
-      border-top: 1px solid var(--border);
-      margin-top: 0.5rem;
-    }
-
     @media (max-width: 860px) {
-      #nav .nav-links,
-      #nav .nav-cta {
-        display: none;
-      }
-
-      #nav .nav-hamburger {
-        display: flex;
-      }
     }
 
     /* =============================================
@@ -1352,6 +1388,180 @@
     }
   </style>
 <style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+<style id="pc-kit">
+/* ─── PDF CONTENT KIT (uses site tokens) ─── */
+.page-hero:has(.pc-hero-quick) .page-hero-content{padding-top:7.5rem;padding-bottom:4.5rem}
+.pc-hero-quick{background:rgba(255,255,255,0.08);border-left:3px solid var(--brand-accent,#cd3e2d);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:0 0 1.25rem;max-width:68ch;backdrop-filter:blur(4px)}
+.pc-hero-quick p{color:rgba(255,255,255,0.92);font-size:1rem;line-height:1.7;margin:0}
+.pc-hero-quick strong{color:#fff}
+.page-hero-inner .hero-lede + .hero-lede{margin-top:-1.25rem}
+.pc-section{padding:5rem 0;background:var(--brand-bg,#fff);color:var(--brand-fg,#111)}
+.pc-section.pc-alt{background:#f7f6f4}
+.pc-container{max-width:1120px;margin:0 auto;padding:0 2rem}
+.pc-h2{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.55rem,2.6vw,2.15rem);line-height:1.2;font-weight:700;letter-spacing:-0.02em;color:var(--brand-fg,#111);margin:0 0 1.5rem;max-width:30ch;position:relative;padding-top:1rem}
+.pc-h2::before{content:'';position:absolute;top:0;left:0;width:40px;height:3px;border-radius:2px;background:var(--brand-accent,#cd3e2d)}
+.pc-h3{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.15rem;line-height:1.35;font-weight:600;color:var(--brand-fg,#111);margin:1.75rem 0 0.5rem}
+.pc-p{font-size:1rem;line-height:1.75;color:#3d3d3d;max-width:75ch;margin:0 0 1rem}
+.pc-section a:not(.btn){color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.pc-section a:not(.btn):hover{color:var(--brand-accent-2,#942d20)}
+.pc-list{list-style:none;margin:0 0 1.25rem;padding:0;max-width:78ch}
+.pc-list li{position:relative;padding-left:1.4rem;margin:0 0 0.6rem;line-height:1.7;color:#3d3d3d}
+.pc-list li::before{content:'';position:absolute;left:0;top:0.68em;width:7px;height:7px;border-radius:50%;background:var(--brand-accent,#cd3e2d)}
+.pc-list strong,.pc-p strong{color:var(--brand-fg,#111)}
+.pc-quick{background:rgba(205,62,45,0.06);border-left:3px solid var(--brand-accent,#cd3e2d);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:0 0 1.5rem;max-width:78ch}
+.pc-quick p{margin:0;line-height:1.7}
+.pc-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0.5rem 0 1.5rem;border:1px solid #e2e2e2;border-radius:12px;background:#fff}
+.pc-table{width:100%;border-collapse:collapse;font-size:0.9375rem;line-height:1.55;min-width:560px}
+.pc-table th{background:var(--brand-fg,#111);color:#fff;text-align:left;font-weight:600;padding:0.8rem 1rem;font-family:var(--font-body,'Inter',sans-serif);white-space:nowrap}
+.pc-table th:first-child{border-top-left-radius:11px}
+.pc-table th:last-child{border-top-right-radius:11px}
+.pc-table td{padding:0.8rem 1rem;border-top:1px solid #ececec;vertical-align:top;color:#3d3d3d}
+.pc-table tbody tr:nth-child(even) td{background:#faf9f8}
+.pc-table td:first-child{font-weight:600;color:var(--brand-fg,#111)}
+.pc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:0.5rem 0 1.75rem}
+.pc-stat{background:#fff;border:1px solid #e2e2e2;border-top:3px solid var(--brand-accent,#cd3e2d);border-radius:12px;padding:1.4rem 1.25rem}
+.pc-alt .pc-stat{background:#fff}
+.pc-stat-value{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.75rem;font-weight:700;line-height:1.15;color:var(--brand-accent,#cd3e2d);margin-bottom:0.5rem}
+.pc-stat p{margin:0;font-size:0.9375rem;line-height:1.6;color:#555}
+.pc-faq{display:flex;flex-direction:column;gap:0.75rem;max-width:860px;margin-bottom:1rem}
+.pc-faq-item{border:1px solid #e2e2e2;border-radius:12px;background:#fff;overflow:hidden}
+.pc-faq-item summary{list-style:none;cursor:pointer;padding:1.1rem 3rem 1.1rem 1.25rem;position:relative}
+.pc-faq-item summary::-webkit-details-marker{display:none}
+.pc-faq-item summary::after{content:'+';position:absolute;right:1.25rem;top:50%;transform:translateY(-50%);font-size:1.4rem;line-height:1;color:var(--brand-accent,#cd3e2d);transition:transform .2s}
+.pc-faq-item[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.pc-faq-item summary h3{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:600;line-height:1.4;margin:0;color:var(--brand-fg,#111)}
+.pc-faq-item summary:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:-2px}
+.pc-faq-a{padding:0 1.25rem 1.1rem}
+.pc-faq-a p{margin:0 0 0.6rem;line-height:1.7;color:#3d3d3d}
+.pc-btns{display:flex;flex-wrap:wrap;gap:0.875rem;margin:1.5rem 0 0.5rem}
+.pc-figure{margin:0.5rem 0 2rem;border-radius:12px;overflow:hidden;max-width:860px}
+.pc-figure img{width:100%;height:auto;max-height:420px;object-fit:cover}
+.pc-example{margin:1rem 0 0.5rem}
+.pc-related{font-size:0.9375rem;line-height:1.8;color:#3d3d3d;margin:1.5rem 0 0.5rem}
+.pc-cta-band{background:#111;color:#fff;text-align:center;position:relative;overflow:hidden}
+.pc-cta-band::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--brand-accent,#cd3e2d),transparent)}
+.pc-cta-inner{display:flex;flex-direction:column;align-items:center}
+.pc-cta-band .pc-h2{color:#fff;margin-left:auto;margin-right:auto;max-width:34ch}
+.pc-cta-band .pc-h2::before{left:50%;transform:translateX(-50%)}
+.pc-cta-band .pc-p{color:rgba(255,255,255,0.78);margin-left:auto;margin-right:auto}
+.pc-cta-band .pc-btns{justify-content:center}
+.pc-cta-band a:not(.btn){color:#fff}
+@media (max-width:768px){.pc-section{padding:3.5rem 0}.pc-container{padding:0 1.25rem}.pc-btns .btn{width:100%;justify-content:center}.page-hero:has(.pc-hero-quick) .page-hero-content{padding-top:6.5rem;padding-bottom:3rem}}
+@media (prefers-reduced-motion:reduce){.pc-faq-item summary::after{transition:none}}
+</style>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Service",
+   "name": "Inbound Lead Generation",
+   "serviceType": "Inbound lead generation",
+   "provider": {
+    "@type": "Organization",
+    "name": "MOTM",
+    "parentOrganization": {
+     "@type": "Organization",
+     "name": "MOTM Technologies"
+    },
+    "logo": "https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png",
+    "email": "hello@motm.tech",
+    "telephone": "+91 88858 31688"
+   },
+   "description": "Inbound lead generation for B2B is the practice of attracting buyers who are already looking for what you sell, through Google, AI answers and expert content, then qualifying and following up their enquiries quickly. MOTM builds it on research into your buyers, their searches and the AI questions they ask, in India and in international markets.",
+   "areaServed": [
+    "India",
+    "United Kingdom",
+    "Europe",
+    "United Arab Emirates",
+    "Australia",
+    "United States",
+    "Canada",
+    "Singapore"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Inbound Lead Generation",
+     "item": "/services-inbound-lead-generation"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is inbound lead generation in B2B?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is attracting buyers who are already looking for a solution, through search, AI answers and useful content, and turning their interest into qualified enquiries."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is inbound different from outbound?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Inbound waits for the buyer to search and makes sure they find you. Outbound reaches chosen companies directly. Inbound compounds more slowly, outbound produces conversations sooner. See outbound lead generation."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can inbound work without paid ads?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Organic pages keep working after publication. Some companies add paid search for speed, and we can advise on that, but our programs do not depend on it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many leads can I expect?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on your market size, competition and offer. The free audit estimates the opportunity before you commit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you generate inbound leads for international markets?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. We research and build per market, for example the UK and Europe, the UAE, Australia, the USA and Singapore, alongside India."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I combine inbound with outbound?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, and most clients do. Both share one body of research and one report through the Revenue Engine."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "Organization",
+   "name": "MOTM",
+   "parentOrganization": {
+    "@type": "Organization",
+    "name": "MOTM Technologies"
+   },
+   "logo": "https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png",
+   "email": "hello@motm.tech",
+   "telephone": "+91 88858 31688"
+  }
+ ]
+}</script>
 </head>
 <body>
 <nav id="nav">
@@ -1366,7 +1576,7 @@
       height: 68px;
       display: flex;
       align-items: center;
-      background: transparent;
+      background: var(--brand-bg, #ffffff);
       transition: background 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
       font-family: var(--font-body, 'Inter', system-ui, sans-serif);
     }
@@ -1732,7 +1942,7 @@
     }
 
     /* ── Responsive breakpoints ─────────────────────────────────────── */
-    @media (max-width: 900px) {
+    @media (max-width: 1080px) {
       #nav .nav-links,
       #nav .nav-cta {
         display: none;
@@ -1752,11 +1962,131 @@
         padding: 0 20px;
       }
     }
-  </style>
+  
+    /* ── Nested dropdown (Services > SEO) + clickable About parent ── */
+    #nav .nav-links > li > a.nav-parent { cursor: pointer; }
+    #nav .nav-links > li.open > a.nav-parent .nav-chevron { transform: rotate(180deg); }
+    #nav .nav-links > li > a.nav-parent:hover { color: var(--brand-accent, #cd3e2d); }
+    #nav .nav-has-sub { position: relative; }
+    #nav .nav-sub-parent {
+      display: flex; align-items: center; justify-content: space-between; width: 100%;
+      padding: 10px 14px; border-radius: 8px; border: none; background: none; cursor: pointer; text-align: left;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif); font-size: 0.84rem; font-weight: 450;
+      color: var(--brand-fg, #111111); transition: color 0.2s ease, background 0.2s ease;
+    }
+    #nav .nav-sub-chevron { width: 13px; height: 13px; flex-shrink: 0; margin-left: 12px; }
+    #nav .nav-has-sub:hover > .nav-sub-parent,
+    #nav .nav-has-sub.sub-open > .nav-sub-parent,
+    #nav .nav-sub-parent.active { color: var(--brand-accent, #cd3e2d); background: color-mix(in srgb, var(--brand-accent, #cd3e2d) 8%, transparent); }
+    #nav .nav-subdropdown {
+      position: absolute; top: -7px; left: calc(100% + 8px); min-width: 220px;
+      background: var(--brand-bg, #ffffff); border: 1px solid color-mix(in srgb, var(--brand-fg, #111111) 10%, transparent); border-radius: 12px;
+      box-shadow: 0 8px 32px color-mix(in srgb, var(--brand-fg, #111111) 12%, transparent), 0 2px 8px color-mix(in srgb, var(--brand-fg, #111111) 6%, transparent);
+      list-style: none; padding: 6px; opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(-6px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease; z-index: 101;
+    }
+    #nav .nav-subdropdown::before { content: ''; position: absolute; top: 0; bottom: 0; left: -10px; width: 10px; }
+    #nav .nav-has-sub:hover > .nav-subdropdown,
+    #nav .nav-has-sub.sub-open > .nav-subdropdown { opacity: 1; visibility: visible; pointer-events: all; transform: translateX(0); }
+
+    #nav .nav-mob-nested { list-style: none; }
+    #nav .nav-mob-subparent {
+      display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 9px 10px; border-radius: 7px; border: none; background: none; cursor: pointer;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif); font-size: 0.875rem; font-weight: 450; color: color-mix(in srgb, var(--brand-fg, #111111) 80%, transparent); text-align: left;
+    }
+    #nav .nav-mob-subparent:hover, #nav .nav-mob-subparent.active { color: var(--brand-accent, #cd3e2d); background: color-mix(in srgb, var(--brand-accent, #cd3e2d) 7%, transparent); }
+    #nav .nav-mob-nested.mob-sub-open > .nav-mob-subparent .nav-mob-chevron { transform: rotate(180deg); }
+    #nav .nav-mob-sub2 { list-style: none; display: none; flex-direction: column; gap: 1px; padding: 2px 0 4px 12px; margin: 0 6px 4px; border-left: 2px solid color-mix(in srgb, var(--brand-accent, #cd3e2d) 20%, transparent); }
+    #nav .nav-mob-nested.mob-sub-open > .nav-mob-sub2 { display: flex; }
+    #nav .nav-mob-split { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+    #nav .nav-mob-split > a { display: flex; align-items: center; padding: 12px 10px; border-radius: 8px; font-family: var(--font-body, 'Inter', system-ui, sans-serif); font-size: 1rem; font-weight: 500; color: var(--brand-fg, #111111); text-decoration: none; }
+    #nav .nav-mob-split > a:hover, #nav .nav-mob-split > a.active { color: var(--brand-accent, #cd3e2d); }
+    #nav .nav-mobile-list > li.nav-mob-split > button.nav-mob-parent { width: 44px; justify-content: center; padding: 12px 0; }
+    #nav .nav-mob-split > .nav-mob-sub { grid-column: 1 / -1; }
+    @media (max-width: 1240px) and (min-width: 1081px) {
+      #nav .nav-links > li > a, #nav .nav-links > li > button.nav-parent { padding: 8px 10px; }
+      #nav .nav-cta { margin-left: 10px; padding: 9px 16px; }
+    }
+
+    /* ══ Premium navigation skin (visual only; structure & behaviour unchanged) ══ */
+    #nav { background: rgba(255,255,255,0.86); -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
+      border-bottom: 1px solid rgba(17,17,17,0.06); box-shadow: none; transition: background .35s ease, box-shadow .35s ease, border-color .35s ease; }
+    #nav::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--brand-accent, #cd3e2d) 30%, #ff7a66 50%, var(--brand-accent, #cd3e2d) 70%, transparent); opacity: .9; }
+    #nav.scrolled { background: rgba(255,255,255,0.92); border-bottom-color: rgba(17,17,17,0.08);
+      box-shadow: 0 10px 30px -18px rgba(17,17,17,0.35); }
+
+    /* top-level links: clean text with animated underline */
+    #nav .nav-links { gap: 4px; }
+    #nav .nav-links > li > a,
+    #nav .nav-links > li > button.nav-parent { position: relative; padding: 10px 14px; border-radius: 10px; font-weight: 500; color: #2a2a2a; background: none; }
+    #nav .nav-links > li > a::after,
+    #nav .nav-links > li > button.nav-parent::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 2px; border-radius: 2px;
+      background: var(--brand-accent, #cd3e2d); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.22,1,.36,1); }
+    #nav .nav-links > li > a:hover,
+    #nav .nav-links > li > button.nav-parent:hover,
+    #nav .nav-links > li.open > a.nav-parent,
+    #nav .nav-links > li.open > button.nav-parent { color: #111; background: none; }
+    #nav .nav-links > li > a:hover::after,
+    #nav .nav-links > li > button.nav-parent:hover::after,
+    #nav .nav-links > li.open > a.nav-parent::after,
+    #nav .nav-links > li.open > button.nav-parent::after,
+    #nav .nav-links > li > a.active::after,
+    #nav .nav-links > li > button.nav-parent.active::after { transform: scaleX(1); }
+    #nav .nav-links > li > a.active,
+    #nav .nav-links > li > button.nav-parent.active { color: var(--brand-accent, #cd3e2d); }
+    #nav .nav-chevron { opacity: .55; transition: transform .3s ease, opacity .3s ease; }
+    #nav .nav-links > li:hover .nav-chevron, #nav .nav-links > li.open .nav-chevron { opacity: 1; }
+
+    /* dropdown cards */
+    #nav .nav-dropdown, #nav .nav-subdropdown { padding: 8px; border-radius: 16px; border: 1px solid rgba(17,17,17,0.07);
+      background: #ffffff;
+      box-shadow: 0 24px 60px -20px rgba(17,17,17,0.28), 0 4px 14px rgba(17,17,17,0.05); }
+    #nav .nav-dropdown { top: calc(100% + 12px); transform: translateY(-8px) scale(.98); transform-origin: top left; }
+    #nav .nav-links > li.open > .nav-dropdown { transform: translateY(0) scale(1); }
+    #nav .nav-dropdown::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+    #nav .nav-dropdown::after { content: ''; position: absolute; top: -6px; left: 26px; width: 11px; height: 11px; background: #fff;
+      border-left: 1px solid rgba(17,17,17,0.07); border-top: 1px solid rgba(17,17,17,0.07); transform: rotate(45deg); border-radius: 2px 0 0 0; }
+    #nav .nav-dropdown li a, #nav .nav-sub-parent { position: relative; padding: 10px 14px 10px 16px; border-radius: 10px; font-size: .86rem; font-weight: 500; color: #2a2a2a;
+      transition: color .2s ease, background .2s ease, padding .25s cubic-bezier(.22,1,.36,1); }
+    #nav .nav-dropdown li a::before, #nav .nav-sub-parent::before { content: ''; position: absolute; left: 6px; top: 50%; width: 3px; height: 0; border-radius: 3px;
+      background: var(--brand-accent, #cd3e2d); transform: translateY(-50%); transition: height .25s cubic-bezier(.22,1,.36,1); }
+    #nav .nav-dropdown li a:hover, #nav .nav-has-sub:hover > .nav-sub-parent, #nav .nav-has-sub.sub-open > .nav-sub-parent {
+      color: #111; background: #faf6f4; padding-left: 20px; }
+    #nav .nav-dropdown li a:hover::before, #nav .nav-has-sub:hover > .nav-sub-parent::before, #nav .nav-has-sub.sub-open > .nav-sub-parent::before,
+    #nav .nav-dropdown li a.active::before { height: 16px; }
+    #nav .nav-dropdown li a.active, #nav .nav-sub-parent.active { color: var(--brand-accent, #cd3e2d); background: #fdf3f1; }
+
+    /* CTA: pill with glow and arrow */
+    #nav .nav-cta { gap: 8px; padding: 10px 20px 10px 22px; border-radius: 999px;
+      background: linear-gradient(135deg, #e04a37, var(--brand-accent, #cd3e2d) 55%, #b5321f);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.12) inset, 0 10px 24px -10px rgba(205,62,45,0.75); }
+    #nav .nav-cta::after { content: '\2192'; font-size: 1rem; line-height: 1; transition: transform .3s cubic-bezier(.22,1,.36,1); }
+    #nav .nav-cta:hover { background: linear-gradient(135deg, #d4412e, #b5321f); transform: translateY(-1px);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.14) inset, 0 14px 30px -10px rgba(205,62,45,0.85); }
+    #nav .nav-cta:hover::after { transform: translateX(3px); }
+
+    /* mobile */
+    #nav .nav-burger { border-radius: 12px; border: 1px solid rgba(17,17,17,0.08); }
+    #nav .nav-mobile-panel { background: #ffffff; }
+    #nav .nav-mobile-list > li > a, #nav .nav-mobile-list > li > button.nav-mob-parent, #nav .nav-mob-split > a { border-radius: 12px; }
+    #nav .nav-mobile-list > li.mob-open > button.nav-mob-parent { color: var(--brand-accent, #cd3e2d); background: #fdf3f1; }
+    #nav .nav-mobile-cta a { border-radius: 999px; background: linear-gradient(135deg, #e04a37, var(--brand-accent, #cd3e2d) 55%, #b5321f);
+      box-shadow: 0 12px 28px -12px rgba(205,62,45,0.8); }
+    @media (prefers-reduced-motion: reduce) {
+      #nav .nav-links > li > a::after, #nav .nav-links > li > button.nav-parent::after,
+      #nav .nav-dropdown li a, #nav .nav-cta::after { transition: none; }
+    }
+
+    /* Larger header logo */
+    #nav .nav-logo { height: 46px; }
+    #nav .nav-logo-img { height: 46px; width: auto; max-width: 230px; }
+    @media (max-width: 480px) { #nav .nav-logo, #nav .nav-logo-img { height: 40px; } }
+</style>
 
   <div class="nav-inner">
     <!-- Logo -->
-    <a href="/" class="nav-logo" aria-label="MOTM Technologies — Home">
+    <a href="index.html" class="nav-logo" aria-label="MOTM Technologies — Home">
       <img
         src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png"
         alt="MOTM Technologies"
@@ -1770,6 +2100,7 @@
 
     <!-- Desktop nav -->
     <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
       <!-- Services dropdown -->
       <li>
         <button class="nav-parent" aria-haspopup="true" aria-expanded="false" type="button">
@@ -1779,19 +2110,71 @@
           </svg>
         </button>
         <ul class="nav-dropdown" role="list">
-          <li><a href="/services">All Services</a></li>
-          <li><a href="/services-inbound-lead-generation">Inbound Lead Generation</a></li>
-          <li><a href="/services-outbound-lead-generation">Outbound Lead Generation</a></li>
-          <li><a href="/services-ai-visibility">AI Visibility (AEO + GEO)</a></li>
+          <li><a href="services-inbound-lead-generation.html">Inbound Lead Generation</a></li>
+          <li><a href="services-outbound-lead-generation.html">Outbound Lead Generation</a></li>
+          <li class="nav-has-sub">
+            <button class="nav-sub-parent" aria-haspopup="true" aria-expanded="false" type="button">SEO<svg class="nav-sub-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <ul class="nav-subdropdown" role="list">
+              <li><a href="solutions/b2b-seo.html">B2B SEO</a></li>
+              <li><a href="solutions/semantic-seo.html">Semantic SEO</a></li>
+              <li><a href="solutions/programmatic-seo.html">Programmatic SEO</a></li>
+            </ul>
+          </li>
+          <li><a href="solutions/aeo.html">AEO</a></li>
+          <li><a href="solutions/geo.html">GEO</a></li>
+          <li><a href="solutions/content-authority.html">Content &amp; Authority</a></li>
         </ul>
       </li>
-      <li><a href="/who-we-serve">Who We Serve</a></li>
-      <li><a href="/our-method">Our Method</a></li>
-      <li><a href="/insights">Insights</a></li>
+      <!-- Industries dropdown -->
+      <li>
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false" type="button">
+          Industries
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="industries/saas-technology.html">SaaS &amp; Technology</a></li>
+          <li><a href="industries/it-managed-services.html">IT &amp; Managed Services</a></li>
+          <li><a href="industries/manufacturing-industrial.html">Manufacturing &amp; Industrial</a></li>
+          <li><a href="industries/professional-services.html">Professional Services</a></li>
+          <li><a href="industries/financial-services-fintech.html">Financial Services &amp; Fintech</a></li>
+          <li><a href="industries/healthcare-life-sciences.html">Healthcare &amp; Life Sciences</a></li>
+        </ul>
+      </li>
+      <!-- Resources dropdown -->
+      <li>
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false" type="button">
+          Resources
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="insights.html">Insights / Blog</a></li>
+          <li><a href="research/ai-visibility-benchmark.html">AI Visibility Benchmark</a></li>
+          <li><a href="glossary.html">Glossary</a></li>
+          <li><a href="audit.html">Tools / Audit</a></li>
+        </ul>
+      </li>
+      <!-- About dropdown (label links to About page) -->
+      <li class="nav-split">
+        <a href="about.html" class="nav-parent" aria-haspopup="true" aria-expanded="false">
+          About
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="our-method.html">Our Method</a></li>
+        </ul>
+      </li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
 
     <!-- Desktop CTA -->
-    <a href="/services-inbound-lead-generation" class="nav-cta">Get Started</a>
+    <a href="audit.html" class="nav-cta">Get My Free Visibility Audit</a>
 
     <!-- Mobile burger -->
     <button class="nav-burger" aria-label="Toggle navigation" aria-expanded="false" type="button">
@@ -1804,6 +2187,7 @@
   <!-- Mobile panel -->
   <div class="nav-mobile-panel" role="dialog" aria-label="Navigation menu">
     <ul class="nav-mobile-list" role="list">
+      <li><a href="index.html">Home</a></li>
       <!-- Services dropdown (mobile) -->
       <li>
         <button class="nav-mob-parent" aria-haspopup="true" aria-expanded="false" type="button">
@@ -1813,18 +2197,70 @@
           </svg>
         </button>
         <ul class="nav-mob-sub" role="list">
-          <li><a href="/services">All Services</a></li>
-          <li><a href="/services-inbound-lead-generation">Inbound Lead Generation</a></li>
-          <li><a href="/services-outbound-lead-generation">Outbound Lead Generation</a></li>
-          <li><a href="/services-ai-visibility">AI Visibility (AEO + GEO)</a></li>
+          <li><a href="services-inbound-lead-generation.html">Inbound Lead Generation</a></li>
+          <li><a href="services-outbound-lead-generation.html">Outbound Lead Generation</a></li>
+          <li class="nav-mob-nested">
+            <button class="nav-mob-subparent" aria-haspopup="true" aria-expanded="false" type="button">SEO<svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <ul class="nav-mob-sub2" role="list">
+              <li><a href="solutions/b2b-seo.html">B2B SEO</a></li>
+              <li><a href="solutions/semantic-seo.html">Semantic SEO</a></li>
+              <li><a href="solutions/programmatic-seo.html">Programmatic SEO</a></li>
+            </ul>
+          </li>
+          <li><a href="solutions/aeo.html">AEO</a></li>
+          <li><a href="solutions/geo.html">GEO</a></li>
+          <li><a href="solutions/content-authority.html">Content &amp; Authority</a></li>
         </ul>
       </li>
-      <li><a href="/who-we-serve">Who We Serve</a></li>
-      <li><a href="/our-method">Our Method</a></li>
-      <li><a href="/insights">Insights</a></li>
+      <!-- Industries dropdown (mobile) -->
+      <li>
+        <button class="nav-mob-parent" aria-haspopup="true" aria-expanded="false" type="button">
+          Industries
+          <svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-mob-sub" role="list">
+          <li><a href="industries/saas-technology.html">SaaS &amp; Technology</a></li>
+          <li><a href="industries/it-managed-services.html">IT &amp; Managed Services</a></li>
+          <li><a href="industries/manufacturing-industrial.html">Manufacturing &amp; Industrial</a></li>
+          <li><a href="industries/professional-services.html">Professional Services</a></li>
+          <li><a href="industries/financial-services-fintech.html">Financial Services &amp; Fintech</a></li>
+          <li><a href="industries/healthcare-life-sciences.html">Healthcare &amp; Life Sciences</a></li>
+        </ul>
+      </li>
+      <!-- Resources dropdown (mobile) -->
+      <li>
+        <button class="nav-mob-parent" aria-haspopup="true" aria-expanded="false" type="button">
+          Resources
+          <svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-mob-sub" role="list">
+          <li><a href="insights.html">Insights / Blog</a></li>
+          <li><a href="research/ai-visibility-benchmark.html">AI Visibility Benchmark</a></li>
+          <li><a href="glossary.html">Glossary</a></li>
+          <li><a href="audit.html">Tools / Audit</a></li>
+        </ul>
+      </li>
+      <!-- About (mobile): label links to About page, chevron opens submenu -->
+      <li class="nav-mob-split">
+        <a href="about.html">About</a>
+        <button class="nav-mob-parent" aria-haspopup="true" aria-expanded="false" aria-label="Show About menu" type="button">
+          <svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-mob-sub" role="list">
+          <li><a href="our-method.html">Our Method</a></li>
+        </ul>
+      </li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
     <div class="nav-mobile-cta">
-      <a href="/services-inbound-lead-generation">Get Started</a>
+      <a href="audit.html">Get My Free Visibility Audit</a>
     </div>
   </div>
 
@@ -1845,10 +2281,24 @@
       window.addEventListener('scroll', checkScroll, { passive: true });
 
       /* ── Active link marking ─────────────────────────────────────── */
-      var path = window.location.pathname.replace(/\/$/, '') || '/';
-      nav.querySelectorAll('a[href]').forEach(function (a) {
-        var href = a.getAttribute('href').replace(/\/$/, '') || '/';
-        if (href === path) a.classList.add('active');
+      function normUrl(u) {
+        return u.split('#')[0].split('?')[0]
+          .replace(/\/index(\.html)?$/, '/')
+          .replace(/\.html$/, '')
+          .replace(/\/$/, '');
+      }
+      var here = normUrl(window.location.href);
+      nav.querySelectorAll('.nav-links a[href], .nav-mobile-list a[href]').forEach(function (a) {
+        if (normUrl(a.href) !== here) return;
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+        var parentLi = a.closest('.nav-dropdown, .nav-mob-sub');
+        parentLi = parentLi && parentLi.parentElement;
+        var subLi = a.closest('.nav-has-sub, .nav-mob-nested');
+        var subBtn = subLi && subLi.querySelector(':scope > button');
+        if (subBtn) subBtn.classList.add('active');
+        var parentBtn = parentLi && parentLi.querySelector(':scope > .nav-dropdown, :scope > .nav-mob-sub') && parentLi.querySelector(':scope > button, :scope > a.nav-parent');
+        if (parentBtn) parentBtn.classList.add('active');
       });
 
       /* ── Desktop dropdowns ───────────────────────────────────────── */
@@ -1895,6 +2345,35 @@
         }
       });
 
+      /* ── About: clickable label that also opens on hover / focus ── */
+      nav.querySelectorAll('.nav-links > li.nav-split').forEach(function (li) {
+        var link = li.querySelector('a.nav-parent');
+        function setOpen(v) { li.classList.toggle('open', v); link.setAttribute('aria-expanded', v ? 'true' : 'false'); }
+        li.addEventListener('mouseenter', function () { setOpen(true); });
+        li.addEventListener('mouseleave', function () { setOpen(false); });
+        li.addEventListener('focusin', function () { setOpen(true); });
+        li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) setOpen(false); });
+        li.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); link.focus(); } });
+      });
+
+      /* ── Nested desktop flyout (Services > SEO) ── */
+      nav.querySelectorAll('.nav-has-sub').forEach(function (li) {
+        var b = li.querySelector('.nav-sub-parent');
+        function setOpen(v) { li.classList.toggle('sub-open', v); b.setAttribute('aria-expanded', v ? 'true' : 'false'); }
+        b.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!li.classList.contains('sub-open')); });
+        li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) setOpen(false); });
+        li.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); b.focus(); } });
+      });
+
+      /* ── Nested mobile submenu (Services > SEO) ── */
+      nav.querySelectorAll('.nav-mob-nested').forEach(function (li) {
+        var b = li.querySelector('.nav-mob-subparent');
+        b.addEventListener('click', function () {
+          var o = li.classList.toggle('mob-sub-open');
+          b.setAttribute('aria-expanded', o ? 'true' : 'false');
+        });
+      });
+
       /* ── Mobile burger ───────────────────────────────────────────── */
       var burger = nav.querySelector('.nav-burger');
       if (burger) {
@@ -1931,65 +2410,6 @@
 
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- =============================================
-       SHARED HEADER (scoped to #nav)
-  ============================================= -->
-  <nav id="nav" role="navigation" aria-label="Main navigation">
-    <div class="container">
-      <div class="nav-inner">
-        <!-- Logo -->
-        <a href="/" class="nav-logo-wrap" aria-label="MOTM Technologies — Home">
-          <img
-            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png"
-            alt="MOTM Technologies"
-            width="180"
-            height="36"
-          >
-        </a>
-
-        <!-- Desktop links -->
-        <ul class="nav-links" role="list">
-          <li>
-            <a href="/services" aria-haspopup="true" aria-expanded="false" class="active">
-              Services
-              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </a>
-            <ul class="dropdown" role="list">
-              <li><a href="/services-inbound-lead-generation" class="active" aria-current="page">Inbound Lead Generation</a></li>
-              <li><a href="/services-outbound-lead-generation">Outbound Lead Generation</a></li>
-              <li><a href="/services-ai-visibility">AI Visibility (AEO + GEO)</a></li>
-            </ul>
-          </li>
-          <li><a href="/who-we-serve">Who We Serve</a></li>
-          <li><a href="/our-method">Our Method</a></li>
-          <li><a href="/insights">Insights</a></li>
-        </ul>
-
-        <a href="#contact" class="btn btn-primary nav-cta">Request a Free Audit</a>
-
-        <!-- Hamburger -->
-        <button class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile nav -->
-    <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
-      <a href="/services" class="active">Services</a>
-      <div class="mobile-sub">
-        <a href="/services-inbound-lead-generation" class="active" aria-current="page">Inbound Lead Generation</a>
-        <a href="/services-outbound-lead-generation">Outbound Lead Generation</a>
-        <a href="/services-ai-visibility">AI Visibility (AEO + GEO)</a>
-      </div>
-      <a href="/who-we-serve">Who We Serve</a>
-      <a href="/our-method">Our Method</a>
-      <a href="/insights">Insights</a>
-      <div class="mobile-cta-row">
-        <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center;">Request a Free Audit</a>
-      </div>
-    </div>
-  </nav>
 
   <!-- =============================================
        MAIN CONTENT
@@ -1997,25 +2417,15 @@
   <main id="main" tabindex="-1">
 
     <!-- HERO -->
-    <section class="page-hero" id="inbound-hero" aria-labelledby="hero-heading">
-      <div class="page-hero-bg" aria-hidden="true"></div>
-      <div class="page-hero-scrim" aria-hidden="true"></div>
-      <div class="page-hero-content">
-        <div class="container">
-          <div class="page-hero-inner">
-            <p class="page-hero-kicker">Inbound Lead Generation</p>
-            <h1 id="hero-heading">
-              Qualified Buyers Are Searching for What You Sell. They Are Not <span class="accent-word">Finding You.</span>
-            </h1>
-            <p class="hero-lede">
-              When a buyer types a question into Google, they get results. When they ask ChatGPT or Perplexity which vendor to consider, they get a list. If your company is absent from both, the conversation starts without you — and often ends without you too.
-            </p>
-            <div class="page-hero-actions">
-              <a href="#contact" class="btn btn-primary">Request a Free Audit</a>
-              <a href="#inbound-seo" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">See the Services</a>
-            </div>
-          </div>
+    <section class="page-hero ih-hero" id="inbound-hero" aria-labelledby="hero-heading">
+      <div class="container ih-grid">
+        <div class="ih-copy">
+          <p class="ih-kicker"><span class="ih-kicker-dot" aria-hidden="true"></span>Inbound Lead Generation</p>
+          <h1 id="hero-heading">B2B Inbound Lead Generation: Be the Company Buyers Find</h1>
+          <p class="ih-lede">Inbound is the quietest way to win business. Once a page ranks, or an AI tool starts naming you, it keeps working while your team sleeps. It does not work by publishing more. It works by finding out what your buyers search for, answering it better than anyone else and making the next step easy.</p>
+          <div class="ih-actions"><a href="audit.html" class="btn btn-primary ih-primary">Get My Free Visibility Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="contact.html#book-call" class="btn btn-outline ih-secondary">Book a Strategy Call</a></div>
         </div>
+        <div class="ih-visual" aria-hidden="true"><div class="ih-frame"><img src="assets/services-inbound-research.jpg" alt="" width="1280" height="720" fetchpriority="high"></div><div class="ih-card ih-search"><span class="ih-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="ih-bar ih-bar-q"></span><span class="ih-caret"></span></div><div class="ih-card ih-answer"><div class="ih-answer-head"><span class="ih-ico ih-ico-ai"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span class="ih-bar" style="width:46%"></span></div><span class="ih-bar ih-line" style="width:100%"></span><span class="ih-bar ih-line" style="width:84%"></span><span class="ih-bar ih-line" style="width:62%"></span><div class="ih-cites"><span></span><span class="is-you"></span><span></span></div></div><div class="ih-card ih-growth"><svg viewBox="0 0 64 32" class="ih-spark"><path d="M2 28 L14 22 L24 24 L36 14 L46 16 L62 4"/></svg><span class="ih-up"><svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span></div></div>
       </div>
     </section>
 
@@ -2050,253 +2460,49 @@
     <!-- =========================================
          B2B SEO
     ========================================= -->
-    <section class="section" id="inbound-seo" aria-labelledby="seo-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker">B2B SEO</span>
-          <h2 id="seo-heading">B2B SEO, Semantic SEO and Programmatic SEO</h2>
-          <p class="section-lede">Most SEO programs fail B2B companies for a predictable reason: they treat all keywords the same. A buyer who has just recognised a problem searches very differently from a buyer who is comparing vendors and studying pricing signals.</p>
-        </div>
 
-        <div class="service-detail-grid">
-          <div class="service-detail-col reveal reveal-delay-1">
-            <div class="service-detail-body">
-              <p>MOTM builds keyword maps that cover six stages of the buying journey, from initial problem awareness through to vendor selection. Every question is assigned to a single page. That prevents competing pages from splitting authority and gives search engines a clear signal about what each page is for. Semantic SEO — structuring content so that search engines understand what a page is genuinely about, not just what keywords it contains — is applied throughout.</p>
-              <p>For companies with many services, industries, products or locations, Programmatic SEO provides a method for building pages at scale without publishing thin or near-identical content. Before any large rollout, we launch and measure 20 to 50 pilot pages. If the pilot data supports expansion, we proceed. If it does not, we adjust the template before committing further resources.</p>
-              <p>Every piece of content published through this program has one owner, one purpose and has passed three checks: accuracy, expert review and plain-language review.</p>
-            </div>
-          </div>
+    <!-- PDF CONTENT -->
+<section class="pc-section" id="how-does-inbound-lead-generation-work-for-b2b" aria-labelledby="how-does-inbound-lead-generation-work-for-b2b-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-does-inbound-lead-generation-work-for-b2b-h">How does inbound lead generation work for B2B?</h2>
+<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Stage</th><th scope="col">What buyers do</th><th scope="col">What MOTM builds</th></tr></thead><tbody><tr><td>Find</td><td>Search Google or ask an AI tool about a problem or supplier</td><td>SEO, AEO and GEO foundations and pages</td></tr><tr><td>Trust</td><td>Compare vendors, read proof, check experts</td><td>Case studies, specifications, named authors, third-party mentions</td></tr><tr><td>Enquire</td><td>Fill in a form, call or request a quote</td><td>Clear calls to action and short forms matched to the buyer's stage</td></tr><tr><td>Qualify</td><td>Wait for a reply</td><td>Scoring against your ideal customer profile and a reply within hours</td></tr><tr><td>Follow up</td><td>Compare you with two other suppliers</td><td>Nurture, reminders and sales hand-over with full context</td></tr></tbody></table></div>
+</div></section>
+<section class="pc-section pc-alt" id="what-research-comes-first" aria-labelledby="what-research-comes-first-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-research-comes-first-h">What research comes first?</h2>
+<ul class="pc-list reveal"><li><strong>Buyer research.</strong> We interview your sales team and best customers to learn who decides, what they worry about and which words they use.</li><li><strong>Search research.</strong> We map the problem, comparison, vendor and pricing searches in each target country, by buying stage and role.</li><li><strong>AI prompt research.</strong> We test what buyers ask ChatGPT, Gemini and Perplexity and note who is named. See <a href="solutions/geo.html">GEO services</a>.</li><li><strong>Competitor research.</strong> We find where rivals rank, are quoted and convert, and where they leave gaps.</li></ul>
+</div></section>
+<section class="pc-section" id="what-does-motm-do-to-generate-inbound-leads" aria-labelledby="what-does-motm-do-to-generate-inbound-leads-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-does-motm-do-to-generate-inbound-leads-h">What does MOTM do to generate inbound leads?</h2>
+<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Workstream</th><th scope="col">What we do</th><th scope="col">Page</th></tr></thead><tbody><tr><td>Search visibility</td><td>Rank for the problem, category and comparison searches that bring buyers</td><td><a href="solutions/b2b-seo.html">B2B SEO</a></td></tr><tr><td>Scale</td><td>Build many useful pages for industries, products or locations</td><td><a href="solutions/programmatic-seo.html">Programmatic SEO</a></td></tr><tr><td>Answer visibility</td><td>Be the answer in snippets, AI Overviews and voice results</td><td><a href="solutions/aeo.html">AEO</a></td></tr><tr><td>AI recommendation</td><td>Be named by ChatGPT, Gemini, Perplexity and Claude</td><td><a href="solutions/geo.html">GEO</a></td></tr><tr><td>Proof and trust</td><td>Case studies, guides and expert content that convince a buying committee</td><td><a href="solutions/content-authority.html">Content and Authority</a></td></tr><tr><td>Conversion</td><td>Landing pages, forms and calls to action tuned to each buyer stage</td><td>This page</td></tr></tbody></table></div>
+</div></section>
+<section class="pc-section pc-alt" id="how-do-we-turn-visitors-into-qualified-leads" aria-labelledby="how-do-we-turn-visitors-into-qualified-leads-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-do-we-turn-visitors-into-qualified-leads-h">How do we turn visitors into qualified leads?</h2>
+<h3 class="pc-h3 reveal">1. Match the page to the intent</h3>
+<p class="pc-p reveal">A buyer reading a guide needs a checklist, not a sales call. A buyer on a pricing page needs a quote form. Every page offers the next step that fits.</p>
+<h3 class="pc-h3 reveal">2. Keep forms short and honest</h3>
+<p class="pc-p reveal">We ask for what sales needs to qualify, and no more. Each form states what happens next and when.</p>
+<h3 class="pc-h3 reveal">3. Score and route fast</h3>
+<p class="pc-p reveal">Enquiries are scored against your ideal customer profile and sent to the right person. Our target response time is hours, not days.</p>
+<h3 class="pc-h3 reveal">4. Learn from every lead</h3>
+<p class="pc-p reveal">Sales feedback on lead quality feeds back into keywords, pages and offers, so next month brings better enquiries, not only more of them.</p>
+</div></section>
+<section class="pc-section" id="does-inbound-lead-generation-work-in-international-markets" aria-labelledby="does-inbound-lead-generation-work-in-international-markets-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="does-inbound-lead-generation-work-in-international-markets-h">Does inbound lead generation work in international markets?</h2>
+<p class="pc-p reveal">Yes, when each market is treated as its own audience. Buyers in the UK, the UAE, Australia, the USA or Singapore use different terms, trust different directories and see different AI answers. We research and write per market, connect versions with hreflang and report leads by country. The method is in <a href="blog/international-seo-b2b.html">International SEO for B2B</a>.</p>
+</div></section>
+<section class="pc-section pc-alt" id="how-long-does-inbound-take-and-how-do-we-measure-it" aria-labelledby="how-long-does-inbound-take-and-how-do-we-measure-it-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-long-does-inbound-take-and-how-do-we-measure-it-h">How long does inbound take, and how do we measure it?</h2>
+<figure class="pc-figure reveal"><img src="assets/reporting-unified-dashboard.jpg" alt="Unified reporting dashboard connecting search, AI visibility, leads and pipeline" loading="lazy"></figure>
+<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Measure</th><th scope="col">What it tells you</th><th scope="col">Typical timing</th></tr></thead><tbody><tr><td>Technical and answer fixes live</td><td>The site can be found, read and quoted</td><td>Weeks</td></tr><tr><td>Rankings and AI mentions</td><td>Visibility for target searches and questions</td><td>Three to six months</td></tr><tr><td>Qualified enquiries</td><td>Leads that match your ideal customer profile</td><td>Grows with visibility</td></tr><tr><td>Meetings and pipeline</td><td>Revenue influence, reviewed with your sales data</td><td>Follows your sales cycle</td></tr></tbody></table></div>
+</div></section>
+<section class="pc-section" id="what-do-you-receive" aria-labelledby="what-do-you-receive-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-do-you-receive-h">What do you receive?</h2>
+<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Deliverable</th><th scope="col">Description</th></tr></thead><tbody><tr><td>Buyer and market research pack</td><td>Ideal customer profile, keyword map and AI prompt set, by market</td></tr><tr><td>90-day roadmap</td><td>Technical fixes, priority pages and answer-ready rewrites in order</td></tr><tr><td>Lead qualification process</td><td>Scoring rules, routing and response targets</td></tr><tr><td>Monthly report</td><td>Rankings, AI visibility, leads, meetings and pipeline in one view</td></tr></tbody></table></div>
+</div></section>
+<section class="pc-section pc-alt" id="proof-points" aria-labelledby="proof-points-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="proof-points-h">Proof points</h2>
+<div class="pc-stats reveal"><div class="pc-stat"><div class="pc-stat-value">Hours</div><p>Target response time for new enquiries, not days</p></div><div class="pc-stat"><div class="pc-stat-value">4</div><p>Buyer-research inputs before any page is written</p></div><div class="pc-stat"><div class="pc-stat-value">1 report</div><p>Search, AI visibility, leads and pipeline together</p></div></div>
+</div></section>
+<section class="pc-section" id="what-can-inbound-not-promise" aria-labelledby="what-can-inbound-not-promise-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-can-inbound-not-promise-h">What can inbound not promise?</h2>
+<p class="pc-p reveal">Inbound depends on demand that already exists and on search engines and AI tools we do not control. We do not promise rankings, citations or a fixed number of leads. We promise a researched plan, steady execution and honest reporting. If buyers are not yet searching for what you sell, outbound is the faster route.</p>
+</div></section>
+<section class="pc-section pc-alt" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="pc-faq"><details class="pc-faq-item reveal"><summary><h3>What is inbound lead generation in B2B?</h3></summary><div class="pc-faq-a"><p>It is attracting buyers who are already looking for a solution, through search, AI answers and useful content, and turning their interest into qualified enquiries.</p></div></details><details class="pc-faq-item reveal"><summary><h3>How is inbound different from outbound?</h3></summary><div class="pc-faq-a"><p>Inbound waits for the buyer to search and makes sure they find you. Outbound reaches chosen companies directly. Inbound compounds more slowly, outbound produces conversations sooner. See <a href="services-outbound-lead-generation.html">outbound lead generation</a>.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Can inbound work without paid ads?</h3></summary><div class="pc-faq-a"><p>Yes. Organic pages keep working after publication. Some companies add paid search for speed, and we can advise on that, but our programs do not depend on it.</p></div></details><details class="pc-faq-item reveal"><summary><h3>How many leads can I expect?</h3></summary><div class="pc-faq-a"><p>It depends on your market size, competition and offer. The free <a href="audit.html">audit</a> estimates the opportunity before you commit.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Do you generate inbound leads for international markets?</h3></summary><div class="pc-faq-a"><p>Yes. We research and build per market, for example the UK and Europe, the UAE, Australia, the USA and Singapore, alongside India.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Can I combine inbound with outbound?</h3></summary><div class="pc-faq-a"><p>Yes, and most clients do. Both share one body of research and one report through the <a href="revenue-engine.html">Revenue Engine</a>.</p></div></details></div>
+</div></section>
+<section class="pc-section pc-cta-band" id="turn-search-into-a-steady-source-of-enquiries" aria-labelledby="turn-search-into-a-steady-source-of-enquiries-h"><div class="pc-container pc-cta-inner"><h2 class="pc-h2 reveal" id="turn-search-into-a-steady-source-of-enquiries-h">Turn search into a steady source of enquiries</h2><p class="pc-p reveal">Your free audit shows where you appear in Google and AI answers, what buyers search for and what to fix first.</p>
+<div class="pc-btns reveal"><a href="audit.html" class="btn btn-primary">Get My Free Visibility Audit</a><a href="services-outbound-lead-generation.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">Explore Outbound Lead Generation</a></div></div></section>
 
-          <div class="service-items-col">
-            <div class="service-item reveal reveal-delay-1">
-              <h3>Six-stage keyword mapping</h3>
-              <p>Keywords are mapped across six stages of the buying journey — from the moment a buyer first recognises a problem through to the point where they are comparing vendors. Each stage gets its own content strategy, not a one-size approach.</p>
-            </div>
-            <div class="service-item reveal reveal-delay-2">
-              <h3>One owner per question</h3>
-              <p>Every question or keyword is assigned to a single page. This removes competing pages, concentrates authority and gives search engines an unambiguous picture of what each page covers.</p>
-            </div>
-            <div class="service-item reveal reveal-delay-3">
-              <h3>Semantic SEO</h3>
-              <p>Content is structured so search engines understand the real topic of a page — not just the presence of a target keyword. This matters especially for B2B categories where buyers use varied language to describe the same problem.</p>
-            </div>
-            <div class="service-item reveal reveal-delay-4">
-              <h3>Programmatic SEO with pilot testing</h3>
-              <p>For companies that need many pages across industries, products or locations, we build a tested template first. Between 20 and 50 pilot pages go live and are measured before any wider rollout. Zero thin or duplicate pages are knowingly published.</p>
-            </div>
-            <div class="service-item reveal reveal-delay-5">
-              <h3>Expert review before publishing</h3>
-              <p>100% of technical claims are reviewed by a subject-matter expert before any page is published. Accuracy is not a final check — it is built into the process from the first draft.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-rule" aria-hidden="true"></div>
-
-    <!-- =========================================
-         AI VISIBILITY
-    ========================================= -->
-    <section class="section section-alt" id="inbound-ai-visibility" aria-labelledby="ai-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker">AI Visibility</span>
-          <h2 id="ai-heading">AI Visibility: <span class="accent-word">AEO and GEO</span></h2>
-          <p class="section-lede">A growing number of B2B buyers now start their vendor research by asking an AI tool a direct question. The tools return a short list. Buyers use that list to decide who to contact. In many cases, they do not visit a website until they have already formed a preference.</p>
-        </div>
-
-        <div class="service-detail-grid reverse">
-          <div class="service-detail-col reveal reveal-delay-1">
-            <div class="service-detail-body">
-              <p>If your company is not in that list — or if it is described inaccurately — you lose consideration before the first conversation. This is not a future risk. It is happening now in most B2B categories.</p>
-              <p>Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) are the disciplines that address this. AEO focuses on how your company and its expertise are represented in AI-generated answers. GEO focuses on how the content you publish influences the way generative models describe what you do and who you serve.</p>
-              <p>MOTM tests AI visibility every month using a real prompt basket of 30 to 50 buyer questions, run across four tools. AI visibility is tested and optimised separately per market, because the same tool can return different answers for buyers in different countries. Measurement method is not hidden — it is documented and shared with you directly.</p>
-            </div>
-
-            <div class="ai-stat-row">
-              <div class="ai-stat-chip">
-                <span class="stat-number">30–50</span>
-                <span class="stat-label">Prompts / month</span>
-              </div>
-              <div class="ai-stat-chip">
-                <span class="stat-number">4</span>
-                <span class="stat-label">AI tools tested</span>
-              </div>
-              <div class="ai-stat-chip">
-                <span class="stat-number">100%</span>
-                <span class="stat-label">Method visible</span>
-              </div>
-            </div>
-
-            <div class="tools-grid" style="margin-top:1.5rem;">
-              <span class="tool-badge"><span class="tool-badge-dot"></span>ChatGPT</span>
-              <span class="tool-badge"><span class="tool-badge-dot"></span>Gemini</span>
-              <span class="tool-badge"><span class="tool-badge-dot"></span>Perplexity</span>
-              <span class="tool-badge"><span class="tool-badge-dot"></span>Claude</span>
-            </div>
-          </div>
-
-          <div class="service-items-col">
-            <div class="service-item reveal reveal-delay-1">
-              <h3>Monthly prompt basket testing</h3>
-              <p>Each month, 30 to 50 real buyer questions are submitted to ChatGPT, Gemini, Perplexity and Claude. Results are recorded, tracked over time and compared against competitors.</p>
-            </div>
-            <div class="service-item reveal reveal-delay-2">
-              <h3>Accurate representation, not just presence</h3>
-              <p>Being mentioned is not enough if the description is wrong. We track how AI tools describe your services, your markets and your positioning — and work to correct inaccuracies through content and structured data.</p>
-            </div>
-            <div class="service-item reveal reveal-delay-3">
-              <h3>Per-market testing</h3>
-              <p>AI tools do not always return the same answers across geographies. Visibility is tested and optimised separately for each market you operate in.</p>
-            </div>
-            <div class="service-item reveal reveal-delay-4">
-              <h3>Transparent measurement</h3>
-              <p>The method we use to test and report AI visibility is documented and shared. We do not report a number without showing how it was produced.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-rule" aria-hidden="true"></div>
-
-    <!-- =========================================
-         CONTENT & AUTHORITY
-    ========================================= -->
-    <section class="section" id="inbound-content" aria-labelledby="content-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker">Content &amp; Authority</span>
-          <h2 id="content-heading">Content and Authority Building</h2>
-          <p class="section-lede">Content that generates qualified B2B leads is not the same as content that generates traffic. A buyer who downloads a generic industry overview and a buyer who reads a detailed answer to a problem they are actively trying to solve are not equivalent. Only one of them is close to an enquiry.</p>
-        </div>
-
-        <div class="service-detail-grid">
-          <div class="service-detail-col reveal reveal-delay-1">
-            <div class="service-detail-body">
-              <p>The content MOTM produces is built from the keyword maps and buyer research that underpin the whole inbound program. Before anything is written, we know which stage of the buying journey a piece of content serves, which role in a buying committee it is aimed at, and what question it needs to answer with enough accuracy to build confidence.</p>
-              <p>B2B purchases — especially considered ones — often involve several people. A technical evaluator, a commercial decision-maker and an end user may all consume content about the same product or service, but they care about different things. Content that treats all of them the same misses most of them. We map content to buying committee roles so that each piece has a specific job.</p>
-              <p>Every piece of content published under this program goes through three checks before it is live: an accuracy check, an expert review of all technical claims, and a plain-language review to ensure it reads clearly for a buyer who is not already a specialist.</p>
-            </div>
-          </div>
-
-          <div class="service-items-col">
-            <div class="service-item reveal reveal-delay-1">
-              <h3>Buying journey mapping</h3>
-              <p>Every piece of content is placed against the six-stage buying journey map before it is briefed. Content written without this context tends to attract visitors who are not close to buying.</p>
-            </div>
-            <div class="service-item reveal reveal-delay-2">
-              <h3>Buying committee focus</h3>
-              <p>Different roles in a purchasing decision need different content. Technical evaluators, commercial leads and operational stakeholders each get content that speaks to what they actually need to know.</p>
-            </div>
-            <div class="service-item reveal reveal-delay-3">
-              <h3>Three-check publishing process</h3>
-              <p>Before any content is published, it passes an accuracy check, a subject-matter expert review of all technical claims, and a plain-language review. All three checks apply to every piece, without exception.</p>
-            </div>
-            <div class="service-item reveal reveal-delay-4">
-              <h3>100% expert review of technical claims</h3>
-              <p>Any claim that requires specialist knowledge is reviewed by someone with that knowledge before the content goes live. This protects credibility and ensures that the content can hold up to scrutiny from a technically informed buyer.</p>
-            </div>
-            <div class="service-item reveal reveal-delay-5">
-              <h3>Authority building, not traffic generation</h3>
-              <p>The goal of the content program is to establish your company as a credible, visible answer to the questions your buyers are asking — and to connect that visibility to enquiries, not just page views.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-rule" aria-hidden="true"></div>
-
-    <!-- =========================================
-         REPORTING
-    ========================================= -->
-    <section class="section section-alt" id="inbound-reporting" aria-labelledby="reporting-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker">Reporting</span>
-          <h2 id="reporting-heading">What Success Looks Like — and How It Is <span class="accent-word">Measured</span></h2>
-          <p class="section-lede">Rankings and traffic are not business outcomes. They are inputs. A company can rank on page one for a category term and still see no qualified enquiries if the keyword attracts the wrong visitors or the offer does not match what buyers are looking for at that stage.</p>
-        </div>
-
-        <div class="split-band reveal">
-          <div class="split-image-col">
-            <img
-              src="assets/reporting-unified-dashboard.jpg"
-              alt="Analyst reviewing unified performance report combining rankings, AI mentions, and pipeline metrics"
-              width="1200"
-              height="900"
-              loading="lazy"
-            >
-          </div>
-          <div class="split-content-col">
-            <p style="font-size:1rem;line-height:1.8;color:var(--text-secondary);">MOTM reports inbound performance through one unified report that covers rankings, AI mentions, leads, meetings and pipeline together. The connections between these numbers are shown, not assumed. If rankings are improving but leads are not, the report shows that — and the explanation is part of the conversation, not buried in a footnote.</p>
-            <p style="font-size:1rem;line-height:1.8;color:var(--text-secondary);margin-top:1rem;">The measurement method is shown in full. You can see which prompts were used in the AI testing, which keywords are tracked and why, and how a lead is defined for the purposes of the report.</p>
-
-            <div class="reporting-metrics">
-              <div class="reporting-metric">
-                <div class="reporting-metric-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-                </div>
-                <div class="reporting-metric-body">
-                  <h4>One unified report</h4>
-                  <p>Rankings, AI mentions, leads, meetings and pipeline reported together in a single document.</p>
-                </div>
-              </div>
-              <div class="reporting-metric">
-                <div class="reporting-metric-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                </div>
-                <div class="reporting-metric-body">
-                  <h4>Method shown, not hidden</h4>
-                  <p>Every metric comes with a clear explanation of how it was produced. No black boxes.</p>
-                </div>
-              </div>
-              <div class="reporting-metric">
-                <div class="reporting-metric-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-                </div>
-                <div class="reporting-metric-body">
-                  <h4>Commercial metrics first</h4>
-                  <p>Qualified leads, meetings booked and pipeline contribution are the primary measures. Rankings are leading indicators, not the end goal.</p>
-                </div>
-              </div>
-              <div class="reporting-metric">
-                <div class="reporting-metric-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c1.66 0 3.2.45 4.53 1.24"/></svg>
-                </div>
-                <div class="reporting-metric-body">
-                  <h4>No invented benchmarks</h4>
-                  <p>We do not promise a fixed number of rankings improvements or AI citations. Performance is tracked honestly against a baseline.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================
-         CTA BAND
-    ========================================= -->
-    <section class="cta-band" id="inbound-cta" aria-labelledby="cta-heading">
-      <div class="container">
-        <div class="cta-band-inner reveal">
-          <span class="kicker">Free Search &amp; AI Visibility Audit</span>
-          <h2 id="cta-heading">Find Out Where You Stand</h2>
-          <p>If you are not sure how visible your company is to qualified buyers — in search or in AI-generated answers — the free Search and AI Visibility Audit is the fastest way to find out. We will look at how your company appears across search and AI tools for the questions your buyers are actually asking. No obligation, no sales script.</p>
-          <div class="cta-band-actions">
-            <a href="#contact" class="btn btn-primary">Request a Free Audit</a>
-            <a href="/our-method" class="btn btn-ghost" style="color:rgba(255,255,255,0.65);border-color:rgba(255,255,255,0.18);">See Our Method</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================
-         CONTACT SECTION
-    ========================================= -->
     <section class="contact-section" id="contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="contact-grid">
@@ -2354,51 +2560,6 @@
 
   </main>
 
-  <!-- =============================================
-       SHARED FOOTER
-  ============================================= -->
-  <footer id="site-footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <img
-            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png"
-            alt="MOTM Technologies"
-            class="footer-logo"
-            width="160"
-            height="32"
-          >
-          <p>B2B Lead Generation Built on Research, Not Guesswork. We help B2B companies get found by the right buyers and reach the right prospects.</p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Services</h4>
-          <ul role="list">
-            <li><a href="/services-inbound-lead-generation">Inbound Lead Generation</a></li>
-            <li><a href="/services-outbound-lead-generation">Outbound Lead Generation</a></li>
-            <li><a href="/services-ai-visibility">AI Visibility (AEO + GEO)</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Company</h4>
-          <ul role="list">
-            <li><a href="/who-we-serve">Who We Serve</a></li>
-            <li><a href="/our-method">Our Method</a></li>
-            <li><a href="/insights">Insights</a></li>
-            <li><a href="mailto:hello@motm.tech">hello@motm.tech</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2025 MOTM Technologies. All rights reserved.</p>
-        <p style="font-size:0.78rem;color:rgba(255,255,255,0.22);">
-          Research-led B2B growth for companies that need results, not reports.
-        </p>
-      </div>
-    </div>
-  </footer>
 
   <!-- =============================================
        MAIN SCRIPT
@@ -2829,21 +2990,75 @@
         margin-top: 40px;
       }
     }
-  </style>
+  
+    /* Text wordmark (replaces logo image) */
+    #footer .footer-wordmark { display: inline-flex; align-items: baseline; font-family: var(--font-display, 'Space Grotesk', sans-serif); font-size: 2rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+    #footer .footer-wordmark .fw-a { color: #ffffff; }
+    #footer .footer-wordmark .fw-b { color: var(--brand-accent, #cd3e2d); }
+
+    /* Link columns: Services / Company / Get in Touch */
+    #footer .footer-inner { grid-template-columns: 2fr 1fr 1fr 1fr; }
+    #footer .footer-touch li { font-size: 0.875rem; color: color-mix(in srgb, var(--brand-bg, #ffffff) 45%, transparent); }
+    #footer .footer-touch-label { margin-right: 4px; }
+    #footer .footer-touch li a { display: inline; }
+    #footer .footer-copy a { color: inherit; text-decoration: none; transition: color .18s ease; }
+    #footer .footer-copy a:hover { color: color-mix(in srgb, var(--brand-bg, #ffffff) 95%, transparent); }
+    @media (max-width: 1024px) { #footer .footer-inner { grid-template-columns: 1fr 1fr 1fr; } #footer .footer-brand { grid-column: 1 / -1; } }
+    @media (max-width: 760px) { #footer .footer-inner { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { #footer .footer-inner { grid-template-columns: 1fr; } }
+
+    /* ══ Premium footer skin (visual only; content & links unchanged) ══ */
+    #footer { background: #0b0b0c; padding-top: 88px; isolation: isolate; }
+    #footer::before { height: 1px; opacity: 1; background: linear-gradient(90deg, transparent, rgba(205,62,45,0.9) 30%, #ff7a66 50%, rgba(205,62,45,0.9) 70%, transparent); }
+    #footer::after { content: 'MOTM'; position: absolute; left: 50%; bottom: -0.18em; z-index: -1; transform: translateX(-50%); pointer-events: none; user-select: none;
+      font-family: var(--font-display, 'Space Grotesk', sans-serif); font-weight: 700; font-size: clamp(7rem, 22vw, 20rem); line-height: 1; letter-spacing: -0.06em;
+      color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.06); background: linear-gradient(180deg, rgba(205,62,45,0.10), transparent 70%); -webkit-background-clip: text; background-clip: text; }
+    #footer .footer-inner { position: relative; padding-bottom: 8px; }
+    #footer .footer-inner::before { content: ''; position: absolute; left: -10%; top: -40%; width: 60%; height: 140%; z-index: -1; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(205,62,45,0.14), transparent); }
+
+    /* brand */
+    #footer .footer-wordmark { font-size: 2.6rem; }
+    #footer .footer-logo-wrap { height: 44px; }
+    #footer .footer-tagline { font-size: 0.95rem; color: rgba(255,255,255,0.6); max-width: 32ch; }
+    #footer .footer-contact-list { gap: 10px; }
+    #footer .footer-contact-list li { width: fit-content; padding: 8px 14px 8px 8px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.78); transition: background .25s ease, border-color .25s ease; }
+    #footer .footer-contact-list li svg { box-sizing: content-box; width: 13px; height: 13px; padding: 7px; border-radius: 50%; background: var(--brand-accent, #cd3e2d); color: #fff; opacity: 1; }
+    #footer .footer-contact-list li:hover { background: rgba(205,62,45,0.12); border-color: rgba(205,62,45,0.45); }
+    #footer .footer-contact-list li a:hover { color: #fff; }
+
+    /* columns */
+    #footer .footer-col-title { display: flex; align-items: center; gap: 10px; color: #fff; font-size: .78rem; letter-spacing: .16em; }
+    #footer .footer-col-title::before { content: ''; width: 16px; height: 2px; border-radius: 2px; background: var(--brand-accent, #cd3e2d); }
+    #footer .footer-col-links { gap: 12px; }
+    #footer .footer-col-links li a { color: rgba(255,255,255,0.6); transition: color .2s ease, transform .3s cubic-bezier(.22,1,.36,1); }
+    #footer .footer-col-links li a:hover { color: #fff; transform: translateX(4px); }
+    #footer .footer-col-links li a .link-arrow { color: var(--brand-accent, #cd3e2d); }
+    #footer .footer-touch li { display: flex; flex-direction: column; gap: 3px; color: rgba(255,255,255,0.4); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+    #footer .footer-touch li a { font-size: .95rem; letter-spacing: 0; text-transform: none; color: #fff; }
+    #footer .footer-touch li a:hover { color: #ff8a78; transform: none; }
+    #footer .footer-touch { gap: 18px; }
+
+    /* bottom bar */
+    #footer .footer-bottom { position: relative; margin-top: 72px; padding: 26px 0 32px; border-top: none; }
+    #footer .footer-bottom::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04)); }
+    #footer .footer-copy { color: rgba(255,255,255,0.42); }
+    #footer .footer-copy strong { color: rgba(255,255,255,0.75); }
+    #footer .footer-accent-dot { width: 5px; height: 5px; box-shadow: 0 0 8px rgba(205,62,45,0.9); }
+    @media (max-width: 640px) {
+      #footer { padding-top: 64px; }
+      #footer .footer-wordmark { font-size: 2.2rem; }
+      #footer::after { font-size: 32vw; }
+    }
+    @media (prefers-reduced-motion: reduce) { #footer .footer-col-links li a { transition: none; } }
+</style>
 
   <div class="footer-inner">
     <!-- Brand column -->
     <div class="footer-brand">
       <div class="footer-logo-wrap">
-        <img
-          src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png"
-          alt="MOTM Technologies"
-          class="footer-logo-img"
-          width="180"
-          height="36"
-          loading="lazy"
-          decoding="async"
-        >
+        <span class="footer-wordmark" role="img" aria-label="MOTM"><span class="fw-a">MO</span><span class="fw-b">TM</span></span>
       </div>
       <p class="footer-tagline">
         Revenue growth through intelligent inbound, outbound, and AI-native visibility strategies.
@@ -2872,15 +3087,7 @@
       <p class="footer-col-title">Services</p>
       <ul class="footer-col-links">
         <li>
-          <a href="/services">
-            All Services
-            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </li>
-        <li>
-          <a href="/services-inbound-lead-generation">
+          <a href="services-inbound-lead-generation.html">
             Inbound Lead Generation
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
               <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2888,7 +3095,7 @@
           </a>
         </li>
         <li>
-          <a href="/services-outbound-lead-generation">
+          <a href="services-outbound-lead-generation.html">
             Outbound Lead Generation
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
               <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2896,8 +3103,32 @@
           </a>
         </li>
         <li>
-          <a href="/services-ai-visibility">
-            AI Visibility (AEO + GEO)
+          <a href="solutions/b2b-seo.html">
+            B2B SEO
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="solutions/semantic-seo.html">
+            Semantic SEO
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="solutions/programmatic-seo.html">
+            Programmatic SEO
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="services.html">
+            All Services
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
               <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -2911,15 +3142,15 @@
       <p class="footer-col-title">Company</p>
       <ul class="footer-col-links">
         <li>
-          <a href="/who-we-serve">
-            Who We Serve
+          <a href="about.html">
+            About
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
               <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </li>
         <li>
-          <a href="/our-method">
+          <a href="our-method.html">
             Our Method
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
               <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2927,8 +3158,16 @@
           </a>
         </li>
         <li>
-          <a href="/insights">
-            Insights
+          <a href="pricing.html">
+            Pricing
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="contact.html">
+            Contact
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
               <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -2937,34 +3176,12 @@
       </ul>
     </div>
 
-    <!-- Get Started column -->
+    <!-- Get in Touch column -->
     <div class="footer-col">
-      <p class="footer-col-title">Get Started</p>
-      <ul class="footer-col-links">
-        <li>
-          <a href="/services-inbound-lead-generation">
-            Inbound Strategy
-            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </li>
-        <li>
-          <a href="/services-outbound-lead-generation">
-            Outbound Strategy
-            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </li>
-        <li>
-          <a href="/services-ai-visibility">
-            AI Visibility Audit
-            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </li>
+      <p class="footer-col-title">Get in Touch</p>
+      <ul class="footer-col-links footer-touch">
+        <li><span class="footer-touch-label">Email:</span> <a href="mailto:hello@motm.tech">hello@motm.tech</a></li>
+        <li><span class="footer-touch-label">Phone:</span> <a href="tel:+918885831688">+91 88858 31688</a></li>
       </ul>
     </div>
   </div>
@@ -2977,9 +3194,9 @@
       All rights reserved.
     </p>
     <p class="footer-copy">
-      hello@motm.tech
+      <a href="mailto:hello@motm.tech">hello@motm.tech</a>
       <span class="footer-accent-dot"></span>
-      +91 88858 31688
+      <a href="tel:+918885831688">+91 88858 31688</a>
     </p>
   </div>
 
