@@ -1012,6 +1012,307 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
   .wx-ring-2,.wx-hub,.wx-card,.wx-kicker-dot{animation:none}
   .wx-node,.wx-lines line{animation:none;opacity:1}
 }
+/* ─── INDUSTRY COMPONENTS (shared with the industry pages) ──────────── */
+main:has(> .sa-hero:first-child){padding-top:0}
+.ab-wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.ab-sec{padding:6rem 0;background:#fff;color:var(--brand-fg,#111)}
+.ab-sec.ab-warm{background:#f7f6f4}
+.ab-eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.ab-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
+.ab-h2{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;color:var(--brand-fg,#111);max-width:22ch}
+.ab-lead{margin:1rem 0 0;font-size:1.0625rem;line-height:1.75;color:#4a4a4a;max-width:58ch}
+.ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
+.ab-head .ab-lead{margin:0}
+.ab-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+.ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ab-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
+.ab-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
+.ab-actions .btn-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
+.ab-actions .btn-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.ab-actions .btn-primary:hover svg{transform:translateX(4px)}
+.ab-actions .btn-outline{background:#fff;border-color:#d9d3cd}
+
+/* hero */
+.sa-hero{position:relative;overflow:hidden;isolation:isolate;padding:calc(72px + 4.5rem) 0 5rem;background:#f7f6f4}
+.sa-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 520px at 85% 40%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
+.sa-hero::after{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%)}
+.sa-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+.sa-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
+  font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
+.sa-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
+.sa-hero h1{margin:0 0 1.4rem;max-width:16ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.4rem,4.8vw,3.9rem);font-weight:700;line-height:1.03;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+.sa-hero h1 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.sa-hero .ab-lead{margin:0}
+.sa-flow{position:relative;padding:1.25rem;border-radius:22px;background:#fff;border:1px solid #e3ded9;box-shadow:0 50px 90px -45px rgba(17,17,17,0.4);animation:saIn .9s var(--ease-out,ease-out) both}
+@keyframes saIn{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+.sa-flow-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 .9rem;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.sa-flow-h span{display:flex;gap:.3rem}.sa-flow-h span i{width:8px;height:8px;border-radius:50%;background:#e2dcd6}
+.sa-q{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;padding:.7rem .8rem;border-radius:12px;border:1px solid #eee9e4;background:#fbfaf9;
+  animation:saIn .7s var(--ease-out,ease-out) both}
+.sa-q + .sa-q{margin-top:.5rem}
+.sa-q:nth-of-type(1){animation-delay:.3s}.sa-q:nth-of-type(2){animation-delay:.45s}.sa-q:nth-of-type(3){animation-delay:.6s}.sa-q:nth-of-type(4){animation-delay:.75s}
+.sa-q .ab-svg{width:15px;height:15px;color:#8a8580}
+.sa-q-t{font-size:.86rem;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sa-tag{font-size:.66rem;font-weight:600;padding:.22rem .55rem;border-radius:999px;background:#fdf3f1;color:var(--brand-accent-2,#942d20);white-space:nowrap}
+.sa-arrow{display:flex;justify-content:center;margin:.75rem 0}
+.sa-arrow span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f5f2ef;color:#8a8580}
+.sa-arrow .ab-svg{width:15px;height:15px}
+.sa-demo{display:flex;align-items:center;gap:.85rem;padding:.9rem 1rem;border-radius:14px;background:var(--brand-fg,#111);color:#fff;animation:saIn .7s var(--ease-out,ease-out) 1s both}
+.sa-demo .ab-ico{width:38px;height:38px;background:var(--brand-accent,#cd3e2d);color:#fff}
+.sa-demo b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem}
+.sa-demo small{display:block;font-size:.75rem;color:rgba(255,255,255,0.6)}
+.sa-demo em{margin-left:auto;font-style:normal;font-size:.7rem;font-weight:600;padding:.25rem .6rem;border-radius:999px;background:rgba(255,255,255,0.12)}
+
+/* search patterns */
+.sp-list{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none}
+.sp-item{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;padding:1rem 1.15rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
+  box-shadow:0 12px 30px -24px rgba(17,17,17,0.35);transition:border-color .25s,transform .25s}
+.sp-item:hover{border-color:rgba(205,62,45,0.45);transform:translateX(4px)}
+.sp-item .ab-svg{width:18px;height:18px;color:var(--brand-accent,#cd3e2d)}
+.sp-item code{font-family:var(--font-body,'Inter',sans-serif);font-size:.98rem;color:var(--brand-fg,#111)}
+.sp-item code b{font-weight:600;color:var(--brand-accent,#cd3e2d)}
+.sp-tag{font-size:.68rem;font-weight:600;letter-spacing:.04em;padding:.25rem .6rem;border-radius:999px;background:#f5f2ef;color:#6a6a6a;white-space:nowrap}
+.sp-modes{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.sp-modes li{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .8rem;border-radius:999px;background:#fdf5f3;border:1px solid #f2dcd7;font-size:.85rem;font-weight:500}
+.sp-modes li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--brand-accent,#cd3e2d)}
+
+/* build */
+.bd-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.bd-card{grid-column:span 2;display:flex;flex-direction:column;gap:1rem;padding:1.5rem;border-radius:18px;background:#fff;border:1px solid #e6e1dc;transition:transform .3s,box-shadow .3s}
+.bd-card:nth-child(-n+2){grid-column:span 3}
+.bd-card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -32px rgba(17,17,17,0.35)}
+.bd-card h3{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.12rem;font-weight:700;line-height:1.35;color:var(--brand-fg,#111)}
+.bd-top{display:flex;align-items:center;justify-content:space-between}
+.bd-kind{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8a8580}
+.bd-card.is-dark{background:var(--brand-fg,#111);border-color:var(--brand-fg,#111)}
+.bd-card.is-dark h3{color:#fff}
+.bd-card.is-dark .bd-kind{color:rgba(255,255,255,0.55)}
+.bd-card.is-dark .ab-ico{background:rgba(205,62,45,0.22);color:#ff8a7a}
+
+/* proof checklist */
+.pf-board{border-radius:20px;background:#fff;border:1px solid #e3ded9;box-shadow:0 40px 80px -50px rgba(17,17,17,0.35);overflow:hidden}
+.pf-board-h{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.4rem;border-bottom:1px solid #eee9e4;background:#fbfaf9;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.9rem;font-weight:700}
+.pf-board-h span{font-family:var(--font-body,'Inter',sans-serif);font-size:.72rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;background:#e9f5ef;color:#2f7a55}
+.pf-list{margin:0;padding:0;list-style:none}
+.pf-list li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;padding:1.1rem 1.4rem;border-bottom:1px solid #f0ece8;font-size:.98rem;line-height:1.5;color:var(--brand-fg,#111)}
+.pf-list li:last-child{border-bottom:0}
+.pf-list .ab-ico{width:40px;height:40px}
+.pf-ok{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2f9e6b;color:#fff}
+.pf-ok .ab-svg{width:12px;height:12px;stroke-width:3}
+
+/* AI shortlist (dark) */
+.ab-sec.ab-dark{position:relative;overflow:hidden;isolation:isolate;background:#111;color:#fff}
+.ab-dark::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 420px at 100% 0%,rgba(205,62,45,0.25),transparent 65%)}
+.ab-dark .ab-h2{color:#fff}
+.ab-dark .ab-lead{color:rgba(255,255,255,0.72)}
+.ai-dia{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:1rem}
+.ai-srcs{display:flex;flex-direction:column;gap:.55rem}
+.ai-src{padding:.75rem .85rem;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1)}
+.ai-src b{display:block;margin-bottom:.5rem;font-size:.8rem;font-weight:600;color:#fff}
+.ai-src span{display:flex;gap:.3rem}
+.ai-src span i{height:6px;border-radius:6px;background:#ff7a68}
+.ai-src span i:nth-child(1){width:34%}.ai-src span i:nth-child(2){width:26%;opacity:.7}.ai-src span i:nth-child(3){width:20%;opacity:.45}
+.ai-mid{display:flex;flex-direction:column;align-items:center;gap:.5rem;font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,0.55);text-align:center}
+.ai-mid span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff}
+.ai-mid .ab-svg{width:18px;height:18px}
+.ai-out{padding:1rem;border-radius:16px;background:#fff;color:var(--brand-fg,#111)}
+.ai-out-h{display:flex;align-items:center;gap:.5rem;margin-bottom:.8rem;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8a8580}
+.ai-out-h b{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--brand-accent,#cd3e2d)}
+.ai-out-h b::before{content:'';width:9px;height:9px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.ai-out ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.ai-out li{display:flex;align-items:center;gap:.6rem;padding:.55rem .65rem;border-radius:9px;background:#f7f6f4;font-size:.8rem;font-weight:600}
+.ai-out li i{flex:1;height:6px;border-radius:6px;background:#e3ded9}
+.ai-out li.is-you{background:#fdf3f1;box-shadow:inset 0 0 0 1px rgba(205,62,45,0.4)}
+.ai-out li.is-you i{background:rgba(205,62,45,0.35)}
+.ai-align{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.75rem 0 0;padding:0;list-style:none}
+.ai-align li{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .85rem;border-radius:999px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);font-size:.85rem;font-weight:500}
+.ai-align li::before{content:'';width:9px;height:5px;margin-top:-2px;border-left:2px solid #ff7a68;border-bottom:2px solid #ff7a68;transform:rotate(-45deg)}
+
+/* example page */
+.ex-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+.ex-page{position:sticky;top:100px;border-radius:18px;background:#fff;border:1px solid #e3ded9;box-shadow:0 40px 80px -45px rgba(17,17,17,0.35);overflow:hidden}
+.ex-chrome{display:flex;align-items:center;gap:.35rem;padding:.65rem .9rem;border-bottom:1px solid #eee9e4;background:#fbfaf9}
+.ex-chrome i{width:8px;height:8px;border-radius:50%;background:#e2dcd6}
+.ex-chrome span{margin-left:.5rem;padding:.2rem .6rem;border-radius:6px;background:#fff;border:1px solid #eee9e4;font-size:.68rem;color:#8a8580}
+.ex-in{display:flex;flex-direction:column;gap:.75rem;padding:1.15rem}
+.ex-blk{position:relative;padding:.75rem .85rem;border-radius:10px;background:#f7f6f4}
+.ex-blk::after{content:attr(data-n);position:absolute;top:50%;right:-.6rem;translate:0 -50%;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--brand-accent,#cd3e2d);color:var(--brand-accent,#cd3e2d);font-size:.66rem;font-weight:700}
+.ex-title{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:700;color:var(--brand-fg,#111);padding:0 0 .25rem}
+.ex-blk.is-ans{background:#fdf5f3;border-left:3px solid var(--brand-accent,#cd3e2d)}
+.ex-bar{display:block;height:6px;border-radius:6px;background:#e0d9d2}
+.ex-bar + .ex-bar{margin-top:.4rem}
+.ex-flow{display:flex;gap:.4rem}
+.ex-flow span{flex:1;height:38px;border-radius:7px;background:#fff;border:1px solid #e6e1dc}
+.ex-ints{display:flex;gap:.4rem}
+.ex-ints span{width:30px;height:30px;border-radius:8px;background:#fff;border:1px solid #e6e1dc}
+.ex-quote{display:flex;align-items:center;gap:.6rem}
+.ex-quote b{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#e2d6cf,#c9bbb2);flex:none}
+.ex-quote div{flex:1}
+.ex-cta{display:flex;gap:.4rem}
+.ex-cta span{height:28px;border-radius:7px;flex:1;background:var(--brand-accent,#cd3e2d)}
+.ex-cta span + span{background:#fff;border:1px solid #d9d3cd}
+.ex-list{margin:0;padding:0;list-style:none;counter-reset:ex}
+.ex-list li{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;padding:1.3rem 0;border-bottom:1px solid #e9e4df;counter-increment:ex}
+.ex-list li:first-child{padding-top:0}
+.ex-list li:last-child{border-bottom:0}
+.ex-list li::before{content:counter(ex);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff;font-size:.85rem;font-weight:700}
+.ex-list h3{margin:.2rem 0 .35rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.1rem;font-weight:700;color:var(--brand-fg,#111)}
+.ex-list p{margin:0;font-size:.95rem;line-height:1.6;color:#4a4a4a}
+.ex-name{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 1.75rem;padding:.5rem .9rem;border-radius:10px;background:#fff;border:1px solid #e6e1dc;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:.95rem}
+.ex-name .ab-svg{width:16px;height:16px;color:var(--brand-accent,#cd3e2d)}
+
+/* faq */
+.fq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.fq-side{position:sticky;top:100px}
+.fq-help{margin-top:2rem;padding:1.4rem;border-radius:16px;background:var(--brand-fg,#111);color:#fff}
+.fq-help b{display:block;margin-bottom:.35rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem}
+.fq-help p{margin:0 0 1rem;font-size:.9rem;line-height:1.6;color:rgba(255,255,255,0.7)}
+.fq-help a{display:inline-flex;align-items:center;gap:.45rem;color:#fff;font-weight:600;text-decoration:none;font-size:.92rem}
+.fq-help a svg{width:16px;height:16px;transition:transform .25s}
+.fq-help a:hover svg{transform:translateX(4px)}
+.fq-list{display:flex;flex-direction:column;gap:.75rem;counter-reset:fq}
+.fq-item{border:1px solid #e6e1dc;border-radius:16px;background:#fff;transition:border-color .25s,box-shadow .25s;counter-increment:fq}
+.fq-item[open]{border-color:rgba(205,62,45,0.4);box-shadow:0 24px 50px -36px rgba(17,17,17,0.35)}
+.fq-item summary{display:flex;align-items:center;gap:1rem;list-style:none;cursor:pointer;padding:1.15rem 1.25rem;border-radius:16px}
+.fq-item summary::-webkit-details-marker{display:none}
+.fq-item summary::before{content:counter(fq,decimal-leading-zero);flex:none;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700;color:#b5ada6}
+.fq-item[open] summary::before{color:var(--brand-accent,#cd3e2d)}
+.fq-item summary h3{flex:1;margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+.fq-pm{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:#f5f2ef;transition:background .25s}
+.fq-pm::before,.fq-pm::after{content:'';position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:var(--brand-fg,#111)}
+.fq-pm::after{transform:rotate(90deg);transition:transform .3s}
+.fq-item[open] .fq-pm{background:var(--brand-accent,#cd3e2d)}
+.fq-item[open] .fq-pm::before,.fq-item[open] .fq-pm::after{background:#fff}
+.fq-item[open] .fq-pm::after{transform:rotate(0)}
+.fq-item summary:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.fq-a{padding:0 1.25rem 1.25rem calc(1.25rem + 1rem + 1.4rem)}
+.fq-a p{margin:0;font-size:.95rem;line-height:1.7;color:#4a4a4a}
+
+/* cta */
+.ct-panel{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:center;
+  padding:clamp(2rem,5vw,4rem);border-radius:28px;background:#111;color:#fff}
+.ct-panel::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(600px 400px at 90% 10%,rgba(205,62,45,0.35),transparent 65%),radial-gradient(400px 300px at 0% 100%,rgba(205,62,45,0.12),transparent 70%)}
+.ct-panel .ab-h2{color:#fff;font-size:clamp(1.9rem,3.6vw,2.8rem);max-width:16ch}
+.ct-panel .ab-h2 em{font-style:normal;color:#ff7a68}
+.ct-panel .ab-lead{color:rgba(255,255,255,0.75)}
+.ct-rel{padding:1.25rem;border-radius:18px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)}
+.ct-rel small{display:block;margin:0 0 .8rem;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.55)}
+.ct-rel ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.ct-rel a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem .95rem;border-radius:11px;background:rgba(255,255,255,0.05);color:#fff;text-decoration:none;font-weight:500;font-size:.95rem;transition:background .25s}
+.ct-rel a:hover{background:rgba(205,62,45,0.25)}
+.ct-rel a .ab-svg{width:16px;height:16px;color:#ff7a68;transition:transform .25s}
+.ct-rel a:hover .ab-svg{transform:translateX(4px)}
+
+@media (max-width:1060px){
+  .bd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bd-card,.bd-card:nth-child(-n+2){grid-column:span 1}
+  .bd-card:last-child{grid-column:1/-1}
+}
+@media (max-width:960px){
+  .ab-sec{padding:4rem 0}
+  .sa-hero{padding:calc(72px + 3rem) 0 4rem}
+  .sa-hero-grid,.ab-split,.ab-head,.ex-wrap,.fq-wrap,.ct-panel{grid-template-columns:1fr}
+  .ab-head{align-items:start;margin-bottom:2rem}
+  .sa-flow{max-width:560px;width:100%;margin:0 auto}
+  .ex-page,.fq-side{position:static}
+  .ex-page{max-width:460px}
+}
+@media (max-width:620px){
+  .bd-grid{grid-template-columns:1fr}
+  .bd-card:last-child{grid-column:auto}
+  .ab-actions .btn{width:100%;justify-content:center}
+  .sa-q{grid-template-columns:auto 1fr}
+  .sa-tag{grid-column:2;justify-self:start}
+  .sa-q-t{white-space:normal}
+  .sp-item{border-radius:16px;grid-template-columns:auto 1fr}
+  .sp-tag{grid-column:2;justify-self:start}
+  .ai-dia{grid-template-columns:1fr}
+  .ai-mid{flex-direction:row;justify-content:center}
+  .ai-mid span{rotate:90deg}
+  .pf-list li{grid-template-columns:auto 1fr}
+  .pf-ok{display:none}
+  .fq-a{padding-left:1.25rem}
+  .ct-panel{border-radius:20px}
+  .ct-panel .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .sa-flow,.sa-q,.sa-demo{animation:none}
+  .bd-card,.sp-item,.fq-item,.fq-pm,.fq-pm::after,.ct-rel a{transition:none}
+  .bd-card:hover,.sp-item:hover{transform:none}
+}
+/* ─── WHO WE SERVE: content sections ─────────────────────────────────── */
+.ws-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.ws-card a{display:flex;flex-direction:column;gap:.45rem;height:100%;padding:1.35rem 1.3rem 1.2rem;border-radius:18px;background:#fff;border:1px solid #e6e1dc;color:inherit;text-decoration:none;
+  transition:transform .3s,box-shadow .3s,border-color .3s}
+.ws-card a:hover{transform:translateY(-4px);border-color:rgba(205,62,45,0.45);box-shadow:0 26px 50px -32px rgba(17,17,17,0.35)}
+.ws-card a:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:3px}
+.ws-card .ab-ico{margin-bottom:.6rem}
+.ws-card h3{margin:0 0 .35rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.08rem;font-weight:700;line-height:1.3;color:var(--brand-fg,#111)}
+.ws-card small{font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a8580}
+.ws-card p{margin:0;font-size:.92rem;line-height:1.55;color:#4a4a4a}
+.ws-card .url{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:auto;padding-top:.9rem;border-top:1px dashed #e3ddd7;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.7rem;color:var(--brand-accent,#cd3e2d);overflow-wrap:anywhere}
+.ws-card .url svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.ws-card a:hover .url svg{transform:translateX(4px)}
+/* committee */
+.ws-com{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.25rem;align-items:stretch}
+.ws-photo{position:relative;margin:0;min-height:320px;border-radius:22px;overflow:hidden;background:#e7e2dd}
+.ws-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ws-photo figcaption{position:absolute;left:1rem;bottom:1rem;display:flex;align-items:baseline;gap:.5rem;padding:.7rem 1rem;border-radius:14px;background:#111;color:#fff;font-size:.85rem}
+.ws-photo figcaption b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.6rem;color:#ff7a68}
+.ws-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.ws-roles li{display:flex;flex-direction:column;gap:.6rem;padding:1.3rem;border-radius:18px;background:#fff;border:1px solid #e6e1dc}
+.ws-roles h3{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.08rem;font-weight:700;color:var(--brand-fg,#111)}
+.ws-roles .ab-ico{width:40px;height:40px}
+.ws-roles dl{display:flex;flex-direction:column;gap:.2rem;margin:0}
+.ws-roles dt{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a8580}
+.ws-roles dd{margin:0 0 .45rem;font-size:.92rem;line-height:1.5;color:#3d3d3d}
+.ws-roles dd.do{margin:0;padding:.5rem .65rem;border-radius:10px;background:#f4faf6;border:1px solid #e3efe7;color:#1f5133;font-weight:500}
+.ws-roles dt:nth-of-type(2){color:#4f8a66}
+/* method (dark) */
+.ws-method{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.75rem;margin:0;padding:0;list-style:none;counter-reset:none}
+.ws-method li{position:relative;display:flex;flex-direction:column;gap:.9rem;padding:1.3rem 1.15rem;border-radius:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1)}
+.ws-method li:not(:last-child)::after{content:"";position:absolute;right:-.5rem;top:1.7rem;z-index:1;width:9px;height:9px;border-top:2px solid rgba(255,255,255,0.35);border-right:2px solid rgba(255,255,255,0.35);transform:rotate(45deg)}
+.ws-method .n{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.6rem;font-weight:700;line-height:1;color:#ff7a68}
+.ws-method p{margin:0;font-size:.98rem;line-height:1.5;color:rgba(255,255,255,0.88)}
+.ab-sec .ws-method p a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,0.45);text-underline-offset:2px}
+.ab-sec .ws-method p a:hover{color:#ff8a7a}
+/* proof */
+.ws-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border:1px solid #e6e1dc;border-radius:22px;overflow:hidden}
+.ws-stats > div{position:relative;padding:2.1rem 2rem 2rem;border-right:1px solid #eee9e4}
+.ws-stats > div:last-child{border-right:0}
+.ws-stats > div::before{content:"";position:absolute;top:0;left:2rem;width:36px;height:3px;border-radius:0 0 3px 3px;background:var(--brand-accent,#cd3e2d)}
+.ws-stats b{display:block;margin-bottom:.7rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.6rem,4.4vw,3.6rem);font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+.ws-stats em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ws-stats p{margin:0;max-width:30ch;font-size:.95rem;line-height:1.6;color:#4a4a4a}
+/* cta extras */
+.ct-panel .ws-ghost{color:#fff;border-color:rgba(255,255,255,0.3);background:transparent}
+.ct-panel .ws-ghost:hover{color:#fff;border-color:#fff}
+.ws-sectors{display:flex;flex-wrap:wrap;gap:.45rem;align-content:center;padding:1.25rem;border-radius:18px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)}
+.ws-sectors small{flex-basis:100%;margin-bottom:.4rem;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.55)}
+.ws-sectors span{padding:.4rem .75rem;border-radius:999px;background:rgba(255,255,255,0.08);font-size:.82rem;font-weight:500;color:rgba(255,255,255,0.85)}
+.ws-sectors span.is-you{background:var(--brand-accent,#cd3e2d);color:#fff;font-weight:600}
+@media (max-width:1100px){
+  .ws-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ws-method{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ws-method li::after{display:none}
+}
+@media (max-width:960px){
+  .ws-com{grid-template-columns:1fr}
+  .ws-photo{min-height:260px}
+  .ws-stats{grid-template-columns:1fr}
+  .ws-stats > div{border-right:0;border-bottom:1px solid #eee9e4}
+  .ws-stats > div:last-child{border-bottom:0}
+}
+@media (max-width:620px){
+  .ws-grid,.ws-roles,.ws-method{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .ws-card a{transition:none}
+  .ws-card a:hover{transform:none}
+}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -2024,24 +2325,72 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
 
 
     <!-- PDF CONTENT -->
-<section class="pc-section" id="which-industries-does-motm-work-with" aria-labelledby="which-industries-does-motm-work-with-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="which-industries-does-motm-work-with-h">Which industries does MOTM work with?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Sector</th><th scope="col">What buyers decide on</th><th scope="col">Page</th></tr></thead><tbody><tr><td>SaaS and technology</td><td>Integrations, reviews, alternatives, security</td><td><a href="industries/saas-technology.html">/industries/saas-technology</a></td></tr><tr><td>IT and managed services</td><td>Scope, certifications, service levels</td><td><a href="industries/it-managed-services.html">/industries/it-managed-services</a></td></tr><tr><td>Manufacturing and industrial</td><td>Process, material, specification, certification</td><td><a href="industries/manufacturing-industrial.html">/industries/manufacturing-industrial</a></td></tr><tr><td>Professional services</td><td>Named expertise, sector experience, results</td><td><a href="industries/professional-services.html">/industries/professional-services</a></td></tr><tr><td>Financial services and fintech</td><td>Compliance, security, accuracy</td><td><a href="industries/financial-services-fintech.html">/industries/financial-services-fintech</a></td></tr><tr><td>Healthcare and life sciences</td><td>Regulation, evidence, validation</td><td><a href="industries/healthcare-life-sciences.html">/industries/healthcare-life-sciences</a></td></tr><tr><td>Logistics and supply chain</td><td>Lanes, capacity, reliability, cost</td><td><a href="industries/logistics-supply-chain.html">/industries/logistics-supply-chain</a></td></tr><tr><td>Business services</td><td>Outcomes, references, fit for company size</td><td><a href="industries/business-services.html">/industries/business-services</a></td></tr></tbody></table></div>
+<section class="ab-sec" id="which-industries-does-motm-work-with" aria-labelledby="which-industries-does-motm-work-with-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Industries</p><h2 class="ab-h2" id="which-industries-does-motm-work-with-h">Which industries does MOTM work with?</h2></div><p class="ab-lead">Eight sectors, each with its own playbook. Every buyer decides on different things, so every sector page leads with different proof.</p></div>
+<ul class="ws-grid">
+<li class="ws-card reveal"><a href="industries/saas-technology.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.5 18z"/></svg></span><h3>SaaS and technology</h3><small>What buyers decide on</small><p>Integrations, reviews, alternatives, security</p><span class="url">/industries/saas-technology<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+<li class="ws-card reveal"><a href="industries/it-managed-services.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><h3>IT and managed services</h3><small>What buyers decide on</small><p>Scope, certifications, service levels</p><span class="url">/industries/it-managed-services<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+<li class="ws-card reveal"><a href="industries/manufacturing-industrial.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V10l6 4V10l6 4V6l6-3v18z"/><path d="M3 21h18"/></svg></span><h3>Manufacturing and industrial</h3><small>What buyers decide on</small><p>Process, material, specification, certification</p><span class="url">/industries/manufacturing-industrial<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+<li class="ws-card reveal"><a href="industries/professional-services.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h3>Professional services</h3><small>What buyers decide on</small><p>Named expertise, sector experience, results</p><span class="url">/industries/professional-services<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+<li class="ws-card reveal"><a href="industries/financial-services-fintech.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span><h3>Financial services and fintech</h3><small>What buyers decide on</small><p>Compliance, security, accuracy</p><span class="url">/industries/financial-services-fintech<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+<li class="ws-card reveal"><a href="industries/healthcare-life-sciences.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.4 8.8 11.4 8.8 11.4s8.8-6 8.8-11.4z"/></svg></span><h3>Healthcare and life sciences</h3><small>What buyers decide on</small><p>Regulation, evidence, validation</p><span class="url">/industries/healthcare-life-sciences<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+<li class="ws-card reveal"><a href="industries/logistics-supply-chain.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="16.5" cy="18" r="2"/></svg></span><h3>Logistics and supply chain</h3><small>What buyers decide on</small><p>Lanes, capacity, reliability, cost</p><span class="url">/industries/logistics-supply-chain<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+<li class="ws-card reveal"><a href="industries/business-services.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></span><h3>Business services</h3><small>What buyers decide on</small><p>Outcomes, references, fit for company size</p><span class="url">/industries/business-services<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
+</ul>
 </div></section>
-<section class="pc-section pc-alt" id="who-is-in-the-b2b-buying-committee" aria-labelledby="who-is-in-the-b2b-buying-committee-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="who-is-in-the-b2b-buying-committee-h">Who is in the B2B buying committee?</h2>
-<figure class="pc-figure reveal"><img src="assets/wws-india-international.jpg" alt="B2B buyers in India and international markets" loading="lazy"></figure>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Role</th><th scope="col">What they want to know</th><th scope="col">Content that helps</th></tr></thead><tbody><tr><td>Technical evaluator</td><td>Specifications, integration, standards</td><td>Technical guides and datasheets</td></tr><tr><td>Business manager</td><td>Results, cost and timeline</td><td>Case studies and comparison pages</td></tr><tr><td>Executive sponsor</td><td>Risk, return and reputation</td><td>Executive summaries and proof points</td></tr><tr><td>Procurement</td><td>Terms, certifications and references</td><td>Compliance pages and FAQs</td></tr></tbody></table></div>
+<section class="ab-sec ab-warm" id="who-is-in-the-b2b-buying-committee" aria-labelledby="who-is-in-the-b2b-buying-committee-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Buying committee</p><h2 class="ab-h2" id="who-is-in-the-b2b-buying-committee-h">Who is in the B2B buying committee?</h2></div><p class="ab-lead">Four people usually have to agree. Each wants to know something different, so each needs different content.</p></div>
+<div class="ws-com">
+<figure class="ws-photo reveal"><img src="assets/wws-india-international.jpg" alt="B2B buyers in India and international markets" loading="lazy"><figcaption aria-hidden="true"><b>4</b>roles to convince</figcaption></figure>
+<ul class="ws-roles">
+<li class="reveal"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg></span><h3>Technical evaluator</h3><dl><dt>What they want to know</dt><dd>Specifications, integration, standards</dd><dt>Content that helps</dt><dd class="do">Technical guides and datasheets</dd></dl></li>
+<li class="reveal"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><h3>Business manager</h3><dl><dt>What they want to know</dt><dd>Results, cost and timeline</dd><dt>Content that helps</dt><dd class="do">Case studies and comparison pages</dd></dl></li>
+<li class="reveal"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><h3>Executive sponsor</h3><dl><dt>What they want to know</dt><dd>Risk, return and reputation</dd><dt>Content that helps</dt><dd class="do">Executive summaries and proof points</dd></dl></li>
+<li class="reveal"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><h3>Procurement</h3><dl><dt>What they want to know</dt><dd>Terms, certifications and references</dd><dt>Content that helps</dt><dd class="do">Compliance pages and FAQs</dd></dl></li>
+</ul>
+</div>
 </div></section>
-<section class="pc-section" id="what-stays-the-same-in-every-industry" aria-labelledby="what-stays-the-same-in-every-industry-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-stays-the-same-in-every-industry-h">What stays the same in every industry?</h2>
-<ul class="pc-list reveal"><li>A buyer-first keyword and topic map.</li><li>Expert-reviewed content with proof.</li><li>Semantic structure and, where useful, <a href="solutions/programmatic-seo.html">programmatic pages</a>.</li><li>Monthly AI visibility testing.</li><li>Reporting on leads and pipeline.</li></ul>
+<section class="ab-sec ab-dark" id="what-stays-the-same-in-every-industry" aria-labelledby="what-stays-the-same-in-every-industry-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">One method</p><h2 class="ab-h2" id="what-stays-the-same-in-every-industry-h">What stays the same in every industry?</h2></div><p class="ab-lead">The language changes by sector. The method underneath does not.</p></div>
+<ol class="ws-method reveal">
+<li><span class="n">01</span><p>A buyer-first keyword and topic map.</p></li>
+<li><span class="n">02</span><p>Expert-reviewed content with proof.</p></li>
+<li><span class="n">03</span><p>Semantic structure and, where useful, <a href="solutions/programmatic-seo.html">programmatic pages</a>.</p></li>
+<li><span class="n">04</span><p>Monthly AI visibility testing.</p></li>
+<li><span class="n">05</span><p>Reporting on leads and pipeline.</p></li>
+</ol>
 </div></section>
-<section class="pc-section pc-alt" id="proof-points" aria-labelledby="proof-points-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="proof-points-h">Proof points</h2>
-<div class="pc-stats reveal"><div class="pc-stat"><div class="pc-stat-value">8</div><p>Sector playbooks, each with its own buyer language</p></div><div class="pc-stat"><div class="pc-stat-value">100%</div><p>Technical claims reviewed by a subject-matter expert</p></div><div class="pc-stat"><div class="pc-stat-value">1</div><p>Shared method, tailored to your industry</p></div></div>
+<section class="ab-sec" id="proof-points" aria-labelledby="proof-points-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Proof points</p><h2 class="ab-h2" id="proof-points-h">Proof points</h2></div></div>
+<div class="ws-stats reveal">
+<div><b>8</b><p>Sector playbooks, each with its own buyer language</p></div>
+<div><b>100<em>%</em></b><p>Technical claims reviewed by a subject-matter expert</p></div>
+<div><b>1</b><p>Shared method, tailored to your industry</p></div>
+</div>
 </div></section>
-<section class="pc-section" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="frequently-asked-questions-h">Frequently asked questions</h2>
-<div class="pc-faq"><details class="pc-faq-item reveal"><summary><h3>Can one program cover several industries?</h3></summary><div class="pc-faq-a"><p>Yes. We create a separate page for each industry and often use programmatic SEO to scale them, keeping unique data and expert input on every page.</p></div></details><details class="pc-faq-item reveal"><summary><h3>How do you handle regulated industries?</h3></summary><div class="pc-faq-a"><p>We follow your compliance guidelines, cite reliable sources and have your specialists approve sensitive claims before publishing.</p></div></details><details class="pc-faq-item reveal"><summary><h3>What if our industry is very niche?</h3></summary><div class="pc-faq-a"><p>Niche markets often win fastest, because fewer competitors target the exact questions your buyers ask.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Do you work only in one country?</h3></summary><div class="pc-faq-a"><p>No. We support companies selling locally, nationally and across borders, and adapt terminology and regulation for each market.</p></div></details></div>
+<section class="ab-sec ab-warm" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
+<div class="fq-side reveal">
+<p class="ab-eyebrow">FAQ</p>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="fq-help"><b>Still have a question?</b><p>Talk it through with our team.</p><a href="contact.html#book-call">Talk to the Team<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+</div>
+<div class="fq-list">
+<details class="fq-item reveal"><summary><h3>Can one program cover several industries?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Yes. We create a separate page for each industry and often use programmatic SEO to scale them, keeping unique data and expert input on every page.</p></div></details>
+<details class="fq-item reveal"><summary><h3>How do you handle regulated industries?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>We follow your compliance guidelines, cite reliable sources and have your specialists approve sensitive claims before publishing.</p></div></details>
+<details class="fq-item reveal"><summary><h3>What if our industry is very niche?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Niche markets often win fastest, because fewer competitors target the exact questions your buyers ask.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Do you work only in one country?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>No. We support companies selling locally, nationally and across borders, and adapt terminology and regulation for each market.</p></div></details>
+</div>
 </div></section>
-<section class="pc-section pc-cta-band" id="tell-us-about-your-sector" aria-labelledby="tell-us-about-your-sector-h"><div class="pc-container pc-cta-inner"><h2 class="pc-h2 reveal" id="tell-us-about-your-sector-h">Tell us about your sector</h2><p class="pc-p reveal">Share your website and market and we will show how buyers find you today and how to improve it.</p>
-<div class="pc-btns reveal"><a href="audit.html" class="btn btn-primary">Get My Free Visibility Audit</a><a href="contact.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">Contact Us</a></div></div></section>
+<section class="ab-sec" id="tell-us-about-your-sector" aria-labelledby="tell-us-about-your-sector-h"><div class="ab-wrap">
+<div class="ct-panel reveal">
+<div>
+<h2 class="ab-h2" id="tell-us-about-your-sector-h">Tell us about <em>your sector</em></h2>
+<p class="ab-lead">Share your website and market and we will show how buyers find you today and how to improve it.</p>
+<div class="ab-actions"><a href="audit.html" class="btn btn-primary">Get My Free Visibility Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="contact.html" class="btn btn-outline ws-ghost">Contact Us</a></div>
+</div>
+<div class="ws-sectors" aria-hidden="true"><small>Playbooks ready for</small><span>SaaS</span><span>IT services</span><span>Manufacturing</span><span>Professional services</span><span>Fintech</span><span>Healthcare</span><span>Logistics</span><span>Business services</span><span class="is-you">Your sector?</span></div>
+</div>
+</div></section>
 
     <!-- ── CONTACT FORM ── -->
     <section id="contact" aria-labelledby="contact-heading">

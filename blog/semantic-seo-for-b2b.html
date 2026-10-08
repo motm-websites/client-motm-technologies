@@ -1012,6 +1012,246 @@
 .pc-cta-band a:not(.btn){color:#fff}
 @media (max-width:768px){.pc-section{padding:3.5rem 0}.pc-container{padding:0 1.25rem}.pc-btns .btn{width:100%;justify-content:center}.page-hero:has(.pc-hero-quick) .page-hero-content{padding-top:6.5rem;padding-bottom:3rem}}
 @media (prefers-reduced-motion:reduce){.pc-faq-item summary::after{transition:none}}
+/* ─── BLOG ARTICLE (shared article layout) ───────────────────────────── */
+/* overflow-x:clip (not hidden) so the page is not a scroll container and the sticky contents list works */
+html,body{overflow-x:hidden;overflow-x:clip}
+.bl-hero{position:relative;overflow:hidden;isolation:isolate;padding:4rem 0 3rem;background:#f7f6f4;color:var(--brand-fg,#111)}
+.bl-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(640px 420px at 90% 10%,rgba(205,62,45,0.12),transparent 70%)}
+.bl-wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.bl-hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,4rem);align-items:center}
+.bl-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 1.25rem;padding:0;list-style:none;font-size:.85rem;color:#8a8580}
+.bl-crumbs a{color:#5f5953;text-decoration:none}
+.bl-crumbs a:hover{color:var(--brand-accent,#cd3e2d)}
+.bl-crumbs li + li::before{content:'/';margin-right:.5rem;color:#c9c1ba}
+.bl-kicker{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.bl-kicker::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
+.bl-hero h1{margin:0 0 1.25rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.1rem,4vw,3.2rem);font-weight:700;line-height:1.08;letter-spacing:-0.035em;color:var(--brand-fg,#111)}
+.bl-lede{margin:0;max-width:60ch;font-size:1.1rem;line-height:1.75;color:#4a4a4a}
+.bl-meta{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1.75rem 0 0;padding:0;list-style:none;font-size:.88rem;font-weight:500;color:#5f5953}
+.bl-meta li{display:inline-flex;align-items:center;gap:.45rem}
+.bl-meta svg{width:16px;height:16px;fill:none;stroke:var(--brand-accent,#cd3e2d);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bl-cover{position:relative;margin:0;aspect-ratio:4/3.2;border-radius:24px;overflow:hidden;background:#e7e2dd;box-shadow:0 40px 80px -40px rgba(17,17,17,0.45)}
+.bl-cover img{width:100%;height:100%;object-fit:cover}
+.bl-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(200deg,transparent 40%,rgba(17,17,17,0.35))}
+
+.bl-body{padding:4rem 0 5rem;background:#fff}
+.bl-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.bl-toc{position:sticky;top:100px;max-height:calc(100vh - 120px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:1.25rem;border-radius:18px;background:#f7f6f4;border:1px solid #eee9e4}
+.bl-toc > p{margin:0 0 .75rem .25rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.bl-toc ol{display:flex;flex-direction:column;gap:.15rem;margin:0;padding:0;list-style:none;counter-reset:toc}
+.bl-toc li{counter-increment:toc}
+.bl-toc a{display:flex;gap:.6rem;padding:.5rem .6rem;border-radius:9px;font-size:.86rem;line-height:1.35;color:#5f5953;text-decoration:none;transition:background .2s,color .2s}
+.bl-toc a::before{content:counter(toc,decimal-leading-zero);flex:none;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:700;color:#b5ada6;padding-top:.08rem}
+.bl-toc a:hover{background:#fff;color:var(--brand-fg,#111)}
+.bl-toc a.is-active{background:#fff;color:var(--brand-fg,#111);font-weight:600;box-shadow:inset 2px 0 0 var(--brand-accent,#cd3e2d)}
+.bl-toc a.is-active::before{color:var(--brand-accent,#cd3e2d)}
+.bl-toc .btn,.bl-toc .btn:hover{color:#fff}
+.bl-toc .btn::before{content:none}
+.bl-toc .btn{width:100%;justify-content:center;margin-top:1rem;padding:.75rem 1rem;font-size:.85rem}
+
+.bl-article{max-width:760px;min-width:0}
+.bl-sec{scroll-margin-top:100px;padding:0 0 3rem;margin:0 0 3rem;border-bottom:1px solid #eee9e4}
+.bl-sec:last-of-type{border-bottom:0}
+.bl-num{display:block;margin:0 0 .6rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700;letter-spacing:.1em;color:var(--brand-accent,#cd3e2d)}
+.bl-sec h2{margin:0 0 1.25rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.5rem,2.6vw,2rem);font-weight:700;line-height:1.2;letter-spacing:-0.025em;color:var(--brand-fg,#111)}
+.bl-sec > p,.bl-p{margin:0 0 1.1rem;font-size:1.06rem;line-height:1.8;color:#3d3d3d}
+.bl-article a:not(.btn){color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.bl-article a:not(.btn):hover{color:var(--brand-accent-2,#942d20)}
+
+/* Q → good answer list */
+.bl-qa{display:flex;flex-direction:column;gap:.6rem;margin:0;padding:0;list-style:none}
+.bl-qa li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;border:1px solid #e6e1dc;overflow:hidden}
+.bl-qa .q{display:flex;gap:.75rem;align-items:flex-start;padding:1rem 1.15rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+.bl-qa .q b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#f5f2ef;font-size:.74rem;color:#8a8580}
+.bl-qa .a{display:flex;gap:.6rem;align-items:flex-start;padding:1rem 1.15rem;background:#f4faf6;border-left:1px solid #e3efe7;font-size:.95rem;line-height:1.5;color:#1f5133}
+.bl-qa .a svg{flex:none;width:18px;height:18px;margin-top:.1rem;fill:none;stroke:#2f9a5a;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.bl-qa .a small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4f8a66;margin-bottom:.15rem}
+
+/* icon lists (flags, mistakes, evidence) */
+.bl-list{display:flex;flex-direction:column;gap:.55rem;margin:0;padding:0;list-style:none}
+.bl-list li{display:flex;gap:.85rem;align-items:flex-start;padding:.9rem 1.1rem;border-radius:14px;font-size:1rem;line-height:1.55;color:#3d3d3d}
+.bl-list li > span[aria-hidden]{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;margin-top:-.1rem}
+.bl-list li > span[aria-hidden] svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.bl-list.is-flag li{background:#fdf6f4;border:1px solid #f5ddd8}
+.bl-list.is-flag li > span[aria-hidden]{background:#fbe3de;color:var(--brand-accent,#cd3e2d)}
+.bl-list.is-check li{background:#fff;border:1px solid #e6e1dc}
+.bl-list.is-check li > span[aria-hidden]{background:rgba(63,174,106,0.14);color:#2f9a5a}
+
+/* callout */
+.bl-callout{display:flex;gap:1rem;align-items:flex-start;margin:0;padding:1.4rem 1.5rem;border-radius:18px;background:#111;color:#fff}
+.bl-callout .ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--brand-accent,#cd3e2d)}
+.bl-callout .ico svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bl-callout p{margin:0;font-size:1.02rem;line-height:1.75;color:rgba(255,255,255,0.85)}
+.bl-callout.is-soft{background:#fdf5f3;border:1px dashed #e2bfb8;color:#3d3d3d}
+.bl-callout.is-soft p{color:#3d3d3d}
+
+/* numbered steps */
+.bl-steps{position:relative;display:flex;flex-direction:column;gap:.85rem;margin:0;padding:0;list-style:none}
+.bl-steps::before{content:'';position:absolute;left:21px;top:1.5rem;bottom:1.5rem;width:2px;background:linear-gradient(var(--brand-accent,#cd3e2d),#eadfdb)}
+.bl-steps li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:1rem;align-items:start}
+.bl-steps .n{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--brand-accent,#cd3e2d);font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.95rem;font-weight:700;color:var(--brand-accent,#cd3e2d)}
+.bl-steps li:first-child .n{background:var(--brand-accent,#cd3e2d);color:#fff}
+.bl-steps .b{padding:1rem 1.2rem;border-radius:16px;background:#fff;border:1px solid #e6e1dc;font-size:.98rem;line-height:1.65;color:#3d3d3d}
+.bl-steps .b strong{display:block;margin-bottom:.25rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;color:var(--brand-fg,#111)}
+
+/* question-type cards */
+.bl-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:0 0 1.25rem;padding:0;list-style:none}
+.bl-types li{display:flex;flex-direction:column;gap:.7rem;padding:1.2rem;border-radius:16px;background:#fff;border:1px solid #e6e1dc}
+.bl-types h3{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:700;color:var(--brand-fg,#111)}
+.bl-types q{display:block;padding:.6rem .75rem;border-radius:10px;background:#f7f6f4;border:1px dashed #e3ddd7;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.5;color:#4a4a4a;quotes:none}
+.bl-types q::before,.bl-types q::after{content:none}
+.bl-types .helps{display:flex;align-items:center;gap:.5rem;margin-top:auto;font-size:.88rem;font-weight:600;color:var(--brand-fg,#111)}
+.bl-types .helps small{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a8580}
+
+/* weak vs strong */
+.bl-vs{display:flex;flex-direction:column;gap:.75rem;margin:0;padding:0;list-style:none}
+.bl-vs li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr);align-items:stretch;gap:.6rem}
+.bl-vs .w,.bl-vs .s{padding:1rem 1.15rem;border-radius:14px;font-size:.95rem;line-height:1.55}
+.bl-vs .w{background:#f7f6f4;border:1px solid #ebe5df;color:#6b6560}
+.bl-vs .s{background:#f4faf6;border:1px solid #d7ebdf;color:#1f5133;font-weight:500}
+.bl-vs small{display:block;margin-bottom:.3rem;font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.bl-vs .w small{color:#a39c96}
+.bl-vs .s small{color:#4f8a66}
+.bl-vs .arr{display:grid;place-items:center;color:#c9c1ba}
+.bl-vs .arr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* tracking sheet illustration */
+.bl-sheet{margin:1.5rem 0 0;border-radius:16px;border:1px solid #e6e1dc;overflow:hidden;font-size:.85rem}
+.bl-sheet > small{display:block;padding:.75rem 1rem;background:#f7f6f4;border-bottom:1px solid #eee9e4;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a8580}
+.bl-sheet table{width:100%;border-collapse:collapse}
+.bl-sheet th,.bl-sheet td{padding:.6rem .75rem;border-bottom:1px solid #f0ece8;text-align:center}
+.bl-sheet th{font-size:.74rem;font-weight:700;color:#5f5953}
+.bl-sheet td:first-child,.bl-sheet th:first-child{text-align:left;color:#3d3d3d;font-weight:600}
+.bl-sheet tr:last-child td{border-bottom:0}
+.bl-sheet .mk{display:inline-flex;gap:3px}
+.bl-sheet .mk i{width:8px;height:8px;border-radius:2px;background:#e7e2dd}
+.bl-sheet .mk i.on{background:var(--brand-accent,#cd3e2d)}
+.bl-sheet-key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding:.65rem 1rem;border-top:1px solid #eee9e4;background:#fbfaf9;font-size:.75rem;color:#6b6560}
+
+/* signal chips */
+.bl-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.25rem;padding:0;list-style:none}
+.bl-chips li{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .85rem;border-radius:999px;background:#fdf3f1;border:1px solid #f0dcd7;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.9rem;font-weight:600;color:var(--brand-fg,#111)}
+.bl-chips li::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--brand-accent,#cd3e2d)}
+
+/* faq */
+.bl-faq{display:flex;flex-direction:column;gap:.6rem;counter-reset:bf}
+.bl-faq details{counter-increment:bf;border:1px solid #e6e1dc;border-radius:16px;background:#fff;transition:border-color .25s,box-shadow .25s}
+.bl-faq details[open]{border-color:rgba(205,62,45,0.4);box-shadow:0 24px 50px -36px rgba(17,17,17,0.35)}
+.bl-faq summary{display:flex;align-items:center;gap:1rem;list-style:none;cursor:pointer;padding:1.1rem 1.2rem;border-radius:16px}
+.bl-faq summary::-webkit-details-marker{display:none}
+.bl-faq summary::before{content:counter(bf,decimal-leading-zero);flex:none;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700;color:#b5ada6}
+.bl-faq details[open] summary::before{color:var(--brand-accent,#cd3e2d)}
+.bl-faq summary h3{flex:1;margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.02rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+.bl-faq .pm{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:#f5f2ef;transition:background .25s}
+.bl-faq .pm::before,.bl-faq .pm::after{content:'';position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:var(--brand-fg,#111)}
+.bl-faq .pm::after{transform:rotate(90deg);transition:transform .3s}
+.bl-faq details[open] .pm{background:var(--brand-accent,#cd3e2d)}
+.bl-faq details[open] .pm::before,.bl-faq details[open] .pm::after{background:#fff}
+.bl-faq details[open] .pm::after{transform:rotate(0)}
+.bl-faq summary:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.bl-faq .ans{padding:0 1.2rem 1.2rem calc(1.2rem + 1rem + 1.4rem)}
+.bl-faq .ans p{margin:0;font-size:.98rem;line-height:1.7;color:#4a4a4a}
+
+/* sources */
+.bl-sources{display:flex;flex-direction:column;gap:.5rem;margin:0;padding:0;list-style:none}
+.bl-sources li{display:flex;gap:.75rem;align-items:flex-start;padding:.9rem 1.1rem;border-radius:14px;background:#f7f6f4;font-size:.95rem;line-height:1.55;color:#3d3d3d}
+.bl-sources li svg{flex:none;width:18px;height:18px;margin-top:.15rem;fill:none;stroke:#8a8580;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* next step */
+.bl-next{position:relative;overflow:hidden;isolation:isolate;padding:clamp(1.75rem,4vw,2.75rem);border-radius:24px;background:#111;color:#fff;border-bottom:0;margin-bottom:0}
+.bl-next::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(500px 320px at 100% 0%,rgba(205,62,45,0.4),transparent 65%)}
+.bl-next .bl-num{color:#ff8a7a}
+.bl-next h2{color:#fff}
+.bl-next > p{color:rgba(255,255,255,0.78)}
+.bl-next .btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.bl-next .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.95rem 1.3rem;border-radius:10px}
+.bl-next .btn-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.7)}
+.bl-next .btn-primary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bl-next .btn-outline{color:#fff;border-color:rgba(255,255,255,0.3);background:transparent}
+.bl-next .btn-outline:hover{color:#fff;border-color:#fff}
+
+@media (max-width:1000px){
+  .bl-layout{grid-template-columns:1fr}
+  .bl-toc{position:static}
+  .bl-article{max-width:none}
+}
+@media (max-width:900px){
+  .bl-hero-grid{grid-template-columns:1fr}
+  .bl-cover{aspect-ratio:16/8}
+}
+@media (max-width:620px){
+  .bl-hero{padding:3rem 0 2.5rem}
+  .bl-body{padding:3rem 0 4rem}
+  .bl-qa li{grid-template-columns:1fr}
+  .bl-qa .a{border-left:0;border-top:1px solid #e3efe7}
+  .bl-types{grid-template-columns:1fr}
+  .bl-vs li{grid-template-columns:1fr}
+  .bl-vs .arr{transform:rotate(90deg);height:20px}
+  .bl-faq .ans{padding-left:1.2rem}
+  .bl-next .btn{width:100%;justify-content:center}
+  .bl-sheet{overflow-x:auto}
+  .bl-sheet th,.bl-sheet td{padding:.55rem .3rem}
+  .bl-sheet th{font-size:.62rem}
+  .bl-sheet td:first-child{font-size:.74rem}
+  .bl-sheet .mk{gap:2px}
+  .bl-sheet .mk i{width:6px;height:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bl-toc a,.bl-faq details,.bl-faq .pm,.bl-faq .pm::after{transition:none}
+}
+
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* building blocks (this post) */
+.bl-ask-lead{margin:0 0 1rem !important}
+.bl-ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:0;padding:0;list-style:none;counter-reset:ask}
+.bl-ask li{display:flex;flex-direction:column;gap:.4rem;padding:1.15rem 1.2rem;border-radius:16px;background:#fff;border:1px solid #e6e1dc;counter-increment:ask}
+.bl-ask .ico{display:grid;place-items:center;width:36px;height:36px;margin-bottom:.35rem;border-radius:10px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.bl-ask .ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bl-ask small{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a8580}
+.bl-ask small::before{content:counter(ask,decimal-leading-zero) ' · ';color:var(--brand-accent,#cd3e2d)}
+.bl-ask .q{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.02rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+/* metrics */
+.bl-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:0;padding:0;list-style:none}
+.bl-metrics li{display:flex;gap:.85rem;align-items:flex-start;padding:1.1rem;border-radius:16px;background:#fff;border:1px solid #e6e1dc;font-size:.98rem;line-height:1.5;color:#3d3d3d}
+.bl-metrics .ico{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.bl-metrics .ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bl-metrics li.is-warn{background:#fdf6f4;border-color:#f5ddd8}
+.bl-metrics li.is-warn .ico{background:var(--brand-accent,#cd3e2d);color:#fff}
+.bl-ask.is-desc{counter-reset:none}
+.bl-ask.is-desc li{counter-increment:none}
+.bl-ask.is-desc strong{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.1rem;color:var(--brand-fg,#111)}
+.bl-ask.is-desc .q{font-family:var(--font-body,'Inter',sans-serif);font-size:.95rem;font-weight:400;line-height:1.6;color:#4a4a4a}
+/* topic cluster (this post) */
+.bl-cluster{display:flex;flex-direction:column;align-items:center;margin-top:1.25rem;padding:1.4rem;border-radius:18px;background:#f7f6f4;border:1px solid #ebe6e1}
+.bl-cluster .pillar{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.9rem 1.3rem;border-radius:14px;background:#111;color:#fff;text-align:center;box-shadow:0 0 0 6px rgba(205,62,45,0.12)}
+.bl-cluster .pillar small{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ff8a7a}
+.bl-cluster .pillar b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem}
+.bl-cluster .links{display:grid;grid-template-columns:repeat(5,1fr);width:100%;height:30px;position:relative}
+.bl-cluster .links::before{content:'';position:absolute;left:10%;right:10%;bottom:0;height:2px;background:#d9c2bc}
+.bl-cluster .links::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:#d9c2bc}
+.bl-cluster .links i{justify-self:center;align-self:end;width:2px;height:0}
+.bl-cluster .sup{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;width:100%;margin:0;padding:0;list-style:none}
+.bl-cluster .sup li{position:relative;padding:.7rem .6rem;border-radius:10px;background:#fff;border:1px solid #e3ddd7;text-align:center;font-size:.8rem;font-weight:600;line-height:1.35;color:var(--brand-fg,#111)}
+.bl-cluster .sup li::before{content:'';position:absolute;left:50%;top:-11px;width:2px;height:10px;background:#d9c2bc}
+.bl-cluster .proof{display:flex;align-items:center;gap:.5rem;margin-top:1rem}
+.bl-cluster .proof small{font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a8580}
+.bl-cluster .proof span{padding:.3rem .7rem;border-radius:999px;background:#e9f5ef;border:1px solid #cfe7da;font-size:.8rem;font-weight:600;color:#2f7a55}
+/* schema cards (this post) */
+.bl-schema{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:0 0 1rem;padding:0;list-style:none}
+.bl-schema li{display:flex;flex-direction:column;gap:.55rem;padding:1.15rem;border-radius:16px;background:#fff;border:1px solid #e6e1dc}
+.bl-schema h3{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.02rem;font-weight:700;color:var(--brand-fg,#111)}
+.bl-schema code{align-self:flex-start;padding:.3rem .6rem;border-radius:8px;background:#111;color:#ff9d8f;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem}
+.bl-schema code::before{content:'@type ';color:rgba(255,255,255,0.5)}
+.bl-schema p{margin:0 !important;font-size:.92rem !important;line-height:1.5 !important;color:#4a4a4a}
+.bl-vs + p,.bl-cluster + p{margin-top:1rem}
+@media (max-width:760px){
+  .bl-cluster .links{display:none}
+  .bl-cluster .sup{grid-template-columns:1fr 1fr;margin-top:1rem}
+  .bl-cluster .sup li::before{display:none}
+}
+@media (max-width:620px){
+  .bl-ask,.bl-schema,.bl-metrics{grid-template-columns:1fr}
+}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -1965,59 +2205,67 @@
   <!-- ─── MAIN ──────────────────────────────────────────────────────────── -->
   <main id="main" tabindex="-1">
 
-    <section class="page-hero" id="home-hero" aria-labelledby="hero-heading">
-      <div class="page-hero-bg" aria-hidden="true" style="background-image:url('/assets/method-hero-bg.jpg')"></div>
-      <div class="page-hero-scrim" aria-hidden="true"></div>
-      <div class="page-hero-content">
-        <div class="container">
-          <div class="page-hero-inner">
-            <p class="page-hero-kicker">Blog</p>
-            <h1 id="hero-heading">
-              Semantic SEO for B2B: A Practical Guide to Topical Authority
-            </h1>
-            <p class="hero-lede">Imagine two companies selling similar services. One has fifty unconnected blog posts. The other has a clear set of guides, each linked to supporting pages and using consistent terms. Search engines tend to trust the second company more, because its expertise is organized and complete. That organization is the heart of semantic SEO.</p>
-            
-          </div>
+    <section class="bl-hero" id="home-hero" aria-labelledby="hero-heading">
+      <div class="bl-wrap bl-hero-grid">
+        <div>
+          <ol class="bl-crumbs" aria-label="Breadcrumb"><li><a href="../index.html">Home</a></li><li><a href="../insights.html">Insights</a></li><li aria-current="page">Blog</li></ol>
+          <p class="bl-kicker">Blog</p>
+          <h1 id="hero-heading">Semantic SEO for B2B: A Practical Guide to Topical Authority</h1>
+          <p class="bl-lede">Imagine two companies selling similar services. One has fifty unconnected blog posts. The other has a clear set of guides, each linked to supporting pages and using consistent terms. Search engines tend to trust the second company more, because its expertise is organized and complete. That organization is the heart of semantic SEO.</p>
+          <ul class="bl-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 min read</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>9 sections</li></ul>
         </div>
-      </div>
-      <div class="hero-scroll-cue" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"/>
-        </svg>
+        <figure class="bl-cover" aria-hidden="true"><img src="../assets/method-hero-bg.jpg" alt="" loading="eager"></figure>
       </div>
     </section>
 
-    <!-- PDF CONTENT -->
-<section class="pc-section" id="what-are-the-four-building-blocks-of-semantic-seo" aria-labelledby="what-are-the-four-building-blocks-of-semantic-seo-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-are-the-four-building-blocks-of-semantic-seo-h">What are the four building blocks of semantic SEO?</h2>
-<ul class="pc-list reveal"><li><strong>Topics:</strong> subjects you want to own, such as "industrial automation". Choose five to ten that match your services and buyer problems.</li><li><strong>Entities:</strong> the things search engines recognize: your company, products, people, standards and places. Use the same names every time.</li><li><strong>Intent:</strong> the purpose of a search: to learn, compare, buy or find a site. Match each page to one intent.</li><li><strong>Relationships:</strong> pages that support each other through logical internal links and shared vocabulary.</li></ul>
-</div></section>
-<section class="pc-section pc-alt" id="how-do-you-build-a-topic-cluster-in-five-steps" aria-labelledby="how-do-you-build-a-topic-cluster-in-five-steps-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-do-you-build-a-topic-cluster-in-five-steps-h">How do you build a topic cluster in five steps?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Step</th><th scope="col">Action</th></tr></thead><tbody><tr><td>1. Pick the core topic</td><td>Choose a subject tied to revenue, such as "[your service] for [industry]"</td></tr><tr><td>2. List the questions</td><td>Collect them from sales calls, support tickets, search suggestions and "people also ask" boxes</td></tr><tr><td>3. Assign one page per question</td><td>Avoid several pages competing for the same search</td></tr><tr><td>4. Write the pillar page</td><td>A comprehensive guide that answers the main question and links to detailed pages</td></tr><tr><td>5. Link and mark up</td><td>Link supporting pages to the pillar and add structured data where relevant</td></tr></tbody></table></div>
-</div></section>
-<section class="pc-section" id="what-does-a-worked-example-look-like" aria-labelledby="what-does-a-worked-example-look-like-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-does-a-worked-example-look-like-h">What does a worked example look like?</h2>
-<p class="pc-p reveal">Suppose you provide cybersecurity services to financial firms. Your core topic is "cybersecurity for financial services". Supporting pages cover regulatory requirements, incident response planning, vendor risk assessments, security audits and a buyer's checklist. Each page answers one question, uses the same names for services and standards, and links to a main guide. A case study and FAQ add proof.</p>
-</div></section>
-<section class="pc-section pc-alt" id="which-schema-should-you-add" aria-labelledby="which-schema-should-you-add-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="which-schema-should-you-add-h">Which schema should you add?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Page type</th><th scope="col">Useful schema</th><th scope="col">Benefit</th></tr></thead><tbody><tr><td>Homepage</td><td>Organization</td><td>Clarifies who you are</td></tr><tr><td>Service page</td><td>Service</td><td>Explains offers</td></tr><tr><td>Blog article</td><td>Article with author and dates</td><td>Shows expertise and freshness</td></tr><tr><td>Case study</td><td>Article</td><td>Signals proof and results</td></tr></tbody></table></div>
-<p class="pc-p reveal">Structured data does not guarantee special results. Google now shows FAQ rich results only for a limited set of sites, so use FAQPage markup to describe content for machines, not to expect extra SERP space.</p>
-</div></section>
-<section class="pc-section" id="how-does-intent-matching-improve-rankings" aria-labelledby="how-does-intent-matching-improve-rankings-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-does-intent-matching-improve-rankings-h">How does intent matching improve rankings?</h2>
-<p class="pc-p reveal">A page that matches intent beats a page that merely contains the keyword. If buyers searching "[service] pricing" expect a range and cost factors, marketing language will not satisfy them. Check the current top results, note the page type that ranks and make yours clearer and more complete. Intent matching is the quickest semantic win and often needs only a rewrite.</p>
-</div></section>
-<section class="pc-section pc-alt" id="which-mistakes-weaken-topical-authority" aria-labelledby="which-mistakes-weaken-topical-authority-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="which-mistakes-weaken-topical-authority-h">Which mistakes weaken topical authority?</h2>
-<ul class="pc-list reveal"><li>Publishing on random subjects because they have traffic.</li><li>Letting several pages compete for the same query.</li><li>Using different names for the same product or service.</li><li>Leaving older articles outdated and unlinked.</li></ul>
-</div></section>
-<section class="pc-section" id="how-do-you-measure-semantic-seo" aria-labelledby="how-do-you-measure-semantic-seo-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-do-you-measure-semantic-seo-h">How do you measure semantic SEO?</h2>
-<ul class="pc-list reveal"><li>Number of related keywords ranking for each cluster.</li><li>Organic traffic and enquiries to the pillar and supporting pages.</li><li>AI mentions for the topic questions in your prompt basket.</li><li>Internal link clicks between cluster pages.</li></ul>
-</div></section>
-<section class="pc-section pc-alt" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="frequently-asked-questions-h">Frequently asked questions</h2>
-<div class="pc-faq"><details class="pc-faq-item reveal"><summary><h3>Is semantic SEO the same as using synonyms?</h3></summary><div class="pc-faq-a"><p>No. Synonyms are part of it, but semantic SEO is about covering a topic completely, with clear relationships between pages.</p></div></details><details class="pc-faq-item reveal"><summary><h3>How many pages make a cluster?</h3></summary><div class="pc-faq-a"><p>Typically one pillar page and five to fifteen supporting pages, depending on the topic.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Can small B2B companies compete with larger ones?</h3></summary><div class="pc-faq-a"><p>Often yes. A focused cluster on a narrow topic can outperform a bigger site that covers the subject thinly.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Do I need special tools to start?</h3></summary><div class="pc-faq-a"><p>No. A spreadsheet, a crawl of your site and a list of buyer questions are enough to plan your first cluster.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Should I delete old articles?</h3></summary><div class="pc-faq-a"><p>Not automatically. Update the useful ones, merge overlapping ones and remove only pages with no value, using redirects.</p></div></details></div>
-</div></section>
-<section class="pc-section" id="sources-and-further-reading" aria-labelledby="sources-and-further-reading-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="sources-and-further-reading-h">Sources and further reading</h2>
-<ul class="pc-list reveal"><li>Google Search Central: <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">"Creating helpful, reliable, people-first content"</a>.</li></ul>
-</div></section>
-<section class="pc-section pc-cta-band" id="next-step" aria-labelledby="next-step-h"><div class="pc-container pc-cta-inner"><h2 class="pc-h2 reveal" id="next-step-h">Next step</h2><p class="pc-p reveal">Not sure which topics to own? A free content audit shows your gaps, overlaps and best opportunities.</p>
-<div class="pc-btns reveal"><a href="../audit.html" class="btn btn-primary">Get My Free Content Audit</a><a href="programmatic-seo-for-b2b.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">Read the Programmatic SEO Guide</a></div></div></section>
+    <div class="bl-body"><div class="bl-wrap bl-layout">
+      <nav class="bl-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#what-are-the-four-building-blocks-of-semantic-seo">What are the four building blocks of semantic SEO?</a></li><li><a href="#how-do-you-build-a-topic-cluster-in-five-steps">How do you build a topic cluster in five steps?</a></li><li><a href="#what-does-a-worked-example-look-like">What does a worked example look like?</a></li><li><a href="#which-schema-should-you-add">Which schema should you add?</a></li><li><a href="#how-does-intent-matching-improve-rankings">How does intent matching improve rankings?</a></li><li><a href="#which-mistakes-weaken-topical-authority">Which mistakes weaken topical authority?</a></li><li><a href="#how-do-you-measure-semantic-seo">How do you measure semantic SEO?</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li></ol><a href="../audit.html" class="btn btn-primary">Get My Free Audit</a></nav>
+      <article class="bl-article">
+<section class="bl-sec" id="what-are-the-four-building-blocks-of-semantic-seo" aria-labelledby="what-are-the-four-building-blocks-of-semantic-seo-h"><span class="bl-num" aria-hidden="true">01</span><h2 class="reveal" id="what-are-the-four-building-blocks-of-semantic-seo-h">What are the four building blocks of semantic SEO?</h2><ul class="bl-ask is-desc reveal">
+<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><strong>Topics:</strong><span class="q">subjects you want to own, such as "industrial automation". Choose five to ten that match your services and buyer problems.</span></li>
+<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m6.5 6.5 3.3 3.3M17.5 6.5l-3.3 3.3M6.5 17.5l3.3-3.3M17.5 17.5l-3.3-3.3"/></svg></span><strong>Entities:</strong><span class="q">the things search engines recognize: your company, products, people, standards and places. Use the same names every time.</span></li>
+<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><strong>Intent:</strong><span class="q">the purpose of a search: to learn, compare, buy or find a site. Match each page to one intent.</span></li>
+<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><strong>Relationships:</strong><span class="q">pages that support each other through logical internal links and shared vocabulary.</span></li>
+</ul></section>
+<section class="bl-sec" id="how-do-you-build-a-topic-cluster-in-five-steps" aria-labelledby="how-do-you-build-a-topic-cluster-in-five-steps-h"><span class="bl-num" aria-hidden="true">02</span><h2 class="reveal" id="how-do-you-build-a-topic-cluster-in-five-steps-h">How do you build a topic cluster in five steps?</h2><ol class="bl-steps reveal"><li><span class="n" aria-hidden="true">1</span><div class="b"><strong>Pick the core topic.</strong>Choose a subject tied to revenue, such as "[your service] for [industry]"</div></li><li><span class="n" aria-hidden="true">2</span><div class="b"><strong>List the questions.</strong>Collect them from sales calls, support tickets, search suggestions and "people also ask" boxes</div></li><li><span class="n" aria-hidden="true">3</span><div class="b"><strong>Assign one page per question.</strong>Avoid several pages competing for the same search</div></li><li><span class="n" aria-hidden="true">4</span><div class="b"><strong>Write the pillar page.</strong>A comprehensive guide that answers the main question and links to detailed pages</div></li><li><span class="n" aria-hidden="true">5</span><div class="b"><strong>Link and mark up.</strong>Link supporting pages to the pillar and add structured data where relevant</div></li></ol></section>
+<section class="bl-sec" id="what-does-a-worked-example-look-like" aria-labelledby="what-does-a-worked-example-look-like-h"><span class="bl-num" aria-hidden="true">03</span><h2 class="reveal" id="what-does-a-worked-example-look-like-h">What does a worked example look like?</h2><p class="reveal">Suppose you provide cybersecurity services to financial firms. Your core topic is "cybersecurity for financial services". Supporting pages cover regulatory requirements, incident response planning, vendor risk assessments, security audits and a buyer's checklist. Each page answers one question, uses the same names for services and standards, and links to a main guide. A case study and FAQ add proof.</p>
+<div class="bl-cluster reveal" aria-hidden="true"><div class="pillar"><small>Pillar page</small><b>Cybersecurity for financial services</b></div><div class="links"><i></i><i></i><i></i><i></i><i></i></div><ul class="sup"><li>Regulatory requirements</li><li>Incident response planning</li><li>Vendor risk assessments</li><li>Security audits</li><li>Buyer's checklist</li></ul><div class="proof"><small>Proof</small><span>Case study</span><span>FAQ</span></div></div></section>
+<section class="bl-sec" id="which-schema-should-you-add" aria-labelledby="which-schema-should-you-add-h"><span class="bl-num" aria-hidden="true">04</span><h2 class="reveal" id="which-schema-should-you-add-h">Which schema should you add?</h2><ul class="bl-schema reveal">
+<li><h3>Homepage</h3><code>Organization</code><p>Clarifies who you are</p></li>
+<li><h3>Service page</h3><code>Service</code><p>Explains offers</p></li>
+<li><h3>Blog article</h3><code>Article with author and dates</code><p>Shows expertise and freshness</p></li>
+<li><h3>Case study</h3><code>Article</code><p>Signals proof and results</p></li>
+</ul><div class="bl-callout is-soft reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></span><p>Structured data does not guarantee special results. Google now shows FAQ rich results only for a limited set of sites, so use FAQPage markup to describe content for machines, not to expect extra SERP space.</p></div></section>
+<section class="bl-sec" id="how-does-intent-matching-improve-rankings" aria-labelledby="how-does-intent-matching-improve-rankings-h"><span class="bl-num" aria-hidden="true">05</span><h2 class="reveal" id="how-does-intent-matching-improve-rankings-h">How does intent matching improve rankings?</h2><p class="reveal">A page that matches intent beats a page that merely contains the keyword. If buyers searching "[service] pricing" expect a range and cost factors, marketing language will not satisfy them. Check the current top results, note the page type that ranks and make yours clearer and more complete. Intent matching is the quickest semantic win and often needs only a rewrite.</p><ul class="bl-vs reveal" aria-hidden="true"><li><div class="w"><small>Contains the keyword</small>"[Service] pricing" page full of marketing language</div><span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="s"><small>Matches the intent</small>A price range and the factors that move it</div></li></ul></section>
+<section class="bl-sec" id="which-mistakes-weaken-topical-authority" aria-labelledby="which-mistakes-weaken-topical-authority-h"><span class="bl-num" aria-hidden="true">06</span><h2 class="reveal" id="which-mistakes-weaken-topical-authority-h">Which mistakes weaken topical authority?</h2><ul class="bl-list is-flag reveal"><li><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span class="t">Publishing on random subjects because they have traffic.</span></li><li><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span class="t">Letting several pages compete for the same query.</span></li><li><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span class="t">Using different names for the same product or service.</span></li><li><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span class="t">Leaving older articles outdated and unlinked.</span></li></ul></section>
+<section class="bl-sec" id="how-do-you-measure-semantic-seo" aria-labelledby="how-do-you-measure-semantic-seo-h"><span class="bl-num" aria-hidden="true">07</span><h2 class="reveal" id="how-do-you-measure-semantic-seo-h">How do you measure semantic SEO?</h2><ul class="bl-metrics reveal">
+<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17V11"/><path d="M13 17V7"/><path d="M18 17v-4"/></svg></span><span>Number of related keywords ranking for each cluster.</span></li>
+<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><span>Organic traffic and enquiries to the pillar and supporting pages.</span></li>
+<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span>AI mentions for the topic questions in your prompt basket.</span></li>
+<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span>Internal link clicks between cluster pages.</span></li>
+</ul></section>
+<section class="bl-sec" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><span class="bl-num" aria-hidden="true">08</span><h2 class="reveal" id="frequently-asked-questions-h">Frequently asked questions</h2><div class="bl-faq"><details class="reveal"><summary><h3>Is semantic SEO the same as using synonyms?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>No. Synonyms are part of it, but semantic SEO is about covering a topic completely, with clear relationships between pages.</p></div></details><details class="reveal"><summary><h3>How many pages make a cluster?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Typically one pillar page and five to fifteen supporting pages, depending on the topic.</p></div></details><details class="reveal"><summary><h3>Can small B2B companies compete with larger ones?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Often yes. A focused cluster on a narrow topic can outperform a bigger site that covers the subject thinly.</p></div></details><details class="reveal"><summary><h3>Do I need special tools to start?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>No. A spreadsheet, a crawl of your site and a list of buyer questions are enough to plan your first cluster.</p></div></details><details class="reveal"><summary><h3>Should I delete old articles?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Not automatically. Update the useful ones, merge overlapping ones and remove only pages with no value, using redirects.</p></div></details></div></section>
+<section class="bl-sec" id="sources-and-further-reading" aria-labelledby="sources-and-further-reading-h"><span class="bl-num" aria-hidden="true">09</span><h2 class="reveal" id="sources-and-further-reading-h">Sources and further reading</h2><ul class="bl-sources reveal"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M10 14 20 4"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Google Search Central: <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">"Creating helpful, reliable, people-first content"</a>.</span></li></ul></section>
+<section class="bl-sec bl-next" id="next-step" aria-labelledby="next-step-h"><span class="bl-num" aria-hidden="true">Your move</span><h2 class="reveal" id="next-step-h">Next step</h2><p class="reveal">Not sure which topics to own? A free content audit shows your gaps, overlaps and best opportunities.</p><div class="btns reveal"><a href="../audit.html" class="btn btn-primary">Get My Free Content Audit<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="programmatic-seo-for-b2b.html" class="btn btn-outline">Read the Programmatic SEO Guide</a></div></section>
+      </article>
+    </div></div>
+    <script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.bl-toc a'));
+      if (!links.length || !('IntersectionObserver' in window)) return;
+      var map = {};
+      links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && map[e.target.id]) {
+            links.forEach(function (l) { l.classList.remove('is-active'); });
+            map[e.target.id].classList.add('is-active');
+          }
+        });
+      }, { rootMargin: '-25% 0px -65% 0px' });
+      Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    })();
+    </script>
 
     
 

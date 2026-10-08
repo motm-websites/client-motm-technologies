@@ -1012,6 +1012,239 @@
 .pc-cta-band a:not(.btn){color:#fff}
 @media (max-width:768px){.pc-section{padding:3.5rem 0}.pc-container{padding:0 1.25rem}.pc-btns .btn{width:100%;justify-content:center}.page-hero:has(.pc-hero-quick) .page-hero-content{padding-top:6.5rem;padding-bottom:3rem}}
 @media (prefers-reduced-motion:reduce){.pc-faq-item summary::after{transition:none}}
+/* ─── BLOG ARTICLE (shared article layout) ───────────────────────────── */
+/* overflow-x:clip (not hidden) so the page is not a scroll container and the sticky contents list works */
+html,body{overflow-x:hidden;overflow-x:clip}
+.bl-hero{position:relative;overflow:hidden;isolation:isolate;padding:4rem 0 3rem;background:#f7f6f4;color:var(--brand-fg,#111)}
+.bl-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(640px 420px at 90% 10%,rgba(205,62,45,0.12),transparent 70%)}
+.bl-wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.bl-hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,4rem);align-items:center}
+.bl-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 1.25rem;padding:0;list-style:none;font-size:.85rem;color:#8a8580}
+.bl-crumbs a{color:#5f5953;text-decoration:none}
+.bl-crumbs a:hover{color:var(--brand-accent,#cd3e2d)}
+.bl-crumbs li + li::before{content:'/';margin-right:.5rem;color:#c9c1ba}
+.bl-kicker{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.bl-kicker::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
+.bl-hero h1{margin:0 0 1.25rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.1rem,4vw,3.2rem);font-weight:700;line-height:1.08;letter-spacing:-0.035em;color:var(--brand-fg,#111)}
+.bl-lede{margin:0;max-width:60ch;font-size:1.1rem;line-height:1.75;color:#4a4a4a}
+.bl-meta{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1.75rem 0 0;padding:0;list-style:none;font-size:.88rem;font-weight:500;color:#5f5953}
+.bl-meta li{display:inline-flex;align-items:center;gap:.45rem}
+.bl-meta svg{width:16px;height:16px;fill:none;stroke:var(--brand-accent,#cd3e2d);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bl-cover{position:relative;margin:0;aspect-ratio:4/3.2;border-radius:24px;overflow:hidden;background:#e7e2dd;box-shadow:0 40px 80px -40px rgba(17,17,17,0.45)}
+.bl-cover img{width:100%;height:100%;object-fit:cover}
+.bl-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(200deg,transparent 40%,rgba(17,17,17,0.35))}
+
+.bl-body{padding:4rem 0 5rem;background:#fff}
+.bl-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.bl-toc{position:sticky;top:100px;max-height:calc(100vh - 120px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:1.25rem;border-radius:18px;background:#f7f6f4;border:1px solid #eee9e4}
+.bl-toc > p{margin:0 0 .75rem .25rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.bl-toc ol{display:flex;flex-direction:column;gap:.15rem;margin:0;padding:0;list-style:none;counter-reset:toc}
+.bl-toc li{counter-increment:toc}
+.bl-toc a{display:flex;gap:.6rem;padding:.5rem .6rem;border-radius:9px;font-size:.86rem;line-height:1.35;color:#5f5953;text-decoration:none;transition:background .2s,color .2s}
+.bl-toc a::before{content:counter(toc,decimal-leading-zero);flex:none;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:700;color:#b5ada6;padding-top:.08rem}
+.bl-toc a:hover{background:#fff;color:var(--brand-fg,#111)}
+.bl-toc a.is-active{background:#fff;color:var(--brand-fg,#111);font-weight:600;box-shadow:inset 2px 0 0 var(--brand-accent,#cd3e2d)}
+.bl-toc a.is-active::before{color:var(--brand-accent,#cd3e2d)}
+.bl-toc .btn,.bl-toc .btn:hover{color:#fff}
+.bl-toc .btn::before{content:none}
+.bl-toc .btn{width:100%;justify-content:center;margin-top:1rem;padding:.75rem 1rem;font-size:.85rem}
+
+.bl-article{max-width:760px;min-width:0}
+.bl-sec{scroll-margin-top:100px;padding:0 0 3rem;margin:0 0 3rem;border-bottom:1px solid #eee9e4}
+.bl-sec:last-of-type{border-bottom:0}
+.bl-num{display:block;margin:0 0 .6rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700;letter-spacing:.1em;color:var(--brand-accent,#cd3e2d)}
+.bl-sec h2{margin:0 0 1.25rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.5rem,2.6vw,2rem);font-weight:700;line-height:1.2;letter-spacing:-0.025em;color:var(--brand-fg,#111)}
+.bl-sec > p,.bl-p{margin:0 0 1.1rem;font-size:1.06rem;line-height:1.8;color:#3d3d3d}
+.bl-article a:not(.btn){color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.bl-article a:not(.btn):hover{color:var(--brand-accent-2,#942d20)}
+
+/* Q → good answer list */
+.bl-qa{display:flex;flex-direction:column;gap:.6rem;margin:0;padding:0;list-style:none}
+.bl-qa li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;border:1px solid #e6e1dc;overflow:hidden}
+.bl-qa .q{display:flex;gap:.75rem;align-items:flex-start;padding:1rem 1.15rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+.bl-qa .q b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#f5f2ef;font-size:.74rem;color:#8a8580}
+.bl-qa .a{display:flex;gap:.6rem;align-items:flex-start;padding:1rem 1.15rem;background:#f4faf6;border-left:1px solid #e3efe7;font-size:.95rem;line-height:1.5;color:#1f5133}
+.bl-qa .a svg{flex:none;width:18px;height:18px;margin-top:.1rem;fill:none;stroke:#2f9a5a;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.bl-qa .a small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4f8a66;margin-bottom:.15rem}
+
+/* icon lists (flags, mistakes, evidence) */
+.bl-list{display:flex;flex-direction:column;gap:.55rem;margin:0;padding:0;list-style:none}
+.bl-list li{display:flex;gap:.85rem;align-items:flex-start;padding:.9rem 1.1rem;border-radius:14px;font-size:1rem;line-height:1.55;color:#3d3d3d}
+.bl-list li > span[aria-hidden]{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;margin-top:-.1rem}
+.bl-list li > span[aria-hidden] svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.bl-list.is-flag li{background:#fdf6f4;border:1px solid #f5ddd8}
+.bl-list.is-flag li > span[aria-hidden]{background:#fbe3de;color:var(--brand-accent,#cd3e2d)}
+.bl-list.is-check li{background:#fff;border:1px solid #e6e1dc}
+.bl-list.is-check li > span[aria-hidden]{background:rgba(63,174,106,0.14);color:#2f9a5a}
+
+/* callout */
+.bl-callout{display:flex;gap:1rem;align-items:flex-start;margin:0;padding:1.4rem 1.5rem;border-radius:18px;background:#111;color:#fff}
+.bl-callout .ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--brand-accent,#cd3e2d)}
+.bl-callout .ico svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bl-callout p{margin:0;font-size:1.02rem;line-height:1.75;color:rgba(255,255,255,0.85)}
+.bl-callout.is-soft{background:#fdf5f3;border:1px dashed #e2bfb8;color:#3d3d3d}
+.bl-callout.is-soft p{color:#3d3d3d}
+
+/* numbered steps */
+.bl-steps{position:relative;display:flex;flex-direction:column;gap:.85rem;margin:0;padding:0;list-style:none}
+.bl-steps::before{content:'';position:absolute;left:21px;top:1.5rem;bottom:1.5rem;width:2px;background:linear-gradient(var(--brand-accent,#cd3e2d),#eadfdb)}
+.bl-steps li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:1rem;align-items:start}
+.bl-steps .n{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--brand-accent,#cd3e2d);font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.95rem;font-weight:700;color:var(--brand-accent,#cd3e2d)}
+.bl-steps li:first-child .n{background:var(--brand-accent,#cd3e2d);color:#fff}
+.bl-steps .b{padding:1rem 1.2rem;border-radius:16px;background:#fff;border:1px solid #e6e1dc;font-size:.98rem;line-height:1.65;color:#3d3d3d}
+.bl-steps .b strong{display:block;margin-bottom:.25rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;color:var(--brand-fg,#111)}
+
+/* question-type cards */
+.bl-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:0 0 1.25rem;padding:0;list-style:none}
+.bl-types li{display:flex;flex-direction:column;gap:.7rem;padding:1.2rem;border-radius:16px;background:#fff;border:1px solid #e6e1dc}
+.bl-types h3{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:700;color:var(--brand-fg,#111)}
+.bl-types q{display:block;padding:.6rem .75rem;border-radius:10px;background:#f7f6f4;border:1px dashed #e3ddd7;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.5;color:#4a4a4a;quotes:none}
+.bl-types q::before,.bl-types q::after{content:none}
+.bl-types .helps{display:flex;align-items:center;gap:.5rem;margin-top:auto;font-size:.88rem;font-weight:600;color:var(--brand-fg,#111)}
+.bl-types .helps small{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a8580}
+
+/* weak vs strong */
+.bl-vs{display:flex;flex-direction:column;gap:.75rem;margin:0;padding:0;list-style:none}
+.bl-vs li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr);align-items:stretch;gap:.6rem}
+.bl-vs .w,.bl-vs .s{padding:1rem 1.15rem;border-radius:14px;font-size:.95rem;line-height:1.55}
+.bl-vs .w{background:#f7f6f4;border:1px solid #ebe5df;color:#6b6560}
+.bl-vs .s{background:#f4faf6;border:1px solid #d7ebdf;color:#1f5133;font-weight:500}
+.bl-vs small{display:block;margin-bottom:.3rem;font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.bl-vs .w small{color:#a39c96}
+.bl-vs .s small{color:#4f8a66}
+.bl-vs .arr{display:grid;place-items:center;color:#c9c1ba}
+.bl-vs .arr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* tracking sheet illustration */
+.bl-sheet{margin:1.5rem 0 0;border-radius:16px;border:1px solid #e6e1dc;overflow:hidden;font-size:.85rem}
+.bl-sheet > small{display:block;padding:.75rem 1rem;background:#f7f6f4;border-bottom:1px solid #eee9e4;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a8580}
+.bl-sheet table{width:100%;border-collapse:collapse}
+.bl-sheet th,.bl-sheet td{padding:.6rem .75rem;border-bottom:1px solid #f0ece8;text-align:center}
+.bl-sheet th{font-size:.74rem;font-weight:700;color:#5f5953}
+.bl-sheet td:first-child,.bl-sheet th:first-child{text-align:left;color:#3d3d3d;font-weight:600}
+.bl-sheet tr:last-child td{border-bottom:0}
+.bl-sheet .mk{display:inline-flex;gap:3px}
+.bl-sheet .mk i{width:8px;height:8px;border-radius:2px;background:#e7e2dd}
+.bl-sheet .mk i.on{background:var(--brand-accent,#cd3e2d)}
+.bl-sheet-key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding:.65rem 1rem;border-top:1px solid #eee9e4;background:#fbfaf9;font-size:.75rem;color:#6b6560}
+
+/* signal chips */
+.bl-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.25rem;padding:0;list-style:none}
+.bl-chips li{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .85rem;border-radius:999px;background:#fdf3f1;border:1px solid #f0dcd7;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.9rem;font-weight:600;color:var(--brand-fg,#111)}
+.bl-chips li::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--brand-accent,#cd3e2d)}
+
+/* faq */
+.bl-faq{display:flex;flex-direction:column;gap:.6rem;counter-reset:bf}
+.bl-faq details{counter-increment:bf;border:1px solid #e6e1dc;border-radius:16px;background:#fff;transition:border-color .25s,box-shadow .25s}
+.bl-faq details[open]{border-color:rgba(205,62,45,0.4);box-shadow:0 24px 50px -36px rgba(17,17,17,0.35)}
+.bl-faq summary{display:flex;align-items:center;gap:1rem;list-style:none;cursor:pointer;padding:1.1rem 1.2rem;border-radius:16px}
+.bl-faq summary::-webkit-details-marker{display:none}
+.bl-faq summary::before{content:counter(bf,decimal-leading-zero);flex:none;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700;color:#b5ada6}
+.bl-faq details[open] summary::before{color:var(--brand-accent,#cd3e2d)}
+.bl-faq summary h3{flex:1;margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.02rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+.bl-faq .pm{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:#f5f2ef;transition:background .25s}
+.bl-faq .pm::before,.bl-faq .pm::after{content:'';position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:var(--brand-fg,#111)}
+.bl-faq .pm::after{transform:rotate(90deg);transition:transform .3s}
+.bl-faq details[open] .pm{background:var(--brand-accent,#cd3e2d)}
+.bl-faq details[open] .pm::before,.bl-faq details[open] .pm::after{background:#fff}
+.bl-faq details[open] .pm::after{transform:rotate(0)}
+.bl-faq summary:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.bl-faq .ans{padding:0 1.2rem 1.2rem calc(1.2rem + 1rem + 1.4rem)}
+.bl-faq .ans p{margin:0;font-size:.98rem;line-height:1.7;color:#4a4a4a}
+
+/* sources */
+.bl-sources{display:flex;flex-direction:column;gap:.5rem;margin:0;padding:0;list-style:none}
+.bl-sources li{display:flex;gap:.75rem;align-items:flex-start;padding:.9rem 1.1rem;border-radius:14px;background:#f7f6f4;font-size:.95rem;line-height:1.55;color:#3d3d3d}
+.bl-sources li svg{flex:none;width:18px;height:18px;margin-top:.15rem;fill:none;stroke:#8a8580;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* next step */
+.bl-next{position:relative;overflow:hidden;isolation:isolate;padding:clamp(1.75rem,4vw,2.75rem);border-radius:24px;background:#111;color:#fff;border-bottom:0;margin-bottom:0}
+.bl-next::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(500px 320px at 100% 0%,rgba(205,62,45,0.4),transparent 65%)}
+.bl-next .bl-num{color:#ff8a7a}
+.bl-next h2{color:#fff}
+.bl-next > p{color:rgba(255,255,255,0.78)}
+.bl-next .btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.bl-next .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.95rem 1.3rem;border-radius:10px}
+.bl-next .btn-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.7)}
+.bl-next .btn-primary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bl-next .btn-outline{color:#fff;border-color:rgba(255,255,255,0.3);background:transparent}
+.bl-next .btn-outline:hover{color:#fff;border-color:#fff}
+
+@media (max-width:1000px){
+  .bl-layout{grid-template-columns:1fr}
+  .bl-toc{position:static}
+  .bl-article{max-width:none}
+}
+@media (max-width:900px){
+  .bl-hero-grid{grid-template-columns:1fr}
+  .bl-cover{aspect-ratio:16/8}
+}
+@media (max-width:620px){
+  .bl-hero{padding:3rem 0 2.5rem}
+  .bl-body{padding:3rem 0 4rem}
+  .bl-qa li{grid-template-columns:1fr}
+  .bl-qa .a{border-left:0;border-top:1px solid #e3efe7}
+  .bl-types{grid-template-columns:1fr}
+  .bl-vs li{grid-template-columns:1fr}
+  .bl-vs .arr{transform:rotate(90deg);height:20px}
+  .bl-faq .ans{padding-left:1.2rem}
+  .bl-next .btn{width:100%;justify-content:center}
+  .bl-sheet{overflow-x:auto}
+  .bl-sheet th,.bl-sheet td{padding:.55rem .3rem}
+  .bl-sheet th{font-size:.62rem}
+  .bl-sheet td:first-child{font-size:.74rem}
+  .bl-sheet .mk{gap:2px}
+  .bl-sheet .mk i{width:6px;height:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bl-toc a,.bl-faq details,.bl-faq .pm,.bl-faq .pm::after{transition:none}
+}
+
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* market questions (this post) */
+.bl-ask-lead{margin:0 0 1rem !important}
+.bl-ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:0;padding:0;list-style:none;counter-reset:ask}
+.bl-ask li{display:flex;flex-direction:column;gap:.4rem;padding:1.15rem 1.2rem;border-radius:16px;background:#fff;border:1px solid #e6e1dc;counter-increment:ask}
+.bl-ask .ico{display:grid;place-items:center;width:36px;height:36px;margin-bottom:.35rem;border-radius:10px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.bl-ask .ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bl-ask small{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a8580}
+.bl-ask small::before{content:counter(ask,decimal-leading-zero) ' · ';color:var(--brand-accent,#cd3e2d)}
+.bl-ask .q{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.02rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+/* URL options (this post) */
+.bl-url{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:0 0 1rem;padding:0;list-style:none}
+.bl-url li{position:relative;display:flex;flex-direction:column;gap:.8rem;padding:1.2rem;border-radius:16px;background:#fff;border:1px solid #e6e1dc}
+.bl-url li.is-pick{border-color:rgba(205,62,45,0.5);box-shadow:0 0 0 4px rgba(205,62,45,0.08)}
+.bl-url .pick{position:absolute;top:-.7rem;left:1rem;padding:.2rem .6rem;border-radius:999px;background:var(--brand-accent,#cd3e2d);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.04em}
+.bl-url h3{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:700;color:var(--brand-fg,#111)}
+.bl-url .addr{display:flex;align-items:center;gap:.45rem;padding:.5rem .65rem;border-radius:9px;background:#f7f6f4;border:1px solid #ebe6e1;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;color:#8a8580;overflow-wrap:anywhere}
+.bl-url .addr i{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid #c9c1b9}
+.bl-url .addr b{font-weight:700;color:var(--brand-accent,#cd3e2d)}
+.bl-url dl{display:flex;flex-direction:column;gap:.2rem;margin:0}
+.bl-url dt{font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a8580}
+.bl-url dd{display:flex;gap:.45rem;align-items:baseline;margin:0 0 .45rem;font-size:.9rem;line-height:1.45;color:#3d3d3d}
+.bl-url dd:last-child{margin:0}
+.bl-url dd::before{flex:none;font-weight:800}
+.bl-url dd.pro::before{content:'+';color:#2f9a5a}
+.bl-url dd.con::before{content:'\2212';color:var(--brand-accent,#cd3e2d)}
+/* hreflang matrix (this post) */
+.bl-hl{margin-top:1.25rem;padding:1.25rem;border-radius:16px;background:#f7f6f4;border:1px solid #ebe6e1}
+.bl-hl > small{display:block;margin-bottom:.9rem;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a8580}
+.bl-hl .grid{display:grid;grid-template-columns:auto repeat(3,1fr);gap:.4rem;align-items:center}
+.bl-hl .h{text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.75rem;font-weight:700;color:var(--brand-fg,#111)}
+.bl-hl .r{padding-right:.75rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;color:#4a4a4a}
+.bl-hl i,.bl-hl .key i{position:relative;display:block;height:34px;border-radius:9px;background:#fff;border:1px solid #e3ddd7}
+.bl-hl .grid i::after,.bl-hl .key i::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:6px;margin:-5px 0 0 -5px;border-left:2px solid #2f9a5a;border-bottom:2px solid #2f9a5a;transform:rotate(-45deg)}
+.bl-hl i.self{background:#fdf3f1;border-color:#f0d6d0}
+.bl-hl i.self::after{border-color:var(--brand-accent,#cd3e2d)}
+.bl-hl .key{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.9rem;font-size:.78rem;color:#6a6a6a}
+.bl-hl .key span{display:flex;align-items:center;gap:.45rem}
+.bl-hl .key i{width:22px;height:22px;border-radius:6px}
+@media (max-width:760px){
+  .bl-url{grid-template-columns:1fr;gap:1.1rem}
+}
+@media (max-width:620px){
+  .bl-ask{grid-template-columns:1fr}
+}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -1941,50 +2174,60 @@
   <!-- ─── MAIN ──────────────────────────────────────────────────────────── -->
   <main id="main" tabindex="-1">
 
-    <section class="page-hero" id="home-hero" aria-labelledby="hero-heading">
-      <div class="page-hero-bg" aria-hidden="true" style="background-image:url('/assets/wws-india-international.jpg')"></div>
-      <div class="page-hero-scrim" aria-hidden="true"></div>
-      <div class="page-hero-content">
-        <div class="container">
-          <div class="page-hero-inner">
-            <p class="page-hero-kicker">Blog</p>
-            <h1 id="hero-heading">
-              International SEO for B2B: Where to Start
-            </h1>
-            <p class="hero-lede">Selling across borders multiplies both opportunity and technical risk. A small number of decisions made early prevent most problems.</p>
-            
-          </div>
+    <section class="bl-hero" id="home-hero" aria-labelledby="hero-heading">
+      <div class="bl-wrap bl-hero-grid">
+        <div>
+          <ol class="bl-crumbs" aria-label="Breadcrumb"><li><a href="../index.html">Home</a></li><li><a href="../insights.html">Insights</a></li><li aria-current="page">Blog</li></ol>
+          <p class="bl-kicker">Blog</p>
+          <h1 id="hero-heading">International SEO for B2B: Where to Start</h1>
+          <p class="bl-lede">Selling across borders multiplies both opportunity and technical risk. A small number of decisions made early prevent most problems.</p>
+          <ul class="bl-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 min read</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>6 sections</li></ul>
         </div>
-      </div>
-      <div class="hero-scroll-cue" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"/>
-        </svg>
+        <figure class="bl-cover" aria-hidden="true"><img src="../assets/wws-india-international.jpg" alt="" loading="eager"></figure>
       </div>
     </section>
 
-    <!-- PDF CONTENT -->
-<section class="pc-section" id="how-do-you-choose-priority-markets" aria-labelledby="how-do-you-choose-priority-markets-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-do-you-choose-priority-markets-h">How do you choose priority markets?</h2>
-<ul class="pc-list reveal"><li>Where do current enquiries and customers come from?</li><li>Where is demand for your category, and how strong is competition?</li><li>Can you serve and support that market?</li><li>Do you have local proof, such as customers or certifications?</li></ul>
-</div></section>
-<section class="pc-section pc-alt" id="which-url-structure-should-you-use" aria-labelledby="which-url-structure-should-you-use-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="which-url-structure-should-you-use-h">Which URL structure should you use?</h2>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Option</th><th scope="col">Example</th><th scope="col">Strength</th><th scope="col">Trade-off</th></tr></thead><tbody><tr><td>Country-code domain</td><td>example.de</td><td>Strong local signal</td><td>More sites to maintain</td></tr><tr><td>Subfolder</td><td>example.com/de/</td><td>One domain builds authority</td><td>Weaker local signal</td></tr><tr><td>Subdomain</td><td>de.example.com</td><td>Easy to separate</td><td>Treated more separately</td></tr></tbody></table></div>
-<p class="pc-p reveal">For most B2B companies, subfolders on one domain are the simplest place to start.</p>
-</div></section>
-<section class="pc-section" id="how-do-hreflang-tags-work" aria-labelledby="how-do-hreflang-tags-work-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-do-hreflang-tags-work-h">How do hreflang tags work?</h2>
-<p class="pc-p reveal">Hreflang tags tell search engines which language or regional version of a page to show to which users. Each version must point to all the others and to itself, and the links must be reciprocal. Errors are common, so validate them after launch.</p>
-</div></section>
-<section class="pc-section pc-alt" id="what-does-localization-involve-beyond-translation" aria-labelledby="what-does-localization-involve-beyond-translation-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-does-localization-involve-beyond-translation-h">What does localization involve beyond translation?</h2>
-<ul class="pc-list reveal"><li>Use the terms buyers in that market actually search.</li><li>Adapt regulations, standards, units and currency.</li><li>Use local examples and references.</li><li>Have a native speaker with sector knowledge review the pages.</li></ul>
-</div></section>
-<section class="pc-section" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="frequently-asked-questions-h">Frequently asked questions</h2>
-<div class="pc-faq"><details class="pc-faq-item reveal"><summary><h3>Should we machine translate our site?</h3></summary><div class="pc-faq-a"><p>Not without expert review. Unreviewed translations often use the wrong terms and can hurt trust and rankings.</p></div></details><details class="pc-faq-item reveal"><summary><h3>How many markets should we launch at once?</h3></summary><div class="pc-faq-a"><p>One or two. Learn what works, then expand with the same template.</p></div></details></div>
-</div></section>
-<section class="pc-section pc-alt" id="sources-and-further-reading" aria-labelledby="sources-and-further-reading-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="sources-and-further-reading-h">Sources and further reading</h2>
-<ul class="pc-list reveal"><li>Google Search Central documentation on <a href="https://developers.google.com/search/docs/specialty/international/localized-versions">localized versions and hreflang</a>.</li><li>Google Search Central: <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">"Creating helpful, reliable, people-first content"</a>.</li></ul>
-</div></section>
-<section class="pc-section pc-cta-band" id="next-step" aria-labelledby="next-step-h"><div class="pc-container pc-cta-inner"><h2 class="pc-h2 reveal" id="next-step-h">Next step</h2><p class="pc-p reveal">Tell us your priority markets and we will include them in your free audit.</p>
-<div class="pc-btns reveal"><a href="../audit.html" class="btn btn-primary">Get My Free Visibility Audit</a><a href="../contact.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">Contact Us</a></div></div></section>
+    <div class="bl-body"><div class="bl-wrap bl-layout">
+      <nav class="bl-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#how-do-you-choose-priority-markets">How do you choose priority markets?</a></li><li><a href="#which-url-structure-should-you-use">Which URL structure should you use?</a></li><li><a href="#how-do-hreflang-tags-work">How do hreflang tags work?</a></li><li><a href="#what-does-localization-involve-beyond-translation">What does localization involve beyond translation?</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li></ol><a href="../audit.html" class="btn btn-primary">Get My Free Audit</a></nav>
+      <article class="bl-article">
+<section class="bl-sec" id="how-do-you-choose-priority-markets" aria-labelledby="how-do-you-choose-priority-markets-h"><span class="bl-num" aria-hidden="true">01</span><h2 class="reveal" id="how-do-you-choose-priority-markets-h">How do you choose priority markets?</h2><p class="bl-ask-lead reveal">Ask four questions about each candidate market.</p><ul class="bl-ask reveal">
+<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><small>Current demand</small><span class="q">Where do current enquiries and customers come from?</span></li>
+<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><small>Demand and competition</small><span class="q">Where is demand for your category, and how strong is competition?</span></li>
+<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><small>Capacity</small><span class="q">Can you serve and support that market?</span></li>
+<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span><small>Local proof</small><span class="q">Do you have local proof, such as customers or certifications?</span></li>
+</ul></section>
+<section class="bl-sec" id="which-url-structure-should-you-use" aria-labelledby="which-url-structure-should-you-use-h"><span class="bl-num" aria-hidden="true">02</span><h2 class="reveal" id="which-url-structure-should-you-use-h">Which URL structure should you use?</h2><ul class="bl-url reveal">
+<li><h3>Country-code domain</h3><span class="addr"><i aria-hidden="true"></i><span class="u"><span class="visually-hidden">Example: </span><b>example.de</b></span></span><dl><dt>Strength</dt><dd class="pro">Strong local signal</dd><dt>Trade-off</dt><dd class="con">More sites to maintain</dd></dl></li>
+<li class="is-pick"><span class="pick">Simplest start</span><h3>Subfolder</h3><span class="addr"><i aria-hidden="true"></i><span class="u"><span class="visually-hidden">Example: </span>example.com<b>/de/</b></span></span><dl><dt>Strength</dt><dd class="pro">One domain builds authority</dd><dt>Trade-off</dt><dd class="con">Weaker local signal</dd></dl></li>
+<li><h3>Subdomain</h3><span class="addr"><i aria-hidden="true"></i><span class="u"><span class="visually-hidden">Example: </span><b>de.</b>example.com</span></span><dl><dt>Strength</dt><dd class="pro">Easy to separate</dd><dt>Trade-off</dt><dd class="con">Treated more separately</dd></dl></li>
+</ul><div class="bl-callout is-soft reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></span><p>For most B2B companies, subfolders on one domain are the simplest place to start.</p></div></section>
+<section class="bl-sec" id="how-do-hreflang-tags-work" aria-labelledby="how-do-hreflang-tags-work-h"><span class="bl-num" aria-hidden="true">03</span><h2 class="reveal" id="how-do-hreflang-tags-work-h">How do hreflang tags work?</h2><p class="reveal">Hreflang tags tell search engines which language or regional version of a page to show to which users. Each version must point to all the others and to itself, and the links must be reciprocal. Errors are common, so validate them after launch.</p><div class="bl-hl reveal" aria-hidden="true"><small>Every version lists every version, including itself</small><div class="grid"><span></span><span class="h">en-GB</span><span class="h">de-DE</span><span class="h">fr-FR</span>
+<span class="r">/en-gb/</span><i class="self"></i><i></i><i></i>
+<span class="r">/de/</span><i></i><i class="self"></i><i></i>
+<span class="r">/fr/</span><i></i><i></i><i class="self"></i></div><div class="key"><span><i></i>Points to another version</span><span><i class="self"></i>Points to itself</span></div></div></section>
+<section class="bl-sec" id="what-does-localization-involve-beyond-translation" aria-labelledby="what-does-localization-involve-beyond-translation-h"><span class="bl-num" aria-hidden="true">04</span><h2 class="reveal" id="what-does-localization-involve-beyond-translation-h">What does localization involve beyond translation?</h2><ul class="bl-chips reveal" aria-label="What changes by market"><li>Search terms</li><li>Regulations</li><li>Standards</li><li>Units</li><li>Currency</li><li>Local examples</li></ul><ul class="bl-list is-check reveal"><li><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></span><span class="t">Use the terms buyers in that market actually search.</span></li><li><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></span><span class="t">Adapt regulations, standards, units and currency.</span></li><li><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></span><span class="t">Use local examples and references.</span></li><li><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></span><span class="t">Have a native speaker with sector knowledge review the pages.</span></li></ul></section>
+<section class="bl-sec" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><span class="bl-num" aria-hidden="true">05</span><h2 class="reveal" id="frequently-asked-questions-h">Frequently asked questions</h2><div class="bl-faq"><details class="reveal"><summary><h3>Should we machine translate our site?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Not without expert review. Unreviewed translations often use the wrong terms and can hurt trust and rankings.</p></div></details><details class="reveal"><summary><h3>How many markets should we launch at once?</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>One or two. Learn what works, then expand with the same template.</p></div></details></div></section>
+<section class="bl-sec" id="sources-and-further-reading" aria-labelledby="sources-and-further-reading-h"><span class="bl-num" aria-hidden="true">06</span><h2 class="reveal" id="sources-and-further-reading-h">Sources and further reading</h2><ul class="bl-sources reveal"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M10 14 20 4"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Google Search Central documentation on <a href="https://developers.google.com/search/docs/specialty/international/localized-versions">localized versions and hreflang</a>.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M10 14 20 4"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Google Search Central: <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">"Creating helpful, reliable, people-first content"</a>.</span></li></ul></section>
+<section class="bl-sec bl-next" id="next-step" aria-labelledby="next-step-h"><span class="bl-num" aria-hidden="true">Your move</span><h2 class="reveal" id="next-step-h">Next step</h2><p class="reveal">Tell us your priority markets and we will include them in your free audit.</p><div class="btns reveal"><a href="../audit.html" class="btn btn-primary">Get My Free Visibility Audit<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="../contact.html" class="btn btn-outline">Contact Us</a></div></section>
+      </article>
+    </div></div>
+    <script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.bl-toc a'));
+      if (!links.length || !('IntersectionObserver' in window)) return;
+      var map = {};
+      links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && map[e.target.id]) {
+            links.forEach(function (l) { l.classList.remove('is-active'); });
+            map[e.target.id].classList.add('is-active');
+          }
+        });
+      }, { rootMargin: '-25% 0px -65% 0px' });
+      Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    })();
+    </script>
 
     
 

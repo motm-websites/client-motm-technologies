@@ -1092,6 +1092,131 @@
   .cx-bar{animation:none;transform:none}
 }
 </style>
+<style id="cs-redesign">
+/* ─── CASE STUDIES BODY (shared ab- section system) ─── */
+.ab-wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.ab-sec{padding:6rem 0;background:#fff;color:var(--brand-fg,#111)}
+.ab-sec.ab-warm{background:#f7f6f4}
+.ab-eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.ab-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
+.ab-h2{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;color:var(--brand-fg,#111);max-width:22ch}
+.ab-h2 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-lead{margin:1rem 0 0;font-size:1.0625rem;line-height:1.75;color:#4a4a4a;max-width:58ch}
+.ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
+.ab-head .ab-lead{margin:0}
+.ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ab-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
+.ab-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
+.ab-actions .btn-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
+.ab-actions .btn-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.ab-actions .btn-primary:hover svg{transform:translateX(4px)}
+
+/* anatomy of a case study */
+.cs-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;counter-reset:cs;position:relative}
+.cs-step{position:relative;padding:1.75rem 1.6rem 1.6rem;border:1px solid #e6e1dc;border-radius:20px;background:#fff;counter-increment:cs;transition:border-color .25s,box-shadow .25s,transform .25s}
+.cs-step:hover{border-color:rgba(205,62,45,0.4);box-shadow:0 28px 50px -36px rgba(17,17,17,0.4);transform:translateY(-3px)}
+.cs-step::before{content:counter(cs,decimal-leading-zero);position:absolute;top:1.5rem;right:1.6rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.8rem;font-weight:700;color:#c9c1ba}
+.cs-step:not(:last-child)::after{content:'';position:absolute;top:50%;right:-1.25rem;width:1.25rem;height:2px;background:linear-gradient(90deg,#e6e1dc,rgba(205,62,45,0.55))}
+.cs-step h3{margin:1.25rem 0 .45rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.15rem;font-weight:600;line-height:1.3}
+.cs-step p{margin:0;font-size:.95rem;line-height:1.65;color:#555}
+.cs-step.is-end{background:#111;border-color:#111;color:#fff}
+.cs-step.is-end::before{color:rgba(255,255,255,0.35)}
+.cs-step.is-end p{color:rgba(255,255,255,0.7)}
+.cs-step.is-end .ab-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
+
+/* what the stories share */
+.cs-common{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.cs-common li{display:flex;flex-direction:column;gap:1.1rem;padding:1.5rem;border-radius:18px;background:#fff;border:1px solid #ebe6e1;transition:border-color .25s,transform .25s}
+.cs-common li:hover{border-color:rgba(205,62,45,0.4);transform:translateY(-3px)}
+.cs-common p{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+
+/* measurement */
+.ab-sec.ab-dark{position:relative;overflow:hidden;isolation:isolate;background:#111;color:#fff}
+.ab-dark::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 420px at 100% 0%,rgba(205,62,45,0.25),transparent 65%)}
+.ab-dark .ab-h2{color:#fff}
+.ab-dark .ab-lead{color:rgba(255,255,255,0.72)}
+.cs-measure{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+.cs-note{display:flex;gap:.85rem;align-items:flex-start;margin-top:2rem;padding:1.1rem 1.2rem;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);font-size:.92rem;line-height:1.6;color:rgba(255,255,255,0.78)}
+.cs-note .ab-svg{flex:none;width:18px;height:18px;margin-top:.15rem;color:#ff7a68}
+.cs-report{padding:1.5rem;border-radius:22px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1)}
+.cs-flow{display:flex;align-items:center;gap:.6rem;margin-bottom:1.25rem;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.55)}
+.cs-flow span{padding:.4rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,0.14)}
+.cs-flow span.is-on{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d);color:#fff}
+.cs-flow i{flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0.15),rgba(205,62,45,0.7))}
+.cs-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:0;padding:0;list-style:none}
+.cs-metrics li{display:flex;flex-direction:column;gap:.9rem;padding:1.15rem;border-radius:14px;background:rgba(255,255,255,0.05);transition:background .25s}
+.cs-metrics li:hover{background:rgba(205,62,45,0.18)}
+.cs-metrics b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;font-weight:600;color:#fff}
+.cs-metrics .ab-ico{width:38px;height:38px;border-radius:10px;background:rgba(205,62,45,0.22);color:#ff8a7a}
+.cs-metrics .ab-svg{width:18px;height:18px}
+
+/* faq */
+.fq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.fq-side{position:sticky;top:100px}
+.fq-help{margin-top:2rem;padding:1.4rem;border-radius:16px;background:var(--brand-fg,#111);color:#fff}
+.fq-help b{display:block;margin-bottom:.35rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem}
+.fq-help p{margin:0 0 1rem;font-size:.9rem;line-height:1.6;color:rgba(255,255,255,0.7)}
+.fq-help a{display:inline-flex;align-items:center;gap:.45rem;color:#fff;font-weight:600;text-decoration:none;font-size:.92rem}
+.fq-help a svg{width:16px;height:16px;transition:transform .25s}
+.fq-help a:hover svg{transform:translateX(4px)}
+.fq-list{display:flex;flex-direction:column;gap:.75rem;counter-reset:fq}
+.fq-item{border:1px solid #e6e1dc;border-radius:16px;background:#fff;transition:border-color .25s,box-shadow .25s;counter-increment:fq}
+.fq-item[open]{border-color:rgba(205,62,45,0.4);box-shadow:0 24px 50px -36px rgba(17,17,17,0.35)}
+.fq-item summary{display:flex;align-items:center;gap:1rem;list-style:none;cursor:pointer;padding:1.15rem 1.25rem;border-radius:16px}
+.fq-item summary::-webkit-details-marker{display:none}
+.fq-item summary::before{content:counter(fq,decimal-leading-zero);flex:none;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700;color:#b5ada6}
+.fq-item[open] summary::before{color:var(--brand-accent,#cd3e2d)}
+.fq-item summary h3{flex:1;margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+.fq-pm{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:#f5f2ef;transition:background .25s}
+.fq-pm::before,.fq-pm::after{content:'';position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:var(--brand-fg,#111)}
+.fq-pm::after{transform:rotate(90deg);transition:transform .3s}
+.fq-item[open] .fq-pm{background:var(--brand-accent,#cd3e2d)}
+.fq-item[open] .fq-pm::before,.fq-item[open] .fq-pm::after{background:#fff}
+.fq-item[open] .fq-pm::after{transform:rotate(0)}
+.fq-item summary:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.fq-a{padding:0 1.25rem 1.25rem calc(1.25rem + 1rem + 1.4rem)}
+.fq-a p{margin:0;font-size:.95rem;line-height:1.7;color:#4a4a4a}
+
+/* cta */
+.ct-panel{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:center;
+  padding:clamp(2rem,5vw,4rem);border-radius:28px;background:#111;color:#fff}
+.ct-panel::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(600px 400px at 90% 10%,rgba(205,62,45,0.35),transparent 65%),radial-gradient(400px 300px at 0% 100%,rgba(205,62,45,0.12),transparent 70%)}
+.ct-panel .ab-h2{color:#fff;font-size:clamp(1.9rem,3.6vw,2.8rem);max-width:16ch}
+.ct-panel .ab-h2 em{color:#ff7a68}
+.ct-panel .ab-lead{color:rgba(255,255,255,0.75)}
+.ct-panel .ct-ghost{color:#fff;background:transparent;border-color:rgba(255,255,255,0.35)}
+.ct-panel .ct-ghost:hover{color:#fff;border-color:#fff}
+.ct-rel{padding:1.25rem;border-radius:18px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)}
+.ct-rel small{display:block;margin:0 0 .8rem;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.55)}
+.ct-rel ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.ct-rel a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem .95rem;border-radius:11px;background:rgba(255,255,255,0.05);color:#fff;text-decoration:none;font-weight:500;font-size:.95rem;transition:background .25s}
+.ct-rel a:hover{background:rgba(205,62,45,0.25)}
+.ct-rel a .ab-svg{width:16px;height:16px;color:#ff7a68;transition:transform .25s}
+.ct-rel a:hover .ab-svg{transform:translateX(4px)}
+
+@media (max-width:1060px){
+  .cs-common{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:960px){
+  .ab-sec{padding:4rem 0}
+  .ab-head,.cs-measure,.fq-wrap,.ct-panel{grid-template-columns:1fr}
+  .ab-head{gap:1rem;margin-bottom:2rem}
+  .cs-steps{grid-template-columns:1fr}
+  .cs-step:not(:last-child)::after{top:auto;bottom:-1.25rem;right:auto;left:2.4rem;width:2px;height:1.25rem;background:linear-gradient(180deg,#e6e1dc,rgba(205,62,45,0.55))}
+  .fq-side{position:static}
+}
+@media (max-width:560px){
+  .cs-common,.cs-metrics{grid-template-columns:1fr}
+  .ab-actions .btn{width:100%;justify-content:center}
+  .fq-a{padding-left:1.25rem}
+  .cs-flow{flex-wrap:wrap;gap:.45rem}
+  .cs-flow i{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .cs-step,.cs-common li,.fq-pm::after,.ct-rel a .ab-svg{transition:none}
+}
+</style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
@@ -2031,18 +2156,76 @@
       </div>
     </section>
 
-    <!-- PDF CONTENT -->
-<section class="pc-section" id="what-do-these-stories-have-in-common" aria-labelledby="what-do-these-stories-have-in-common-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-do-these-stories-have-in-common-h">What do these stories have in common?</h2>
-<ul class="pc-list reveal"><li>A clear diagnosis before any work began.</li><li>Pages built for buyer questions, not brand slogans.</li><li>Expert-reviewed content with proof.</li><li>Results measured in leads, not only rankings.</li></ul>
+    <!-- ── ANATOMY OF A CASE STUDY ── -->
+<section class="ab-sec" id="inside-every-case-study" aria-labelledby="inside-every-case-study-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">How each story is told</p><h2 class="ab-h2" id="inside-every-case-study-h">Context first, <em>numbers second</em></h2></div><p class="ab-lead">Every story follows the same three-part structure, so you can see how each result was reached and compare one story with another.</p></div>
+<ol class="cs-steps" role="list">
+<li class="cs-step reveal"><span class="ab-ico"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg></span><h3>Where they started</h3><p>The baseline: how buyers found the company in search and AI answers before any work began.</p></li>
+<li class="cs-step reveal"><span class="ab-ico"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><h3>What we changed</h3><p>The pages, content and fixes we shipped, and why we chose them.</p></li>
+<li class="cs-step is-end reveal"><span class="ab-ico"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><h3>How we measured it</h3><p>The outcome in leads and pipeline, tracked against the original baseline.</p></li>
+</ol>
 </div></section>
-<section class="pc-section pc-alt" id="how-do-we-measure-results" aria-labelledby="how-do-we-measure-results-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-do-we-measure-results-h">How do we measure results?</h2>
-<p class="pc-p reveal">Every case study uses the same method. We record a baseline, track changes monthly and report organic leads, rankings, AI mention rate and pipeline influence. Where a result depends on other activity, such as sales follow-up, we say so.</p>
+
+    <!-- ── WHAT THE STORIES SHARE ── -->
+<section class="ab-sec ab-warm" id="what-do-these-stories-have-in-common" aria-labelledby="what-do-these-stories-have-in-common-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">The common thread</p><h2 class="ab-h2" id="what-do-these-stories-have-in-common-h">What do these stories have in common?</h2></div></div>
+<ul class="cs-common" role="list">
+<li class="reveal"><span class="ab-ico"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><p>A clear diagnosis before any work began.</p></li>
+<li class="reveal"><span class="ab-ico"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.5 8.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5"/><path d="M12 14.5h.01"/></svg></span><p>Pages built for buyer questions, not brand slogans.</p></li>
+<li class="reveal"><span class="ab-ico"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><p>Expert-reviewed content with proof.</p></li>
+<li class="reveal"><span class="ab-ico"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></span><p>Results measured in leads, not only rankings.</p></li>
+</ul>
 </div></section>
-<section class="pc-section" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="frequently-asked-questions-h">Frequently asked questions</h2>
-<div class="pc-faq"><details class="pc-faq-item reveal"><summary><h3>Will I get the same results as these clients?</h3></summary><div class="pc-faq-a"><p>Results depend on your market, competition and starting point. We never promise identical outcomes, but your audit shows what is realistic.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Can I speak to a past client?</h3></summary><div class="pc-faq-a"><p>Where clients agree, we arrange references on request.</p></div></details><details class="pc-faq-item reveal"><summary><h3>How do you protect client confidentiality?</h3></summary><div class="pc-faq-a"><p>We share names and figures only with permission, and otherwise describe the sector and results anonymously.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Do you offer a guarantee?</h3></summary><div class="pc-faq-a"><p>We guarantee clear work, honest reporting and a documented method. We cannot guarantee rankings or AI mentions, and we advise caution about anyone who does.</p></div></details></div>
+
+    <!-- ── MEASUREMENT ── -->
+<section class="ab-sec ab-dark" id="how-do-we-measure-results" aria-labelledby="how-do-we-measure-results-h"><div class="ab-wrap cs-measure">
+<div class="reveal">
+<p class="ab-eyebrow">One method, every time</p>
+<h2 class="ab-h2" id="how-do-we-measure-results-h">How do we measure results?</h2>
+<p class="ab-lead">Every case study uses the same method. We record a baseline, track changes monthly and report organic leads, rankings, AI mention rate and pipeline influence.</p>
+<p class="cs-note"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>Where a result depends on other activity, such as sales follow-up, we say so.</span></p>
+</div>
+<div class="cs-report reveal">
+<div class="cs-flow" aria-hidden="true"><span>Baseline</span><i></i><span>Monthly tracking</span><i></i><span class="is-on">Report</span></div>
+<ul class="cs-metrics" role="list" aria-label="Metrics we report">
+<li><span class="ab-ico"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg></span><b>Organic leads</b></li>
+<li><span class="ab-ico"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><b>Rankings</b></li>
+<li><span class="ab-ico"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg></span><b>AI mention rate</b></li>
+<li><span class="ab-ico"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg></span><b>Pipeline influence</b></li>
+</ul>
+</div>
 </div></section>
-<section class="pc-section pc-cta-band" id="your-story-could-be-next" aria-labelledby="your-story-could-be-next-h"><div class="pc-container pc-cta-inner"><h2 class="pc-h2 reveal" id="your-story-could-be-next-h">Your story could be next</h2><p class="pc-p reveal">Start with a free audit and see what a similar program could deliver for your company.</p>
-<div class="pc-btns reveal"><a href="audit.html" class="btn btn-primary">Get My Free Visibility Audit</a><a href="contact.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">Contact Us</a></div></div></section>
+
+    <!-- ── FAQ ── -->
+<section class="ab-sec ab-warm" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
+<div class="fq-side reveal">
+<p class="ab-eyebrow">FAQ</p>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="fq-help"><b>Still have a question?</b><p>Talk it through with our team.</p><a href="contact.html#book-call">Talk to the Team<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+</div>
+<div class="fq-list">
+<details class="fq-item reveal"><summary><h3>Will I get the same results as these clients?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Results depend on your market, competition and starting point. We never promise identical outcomes, but your audit shows what is realistic.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Can I speak to a past client?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Where clients agree, we arrange references on request.</p></div></details>
+<details class="fq-item reveal"><summary><h3>How do you protect client confidentiality?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>We share names and figures only with permission, and otherwise describe the sector and results anonymously.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Do you offer a guarantee?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>We guarantee clear work, honest reporting and a documented method. We cannot guarantee rankings or AI mentions, and we advise caution about anyone who does.</p></div></details>
+</div>
+</div></section>
+
+    <!-- ── CTA ── -->
+<section class="ab-sec" id="your-story-could-be-next" aria-labelledby="your-story-could-be-next-h"><div class="ab-wrap">
+<div class="ct-panel reveal">
+<div>
+<h2 class="ab-h2" id="your-story-could-be-next-h">Your story could <em>be next</em></h2>
+<p class="ab-lead">Start with a free audit and see what a similar program could deliver for your company.</p>
+<div class="ab-actions"><a href="audit.html" class="btn btn-primary">Get My Free Visibility Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="contact.html" class="btn btn-outline ct-ghost">Contact Us</a></div>
+</div>
+<nav class="ct-rel" aria-label="Related pages"><small>See how we work</small><ul>
+<li><a href="our-method.html">Our Method<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+<li><a href="research/ai-visibility-benchmark.html">AI Visibility Benchmark<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+<li><a href="pricing.html">Pricing<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+</ul></nav>
+</div>
+</div></section>
 
     
 

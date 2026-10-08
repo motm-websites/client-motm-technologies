@@ -1013,96 +1013,249 @@
 @media (max-width:768px){.pc-section{padding:3.5rem 0}.pc-container{padding:0 1.25rem}.pc-btns .btn{width:100%;justify-content:center}.page-hero:has(.pc-hero-quick) .page-hero-content{padding-top:6.5rem;padding-bottom:3rem}}
 @media (prefers-reduced-motion:reduce){.pc-faq-item summary::after{transition:none}}
 
-/* ─── SAAS INDUSTRY HERO (light split with product-dashboard visual) ─── */
-.page-hero.sx-hero{position:relative;display:block;min-height:0;overflow:hidden;isolation:isolate;padding:5rem 0 5.5rem;background:#f7f6f4;color:var(--brand-fg,#111)}
-.page-hero.sx-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(640px 480px at 85% 35%,rgba(205,62,45,0.12),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
-.page-hero.sx-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:radial-gradient(rgba(17,17,17,0.1) 1px,transparent 1.2px);background-size:22px 22px;
-  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 78% 45%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 55% 65% at 78% 45%,#000 10%,transparent 75%)}
-.page-hero.sx-hero .container.sx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,4.5vw,4.5rem);align-items:center}
+/* ─── INDUSTRY PAGE (shared redesign, from the SaaS page) ──────────── */
+main:has(> .sa-hero:first-child){padding-top:0}
+.ab-wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.ab-sec{padding:6rem 0;background:#fff;color:var(--brand-fg,#111)}
+.ab-sec.ab-warm{background:#f7f6f4}
+.ab-eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.ab-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
+.ab-h2{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;color:var(--brand-fg,#111);max-width:22ch}
+.ab-lead{margin:1rem 0 0;font-size:1.0625rem;line-height:1.75;color:#4a4a4a;max-width:58ch}
+.ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
+.ab-head .ab-lead{margin:0}
+.ab-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+.ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ab-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
+.ab-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
+.ab-actions .btn-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
+.ab-actions .btn-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.ab-actions .btn-primary:hover svg{transform:translateX(4px)}
+.ab-actions .btn-outline{background:#fff;border-color:#d9d3cd}
 
-.sx-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.5rem;padding:.4rem .9rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
-  font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111);box-shadow:0 1px 2px rgba(17,17,17,0.04)}
-.sx-kicker-dot{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15);animation:sxPulse 2.4s ease-in-out infinite}
-@keyframes sxPulse{50%{box-shadow:0 0 0 7px rgba(205,62,45,0.05)}}
-.page-hero.sx-hero h1{margin:0 0 2.25rem;max-width:14ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.4rem,4.6vw,3.9rem);font-weight:700;line-height:1.03;letter-spacing:-0.035em;color:var(--brand-fg,#111)}
-.sx-actions{display:flex;flex-wrap:wrap;gap:.85rem}
-.page-hero.sx-hero .sx-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
-.page-hero.sx-hero .sx-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
-.page-hero.sx-hero .sx-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease-out,ease-out)}
-.page-hero.sx-hero .sx-primary:hover svg{transform:translateX(4px)}
-.page-hero.sx-hero .sx-secondary{color:var(--brand-fg,#111);background:#fff;border-color:#d9d3cd}
-.page-hero.sx-hero .sx-secondary:hover{color:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d)}
+/* hero */
+.sa-hero{position:relative;overflow:hidden;isolation:isolate;padding:calc(72px + 4.5rem) 0 5rem;background:#f7f6f4}
+.sa-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 520px at 85% 40%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
+.sa-hero::after{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%)}
+.sa-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+.sa-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
+  font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
+.sa-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
+.sa-hero h1{margin:0 0 1.4rem;max-width:16ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.4rem,4.8vw,3.9rem);font-weight:700;line-height:1.03;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+.sa-hero h1 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.sa-hero .ab-lead{margin:0}
+.sa-flow{position:relative;padding:1.25rem;border-radius:22px;background:#fff;border:1px solid #e3ded9;box-shadow:0 50px 90px -45px rgba(17,17,17,0.4);animation:saIn .9s var(--ease-out,ease-out) both}
+@keyframes saIn{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+.sa-flow-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 .9rem;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.sa-flow-h span{display:flex;gap:.3rem}.sa-flow-h span i{width:8px;height:8px;border-radius:50%;background:#e2dcd6}
+.sa-q{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;padding:.7rem .8rem;border-radius:12px;border:1px solid #eee9e4;background:#fbfaf9;
+  animation:saIn .7s var(--ease-out,ease-out) both}
+.sa-q + .sa-q{margin-top:.5rem}
+.sa-q:nth-of-type(1){animation-delay:.3s}.sa-q:nth-of-type(2){animation-delay:.45s}.sa-q:nth-of-type(3){animation-delay:.6s}.sa-q:nth-of-type(4){animation-delay:.75s}
+.sa-q .ab-svg{width:15px;height:15px;color:#8a8580}
+.sa-q-t{font-size:.86rem;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sa-tag{font-size:.66rem;font-weight:600;padding:.22rem .55rem;border-radius:999px;background:#fdf3f1;color:var(--brand-accent-2,#942d20);white-space:nowrap}
+.sa-arrow{display:flex;justify-content:center;margin:.75rem 0}
+.sa-arrow span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f5f2ef;color:#8a8580}
+.sa-arrow .ab-svg{width:15px;height:15px}
+.sa-demo{display:flex;align-items:center;gap:.85rem;padding:.9rem 1rem;border-radius:14px;background:var(--brand-fg,#111);color:#fff;animation:saIn .7s var(--ease-out,ease-out) 1s both}
+.sa-demo .ab-ico{width:38px;height:38px;background:var(--brand-accent,#cd3e2d);color:#fff}
+.sa-demo b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem}
+.sa-demo small{display:block;font-size:.75rem;color:rgba(255,255,255,0.6)}
+.sa-demo em{margin-left:auto;font-style:normal;font-size:.7rem;font-weight:600;padding:.25rem .6rem;border-radius:999px;background:rgba(255,255,255,0.12)}
 
-/* Dashboard visual */
-.sx-visual{position:relative;padding:2.25rem 1.25rem 2.5rem 2.25rem}
-.sx-window{position:relative;border-radius:16px;background:#fff;border:1px solid #e3ded9;overflow:hidden;box-shadow:0 40px 80px -40px rgba(17,17,17,0.35),0 1px 2px rgba(17,17,17,0.05);
-  animation:sxRise 1s var(--ease-out,ease-out) both}
-@keyframes sxRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.sx-chrome{display:flex;align-items:center;gap:6px;padding:.7rem .9rem;border-bottom:1px solid #efebe7;background:#faf8f6}
-.sx-chrome span{width:9px;height:9px;border-radius:50%;background:#e2dcd6}
-.sx-chrome span:first-child{background:rgba(205,62,45,0.55)}
-.sx-chrome .sx-url{flex:1;max-width:46%;height:10px;margin-left:.75rem;border-radius:6px;background:#eeeae6}
-.sx-app{display:grid;grid-template-columns:52px minmax(0,1fr);min-height:300px}
-.sx-side{display:flex;flex-direction:column;align-items:center;gap:.7rem;padding:1rem 0;border-right:1px solid #f1ede9;background:#fcfbfa}
-.sx-logo{width:22px;height:22px;border-radius:7px;background:var(--brand-accent,#cd3e2d);margin-bottom:.4rem}
-.sx-nav{width:20px;height:6px;border-radius:4px;background:#e7e2dd}
-.sx-nav.is-on{background:rgba(205,62,45,0.55)}
-.sx-main{padding:1.1rem 1.2rem 1.25rem;display:grid;gap:1rem}
-.sx-b{display:block;height:7px;border-radius:6px;background:#e7e2dd}
-.sx-b-faint{background:#efebe7}
-.sx-b-s{width:42%}
-.sx-b-l{width:70%;height:12px;margin-top:.55rem;background:#d9d2cb}
-.sx-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
-.sx-kpi{position:relative;padding:.8rem .8rem .85rem;border:1px solid #efebe7;border-radius:10px}
-.sx-kpi.is-hi{border-color:rgba(205,62,45,0.35);background:linear-gradient(160deg,rgba(205,62,45,0.07),rgba(205,62,45,0.01))}
-.sx-kpi.is-hi .sx-b-l{background:rgba(205,62,45,0.45)}
-.sx-delta{position:absolute;right:.7rem;top:.75rem;width:16px;height:9px;border-radius:5px;background:rgba(205,62,45,0.25)}
-.sx-chart{position:relative;padding:.85rem .9rem .9rem;border:1px solid #efebe7;border-radius:10px}
-.sx-cols{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:.9rem}
-.sx-col{flex:1;height:var(--h);border-radius:4px 4px 1px 1px;background:linear-gradient(180deg,#eadfd9,#f3eeea);transform:scaleY(0);transform-origin:bottom;
-  animation:sxGrow .9s var(--ease-out,ease-out) var(--d) forwards}
-.sx-col:nth-last-child(-n+3){background:linear-gradient(180deg,var(--brand-accent,#cd3e2d),rgba(205,62,45,0.45))}
-@keyframes sxGrow{to{transform:scaleY(1)}}
-.sx-trend{position:absolute;left:.9rem;right:.9rem;bottom:.9rem;width:calc(100% - 1.8rem);height:120px;overflow:visible}
-.sx-trend path{fill:none;stroke:var(--brand-accent,#cd3e2d);stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:420;stroke-dashoffset:420;animation:sxDraw 1.6s var(--ease-out,ease-out) 1.4s forwards}
-@keyframes sxDraw{to{stroke-dashoffset:0}}
+/* search patterns */
+.sp-list{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none}
+.sp-item{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;padding:1rem 1.15rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
+  box-shadow:0 12px 30px -24px rgba(17,17,17,0.35);transition:border-color .25s,transform .25s}
+.sp-item:hover{border-color:rgba(205,62,45,0.45);transform:translateX(4px)}
+.sp-item .ab-svg{width:18px;height:18px;color:var(--brand-accent,#cd3e2d)}
+.sp-item code{font-family:var(--font-body,'Inter',sans-serif);font-size:.98rem;color:var(--brand-fg,#111)}
+.sp-item code b{font-weight:600;color:var(--brand-accent,#cd3e2d)}
+.sp-tag{font-size:.68rem;font-weight:600;letter-spacing:.04em;padding:.25rem .6rem;border-radius:999px;background:#f5f2ef;color:#6a6a6a;white-space:nowrap}
+.sp-modes{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.sp-modes li{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .8rem;border-radius:999px;background:#fdf5f3;border:1px solid #f2dcd7;font-size:.85rem;font-weight:500}
+.sp-modes li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--brand-accent,#cd3e2d)}
 
-.sx-card{position:absolute;z-index:2;display:flex;align-items:center;gap:.7rem;background:rgba(255,255,255,0.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  border:1px solid rgba(17,17,17,0.07);border-radius:14px;box-shadow:0 24px 50px -24px rgba(17,17,17,0.35);animation:sxIn .9s var(--ease-out,ease-out) both,sxFloat 6s ease-in-out infinite}
-@keyframes sxIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
-@keyframes sxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.sx-ico{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:var(--brand-accent,#cd3e2d);color:#fff;box-shadow:0 8px 18px -8px rgba(205,62,45,0.7)}
-.sx-ico-soft{width:30px;height:30px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d);box-shadow:none}
-.sx-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sx-lines{display:grid;gap:.45rem;width:120px}
-.sx-demo{right:0;bottom:0;padding:.85rem 1rem;animation-delay:1.1s,1.8s}
-.sx-query{left:0;top:0;width:56%;padding:.65rem .85rem;animation-delay:.6s,.9s}
-.sx-query .sx-b{background:#d8d1ca}
-.sx-caret{width:2px;height:16px;margin-left:-.35rem;background:var(--brand-accent,#cd3e2d);animation:sxBlink 1.1s steps(1) infinite}
-@keyframes sxBlink{50%{opacity:0}}
+/* build */
+.bd-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.bd-card{grid-column:span 2;display:flex;flex-direction:column;gap:1rem;padding:1.5rem;border-radius:18px;background:#fff;border:1px solid #e6e1dc;transition:transform .3s,box-shadow .3s}
+.bd-card:nth-child(-n+2){grid-column:span 3}
+.bd-card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -32px rgba(17,17,17,0.35)}
+.bd-card h3{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.12rem;font-weight:700;line-height:1.35;color:var(--brand-fg,#111)}
+.bd-top{display:flex;align-items:center;justify-content:space-between}
+.bd-kind{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8a8580}
+.bd-card.is-dark{background:var(--brand-fg,#111);border-color:var(--brand-fg,#111)}
+.bd-card.is-dark h3{color:#fff}
+.bd-card.is-dark .bd-kind{color:rgba(255,255,255,0.55)}
+.bd-card.is-dark .ab-ico{background:rgba(205,62,45,0.22);color:#ff8a7a}
 
-@media (max-width:960px){
-  .page-hero.sx-hero{padding:3.5rem 0 4rem}
-  .page-hero.sx-hero .container.sx-grid{grid-template-columns:1fr;gap:2.5rem}
-  .page-hero.sx-hero h1{max-width:18ch}
-  .sx-visual{max-width:560px;width:100%;margin:0 auto}
+/* proof checklist */
+.pf-board{border-radius:20px;background:#fff;border:1px solid #e3ded9;box-shadow:0 40px 80px -50px rgba(17,17,17,0.35);overflow:hidden}
+.pf-board-h{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.4rem;border-bottom:1px solid #eee9e4;background:#fbfaf9;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.9rem;font-weight:700}
+.pf-board-h span{font-family:var(--font-body,'Inter',sans-serif);font-size:.72rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;background:#e9f5ef;color:#2f7a55}
+.pf-list{margin:0;padding:0;list-style:none}
+.pf-list li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;padding:1.1rem 1.4rem;border-bottom:1px solid #f0ece8;font-size:.98rem;line-height:1.5;color:var(--brand-fg,#111)}
+.pf-list li:last-child{border-bottom:0}
+.pf-list .ab-ico{width:40px;height:40px}
+.pf-ok{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2f9e6b;color:#fff}
+.pf-ok .ab-svg{width:12px;height:12px;stroke-width:3}
+
+/* AI shortlist (dark) */
+.ab-sec.ab-dark{position:relative;overflow:hidden;isolation:isolate;background:#111;color:#fff}
+.ab-dark::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 420px at 100% 0%,rgba(205,62,45,0.25),transparent 65%)}
+.ab-dark .ab-h2{color:#fff}
+.ab-dark .ab-lead{color:rgba(255,255,255,0.72)}
+.ai-dia{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:1rem}
+.ai-srcs{display:flex;flex-direction:column;gap:.55rem}
+.ai-src{padding:.75rem .85rem;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1)}
+.ai-src b{display:block;margin-bottom:.5rem;font-size:.8rem;font-weight:600;color:#fff}
+.ai-src span{display:flex;gap:.3rem}
+.ai-src span i{height:6px;border-radius:6px;background:#ff7a68}
+.ai-src span i:nth-child(1){width:34%}.ai-src span i:nth-child(2){width:26%;opacity:.7}.ai-src span i:nth-child(3){width:20%;opacity:.45}
+.ai-mid{display:flex;flex-direction:column;align-items:center;gap:.5rem;font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,0.55);text-align:center}
+.ai-mid span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff}
+.ai-mid .ab-svg{width:18px;height:18px}
+.ai-out{padding:1rem;border-radius:16px;background:#fff;color:var(--brand-fg,#111)}
+.ai-out-h{display:flex;align-items:center;gap:.5rem;margin-bottom:.8rem;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8a8580}
+.ai-out-h b{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--brand-accent,#cd3e2d)}
+.ai-out-h b::before{content:'';width:9px;height:9px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.ai-out ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.ai-out li{display:flex;align-items:center;gap:.6rem;padding:.55rem .65rem;border-radius:9px;background:#f7f6f4;font-size:.8rem;font-weight:600}
+.ai-out li i{flex:1;height:6px;border-radius:6px;background:#e3ded9}
+.ai-out li.is-you{background:#fdf3f1;box-shadow:inset 0 0 0 1px rgba(205,62,45,0.4)}
+.ai-out li.is-you i{background:rgba(205,62,45,0.35)}
+.ai-align{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.75rem 0 0;padding:0;list-style:none}
+.ai-align li{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .85rem;border-radius:999px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);font-size:.85rem;font-weight:500}
+.ai-align li::before{content:'';width:9px;height:5px;margin-top:-2px;border-left:2px solid #ff7a68;border-bottom:2px solid #ff7a68;transform:rotate(-45deg)}
+
+/* example page */
+.ex-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+.ex-page{position:sticky;top:100px;border-radius:18px;background:#fff;border:1px solid #e3ded9;box-shadow:0 40px 80px -45px rgba(17,17,17,0.35);overflow:hidden}
+.ex-chrome{display:flex;align-items:center;gap:.35rem;padding:.65rem .9rem;border-bottom:1px solid #eee9e4;background:#fbfaf9}
+.ex-chrome i{width:8px;height:8px;border-radius:50%;background:#e2dcd6}
+.ex-chrome span{margin-left:.5rem;padding:.2rem .6rem;border-radius:6px;background:#fff;border:1px solid #eee9e4;font-size:.68rem;color:#8a8580}
+.ex-in{display:flex;flex-direction:column;gap:.75rem;padding:1.15rem}
+.ex-blk{position:relative;padding:.75rem .85rem;border-radius:10px;background:#f7f6f4}
+.ex-blk::after{content:attr(data-n);position:absolute;top:50%;right:-.6rem;translate:0 -50%;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--brand-accent,#cd3e2d);color:var(--brand-accent,#cd3e2d);font-size:.66rem;font-weight:700}
+.ex-title{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:700;color:var(--brand-fg,#111);padding:0 0 .25rem}
+.ex-blk.is-ans{background:#fdf5f3;border-left:3px solid var(--brand-accent,#cd3e2d)}
+.ex-bar{display:block;height:6px;border-radius:6px;background:#e0d9d2}
+.ex-bar + .ex-bar{margin-top:.4rem}
+.ex-flow{display:flex;gap:.4rem}
+.ex-flow span{flex:1;height:38px;border-radius:7px;background:#fff;border:1px solid #e6e1dc}
+.ex-ints{display:flex;gap:.4rem}
+.ex-ints span{width:30px;height:30px;border-radius:8px;background:#fff;border:1px solid #e6e1dc}
+.ex-quote{display:flex;align-items:center;gap:.6rem}
+.ex-quote b{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#e2d6cf,#c9bbb2);flex:none}
+.ex-quote div{flex:1}
+.ex-cta{display:flex;gap:.4rem}
+.ex-cta span{height:28px;border-radius:7px;flex:1;background:var(--brand-accent,#cd3e2d)}
+.ex-cta span + span{background:#fff;border:1px solid #d9d3cd}
+.ex-list{margin:0;padding:0;list-style:none;counter-reset:ex}
+.ex-list li{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;padding:1.3rem 0;border-bottom:1px solid #e9e4df;counter-increment:ex}
+.ex-list li:first-child{padding-top:0}
+.ex-list li:last-child{border-bottom:0}
+.ex-list li::before{content:counter(ex);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff;font-size:.85rem;font-weight:700}
+.ex-list h3{margin:.2rem 0 .35rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.1rem;font-weight:700;color:var(--brand-fg,#111)}
+.ex-list p{margin:0;font-size:.95rem;line-height:1.6;color:#4a4a4a}
+.ex-name{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 1.75rem;padding:.5rem .9rem;border-radius:10px;background:#fff;border:1px solid #e6e1dc;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:.95rem}
+.ex-name .ab-svg{width:16px;height:16px;color:var(--brand-accent,#cd3e2d)}
+
+/* faq */
+.fq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.fq-side{position:sticky;top:100px}
+.fq-help{margin-top:2rem;padding:1.4rem;border-radius:16px;background:var(--brand-fg,#111);color:#fff}
+.fq-help b{display:block;margin-bottom:.35rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem}
+.fq-help p{margin:0 0 1rem;font-size:.9rem;line-height:1.6;color:rgba(255,255,255,0.7)}
+.fq-help a{display:inline-flex;align-items:center;gap:.45rem;color:#fff;font-weight:600;text-decoration:none;font-size:.92rem}
+.fq-help a svg{width:16px;height:16px;transition:transform .25s}
+.fq-help a:hover svg{transform:translateX(4px)}
+.fq-list{display:flex;flex-direction:column;gap:.75rem;counter-reset:fq}
+.fq-item{border:1px solid #e6e1dc;border-radius:16px;background:#fff;transition:border-color .25s,box-shadow .25s;counter-increment:fq}
+.fq-item[open]{border-color:rgba(205,62,45,0.4);box-shadow:0 24px 50px -36px rgba(17,17,17,0.35)}
+.fq-item summary{display:flex;align-items:center;gap:1rem;list-style:none;cursor:pointer;padding:1.15rem 1.25rem;border-radius:16px}
+.fq-item summary::-webkit-details-marker{display:none}
+.fq-item summary::before{content:counter(fq,decimal-leading-zero);flex:none;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700;color:#b5ada6}
+.fq-item[open] summary::before{color:var(--brand-accent,#cd3e2d)}
+.fq-item summary h3{flex:1;margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--brand-fg,#111)}
+.fq-pm{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:#f5f2ef;transition:background .25s}
+.fq-pm::before,.fq-pm::after{content:'';position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:var(--brand-fg,#111)}
+.fq-pm::after{transform:rotate(90deg);transition:transform .3s}
+.fq-item[open] .fq-pm{background:var(--brand-accent,#cd3e2d)}
+.fq-item[open] .fq-pm::before,.fq-item[open] .fq-pm::after{background:#fff}
+.fq-item[open] .fq-pm::after{transform:rotate(0)}
+.fq-item summary:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.fq-a{padding:0 1.25rem 1.25rem calc(1.25rem + 1rem + 1.4rem)}
+.fq-a p{margin:0;font-size:.95rem;line-height:1.7;color:#4a4a4a}
+
+/* cta */
+.ct-panel{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:center;
+  padding:clamp(2rem,5vw,4rem);border-radius:28px;background:#111;color:#fff}
+.ct-panel::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(600px 400px at 90% 10%,rgba(205,62,45,0.35),transparent 65%),radial-gradient(400px 300px at 0% 100%,rgba(205,62,45,0.12),transparent 70%)}
+.ct-panel .ab-h2{color:#fff;font-size:clamp(1.9rem,3.6vw,2.8rem);max-width:16ch}
+.ct-panel .ab-h2 em{font-style:normal;color:#ff7a68}
+.ct-panel .ab-lead{color:rgba(255,255,255,0.75)}
+.ct-rel{padding:1.25rem;border-radius:18px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)}
+.ct-rel small{display:block;margin:0 0 .8rem;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.55)}
+.ct-rel ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.ct-rel a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem .95rem;border-radius:11px;background:rgba(255,255,255,0.05);color:#fff;text-decoration:none;font-weight:500;font-size:.95rem;transition:background .25s}
+.ct-rel a:hover{background:rgba(205,62,45,0.25)}
+.ct-rel a .ab-svg{width:16px;height:16px;color:#ff7a68;transition:transform .25s}
+.ct-rel a:hover .ab-svg{transform:translateX(4px)}
+
+@media (max-width:1060px){
+  .bd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bd-card,.bd-card:nth-child(-n+2){grid-column:span 1}
+  .bd-card:last-child{grid-column:1/-1}
 }
-@media (max-width:560px){
-  .page-hero.sx-hero h1{font-size:clamp(2rem,8vw,2.5rem)}
-  .sx-actions .btn{width:100%;justify-content:center}
-  .sx-visual{padding:1.75rem .5rem 2rem 1rem}
-  .sx-app{grid-template-columns:40px minmax(0,1fr);min-height:0}
-  .sx-cols{height:90px}.sx-trend{height:90px}
-  .sx-query{width:72%}
-  .sx-lines{width:90px}
+@media (max-width:960px){
+  .ab-sec{padding:4rem 0}
+  .sa-hero{padding:calc(72px + 3rem) 0 4rem}
+  .sa-hero-grid,.ab-split,.ab-head,.ex-wrap,.fq-wrap,.ct-panel{grid-template-columns:1fr}
+  .ab-head{align-items:start;margin-bottom:2rem}
+  .sa-flow{max-width:560px;width:100%;margin:0 auto}
+  .ex-page,.fq-side{position:static}
+  .ex-page{max-width:460px}
+}
+@media (max-width:620px){
+  .bd-grid{grid-template-columns:1fr}
+  .bd-card:last-child{grid-column:auto}
+  .ab-actions .btn{width:100%;justify-content:center}
+  .sa-q{grid-template-columns:auto 1fr}
+  .sa-tag{grid-column:2;justify-self:start}
+  .sa-q-t{white-space:normal}
+  .sp-item{border-radius:16px;grid-template-columns:auto 1fr}
+  .sp-tag{grid-column:2;justify-self:start}
+  .ai-dia{grid-template-columns:1fr}
+  .ai-mid{flex-direction:row;justify-content:center}
+  .ai-mid span{rotate:90deg}
+  .pf-list li{grid-template-columns:auto 1fr}
+  .pf-ok{display:none}
+  .fq-a{padding-left:1.25rem}
+  .ct-panel{border-radius:20px}
+  .ct-panel .btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
-  .sx-window,.sx-card,.sx-kicker-dot,.sx-caret{animation:none}
-  .sx-col{animation:none;transform:none}
-  .sx-trend path{animation:none;stroke-dashoffset:0}
+  .sa-flow,.sa-q,.sa-demo{animation:none}
+  .bd-card,.sp-item,.fq-item,.fq-pm,.fq-pm::after,.ct-rel a{transition:none}
+  .bd-card:hover,.sp-item:hover{transform:none}
 }
+/* Professional-services-specific additions */
+.ai-src.is-vague{border-style:dashed;background:transparent}
+.ai-src.is-vague b{margin-bottom:.3rem;text-decoration:line-through;text-decoration-color:#ff7a68;color:rgba(255,255,255,0.55)}
+.ai-src.is-vague em{font-style:normal;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#ff9d8f}
+.ex-stages{display:flex;gap:.35rem}
+.ex-stages span{flex:1;display:flex;align-items:center;gap:.4rem;padding:.4rem .5rem;border-radius:7px;background:#fff;border:1px solid #e6e1dc;font-size:.62rem;color:#8a8580}
+.ex-stages b{display:grid;place-items:center;flex:none;width:16px;height:16px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff;font-size:.58rem}
+.ex-people{display:flex;gap:.5rem}
+.ex-people span{flex:1;display:flex;align-items:center;gap:.45rem;padding:.4rem .5rem;border-radius:8px;background:#fff;border:1px solid #e6e1dc}
+.ex-people b{flex:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#e2d6cf,#c9bbb2)}
+.ex-people span + span b{background:linear-gradient(135deg,#f0b9ae,#cd3e2d)}
+.ex-people i{flex:1;height:6px;border-radius:6px;background:#e0d9d2}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -2045,40 +2198,134 @@
   <!-- ─── MAIN ──────────────────────────────────────────────────────────── -->
   <main id="main" tabindex="-1">
 
-    <section class="page-hero sx-hero" id="home-hero" aria-labelledby="hero-heading">
-      <div class="container sx-grid">
-        <div class="sx-copy">
-          <p class="sx-kicker"><span class="sx-kicker-dot" aria-hidden="true"></span>Industry: Professional Services</p>
-          <h1 id="hero-heading">Professional Services SEO and AI Visibility That Wins Consultations</h1>
-          <div class="sx-actions"><a href="../audit.html" class="btn btn-primary sx-primary">Get My Free Professional Services Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="../contact.html#book-call" class="btn btn-outline sx-secondary">Talk to the Team</a></div>
+    <section class="sa-hero" id="home-hero" aria-labelledby="hero-heading">
+      <div class="ab-wrap sa-hero-grid">
+        <div>
+          <p class="sa-kicker"><i aria-hidden="true"></i>Industry: Professional Services</p>
+          <h1 id="hero-heading">Professional Services SEO and AI Visibility That Wins <em>Consultations</em></h1>
+          <p class="ab-lead">Clients buy expertise, so they look for a specialist in their sector and check credentials before they call. MOTM builds the sector pages, specialist profiles and expert guides that show your firm is that specialist, to buyers, search engines and AI tools.</p>
+          <div class="ab-actions"><a href="../audit.html" class="btn btn-primary">Get My Free Professional Services Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="../contact.html#book-call" class="btn btn-outline">Talk to the Team</a></div>
         </div>
-        <div class="sx-visual" aria-hidden="true"><div class="sx-window"><div class="sx-chrome"><span></span><span></span><span></span><span class="sx-url"></span></div><div class="sx-app"><div class="sx-side"><span class="sx-logo"></span><span class="sx-nav is-on"></span><span class="sx-nav"></span><span class="sx-nav"></span><span class="sx-nav"></span></div><div class="sx-main"><div class="sx-kpis"><div class="sx-kpi"><span class="sx-b sx-b-s"></span><span class="sx-b sx-b-l"></span><span class="sx-delta"></span></div><div class="sx-kpi is-hi"><span class="sx-b sx-b-s"></span><span class="sx-b sx-b-l"></span><span class="sx-delta"></span></div><div class="sx-kpi"><span class="sx-b sx-b-s"></span><span class="sx-b sx-b-l"></span><span class="sx-delta"></span></div></div><div class="sx-chart"><span class="sx-b sx-b-s"></span><div class="sx-cols"><span class="sx-col" style="--h:28%;--d:0.50s"></span><span class="sx-col" style="--h:36%;--d:0.58s"></span><span class="sx-col" style="--h:32%;--d:0.66s"></span><span class="sx-col" style="--h:44%;--d:0.74s"></span><span class="sx-col" style="--h:40%;--d:0.82s"></span><span class="sx-col" style="--h:52%;--d:0.90s"></span><span class="sx-col" style="--h:58%;--d:0.98s"></span><span class="sx-col" style="--h:55%;--d:1.06s"></span><span class="sx-col" style="--h:66%;--d:1.14s"></span><span class="sx-col" style="--h:72%;--d:1.22s"></span><span class="sx-col" style="--h:80%;--d:1.30s"></span><span class="sx-col" style="--h:92%;--d:1.38s"></span></div><svg class="sx-trend" viewBox="0 0 300 100" preserveAspectRatio="none"><path d="M0 82 C40 76 60 70 90 64 S150 50 180 40 S250 18 300 8"/></svg></div></div></div></div><div class="sx-card sx-demo"><span class="sx-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></span><span class="sx-lines"><span class="sx-b" style="width:72%"></span><span class="sx-b sx-b-faint" style="width:48%"></span></span></div><div class="sx-card sx-query"><span class="sx-ico sx-ico-soft"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="sx-b" style="width:58%"></span><span class="sx-caret"></span></div></div>
+        <div class="sa-flow" aria-hidden="true">
+          <div class="sa-flow-h">Client searches<span><i></i><i></i><i></i></span></div>
+          <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">tax advisory consultants for healthcare</span><span class="sa-tag">Sector page</span></div>
+          <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">how to choose an M&amp;A advisory firm</span><span class="sa-tag">Expert guide</span></div>
+          <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">transfer pricing specialist</span><span class="sa-tag">Specialist profile</span></div>
+          <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">audit fees for mid-size companies</span><span class="sa-tag">Fee page</span></div>
+          <div class="sa-arrow"><span><svg class="ab-svg" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span></div>
+          <div class="sa-demo"><span class="ab-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></span><span><b>Consultation booked</b><small>From a page that matched the search</small></span><em>New</em></div>
+        </div>
       </div>
     </section>
 
-    <!-- PDF CONTENT -->
-<section class="pc-section" id="how-do-professional-services-buyers-search" aria-labelledby="how-do-professional-services-buyers-search-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-do-professional-services-buyers-search-h">How do professional services buyers search?</h2>
-<p class="pc-p reveal">Clients buy expertise, so they search for a specialist in their sector and check credentials before they call.</p>
-<ul class="pc-list reveal"><li>"[service] consultants for [sector]"</li><li>"how to choose a [service] firm"</li><li>"[firm type] for [company size]"</li><li>"[service] fees"</li></ul>
+<section class="ab-sec" id="how-do-professional-services-buyers-search" aria-labelledby="how-do-professional-services-buyers-search-h"><div class="ab-wrap ab-split">
+<div class="reveal">
+<p class="ab-eyebrow">Buyer behavior</p>
+<h2 class="ab-h2" id="how-do-professional-services-buyers-search-h">How do professional services buyers search?</h2>
+<p class="ab-lead">Clients buy expertise, so they search for a specialist in their sector and check credentials before they call.</p>
+<ul class="sp-modes" aria-hidden="true"><li>Sector specialist</li><li>Credentials</li><li>Fit and fees</li></ul>
+</div>
+<ul class="sp-list reveal">
+<li class="sp-item"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><code>"<b>[service]</b> consultants for <b>[sector]</b>"</code><span class="sp-tag">Sector</span></li>
+<li class="sp-item"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><code>"how to choose a <b>[service]</b> firm"</code><span class="sp-tag">Guide</span></li>
+<li class="sp-item"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><code>"<b>[firm type]</b> for <b>[company size]</b>"</code><span class="sp-tag">Fit</span></li>
+<li class="sp-item"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><code>"<b>[service]</b> fees"</code><span class="sp-tag">Fees</span></li>
+</ul>
 </div></section>
-<section class="pc-section pc-alt" id="what-does-motm-build-for-professional-services-companies" aria-labelledby="what-does-motm-build-for-professional-services-companies-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-does-motm-build-for-professional-services-companies-h">What does MOTM build for professional services companies?</h2>
-<ul class="pc-list reveal"><li>A dedicated page for each sector the firm serves, not one generic services page.</li><li>Specialist profiles with credentials, publications and speaking.</li><li>Expert-written guides on the questions clients ask first.</li><li>Case summaries with permission, or anonymized results.</li><li>Fee-structure explanations that set expectations.</li></ul>
+
+<section class="ab-sec ab-warm" id="what-does-motm-build-for-professional-services-companies" aria-labelledby="what-does-motm-build-for-professional-services-companies-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">What we build</p><h2 class="ab-h2" id="what-does-motm-build-for-professional-services-companies-h">What does MOTM build for professional services companies?</h2></div><p class="ab-lead">Five types of pages, each built to show specialist expertise rather than a generic list of services.</p></div>
+<ul class="bd-grid">
+<li class="bd-card reveal"><div class="bd-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span><span class="bd-kind">Sectors</span></div><h3>A dedicated page for each sector the firm serves, not one generic services page.</h3></li>
+<li class="bd-card is-dark reveal"><div class="bd-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="bd-kind">Specialists</span></div><h3>Specialist profiles with credentials, publications and speaking.</h3></li>
+<li class="bd-card reveal"><div class="bd-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="bd-kind">Guides</span></div><h3>Expert-written guides on the questions clients ask first.</h3></li>
+<li class="bd-card reveal"><div class="bd-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="bd-kind">Cases</span></div><h3>Case summaries with permission, or anonymized results.</h3></li>
+<li class="bd-card reveal"><div class="bd-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span class="bd-kind">Fees</span></div><h3>Fee-structure explanations that set expectations.</h3></li>
+</ul>
 </div></section>
-<section class="pc-section" id="what-proof-do-professional-services-buyers-need-to-see" aria-labelledby="what-proof-do-professional-services-buyers-need-to-see-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-proof-do-professional-services-buyers-need-to-see-h">What proof do professional services buyers need to see?</h2>
-<ul class="pc-list reveal"><li>Named partners and specialists with verifiable credentials.</li><li>Sector-specific experience, stated plainly.</li><li>Published articles and speaking records.</li><li>Client results, with permission.</li></ul>
+
+<section class="ab-sec" id="what-proof-do-professional-services-buyers-need-to-see" aria-labelledby="what-proof-do-professional-services-buyers-need-to-see-h"><div class="ab-wrap ab-split">
+<div class="reveal"><p class="ab-eyebrow">Trust signals</p><h2 class="ab-h2" id="what-proof-do-professional-services-buyers-need-to-see-h">What proof do professional services buyers need to see?</h2><p class="ab-lead">Clients check these before they book a consultation. We make sure each one is on the page and can be verified.</p></div>
+<div class="pf-board reveal">
+<div class="pf-board-h" aria-hidden="true">Firm checklist<span>4 of 4</span></div>
+<ul class="pf-list">
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Named partners and specialists with verifiable credentials.<span class="pf-ok" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span></li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>Sector-specific experience, stated plainly.<span class="pf-ok" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span></li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></span>Published articles and speaking records.<span class="pf-ok" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span></li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>Client results, with permission.<span class="pf-ok" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span></li>
+</ul>
+</div>
 </div></section>
-<section class="pc-section pc-alt" id="how-do-ai-tools-shortlist-professional-services-vendors" aria-labelledby="how-do-ai-tools-shortlist-professional-services-vendors-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="how-do-ai-tools-shortlist-professional-services-vendors-h">How do AI tools shortlist professional services vendors?</h2>
-<p class="pc-p reveal">AI tools describe firms from their specialist profiles, publications and third-party mentions. A firm that lists one generic service page gets a generic description. A firm with named experts and sector pages gets described as a specialist.</p>
+
+<section class="ab-sec ab-dark" id="how-do-ai-tools-shortlist-professional-services-vendors" aria-labelledby="how-do-ai-tools-shortlist-professional-services-vendors-h"><div class="ab-wrap ab-split">
+<div class="reveal">
+<p class="ab-eyebrow">AI visibility</p>
+<h2 class="ab-h2" id="how-do-ai-tools-shortlist-professional-services-vendors-h">How do AI tools shortlist professional services vendors?</h2>
+<p class="ab-lead">AI tools describe firms from their specialist profiles, publications and third-party mentions. A firm that lists one generic service page gets a generic description. A firm with named experts and sector pages gets described as a specialist.</p>
+<ul class="ai-align" aria-label="What AI tools draw on"><li>Specialist profiles</li><li>Publications</li><li>Third-party mentions</li></ul>
+</div>
+<div class="ai-dia reveal" aria-hidden="true">
+<div class="ai-srcs"><div class="ai-src is-vague"><b>One generic services page</b><em>Generic description</em></div><div class="ai-src"><b>Specialist profiles</b><span><i></i><i></i><i></i></span></div><div class="ai-src"><b>Publications</b><span><i></i><i></i><i></i></span></div><div class="ai-src"><b>Third-party mentions</b><span><i></i><i></i><i></i></span></div></div>
+<div class="ai-mid"><span><svg class="ab-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>Named experts</div>
+<div class="ai-out"><div class="ai-out-h"><b></b>Specialist for [sector]</div><ol><li class="is-you">1<i></i></li><li>2<i></i></li><li>3<i></i></li></ol></div>
+</div>
 </div></section>
-<section class="pc-section" id="what-does-an-example-page-look-like" aria-labelledby="what-does-an-example-page-look-like-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="what-does-an-example-page-look-like-h">What does an example page look like?</h2>
-<p class="pc-example reveal"><strong>"[Service] for [sector]" page</strong></p>
-<div class="pc-table-wrap reveal"><table class="pc-table"><thead><tr><th scope="col">Section</th><th scope="col">Content</th></tr></thead><tbody><tr><td>Answer first</td><td>Who the firm helps, the problem solved and a typical engagement</td></tr><tr><td>Approach</td><td>Stages of an engagement, with timeframes</td></tr><tr><td>Specialists</td><td>Named partners with credentials</td></tr><tr><td>Evidence</td><td>One anonymized or approved result</td></tr><tr><td>Next step</td><td>Book a consultation</td></tr></tbody></table></div>
+
+<section class="ab-sec" id="what-does-an-example-page-look-like" aria-labelledby="what-does-an-example-page-look-like-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Example</p><h2 class="ab-h2" id="what-does-an-example-page-look-like-h">What does an example page look like?</h2></div></div>
+<div class="ex-wrap">
+<div class="ex-page reveal" aria-hidden="true">
+<div class="ex-chrome"><i></i><i></i><i></i><span>/[service]/[sector]</span></div>
+<div class="ex-in">
+<div class="ex-title">[Service] for [sector]</div>
+<div class="ex-blk is-ans" data-n="1"><span class="ex-bar" style="width:100%"></span><span class="ex-bar" style="width:72%"></span></div>
+<div class="ex-blk" data-n="2"><div class="ex-stages"><span><b>1</b>[weeks]</span><span><b>2</b>[weeks]</span><span><b>3</b>[weeks]</span></div></div>
+<div class="ex-blk" data-n="3"><div class="ex-people"><span><b></b><i></i></span><span><b></b><i></i></span></div></div>
+<div class="ex-blk" data-n="4"><div class="ex-quote"><b></b><div><span class="ex-bar" style="width:80%"></span><span class="ex-bar" style="width:45%"></span></div></div></div>
+<div class="ex-blk" data-n="5"><div class="ex-cta"><span></span><span></span></div></div>
+</div>
+</div>
+<div class="reveal">
+<p class="ex-name"><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>"[Service] for [sector]" page</p>
+<ol class="ex-list">
+<li><div><h3>Answer first</h3><p>Who the firm helps, the problem solved and a typical engagement</p></div></li>
+<li><div><h3>Approach</h3><p>Stages of an engagement, with timeframes</p></div></li>
+<li><div><h3>Specialists</h3><p>Named partners with credentials</p></div></li>
+<li><div><h3>Evidence</h3><p>One anonymized or approved result</p></div></li>
+<li><div><h3>Next step</h3><p>Book a consultation</p></div></li>
+</ol>
+</div>
+</div>
 </div></section>
-<section class="pc-section pc-alt" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container"><h2 class="pc-h2 reveal" id="frequently-asked-questions-h">Frequently asked questions</h2>
-<div class="pc-faq"><details class="pc-faq-item reveal"><summary><h3>Should a consulting firm publish fees?</h3></summary><div class="pc-faq-a"><p>Publishing how fees are structured, and the factors that move them, helps buyers qualify themselves even if you do not publish exact rates.</p></div></details><details class="pc-faq-item reveal"><summary><h3>Do specialist profiles matter for SEO?</h3></summary><div class="pc-faq-a"><p>Yes. They support expertise signals, answer "who is the expert" searches and give AI tools named people to associate with your topics.</p></div></details><details class="pc-faq-item reveal"><summary><h3>How does a firm avoid sounding like everyone else?</h3></summary><div class="pc-faq-a"><p>Interview your partners and use their actual client questions, frameworks and cases. Original detail is what separates a page from competitors.</p></div></details></div>
+
+<section class="ab-sec ab-warm" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
+<div class="fq-side reveal">
+<p class="ab-eyebrow">FAQ</p>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="fq-help"><b>Still have a question?</b><p>Talk it through with our team.</p><a href="../contact.html#book-call">Talk to the Team<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+</div>
+<div class="fq-list">
+<details class="fq-item reveal"><summary><h3>Should a consulting firm publish fees?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Publishing how fees are structured, and the factors that move them, helps buyers qualify themselves even if you do not publish exact rates.</p></div></details>
+<details class="fq-item reveal"><summary><h3>Do specialist profiles matter for SEO?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Yes. They support expertise signals, answer "who is the expert" searches and give AI tools named people to associate with your topics.</p></div></details>
+<details class="fq-item reveal"><summary><h3>How does a firm avoid sounding like everyone else?</h3><span class="fq-pm" aria-hidden="true"></span></summary><div class="fq-a"><p>Interview your partners and use their actual client questions, frameworks and cases. Original detail is what separates a page from competitors.</p></div></details>
+</div>
 </div></section>
-<section class="pc-section pc-cta-band" id="section-7"><div class="pc-container pc-cta-inner"><p class="pc-related reveal"><strong>Related:</strong> <a href="../who-we-serve.html">All industries</a> · <a href="../solutions/b2b-seo.html">B2B SEO</a> · <a href="../services-ai-visibility.html">AI Visibility</a> · <a href="../solutions/semantic-seo.html">Semantic SEO</a></p>
-<div class="pc-btns reveal"><a href="../audit.html" class="btn btn-primary">Get My Free Visibility Audit</a></div></div></section>
+
+<section class="ab-sec" id="section-7" aria-labelledby="section-7-h"><div class="ab-wrap">
+<div class="ct-panel reveal">
+<div>
+<h2 class="ab-h2" id="section-7-h">Turn specialist searches into <em>consultations</em></h2>
+<p class="ab-lead">Start with a free audit of how your firm and its experts show up in search and AI tools.</p>
+<div class="ab-actions"><a href="../audit.html" class="btn btn-primary">Get My Free Visibility Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+</div>
+<nav class="ct-rel" aria-label="Related"><small>Related</small><ul>
+<li><a href="../who-we-serve.html">All industries<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+<li><a href="../solutions/b2b-seo.html">B2B SEO<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+<li><a href="../services-ai-visibility.html">AI Visibility<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+<li><a href="../solutions/semantic-seo.html">Semantic SEO<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+</ul></nav>
+</div>
+</div></section>
 
     
 
