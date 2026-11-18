@@ -1,0 +1,38 @@
+name: Google Tag Manager
+
+# The site has no shared layout, so GTM is added to every page by scripts/inject-gtm.js.
+# Runs on every push (covers newly published pSEO pages) and daily as a safety net.
+on:
+  push:
+    branches: [main]
+    paths: ["**.html", "scripts/inject-gtm.js"]
+  schedule:
+    - cron: "15 0 * * *"   # daily, 00:15 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-autocommit
+  cancel-in-progress: false
+
+jobs:
+  inject:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node scripts/inject-gtm.js --test
+      - run: node scripts/inject-gtm.js
+      - name: Commit if changed
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html'
+          git commit -m "chore: add Google Tag Manager to new pages"
+          git pull --rebase origin main
+          git push

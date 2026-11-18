@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: pseo-sitemap
+  group: site-autocommit
   cancel-in-progress: false
 
 jobs:
