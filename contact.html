@@ -1130,6 +1130,34 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
   }
  ]
 }</script>
+<!-- Contact form popup mode: contact.html?modal=1 is loaded in an iframe by assets/contact-modal.js and shows only the form -->
+<script>
+(function () {
+  if (!/[?&]modal=1(&|$)/.test(location.search)) return;
+  window['ga-disable-G-72W37SQTHC'] = true; // the page that opened the popup already counted the visit
+  document.documentElement.classList.add('gt-modal');
+  function send(msg) { try { if (window.parent !== window) window.parent.postMessage(msg, '*'); } catch (e) {} }
+  function size() { var s = document.getElementById('contact-audit-form'); if (s) send({ gtContactModal: 'height', h: s.offsetHeight }); }
+  document.addEventListener('DOMContentLoaded', function () {
+    size();
+    var s = document.getElementById('contact-audit-form');
+    if (s && window.ResizeObserver) new ResizeObserver(size).observe(s);
+  });
+  window.addEventListener('load', size);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') send({ gtContactModal: 'close' }); });
+})();
+</script>
+<style>
+html.gt-modal,html.gt-modal body{background:#fff;overflow-x:hidden}
+html.gt-modal body{margin:0;padding:0}
+html.gt-modal body>:not(main),html.gt-modal main>:not(#contact-audit-form){display:none!important}
+html.gt-modal #contact-audit-form{padding:0!important;background:none}
+html.gt-modal #contact-audit-form .pc-container{max-width:none;padding:0!important}
+html.gt-modal #contact-audit-form .fx-wrap{display:block}
+html.gt-modal #contact-audit-form .fx-head,html.gt-modal #contact-audit-form .fx-contact{display:none!important}
+html.gt-modal #contact-audit-form .contact-form-card{box-shadow:none;border:0;border-radius:0;padding:0;margin:0;opacity:1;transform:none}
+html.gt-modal #contact-audit-form .contact-form-card::before{display:none}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -2243,7 +2271,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span><strong>Site reviewed first</strong>A specialist prepares beforehand</span></li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg><span><strong>Practical agenda</strong>Goals, visibility and first steps</span></li>
 </ul>
-<a href="mailto:hello@motm.tech?subject=Strategy%20Call%20Request&amp;body=Hi%2C%20I&#x27;d%20like%20to%20book%20a%20strategy%20call%20to%20discuss%20our%20search%20and%20lead%20generation%20challenges." class="btn btn-primary">Book a Strategy Call</a>
+<a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Fq49IiWrB2ZS85tokKUW_Oi3rFPPiUUDj_5A52HiZXbANmo6XOVlvIPh_cxtjQOrwFFqvKHX3" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Book a Strategy Call</a>
 </div>
 </div></section>
 <section class="pc-section" id="what-happens-after-you-contact-us" aria-labelledby="what-happens-after-you-contact-us-h"><div class="pc-container">
