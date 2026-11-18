@@ -1,0 +1,38 @@
+name: pSEO sitemap
+
+on:
+  schedule:
+    - cron: "30 0 * * *"   # daily, 00:30 UTC
+  push:
+    branches: [main]
+    paths: ["pseo-pages/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pseo-sitemap
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history: git "first added" date is the lastmod fallback
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node scripts/build-pseo-sitemap.js --test
+      - run: node scripts/build-pseo-sitemap.js
+      - name: Commit if changed
+        run: |
+          git diff --quiet -- pseo-sitemap.xml && git ls-files --error-unmatch pseo-sitemap.xml >/dev/null 2>&1 && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add pseo-sitemap.xml
+          git commit -m "chore: update pseo-sitemap.xml"
+          git pull --rebase origin main
+          git push
