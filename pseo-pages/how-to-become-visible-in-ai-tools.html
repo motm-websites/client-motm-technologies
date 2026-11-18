@@ -529,7 +529,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
 
     /* ── Responsive breakpoints ─────────────────────────────────────── */
-    @media (max-width: 1080px) {
+    @media (max-width: 1179px) {
       #nav .nav-links,
       #nav .nav-cta {
         display: none;
@@ -590,7 +590,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav .nav-mob-split > a:hover, #nav .nav-mob-split > a.active { color: var(--brand-accent, #cd3e2d); }
     #nav .nav-mobile-list > li.nav-mob-split > button.nav-mob-parent { width: 44px; justify-content: center; padding: 12px 0; }
     #nav .nav-mob-split > .nav-mob-sub { grid-column: 1 / -1; }
-    @media (max-width: 1240px) and (min-width: 1081px) {
+    @media (max-width: 1500px) and (min-width: 1180px) {
       #nav .nav-links > li > a, #nav .nav-links > li > button.nav-parent { padding: 8px 10px; }
       #nav .nav-cta { margin-left: 10px; padding: 9px 16px; }
     }
@@ -669,13 +669,70 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     #nav .nav-logo { height: 46px; }
     #nav .nav-logo-img { height: 46px; width: auto; max-width: 230px; }
     @media (max-width: 480px) { #nav .nav-logo, #nav .nav-logo-img { height: 40px; } }
+
+    /* ── Brand block: MOTM logo | Growth Torque + tagline ── */
+    #nav .nav-inner { max-width: 1600px; }
+    #nav .nav-brand { display: flex; align-items: center; min-width: 0; margin-right: auto; }
+    #nav .nav-brand .nav-logo { margin-right: 0; }
+    #nav .nav-brand-divider { flex: none; width: 1px; height: 40px; margin: 0 20px; background: var(--brand-border, #e2e2e2); }
+    /* name + tagline on one baseline, as in the reference */
+    #nav .nav-brand-text { display: flex; align-items: baseline; gap: 16px; min-width: 0; padding-right: 16px; }
+    #nav .nav-brand-name { font-family: var(--font-body, 'Inter', system-ui, sans-serif); font-size: 1.625rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: #111; text-decoration: none; white-space: nowrap; }
+    #nav .nav-brand-name .nb-a { color: var(--brand-accent, #cd3e2d); }
+    #nav .nav-brand-tag { font-size: 0.875rem; font-weight: 400; line-height: 1.2; color: #8a8a8a; white-space: nowrap; }
+    #nav .nav-brand-tag a { color: #111; font-weight: 600; text-decoration: none; transition: color .2s; }
+    #nav .nav-brand-tag a:hover { color: var(--brand-accent, #cd3e2d); text-decoration: underline; text-underline-offset: 3px; }
+    /* phones: not enough width for one row, so tagline drops under the name */
+    @media (max-width: 759px) {
+      #nav .nav-brand-text { flex-direction: column; align-items: flex-start; gap: 4px; }
+      #nav .nav-brand-name { font-size: 1.375rem; }
+      #nav .nav-brand-tag { font-size: 0.6875rem; }
+    }
+    @media (max-width: 480px) {
+      #nav .nav-brand-divider { height: 32px; margin: 0 12px; }
+      #nav .nav-brand-name { font-size: 1.125rem; }
+      #nav .nav-brand-tag { font-size: 0.6875rem; }
+    }
+    /* full menu on laptops: tighten spacing so brand + all links + CTA fit one row */
+    @media (min-width: 1180px) and (max-width: 1599px) {
+      #nav .nav-inner { padding: 0 24px; }
+      #nav .nav-links { gap: 0; }
+      #nav .nav-links > li > a, #nav .nav-links > li > button.nav-parent { padding: 10px 9px; font-size: 0.875rem; }
+      #nav .nav-links > li > a::after, #nav .nav-links > li > button.nav-parent::after { left: 9px; right: 9px; }
+      #nav .nav-cta { margin-left: 8px; padding: 9px 14px 9px 16px; font-size: 0.8125rem; }
+    }
+    @media (min-width: 1180px) and (max-width: 1439px) {
+      #nav .nav-brand-divider { margin: 0 14px; }
+      #nav .nav-brand-text { gap: 10px; }
+      #nav .nav-brand-name { font-size: 1.25rem; }
+      #nav .nav-brand-tag { font-size: 0.75rem; }
+    }
+    /* shortcut: 1180-1279 can't fit logo + one-row brand + full menu, so the logo mark hides; revisit if menu shrinks */
+    @media (min-width: 1180px) and (max-width: 1279px) { #nav .nav-brand .nav-logo, #nav .nav-brand-divider { display: none; } }
+    /* shortcut: very narrow phones drop the logo mark; tagline still names MOTM */
+    @media (max-width: 370px) { #nav .nav-brand .nav-logo, #nav .nav-brand-divider { display: none; } }
 </style>
 
   <div class="nav-inner">
     <!-- Logo -->
-    <a href="index.html" class="nav-logo" aria-label="MOTM Technologies — Home">
-      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png" alt="MOTM Technologies" class="nav-logo-img" width="180" height="36" loading="eager" decoding="async">
-    </a>
+    <div class="nav-brand">
+      <a href="index.html" class="nav-logo" tabindex="-1" aria-hidden="true">
+        <img
+        src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png"
+        alt="MOTM Technologies"
+        class="nav-logo-img"
+        width="180"
+        height="36"
+        loading="eager"
+        decoding="async"
+      >
+      </a>
+      <span class="nav-brand-divider" aria-hidden="true"></span>
+      <div class="nav-brand-text">
+        <a href="index.html" class="nav-brand-name" aria-label="Growth Torque — Home"><span class="nb-a">Growth</span>Torque</a>
+        <span class="nav-brand-tag">A brand under <a href="https://motm.tech/" target="_blank" rel="noopener">MOTM Technologies</a></span>
+      </div>
+    </div>
 
     <!-- Desktop nav -->
     <ul class="nav-links" role="list">
@@ -685,14 +742,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <button class="nav-parent" aria-haspopup="true" aria-expanded="false" type="button">
           Services
           <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
         <ul class="nav-dropdown" role="list">
           <li><a href="services-inbound-lead-generation.html">Inbound Lead Generation</a></li>
           <li><a href="services-outbound-lead-generation.html">Outbound Lead Generation</a></li>
           <li class="nav-has-sub">
-            <button class="nav-sub-parent" aria-haspopup="true" aria-expanded="false" type="button">SEO<svg class="nav-sub-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            <button class="nav-sub-parent" aria-haspopup="true" aria-expanded="false" type="button">SEO<svg class="nav-sub-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <ul class="nav-subdropdown" role="list">
               <li><a href="solutions/b2b-seo.html">B2B SEO</a></li>
               <li><a href="solutions/semantic-seo.html">Semantic SEO</a></li>
@@ -709,7 +766,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <button class="nav-parent" aria-haspopup="true" aria-expanded="false" type="button">
           Industries
           <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
         <ul class="nav-dropdown" role="list">
@@ -726,7 +783,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <button class="nav-parent" aria-haspopup="true" aria-expanded="false" type="button">
           Resources
           <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
         <ul class="nav-dropdown" role="list">
@@ -741,15 +798,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="about.html" class="nav-parent" aria-haspopup="true" aria-expanded="false">
           About
           <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
         <ul class="nav-dropdown" role="list">
           <li><a href="our-method.html">Our Method</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </li>
       <li><a href="pricing.html">Pricing</a></li>
-      <li><a href="contact.html">Contact</a></li>
     </ul>
 
     <!-- Desktop CTA -->
@@ -772,14 +829,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <button class="nav-mob-parent" aria-haspopup="true" aria-expanded="false" type="button">
           Services
           <svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
         <ul class="nav-mob-sub" role="list">
           <li><a href="services-inbound-lead-generation.html">Inbound Lead Generation</a></li>
           <li><a href="services-outbound-lead-generation.html">Outbound Lead Generation</a></li>
           <li class="nav-mob-nested">
-            <button class="nav-mob-subparent" aria-haspopup="true" aria-expanded="false" type="button">SEO<svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            <button class="nav-mob-subparent" aria-haspopup="true" aria-expanded="false" type="button">SEO<svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <ul class="nav-mob-sub2" role="list">
               <li><a href="solutions/b2b-seo.html">B2B SEO</a></li>
               <li><a href="solutions/semantic-seo.html">Semantic SEO</a></li>
@@ -796,7 +853,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <button class="nav-mob-parent" aria-haspopup="true" aria-expanded="false" type="button">
           Industries
           <svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
         <ul class="nav-mob-sub" role="list">
@@ -813,7 +870,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <button class="nav-mob-parent" aria-haspopup="true" aria-expanded="false" type="button">
           Resources
           <svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
         <ul class="nav-mob-sub" role="list">
@@ -828,22 +885,162 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="about.html">About</a>
         <button class="nav-mob-parent" aria-haspopup="true" aria-expanded="false" aria-label="Show About menu" type="button">
           <svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
         <ul class="nav-mob-sub" role="list">
           <li><a href="our-method.html">Our Method</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </li>
       <li><a href="pricing.html">Pricing</a></li>
-      <li><a href="contact.html">Contact</a></li>
     </ul>
     <div class="nav-mobile-cta">
       <a href="audit.html">Get My Free Visibility Audit</a>
     </div>
   </div>
 
-  
+  <script>
+    (function () {
+      var nav = document.getElementById('nav');
+      if (!nav) return;
+
+      /* ── Scroll state ────────────────────────────────────────────── */
+      function checkScroll() {
+        if (window.scrollY > 12) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      }
+      checkScroll();
+      window.addEventListener('scroll', checkScroll, { passive: true });
+
+      /* ── Active link marking ─────────────────────────────────────── */
+      function normUrl(u) {
+        return u.split('#')[0].split('?')[0]
+          .replace(/\/index(\.html)?$/, '/')
+          .replace(/\.html$/, '')
+          .replace(/\/$/, '');
+      }
+      var here = normUrl(window.location.href);
+      nav.querySelectorAll('.nav-links a[href], .nav-mobile-list a[href]').forEach(function (a) {
+        if (normUrl(a.href) !== here) return;
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+        var parentLi = a.closest('.nav-dropdown, .nav-mob-sub');
+        parentLi = parentLi && parentLi.parentElement;
+        var subLi = a.closest('.nav-has-sub, .nav-mob-nested');
+        var subBtn = subLi && subLi.querySelector(':scope > button');
+        if (subBtn) subBtn.classList.add('active');
+        var parentBtn = parentLi && parentLi.querySelector(':scope > .nav-dropdown, :scope > .nav-mob-sub') && parentLi.querySelector(':scope > button, :scope > a.nav-parent');
+        if (parentBtn) parentBtn.classList.add('active');
+      });
+
+      /* ── Desktop dropdowns ───────────────────────────────────────── */
+      var desktopItems = nav.querySelectorAll('.nav-links > li');
+      desktopItems.forEach(function (li) {
+        var btn = li.querySelector('button.nav-parent');
+        var dropdown = li.querySelector('.nav-dropdown');
+        if (!btn || !dropdown) return;
+
+        function openDd() {
+          desktopItems.forEach(function (other) {
+            if (other !== li) other.classList.remove('open');
+            var ob = other.querySelector('button.nav-parent');
+            if (ob) ob.setAttribute('aria-expanded', 'false');
+          });
+          li.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeDd() {
+          li.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+
+        li.addEventListener('mouseenter', openDd);
+        li.addEventListener('mouseleave', closeDd);
+
+        btn.addEventListener('click', function () {
+          if (li.classList.contains('open')) { closeDd(); } else { openDd(); }
+        });
+
+        btn.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') { closeDd(); btn.focus(); }
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!nav.contains(e.target)) {
+          desktopItems.forEach(function (li) {
+            li.classList.remove('open');
+            var b = li.querySelector('button.nav-parent');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+        }
+      });
+
+      /* ── About: clickable label that also opens on hover / focus ── */
+      nav.querySelectorAll('.nav-links > li.nav-split').forEach(function (li) {
+        var link = li.querySelector('a.nav-parent');
+        function setOpen(v) { li.classList.toggle('open', v); link.setAttribute('aria-expanded', v ? 'true' : 'false'); }
+        li.addEventListener('mouseenter', function () { setOpen(true); });
+        li.addEventListener('mouseleave', function () { setOpen(false); });
+        li.addEventListener('focusin', function () { setOpen(true); });
+        li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) setOpen(false); });
+        li.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); link.focus(); } });
+      });
+
+      /* ── Nested desktop flyout (Services > SEO) ── */
+      nav.querySelectorAll('.nav-has-sub').forEach(function (li) {
+        var b = li.querySelector('.nav-sub-parent');
+        function setOpen(v) { li.classList.toggle('sub-open', v); b.setAttribute('aria-expanded', v ? 'true' : 'false'); }
+        b.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!li.classList.contains('sub-open')); });
+        li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) setOpen(false); });
+        li.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); b.focus(); } });
+      });
+
+      /* ── Nested mobile submenu (Services > SEO) ── */
+      nav.querySelectorAll('.nav-mob-nested').forEach(function (li) {
+        var b = li.querySelector('.nav-mob-subparent');
+        b.addEventListener('click', function () {
+          var o = li.classList.toggle('mob-sub-open');
+          b.setAttribute('aria-expanded', o ? 'true' : 'false');
+        });
+      });
+
+      /* ── Mobile burger ───────────────────────────────────────────── */
+      var burger = nav.querySelector('.nav-burger');
+      if (burger) {
+        burger.addEventListener('click', function () {
+          var isOpen = nav.classList.toggle('mobile-open');
+          burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+      }
+
+      /* ── Mobile sub-dropdowns ────────────────────────────────────── */
+      var mobItems = nav.querySelectorAll('.nav-mobile-list > li');
+      mobItems.forEach(function (li) {
+        var btn = li.querySelector('button.nav-mob-parent');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var isOpen = li.classList.toggle('mob-open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      });
+
+      /* ── Close mobile on link click ──────────────────────────────── */
+      nav.querySelectorAll('.nav-mobile-panel a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          nav.classList.remove('mobile-open');
+          if (burger) burger.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        });
+      });
+    })();
+  </script>
 </nav>
 <main class="pseo-generated-content prose">
   <div class="pseo-hero">
@@ -1245,8 +1442,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     /* ══ Premium footer skin (visual only; content & links unchanged) ══ */
     #footer { background: #0b0b0c; padding-top: 88px; isolation: isolate; }
     #footer::before { height: 1px; opacity: 1; background: linear-gradient(90deg, transparent, rgba(205,62,45,0.9) 30%, #ff7a66 50%, rgba(205,62,45,0.9) 70%, transparent); }
-    #footer::after { content: 'MOTM'; position: absolute; left: 50%; bottom: -0.18em; z-index: -1; transform: translateX(-50%); pointer-events: none; user-select: none;
-      font-family: var(--font-display, 'Space Grotesk', sans-serif); font-weight: 700; font-size: clamp(7rem, 22vw, 20rem); line-height: 1; letter-spacing: -0.06em;
+    #footer::after { content: 'Growth Torque'; white-space: nowrap; position: absolute; left: 50%; bottom: 0.3em; z-index: -1; transform: translateX(-50%); pointer-events: none; user-select: none;
+      font-family: var(--font-display, 'Space Grotesk', sans-serif); font-weight: 700; font-size: clamp(3rem, 13vw, 12rem); line-height: 1; letter-spacing: -0.06em;
       color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.06); background: linear-gradient(180deg, rgba(205,62,45,0.10), transparent 70%); -webkit-background-clip: text; background-clip: text; }
     #footer .footer-inner { position: relative; padding-bottom: 8px; }
     #footer .footer-inner::before { content: ''; position: absolute; left: -10%; top: -40%; width: 60%; height: 140%; z-index: -1; pointer-events: none;
@@ -1293,7 +1490,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- Brand column -->
     <div class="footer-brand">
       <div class="footer-logo-wrap">
-        <span class="footer-wordmark" role="img" aria-label="MOTM"><span class="fw-a">MO</span><span class="fw-b">TM</span></span>
+        <span class="footer-wordmark" role="img" aria-label="Growth Torque"><span class="fw-a">Growth&nbsp;</span><span class="fw-b">Torque</span></span>
       </div>
       <p class="footer-tagline">
         Revenue growth through intelligent inbound, outbound, and AI-native visibility strategies.
@@ -1302,15 +1499,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li>
           <!-- Email icon -->
           <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-            <path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h10A1.5 1.5 0 0 1 14 3.5v8a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 1 11.5v-8Z" stroke="currentColor" stroke-width="1.2"></path>
-            <path d="M1 4l6.5 4.5L14 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
+            <path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h10A1.5 1.5 0 0 1 14 3.5v8a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 1 11.5v-8Z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M1 4l6.5 4.5L14 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
           </svg>
           <a href="mailto:hello@motm.tech">hello@motm.tech</a>
         </li>
         <li>
           <!-- Phone icon -->
           <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-            <path d="M4.5 1.5c-.276 0-.5.224-.5.5v.793c0 .356.132.698.372.96l1.09 1.196a1 1 0 0 1 .166.944l-.488 1.46a1 1 0 0 0 .24 1.013l2.764 2.764a1 1 0 0 0 1.013.24l1.46-.488a1 1 0 0 1 .944.166l1.196 1.09c.262.24.604.372.96.372H14c.276 0 .5-.224.5-.5v-.793c0-1.105-.617-2.116-1.6-2.625l-.5-.26A12.98 12.98 0 0 0 4.5 1.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></path>
+            <path d="M4.5 1.5c-.276 0-.5.224-.5.5v.793c0 .356.132.698.372.96l1.09 1.196a1 1 0 0 1 .166.944l-.488 1.46a1 1 0 0 0 .24 1.013l2.764 2.764a1 1 0 0 0 1.013.24l1.46-.488a1 1 0 0 1 .944.166l1.196 1.09c.262.24.604.372.96.372H14c.276 0 .5-.224.5-.5v-.793c0-1.105-.617-2.116-1.6-2.625l-.5-.26A12.98 12.98 0 0 0 4.5 1.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
           </svg>
           <a href="tel:+918885831688">+91 88858 31688</a>
         </li>
@@ -1325,7 +1522,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="services-inbound-lead-generation.html">
             Inbound Lead Generation
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </li>
@@ -1333,7 +1530,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="services-outbound-lead-generation.html">
             Outbound Lead Generation
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </li>
@@ -1341,7 +1538,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="solutions/b2b-seo.html">
             B2B SEO
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </li>
@@ -1349,7 +1546,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="solutions/semantic-seo.html">
             Semantic SEO
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </li>
@@ -1357,7 +1554,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="solutions/programmatic-seo.html">
             Programmatic SEO
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </li>
@@ -1365,7 +1562,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="services.html">
             All Services
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </li>
@@ -1380,7 +1577,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="about.html">
             About
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </li>
@@ -1388,7 +1585,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="our-method.html">
             Our Method
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </li>
@@ -1396,7 +1593,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="pricing.html">
             Pricing
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </li>
@@ -1404,7 +1601,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="contact.html">
             Contact
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </li>
@@ -1424,7 +1621,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Bottom bar -->
   <div class="footer-bottom">
     <p class="footer-copy">
-      © <span id="footer-year"></span> <strong>MOTM Technologies</strong>
+      &copy; <span id="footer-year"></span> <strong>Growth Torque</strong>
       <span class="footer-accent-dot"></span>
       All rights reserved.
     </p>
@@ -1435,7 +1632,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </p>
   </div>
 
-  
+  <script>
+    (function () {
+      try {
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+      } catch (e) {}
+    })();
+  </script>
 </footer>
 </body>
 </html>
