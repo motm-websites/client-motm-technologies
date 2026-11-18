@@ -7,12 +7,12 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>B2B Lead Generation, SEO &amp; AI Visibility Agency | MOTM</title>
-  <meta name="description" content="MOTM generates B2B leads with research-led inbound (SEO, AEO, GEO) and outbound outreach, for companies selling in India and international markets.">
+  <title>B2B Lead Generation, SEO &amp; AI Visibility Agency | Growth Torque</title>
+  <meta name="description" content="Growth Torque generates B2B leads with research-led inbound (SEO, AEO, GEO) and outbound outreach, for companies selling in India and international markets.">
   <meta name="keywords" content="B2B lead generation services, B2B SEO agency, AI visibility agency, inbound lead generation, outbound lead generation, B2B appointment setting, answer engine optimization (AEO), generative engine optimization (GEO), international B2B lead generation, semantic SEO, programmatic SEO">
   <meta name="theme-color" content="#cd3e2d">
-  <meta property="og:title" content="B2B Lead Generation, SEO &amp; AI Visibility Agency | MOTM">
-  <meta property="og:description" content="MOTM generates B2B leads with research-led inbound (SEO, AEO, GEO) and outbound outreach, for companies selling in India and international markets.">
+  <meta property="og:title" content="B2B Lead Generation, SEO &amp; AI Visibility Agency | Growth Torque">
+  <meta property="og:description" content="Growth Torque generates B2B leads with research-led inbound (SEO, AEO, GEO) and outbound outreach, for companies selling in India and international markets.">
   <meta property="og:type" content="website">
   <!-- DEPLOY STEP: update og:url and og:image with the live absolute URL -->
   <meta property="og:url" content="">
@@ -1476,12 +1476,18 @@
   background-image:radial-gradient(rgba(17,17,17,0.07) 1px,transparent 1.2px);background-size:18px 18px;
   -webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
 .rs-visual svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.rs-visual .row-dot{fill:#e4dfda;animation:rsRowDot 10s infinite}
-.rs-visual .row-bar{fill:#efebe7;animation:rsRowBar 10s infinite}
-.rs-visual .row-sub{fill:#f5f2ef}
-.rs-visual .r2{animation-delay:2s}.rs-visual .r3{animation-delay:4s}.rs-visual .r4{animation-delay:6s}.rs-visual .r5{animation-delay:8s}
-@keyframes rsRowBar{0%,16%{fill:rgba(205,62,45,0.28)}20%,100%{fill:#efebe7}}
-@keyframes rsRowDot{0%,16%{fill:var(--brand-accent,#cd3e2d)}20%,100%{fill:#e4dfda}}
+.rs-visual text{font-family:var(--font-display,'Space Grotesk',sans-serif)}
+.rs-visual .rs-v-head{font-size:10px;font-weight:600;letter-spacing:.12em;fill:#8a847e}
+.rs-visual .rs-v-foot{font-size:11px;font-weight:600;fill:var(--brand-accent,#cd3e2d)}
+.rs-visual .row-dot{fill:var(--brand-accent,#cd3e2d);animation:rsRowDot 10s infinite}
+.rs-visual .row-bar{fill:rgba(205,62,45,0);animation:rsRowBar 10s infinite}
+.rs-visual .row-label{font-size:14px;font-weight:600;fill:#111;animation:rsRowLabel 10s infinite}
+.rs-visual .row-sub{font-size:10.5px;fill:#8a847e}
+.rs-visual .r2{animation-delay:-8s}.rs-visual .r3{animation-delay:-6s}.rs-visual .r4{animation-delay:-4s}.rs-visual .r5{animation-delay:-2s}
+/* base fills = static state (reduced motion); keyframes dim rows the lens is not on */
+@keyframes rsRowBar{0%,16%{fill:rgba(205,62,45,0.08)}20%,100%{fill:rgba(205,62,45,0)}}
+@keyframes rsRowDot{0%,16%{fill:var(--brand-accent,#cd3e2d)}20%,100%{fill:#d9d4cf}}
+@keyframes rsRowLabel{0%,16%{fill:#111}20%,100%{fill:#6b6560}}
 .rs-visual .lens{animation:rsLens 10s var(--ease-in-out,ease-in-out) infinite}
 .rs-visual .lens-glass{fill:rgba(255,255,255,0.55);stroke:#111;stroke-width:4}
 .rs-visual .lens-shine{fill:none;stroke:rgba(255,255,255,0.95);stroke-width:3;stroke-linecap:round}
@@ -1578,7 +1584,7 @@
   .rs-table tbody tr:hover{box-shadow:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .rs-visual .lens,.rs-visual .row-bar,.rs-visual .row-dot{animation:none}
+  .rs-visual .lens,.rs-visual .row-bar,.rs-visual .row-dot,.rs-visual .row-label{animation:none}
   .rs-table tbody tr{opacity:1;transform:none;transition:none}
   .rs-step,.rs-out,.rs-table tbody td::after{transition:none}
   .rs-table tbody tr:hover td::before{animation:none}
@@ -2130,10 +2136,10 @@
  "@graph": [
   {
    "@type": "Organization",
-   "name": "MOTM",
+   "name": "Growth Torque",
    "parentOrganization": {
     "@type": "Organization",
-    "name": "MOTM Technologies"
+    "name": "Growth Torque"
    },
    "logo": "https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png",
    "email": "hello@motm.tech",
@@ -2151,11 +2157,11 @@
   },
   {
    "@type": "WebSite",
-   "name": "MOTM"
+   "name": "Growth Torque"
   },
   {
    "@type": "ProfessionalService",
-   "name": "MOTM",
+   "name": "Growth Torque",
    "areaServed": [
     "India",
     "United Kingdom",
@@ -2168,11 +2174,11 @@
    ],
    "parentOrganization": {
     "@type": "Organization",
-    "name": "MOTM Technologies"
+    "name": "Growth Torque"
    },
    "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "MOTM services",
+    "name": "Growth Torque services",
     "itemListElement": [
      {
       "@type": "Offer",
@@ -2225,7 +2231,7 @@
     },
     {
      "@type": "Question",
-     "name": "How does MOTM research prospects for outbound?",
+     "name": "How does Growth Torque research prospects for outbound?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "We start from your ideal customer profile, then build account lists from company websites, trade directories, industry news and professional networks. For each account we identify decision-makers, verify contacts and note a real reason to reach out, such as a new plant, a tender or a hire. You approve the list and the message before anything is sent."
@@ -2233,7 +2239,7 @@
     },
     {
      "@type": "Question",
-     "name": "Does MOTM generate leads in international markets?",
+     "name": "Does Growth Torque generate leads in international markets?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Yes. We run research, content and outreach for India and for markets such as the UK and Europe, the UAE, Australia, the USA and Singapore. Each market gets its own keyword, prompt and account research and, where needed, its own regional pages. Outreach follows the rules of the buyer's country, such as GDPR and PECR in the UK and EU, CAN-SPAM in the USA and the Spam Act in Australia, with an easy opt-out."
@@ -2244,20 +2250,20 @@
      "name": "What is the difference between SEO, AEO and GEO?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "SEO earns rankings in search results. AEO (answer engine optimization) structures content so AI Overviews, featured snippets and voice assistants can quote it. GEO (generative engine optimization) builds your presence across tools like ChatGPT, Gemini and Perplexity. They overlap heavily, so MOTM runs them as one program. The full comparison is in SEO vs AEO vs GEO."
+      "text": "SEO earns rankings in search results. AEO (answer engine optimization) structures content so AI Overviews, featured snippets and voice assistants can quote it. GEO (generative engine optimization) builds your presence across tools like ChatGPT, Gemini and Perplexity. They overlap heavily, so Growth Torque runs them as one program. The full comparison is in SEO vs AEO vs GEO."
      }
     },
     {
      "@type": "Question",
-     "name": "How does MOTM measure success?",
+     "name": "How does Growth Torque measure success?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "We track qualified leads, meetings and pipeline influence first, for both inbound and outbound. Then come rankings, citations and AI mention rate. AI visibility is scored with the MOTM AI Visibility Index, a 0 to 100 score defined on the AI Visibility page."
+      "text": "We track qualified leads, meetings and pipeline influence first, for both inbound and outbound. Then come rankings, citations and AI mention rate. AI visibility is scored with the Growth Torque AI Visibility Index, a 0 to 100 score defined on the AI Visibility page."
      }
     },
     {
      "@type": "Question",
-     "name": "Can MOTM work alongside our current agency or in-house team?",
+     "name": "Can Growth Torque work alongside our current agency or in-house team?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Yes. We can lead the program, take over one workstream such as outbound or AI visibility, or advise and train your team. The free audit is useful as an independent second opinion."
@@ -2647,7 +2653,7 @@
     }
 
     /* ── Responsive breakpoints ─────────────────────────────────────── */
-    @media (max-width: 1080px) {
+    @media (max-width: 1179px) {
       #nav .nav-links,
       #nav .nav-cta {
         display: none;
@@ -2708,7 +2714,7 @@
     #nav .nav-mob-split > a:hover, #nav .nav-mob-split > a.active { color: var(--brand-accent, #cd3e2d); }
     #nav .nav-mobile-list > li.nav-mob-split > button.nav-mob-parent { width: 44px; justify-content: center; padding: 12px 0; }
     #nav .nav-mob-split > .nav-mob-sub { grid-column: 1 / -1; }
-    @media (max-width: 1240px) and (min-width: 1081px) {
+    @media (max-width: 1500px) and (min-width: 1180px) {
       #nav .nav-links > li > a, #nav .nav-links > li > button.nav-parent { padding: 8px 10px; }
       #nav .nav-cta { margin-left: 10px; padding: 9px 16px; }
     }
@@ -2787,12 +2793,55 @@
     #nav .nav-logo { height: 46px; }
     #nav .nav-logo-img { height: 46px; width: auto; max-width: 230px; }
     @media (max-width: 480px) { #nav .nav-logo, #nav .nav-logo-img { height: 40px; } }
+
+    /* ── Brand block: MOTM logo | Growth Torque + tagline ── */
+    #nav .nav-inner { max-width: 1600px; }
+    #nav .nav-brand { display: flex; align-items: center; min-width: 0; margin-right: auto; }
+    #nav .nav-brand .nav-logo { margin-right: 0; }
+    #nav .nav-brand-divider { flex: none; width: 1px; height: 40px; margin: 0 20px; background: var(--brand-border, #e2e2e2); }
+    /* name + tagline on one baseline, as in the reference */
+    #nav .nav-brand-text { display: flex; align-items: baseline; gap: 16px; min-width: 0; padding-right: 16px; }
+    #nav .nav-brand-name { font-family: var(--font-body, 'Inter', system-ui, sans-serif); font-size: 1.625rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: #111; text-decoration: none; white-space: nowrap; }
+    #nav .nav-brand-name .nb-a { color: var(--brand-accent, #cd3e2d); }
+    #nav .nav-brand-tag { font-size: 0.875rem; font-weight: 400; line-height: 1.2; color: #8a8a8a; white-space: nowrap; }
+    #nav .nav-brand-tag a { color: #111; font-weight: 600; text-decoration: none; transition: color .2s; }
+    #nav .nav-brand-tag a:hover { color: var(--brand-accent, #cd3e2d); text-decoration: underline; text-underline-offset: 3px; }
+    /* phones: not enough width for one row, so tagline drops under the name */
+    @media (max-width: 759px) {
+      #nav .nav-brand-text { flex-direction: column; align-items: flex-start; gap: 4px; }
+      #nav .nav-brand-name { font-size: 1.375rem; }
+      #nav .nav-brand-tag { font-size: 0.6875rem; }
+    }
+    @media (max-width: 480px) {
+      #nav .nav-brand-divider { height: 32px; margin: 0 12px; }
+      #nav .nav-brand-name { font-size: 1.125rem; }
+      #nav .nav-brand-tag { font-size: 0.6875rem; }
+    }
+    /* full menu on laptops: tighten spacing so brand + all links + CTA fit one row */
+    @media (min-width: 1180px) and (max-width: 1599px) {
+      #nav .nav-inner { padding: 0 24px; }
+      #nav .nav-links { gap: 0; }
+      #nav .nav-links > li > a, #nav .nav-links > li > button.nav-parent { padding: 10px 9px; font-size: 0.875rem; }
+      #nav .nav-links > li > a::after, #nav .nav-links > li > button.nav-parent::after { left: 9px; right: 9px; }
+      #nav .nav-cta { margin-left: 8px; padding: 9px 14px 9px 16px; font-size: 0.8125rem; }
+    }
+    @media (min-width: 1180px) and (max-width: 1439px) {
+      #nav .nav-brand-divider { margin: 0 14px; }
+      #nav .nav-brand-text { gap: 10px; }
+      #nav .nav-brand-name { font-size: 1.25rem; }
+      #nav .nav-brand-tag { font-size: 0.75rem; }
+    }
+    /* shortcut: 1180-1279 can't fit logo + one-row brand + full menu, so the logo mark hides; revisit if menu shrinks */
+    @media (min-width: 1180px) and (max-width: 1279px) { #nav .nav-brand .nav-logo, #nav .nav-brand-divider { display: none; } }
+    /* shortcut: very narrow phones drop the logo mark; tagline still names MOTM */
+    @media (max-width: 370px) { #nav .nav-brand .nav-logo, #nav .nav-brand-divider { display: none; } }
 </style>
 
   <div class="nav-inner">
     <!-- Logo -->
-    <a href="index.html" class="nav-logo" aria-label="MOTM Technologies — Home">
-      <img
+    <div class="nav-brand">
+      <a href="index.html" class="nav-logo" tabindex="-1" aria-hidden="true">
+        <img
         src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png"
         alt="MOTM Technologies"
         class="nav-logo-img"
@@ -2801,7 +2850,13 @@
         loading="eager"
         decoding="async"
       >
-    </a>
+      </a>
+      <span class="nav-brand-divider" aria-hidden="true"></span>
+      <div class="nav-brand-text">
+        <a href="index.html" class="nav-brand-name" aria-label="Growth Torque — Home"><span class="nb-a">Growth</span>Torque</a>
+        <span class="nav-brand-tag">A brand under <a href="https://motm.tech/" target="_blank" rel="noopener">MOTM Technologies</a></span>
+      </div>
+    </div>
 
     <!-- Desktop nav -->
     <ul class="nav-links" role="list">
@@ -2872,10 +2927,10 @@
         </a>
         <ul class="nav-dropdown" role="list">
           <li><a href="our-method.html">Our Method</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </li>
       <li><a href="pricing.html">Pricing</a></li>
-      <li><a href="contact.html">Contact</a></li>
     </ul>
 
     <!-- Desktop CTA -->
@@ -2959,10 +3014,10 @@
         </button>
         <ul class="nav-mob-sub" role="list">
           <li><a href="our-method.html">Our Method</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </li>
       <li><a href="pricing.html">Pricing</a></li>
-      <li><a href="contact.html">Contact</a></li>
     </ul>
     <div class="nav-mobile-cta">
       <a href="audit.html">Get My Free Visibility Audit</a>
@@ -3127,7 +3182,7 @@
         <div class="container">
           <div class="page-hero-inner hh-inner">
             <h1 id="hero-heading"><span class="hh-lead">B2B Lead Generation That Starts With Research:</span> <span class="hh-rest">Inbound, Outbound and AI Search, in India and Abroad</span></h1>
-            <p class="hero-lede hh-lede">Some buyers are searching for a supplier like you today. Others will not search until a project lands on their desk. MOTM reaches both. We make you easy to find when buyers research, and we research and approach the right companies before they do.</p>
+            <p class="hero-lede hh-lede">Some buyers are searching for a supplier like you today. Others will not search until a project lands on their desk. Growth Torque reaches both. We make you easy to find when buyers research, and we research and approach the right companies before they do.</p>
             <div class="page-hero-actions hh-actions"><a href="audit.html" class="btn btn-primary hh-primary">Get My Free Visibility Audit</a><a href="#inbound-outbound" class="btn btn-outline hh-secondary">See Inbound and Outbound Services</a></div>
           </div>
         </div>
@@ -3180,7 +3235,7 @@
 <li class="bj-item"><div class="bj-node"><span class="bj-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="bj-num" aria-hidden="true">04</span></div><p class="bj-text"><strong class="bj-title">Trust wins the enquiry.</strong> Named experts, clear facts and real results decide who gets the call.</p></li>
 </ul></div>
 </div></section>
-<section class="pc-section pc-alt io-section" id="inbound-outbound" aria-labelledby="inbound-outbound-h"><div class="pc-container"><p class="hx-eyebrow reveal is-center is-dark">Our approach</p><h2 class="pc-h2 reveal" id="inbound-outbound-h">How does MOTM generate B2B leads?</h2>
+<section class="pc-section pc-alt io-section" id="inbound-outbound" aria-labelledby="inbound-outbound-h"><div class="pc-container"><p class="hx-eyebrow reveal is-center is-dark">Our approach</p><h2 class="pc-h2 reveal" id="inbound-outbound-h">How does Growth Torque generate B2B leads?</h2>
 <div class="pc-table-wrap io-table-wrap reveal"><table class="pc-table io-table" role="table">
 <colgroup><col class="io-col-label"><col><col></colgroup>
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"></th>
@@ -3197,7 +3252,7 @@
 <section class="pc-section rs-section" id="why-does-every-program-start-with-research" aria-labelledby="why-does-every-program-start-with-research-h"><div class="pc-container">
 <div class="rs-intro"><div class="rs-intro-copy"><p class="hx-eyebrow reveal">Research first</p><h2 class="pc-h2 reveal rs-title" id="why-does-every-program-start-with-research-h">Why does every program start with <span class="rs-word">research</span>?</h2>
 <p class="pc-p reveal">Research costs less than guessing. It stops outreach to companies that will never buy and pages written for searches nobody makes. Before we publish or send anything, we study five things.</p></div>
-<div class="rs-visual reveal" aria-hidden="true"><svg viewBox="0 0 360 300" focusable="false"><circle class="row-dot" cx="52" cy="49" r="6"/><rect class="row-bar" x="72" y="43" width="200" height="11" rx="5.5"/><rect class="row-sub" x="72" y="59" width="150" height="6" rx="3"/><circle class="row-dot r2" cx="52" cy="95" r="6"/><rect class="row-bar r2" x="72" y="89" width="170" height="11" rx="5.5"/><rect class="row-sub" x="72" y="105" width="120" height="6" rx="3"/><circle class="row-dot r3" cx="52" cy="141" r="6"/><rect class="row-bar r3" x="72" y="135" width="210" height="11" rx="5.5"/><rect class="row-sub" x="72" y="151" width="160" height="6" rx="3"/><circle class="row-dot r4" cx="52" cy="187" r="6"/><rect class="row-bar r4" x="72" y="181" width="180" height="11" rx="5.5"/><rect class="row-sub" x="72" y="197" width="110" height="6" rx="3"/><circle class="row-dot r5" cx="52" cy="233" r="6"/><rect class="row-bar r5" x="72" y="227" width="195" height="11" rx="5.5"/><rect class="row-sub" x="72" y="243" width="140" height="6" rx="3"/><g class="lens"><circle class="lens-ring" cx="262" cy="52" r="40"/><line class="lens-handle" x1="284" y1="74" x2="306" y2="96"/><circle class="lens-glass" cx="262" cy="52" r="28"/><path class="lens-shine" d="M248 42a16 16 0 0 1 12-8"/></g></svg></div></div>
+<div class="rs-visual reveal" aria-hidden="true"><svg viewBox="0 0 360 300" focusable="false"><text class="rs-v-head" x="38" y="22">RESEARCH BRIEF · 5 AREAS</text><rect class="row-bar" x="38" y="34" width="216" height="40" rx="10"/><circle class="row-dot" cx="52" cy="49" r="6"/><text class="row-label" x="68" y="54">Market and customer</text><text class="row-sub" x="68" y="69">→ Ideal customer profile</text><rect class="row-bar r2" x="38" y="80" width="216" height="40" rx="10"/><circle class="row-dot r2" cx="52" cy="95" r="6"/><text class="row-label r2" x="68" y="100">Search and keywords</text><text class="row-sub" x="68" y="115">→ Which pages we build first</text><rect class="row-bar r3" x="38" y="126" width="216" height="40" rx="10"/><circle class="row-dot r3" cx="52" cy="141" r="6"/><text class="row-label r3" x="68" y="146">AI prompts</text><text class="row-sub" x="68" y="161">→ AEO and GEO priorities</text><rect class="row-bar r4" x="38" y="172" width="216" height="40" rx="10"/><circle class="row-dot r4" cx="52" cy="187" r="6"/><text class="row-label r4" x="68" y="192">Accounts and contacts</text><text class="row-sub" x="68" y="207">→ Outbound lists</text><rect class="row-bar r5" x="38" y="218" width="216" height="40" rx="10"/><circle class="row-dot r5" cx="52" cy="233" r="6"/><text class="row-label r5" x="68" y="238">Competitors</text><text class="row-sub" x="68" y="253">→ Gaps worth closing</text><text class="rs-v-foot" x="38" y="286">5 areas researched → 1 evidence-based plan</text><g class="lens"><circle class="lens-ring" cx="300" cy="52" r="40"/><line class="lens-handle" x1="322" y1="74" x2="344" y2="96"/><circle class="lens-glass" cx="300" cy="52" r="28"/><path class="lens-shine" d="M286 42a16 16 0 0 1 12-8"/></g></svg></div></div>
 <div class="pc-table-wrap rs-table-wrap reveal"><table class="pc-table rs-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Research</th><th scope="col" role="columnheader">What we find</th><th scope="col" role="columnheader">What it changes</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="rowheader"><span class="rs-step" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="rs-name">Market and customer</span></td><td role="cell" data-label="What we find">Who buys, who influences and what triggers a purchase</td><td role="cell" data-label="What it changes"><span class="rs-out"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg><span>Ideal customer profile and messaging</span></span></td></tr>
 <tr role="row"><td role="rowheader"><span class="rs-step" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="rs-name">Search and keywords</span></td><td role="cell" data-label="What we find">The problem, comparison and category searches buyers use in each country</td><td role="cell" data-label="What it changes"><span class="rs-out"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg><span>Which pages we build first</span></span></td></tr>
@@ -3207,7 +3262,7 @@
 </tbody></table></div>
 </div></section>
 <section class="pc-section mt-section" id="which-markets-does-motm-serve" aria-labelledby="which-markets-does-motm-serve-h"><div class="pc-container">
-<div class="mt-head"><div class="hx-headgroup"><p class="hx-eyebrow reveal is-dark">Markets</p><h2 class="pc-h2 reveal mt-title" id="which-markets-does-motm-serve-h">Which <span class="mt-word">markets</span> does MOTM serve?</h2></div>
+<div class="mt-head"><div class="hx-headgroup"><p class="hx-eyebrow reveal is-dark">Markets</p><h2 class="pc-h2 reveal mt-title" id="which-markets-does-motm-serve-h">Which <span class="mt-word">markets</span> does Growth Torque serve?</h2></div>
 <p class="pc-p mt-intro reveal">We serve B2B companies in India and companies that sell to international buyers. Search habits, language and buying rules differ by country, so we research and write market by market instead of translating one master page.</p></div>
 <p class="mt-legend reveal"><span>Market</span><span>What we adapt</span></p>
 <ol class="mt-grid reveal" role="list">
@@ -3221,7 +3276,7 @@
 <p class="pc-p mt-note reveal"><span class="mt-note-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span><span>Another market in mind? Tell us. See <a href="blog/international-seo-b2b.html">International SEO for B2B</a> for how we choose priorities.</span></p>
 </div></section>
 <section class="pc-section sl-section" id="what-does-motm-do" aria-labelledby="what-does-motm-do-h"><div class="pc-container">
-<div class="sl-head"><span class="sl-watermark" aria-hidden="true">MOTM</span><div class="hx-headgroup"><p class="hx-eyebrow reveal">Services</p><h2 class="pc-h2 reveal sl-title-h" id="what-does-motm-do-h">What does <span class="sl-pill">MOTM</span> do?</h2></div>
+<div class="sl-head"><span class="sl-watermark" aria-hidden="true">MOTM</span><div class="hx-headgroup"><p class="hx-eyebrow reveal">Services</p><h2 class="pc-h2 reveal sl-title-h" id="what-does-motm-do-h">What does <span class="sl-pill">Growth Torque</span> do?</h2></div>
 <p class="sl-legend reveal"><span id="sl-label-service">Service</span><span>The problem it solves</span><span>Page</span></p></div>
 <ol class="sl-list reveal" role="list" aria-labelledby="sl-label-service">
 <li class="sl-row"><span class="sl-num" aria-hidden="true">01</span><h3 class="sl-title">Inbound lead generation</h3><p class="sl-desc">Qualified buyers search for what you sell but do not find you</p><span class="sl-thumb" aria-hidden="true"><img src="assets/insights-hero-bg.jpg" alt="" loading="lazy"></span><a href="services-inbound-lead-generation.html" class="sl-link" aria-label="Learn More about Inbound lead generation"><span class="sl-link-text">Learn More</span><span class="sl-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
@@ -3235,7 +3290,7 @@
 </ol>
 </div></section>
 <section class="pc-section pw-section" id="how-does-the-motm-process-work" aria-labelledby="how-does-the-motm-process-work-h"><div class="pc-container pw-grid" data-pw>
-<div class="pw-aside"><div class="pw-aside-inner"><p class="hx-eyebrow reveal is-dark">Process</p><h2 class="pc-h2 reveal pw-title" id="how-does-the-motm-process-work-h">How does the MOTM <span class="pw-word">process</span> work?</h2>
+<div class="pw-aside"><div class="pw-aside-inner"><p class="hx-eyebrow reveal is-dark">Process</p><h2 class="pc-h2 reveal pw-title" id="how-does-the-motm-process-work-h">How does the Growth Torque <span class="pw-word">process</span> work?</h2>
 <p class="pw-legend reveal"><span>Step</span><span>What happens</span><span>What you get</span></p>
 <div class="pw-meter" aria-hidden="true"><span class="pw-count"><span data-pw-count>01</span><span class="pw-total">/05</span></span><span class="pw-track"><span class="pw-fill" data-pw-fill></span></span><span class="pw-ticks"><span class="pw-tick is-on"></span><span class="pw-tick"></span><span class="pw-tick"></span><span class="pw-tick"></span><span class="pw-tick"></span></span></div>
 </div></div>
@@ -3280,10 +3335,10 @@
 </ul>
 <div class="pv-seal" aria-hidden="true"><svg class="pv-ring" viewBox="0 0 200 200"><defs><path id="pvCirc" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs><circle cx="100" cy="100" r="92" class="pv-r1"/><circle cx="100" cy="100" r="64" class="pv-r2"/></svg><span class="pv-core"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span></div>
 </div>
-<p class="pc-p pv-note reveal"><span class="pv-note-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span>We never promise rankings, AI citations or a fixed number of meetings. We promise a documented method and honest reporting. Our measurement method is public: read the <a href="research/ai-visibility-benchmark.html">MOTM AI Visibility Benchmark</a> and the definitions in our <a href="glossary.html">glossary</a>.</span></p>
+<p class="pc-p pv-note reveal"><span class="pv-note-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span>We never promise rankings, AI citations or a fixed number of meetings. We promise a documented method and honest reporting. Our measurement method is public: read the <a href="research/ai-visibility-benchmark.html">Growth Torque AI Visibility Benchmark</a> and the definitions in our <a href="glossary.html">glossary</a>.</span></p>
 </div></section>
 <section class="pc-section pc-alt st-section" id="which-b2b-sectors-does-motm-serve" aria-labelledby="which-b2b-sectors-does-motm-serve-h"><div class="pc-container st-grid">
-<div class="st-copy"><p class="hx-eyebrow reveal">Industries</p><h2 class="pc-h2 reveal st-title" id="which-b2b-sectors-does-motm-serve-h">Which B2B <span class="st-word">sectors</span> does MOTM serve?</h2>
+<div class="st-copy"><p class="hx-eyebrow reveal">Industries</p><h2 class="pc-h2 reveal st-title" id="which-b2b-sectors-does-motm-serve-h">Which B2B <span class="st-word">sectors</span> does Growth Torque serve?</h2>
 <p class="st-lead reveal">We run dedicated programs for</p></div>
 <ol class="st-tiles reveal" role="list">
 <li class="st-tile"><a href="industries/saas-technology.html" class="st-link"><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.5 18z"/></svg></span><span class="st-name">SaaS and technology</span><span class="st-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a><span class="sc-sr">,</span></li>
@@ -3307,9 +3362,9 @@
 </div>
 </div></section>
 <section class="pc-section pc-alt wq-section" id="why-choose-motm" aria-labelledby="why-choose-motm-h"><div class="pc-container">
-<div class="wq-head reveal"><div><p class="wq-eyebrow">Why MOTM</p><h2 class="pc-h2 hx-title" id="why-choose-motm-h">Why choose <span class="hx-word">MOTM</span>?</h2></div><a href="our-method.html" class="wq-more">See how the method works<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+<div class="wq-head reveal"><div><p class="wq-eyebrow">Why Growth Torque</p><h2 class="pc-h2 hx-title" id="why-choose-motm-h">Why choose <span class="hx-word">Growth Torque</span>?</h2></div><a href="our-method.html" class="wq-more">See how the method works<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
 <ul class="wq-bento reveal" role="list">
-<li class="wq-photo"><img src="assets/expert-review-team.jpg" alt="Expert reviewer annotating a research report, representing MOTM&#x27;s 100% expert review process" loading="lazy"><div class="wq-badge"><b>100%</b><span>expert review of technical claims before publishing</span></div></li>
+<li class="wq-photo"><img src="assets/expert-review-team.jpg" alt="Expert reviewer annotating a research report, representing Growth Torque&#x27;s 100% expert review process" loading="lazy"><div class="wq-badge"><b>100%</b><span>expert review of technical claims before publishing</span></div></li>
 <li class="wq-card is-dark"><div class="wq-top"><span class="wq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M11 8v6"/></svg></span><span class="wq-num" aria-hidden="true">01</span></div><h3 class="wq-title">Research before action</h3><p class="wq-text">Nothing is written or sent until we know the buyer, the market and the competition.</p><ul class="wq-chips" aria-hidden="true"><li>Buyer</li><li class="wq-sep" aria-hidden="true">→</li><li>Market</li><li class="wq-sep" aria-hidden="true">→</li><li>Competition</li></ul></li>
 <li class="wq-card"><div class="wq-top"><span class="wq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2"/><path d="M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18.5 2v4h-4"/><path d="M5.5 22v-4h4"/></svg></span><span class="wq-num" aria-hidden="true">02</span></div><h3 class="wq-title">One partner for inbound and outbound</h3><p class="wq-text">A sales reply improves the next page, and a page that ranks improves the next message.</p><ul class="wq-chips" aria-hidden="true"><li>Sales reply</li><li class="wq-sep" aria-hidden="true">→</li><li>Page</li><li class="wq-sep" aria-hidden="true">→</li><li>Message</li></ul></li>
 <li class="wq-card"><div class="wq-top"><span class="wq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span><span class="wq-num" aria-hidden="true">03</span></div><h3 class="wq-title">Built for international markets</h3><p class="wq-text">Language, directories and outreach rules are handled per country.</p><ul class="wq-chips" aria-hidden="true"><li>India</li><li>UK &amp; EU</li><li>UAE</li><li>USA</li><li>Australia</li><li>Singapore</li></ul></li>
@@ -3321,19 +3376,19 @@
 <div class="fz-board reveal" data-fz>
 <div class="fz-tabs" role="tablist" aria-orientation="vertical" aria-label="Questions">
 <button type="button" class="fz-tab" role="tab" id="fz-t1" aria-controls="fz-p1" aria-selected="true" tabindex="0"><span class="fz-n">01</span><span class="fz-q">What is the difference between inbound and outbound lead generation?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
-<button type="button" class="fz-tab" role="tab" id="fz-t2" aria-controls="fz-p2" aria-selected="false" tabindex="-1"><span class="fz-n">02</span><span class="fz-q">How does MOTM research prospects for outbound?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
-<button type="button" class="fz-tab" role="tab" id="fz-t3" aria-controls="fz-p3" aria-selected="false" tabindex="-1"><span class="fz-n">03</span><span class="fz-q">Does MOTM generate leads in international markets?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+<button type="button" class="fz-tab" role="tab" id="fz-t2" aria-controls="fz-p2" aria-selected="false" tabindex="-1"><span class="fz-n">02</span><span class="fz-q">How does Growth Torque research prospects for outbound?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+<button type="button" class="fz-tab" role="tab" id="fz-t3" aria-controls="fz-p3" aria-selected="false" tabindex="-1"><span class="fz-n">03</span><span class="fz-q">Does Growth Torque generate leads in international markets?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
 <button type="button" class="fz-tab" role="tab" id="fz-t4" aria-controls="fz-p4" aria-selected="false" tabindex="-1"><span class="fz-n">04</span><span class="fz-q">What is the difference between SEO, AEO and GEO?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
-<button type="button" class="fz-tab" role="tab" id="fz-t5" aria-controls="fz-p5" aria-selected="false" tabindex="-1"><span class="fz-n">05</span><span class="fz-q">How does MOTM measure success?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
-<button type="button" class="fz-tab" role="tab" id="fz-t6" aria-controls="fz-p6" aria-selected="false" tabindex="-1"><span class="fz-n">06</span><span class="fz-q">Can MOTM work alongside our current agency or in-house team?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+<button type="button" class="fz-tab" role="tab" id="fz-t5" aria-controls="fz-p5" aria-selected="false" tabindex="-1"><span class="fz-n">05</span><span class="fz-q">How does Growth Torque measure success?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+<button type="button" class="fz-tab" role="tab" id="fz-t6" aria-controls="fz-p6" aria-selected="false" tabindex="-1"><span class="fz-n">06</span><span class="fz-q">Can Growth Torque work alongside our current agency or in-house team?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
 </div>
 <div class="fz-panels">
 <div class="fz-panel" id="fz-p1" aria-labelledby="fz-t1" data-n="01"><p class="fz-kicker">Question 01</p><h3>What is the difference between inbound and outbound lead generation?</h3><div class="fz-ans"><p>Inbound brings buyers to you: they find your pages on Google or in an AI answer and get in touch. Outbound goes to them: we research target accounts and start conversations by email, LinkedIn and phone. Inbound compounds over time, outbound produces conversations sooner, and the two share the same research. See the <a href="revenue-engine.html">Revenue Engine</a>.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="2">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
-<div class="fz-panel" id="fz-p2" aria-labelledby="fz-t2" data-n="02"><p class="fz-kicker">Question 02</p><h3>How does MOTM research prospects for outbound?</h3><div class="fz-ans"><p>We start from your ideal customer profile, then build account lists from company websites, trade directories, industry news and professional networks. For each account we identify decision-makers, verify contacts and note a real reason to reach out, such as a new plant, a tender or a hire. You approve the list and the message before anything is sent.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="3">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
-<div class="fz-panel" id="fz-p3" aria-labelledby="fz-t3" data-n="03"><p class="fz-kicker">Question 03</p><h3>Does MOTM generate leads in international markets?</h3><div class="fz-ans"><p>Yes. We run research, content and outreach for India and for markets such as the UK and Europe, the UAE, Australia, the USA and Singapore. Each market gets its own keyword, prompt and account research and, where needed, its own regional pages. Outreach follows the rules of the buyer's country, such as GDPR and PECR in the UK and EU, CAN-SPAM in the USA and the Spam Act in Australia, with an easy opt-out.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="4">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
-<div class="fz-panel" id="fz-p4" aria-labelledby="fz-t4" data-n="04"><p class="fz-kicker">Question 04</p><h3>What is the difference between SEO, AEO and GEO?</h3><div class="fz-ans"><p>SEO earns rankings in search results. <a href="solutions/aeo.html">AEO</a> (answer engine optimization) structures content so AI Overviews, featured snippets and voice assistants can quote it. <a href="solutions/geo.html">GEO</a> (generative engine optimization) builds your presence across tools like ChatGPT, Gemini and Perplexity. They overlap heavily, so MOTM runs them as one program. The full comparison is in <a href="blog/seo-vs-aeo-vs-geo.html">SEO vs AEO vs GEO</a>.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="5">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
-<div class="fz-panel" id="fz-p5" aria-labelledby="fz-t5" data-n="05"><p class="fz-kicker">Question 05</p><h3>How does MOTM measure success?</h3><div class="fz-ans"><p>We track qualified leads, meetings and pipeline influence first, for both inbound and outbound. Then come rankings, citations and AI mention rate. AI visibility is scored with the MOTM AI Visibility Index, a 0 to 100 score defined on the <a href="services-ai-visibility.html">AI Visibility page</a>.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="6">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
-<div class="fz-panel" id="fz-p6" aria-labelledby="fz-t6" data-n="06"><p class="fz-kicker">Question 06</p><h3>Can MOTM work alongside our current agency or in-house team?</h3><div class="fz-ans"><p>Yes. We can lead the program, take over one workstream such as outbound or AI visibility, or advise and train your team. The free <a href="audit.html">audit</a> is useful as an independent second opinion.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="1">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
+<div class="fz-panel" id="fz-p2" aria-labelledby="fz-t2" data-n="02"><p class="fz-kicker">Question 02</p><h3>How does Growth Torque research prospects for outbound?</h3><div class="fz-ans"><p>We start from your ideal customer profile, then build account lists from company websites, trade directories, industry news and professional networks. For each account we identify decision-makers, verify contacts and note a real reason to reach out, such as a new plant, a tender or a hire. You approve the list and the message before anything is sent.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="3">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
+<div class="fz-panel" id="fz-p3" aria-labelledby="fz-t3" data-n="03"><p class="fz-kicker">Question 03</p><h3>Does Growth Torque generate leads in international markets?</h3><div class="fz-ans"><p>Yes. We run research, content and outreach for India and for markets such as the UK and Europe, the UAE, Australia, the USA and Singapore. Each market gets its own keyword, prompt and account research and, where needed, its own regional pages. Outreach follows the rules of the buyer's country, such as GDPR and PECR in the UK and EU, CAN-SPAM in the USA and the Spam Act in Australia, with an easy opt-out.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="4">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
+<div class="fz-panel" id="fz-p4" aria-labelledby="fz-t4" data-n="04"><p class="fz-kicker">Question 04</p><h3>What is the difference between SEO, AEO and GEO?</h3><div class="fz-ans"><p>SEO earns rankings in search results. <a href="solutions/aeo.html">AEO</a> (answer engine optimization) structures content so AI Overviews, featured snippets and voice assistants can quote it. <a href="solutions/geo.html">GEO</a> (generative engine optimization) builds your presence across tools like ChatGPT, Gemini and Perplexity. They overlap heavily, so Growth Torque runs them as one program. The full comparison is in <a href="blog/seo-vs-aeo-vs-geo.html">SEO vs AEO vs GEO</a>.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="5">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
+<div class="fz-panel" id="fz-p5" aria-labelledby="fz-t5" data-n="05"><p class="fz-kicker">Question 05</p><h3>How does Growth Torque measure success?</h3><div class="fz-ans"><p>We track qualified leads, meetings and pipeline influence first, for both inbound and outbound. Then come rankings, citations and AI mention rate. AI visibility is scored with the Growth Torque AI Visibility Index, a 0 to 100 score defined on the <a href="services-ai-visibility.html">AI Visibility page</a>.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="6">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
+<div class="fz-panel" id="fz-p6" aria-labelledby="fz-t6" data-n="06"><p class="fz-kicker">Question 06</p><h3>Can Growth Torque work alongside our current agency or in-house team?</h3><div class="fz-ans"><p>Yes. We can lead the program, take over one workstream such as outbound or AI visibility, or advise and train your team. The free <a href="audit.html">audit</a> is useful as an independent second opinion.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="1">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
 </div>
 </div>
 </div>
@@ -3852,8 +3907,8 @@
     /* ══ Premium footer skin (visual only; content & links unchanged) ══ */
     #footer { background: #0b0b0c; padding-top: 88px; isolation: isolate; }
     #footer::before { height: 1px; opacity: 1; background: linear-gradient(90deg, transparent, rgba(205,62,45,0.9) 30%, #ff7a66 50%, rgba(205,62,45,0.9) 70%, transparent); }
-    #footer::after { content: 'MOTM'; position: absolute; left: 50%; bottom: -0.18em; z-index: -1; transform: translateX(-50%); pointer-events: none; user-select: none;
-      font-family: var(--font-display, 'Space Grotesk', sans-serif); font-weight: 700; font-size: clamp(7rem, 22vw, 20rem); line-height: 1; letter-spacing: -0.06em;
+    #footer::after { content: 'Growth Torque'; white-space: nowrap; position: absolute; left: 50%; bottom: 0.3em; z-index: -1; transform: translateX(-50%); pointer-events: none; user-select: none;
+      font-family: var(--font-display, 'Space Grotesk', sans-serif); font-weight: 700; font-size: clamp(3rem, 13vw, 12rem); line-height: 1; letter-spacing: -0.06em;
       color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.06); background: linear-gradient(180deg, rgba(205,62,45,0.10), transparent 70%); -webkit-background-clip: text; background-clip: text; }
     #footer .footer-inner { position: relative; padding-bottom: 8px; }
     #footer .footer-inner::before { content: ''; position: absolute; left: -10%; top: -40%; width: 60%; height: 140%; z-index: -1; pointer-events: none;
@@ -3900,7 +3955,7 @@
     <!-- Brand column -->
     <div class="footer-brand">
       <div class="footer-logo-wrap">
-        <span class="footer-wordmark" role="img" aria-label="MOTM"><span class="fw-a">MO</span><span class="fw-b">TM</span></span>
+        <span class="footer-wordmark" role="img" aria-label="Growth Torque"><span class="fw-a">Growth&nbsp;</span><span class="fw-b">Torque</span></span>
       </div>
       <p class="footer-tagline">
         Revenue growth through intelligent inbound, outbound, and AI-native visibility strategies.
@@ -4031,7 +4086,7 @@
   <!-- Bottom bar -->
   <div class="footer-bottom">
     <p class="footer-copy">
-      &copy; <span id="footer-year"></span> <strong>MOTM Technologies</strong>
+      &copy; <span id="footer-year"></span> <strong>Growth Torque</strong>
       <span class="footer-accent-dot"></span>
       All rights reserved.
     </p>
