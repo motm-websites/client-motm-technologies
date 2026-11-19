@@ -1025,12 +1025,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .page-hero.ih-hero{position:relative;display:block;min-height:0;overflow:hidden;isolation:isolate;padding:calc(68px + 5rem) 0 5.5rem;
   background:#f7f6f4;color:var(--brand-fg,#111)}
 .page-hero.ih-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(620px 460px at 88% 30%,rgba(205,62,45,0.12),transparent 70%),
-    radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
+  background:radial-gradient(700px 520px at 85% 35%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
 .page-hero.ih-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:linear-gradient(rgba(17,17,17,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,17,0.045) 1px,transparent 1px);background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 60% 70% at 75% 40%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 75% 40%,#000 15%,transparent 75%)}
+  background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%)}
 .ih-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2.5rem,5vw,5rem);align-items:center}
 
 .ih-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.5rem;padding:.4rem .9rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
@@ -1351,20 +1349,68 @@ main:has(> .ab-hero:first-child){padding-top:0}
 .sr-trust{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.75rem 0 0;padding:0;list-style:none}
 .sr-trust li{display:flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:500;color:#5f5953}
 .sr-trust .ab-svg{width:16px;height:16px;color:var(--brand-accent,#cd3e2d)}
+
+/* hero visual: page generator panel (template -> pilot batch) + floating cards */
+#home-hero .ih-visual{padding:2.75rem 1.5rem 2.75rem 2rem}
+.pq-panel{padding:1.5rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -40px rgba(17,17,17,0.35);animation:ihIn .9s var(--ease-out,ease-out) both}
+.pq-head{display:flex;align-items:center;gap:.75rem;padding-bottom:1rem;margin-bottom:1.1rem;border-bottom:1px solid #f0ece8}
+.pq-dots{display:flex;gap:5px}.pq-dots i{width:9px;height:9px;border-radius:50%;background:#e6e1dc}
+.pq-head b{flex:1;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;color:var(--brand-fg,#111)}
+.pq-live{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .6rem;border-radius:999px;background:#eaf6ee;color:#1f7a3f;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pq-live i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pqPulse 1.8s ease-out infinite}
+@keyframes pqPulse{from{box-shadow:0 0 0 0 rgba(31,122,63,0.45)}to{box-shadow:0 0 0 7px rgba(31,122,63,0)}}
+.pq-cap{margin:0 0 .6rem;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9a928b}
+.pq-panel code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.pq-tpl{padding:.7rem .9rem;border-radius:12px;background:#111;font-size:.85rem;color:#fff}
+.pq-tpl em{font-style:normal;color:#ff8a7a}
+.pq-arrow{display:grid;place-items:center;width:28px;height:28px;margin:.55rem auto;border-radius:50%;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.pq-arrow svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pq-pages{display:grid;gap:.4rem;margin:0 0 1rem;padding:0;list-style:none}
+.pq-pages li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:.65rem;padding:.5rem .7rem;border-radius:10px;background:#f7f5f3;border:1px solid #efeae5}
+.pq-pages i{width:10px;height:10px;border-radius:3px;background:var(--brand-accent,#cd3e2d);opacity:.8}
+.pq-pages code{font-size:.78rem;color:#3d3d3d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pq-st{padding:.15rem .5rem;border-radius:999px;font-size:.64rem;font-weight:700;white-space:nowrap}
+.pq-st.is-live{background:#eaf6ee;color:#1f7a3f}
+.pq-st.is-review{background:#fff4e0;color:#9a5b00}
+.pq-st.is-queued{background:#f0ece8;color:#7a736d}
+.pq-progress span{display:block;height:6px;border-radius:6px;background:#f2eeea;overflow:hidden}
+.pq-progress i{display:block;width:45%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#f2a89c,var(--brand-accent,#cd3e2d));transform-origin:left;animation:pqFill 1.2s var(--ease-out,ease-out) .5s both}
+@keyframes pqFill{from{transform:scaleX(0)}}
+.pq-progress small{display:block;margin-top:.45rem;font-size:.72rem;color:#7a736d}
+#home-hero .ih-card{display:flex;align-items:center;gap:.7rem;padding:.7rem .95rem .7rem .7rem}
+#home-hero .pq-uniq{top:0;right:0;animation-delay:.35s,.8s}
+#home-hero .pq-tplok{left:0;bottom:0;animation-delay:.6s,1.6s}
+#home-hero .ih-card b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.86rem;font-weight:700;line-height:1.2;color:var(--brand-fg,#111)}
+#home-hero .ih-card small{display:block;font-size:.72rem;color:#8a8580}
+.pq-ok{padding:.2rem .55rem;border-radius:999px;background:#eaf6ee;color:#1f7a3f;font-size:.68rem;font-weight:700;white-space:nowrap}
+/* hero heading: same treatment as services/aeo.html (.aeo-mark underline), slightly smaller */
+#home-hero h1{margin:0 0 1.4rem;max-width:17ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.04;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+#home-hero h1 .accent-word{position:relative;color:var(--brand-accent);white-space:nowrap}
+#home-hero h1 .accent-word::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
+  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+@keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
+@media (max-width:560px){#home-hero h1{font-size:clamp(2rem,8vw,2.4rem)}}
+/* hero layout: same container, gutters and equal columns as the inbound page hero */
+#home-hero .container.ih-grid{max-width:1200px;padding-inline:clamp(1.25rem,5vw,3rem);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem)}
+@media (max-width:960px){#home-hero .container.ih-grid{grid-template-columns:1fr}}
+/* hero CTAs: simple pills, labels on one line; the pair wraps as whole buttons if space runs out */
+#home-hero .ih-actions{flex-wrap:wrap;gap:.75rem}
+#home-hero .ih-actions .btn{flex:0 0 auto;gap:.5rem;white-space:nowrap;min-height:52px;padding:.85rem 1.35rem;border-radius:999px;font-size:.92rem;box-shadow:none}
+#home-hero .ih-actions .ih-primary{box-shadow:0 10px 24px -12px rgba(205,62,45,0.55)}
+#home-hero .ih-actions .ih-primary svg{flex:none;width:18px;height:18px;transition:transform .2s}
+#home-hero .ih-actions .ih-primary:hover svg{transform:translateX(3px)}
+#home-hero .ih-actions .ih-secondary{color:var(--brand-fg,#111);background:#fff;border-color:#d9d3cd}
+#home-hero .ih-actions .ih-secondary:hover{color:var(--brand-accent,#cd3e2d);background:#fff;border-color:var(--brand-accent,#cd3e2d)}
+#home-hero .ih-actions .btn:focus-visible{outline:3px solid rgba(205,62,45,0.4);outline-offset:3px}
+@media (max-width:620px){
+  #home-hero .ih-visual{padding:2.75rem .25rem 2.75rem}
+  .pq-panel{padding:1.15rem}
+  #home-hero .ih-actions{gap:.5rem}
+  #home-hero .ih-actions .btn{flex:1 1 100%;width:auto;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){#home-hero .ih-actions .ih-primary svg{transition:none}.pq-panel,.pq-live i,.pq-progress i,#home-hero h1 .accent-word::after{animation:none}}
 .var{padding:.05rem .3rem;border-radius:5px;background:rgba(205,62,45,0.12);color:var(--brand-accent,#cd3e2d);font-weight:700}
 
-/* hero visual: pattern → batch of pages */
-.pg-pat{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.74rem;font-weight:600;color:#3d3d3d;white-space:nowrap}
-.pg-stack{display:flex;flex-direction:column;gap:.4rem}
-.pg-row{display:flex;align-items:center;gap:.5rem;padding:.4rem .5rem;border-radius:9px;background:#faf9f8;border:1px solid #f0ece8}
-.pg-row i{flex:none;width:14px;height:14px;border-radius:4px;background:#e7e2dd}
-.pg-row .ih-bar{flex:1;height:6px}
-.pg-row b{flex:none;font-size:.6rem;font-weight:700;color:#2f9a5a}
-.pg-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a8580}
-.pg-head span{color:var(--brand-accent,#cd3e2d)}
-.pg-ok b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.82rem;font-weight:700;line-height:1.2;color:var(--brand-fg,#111)}
-.pg-ok small{display:block;font-size:.68rem;color:#8a8580}
-.pg-ok{padding:.7rem .95rem .7rem .7rem}
 
 /* how it works: four-step flow */
 .pw-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
@@ -2498,17 +2544,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </ul>
         </div>
         <div class="ih-visual" aria-hidden="true">
-          <div class="ih-frame"><img src="../assets/method-research-process.jpg" alt="" width="1200" height="896" fetchpriority="high"></div>
-          <div class="ih-card ih-search"><span class="ih-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="pg-pat">[service] for <span class="var">[industry]</span></span></div>
-          <div class="ih-card ih-answer">
-            <div class="pg-head">Pilot batch <span>20–50 pages</span></div>
-            <div class="pg-stack">
-              <div class="pg-row"><i></i><span class="ih-bar" style="max-width:80%"></span><b>Live</b></div>
-              <div class="pg-row"><i></i><span class="ih-bar" style="max-width:66%"></span><b>Live</b></div>
-              <div class="pg-row"><i></i><span class="ih-bar" style="max-width:74%"></span><b>Live</b></div>
-            </div>
+          <div class="pq-panel">
+            <div class="pq-head"><span class="pq-dots"><i></i><i></i><i></i></span><b>Page generator</b><span class="pq-live"><i></i>Running</span></div>
+            <p class="pq-cap">Template</p>
+            <div class="pq-tpl"><code>/<em>[service]</em>-for-<em>[industry]</em></code></div>
+            <span class="pq-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span>
+            <p class="pq-cap">Pilot batch</p>
+            <ul class="pq-pages"><li><i></i><code>/inspection-for-oil-gas</code><span class="pq-st is-live">Live</span></li><li><i></i><code>/inspection-for-pharma</code><span class="pq-st is-live">Live</span></li><li><i></i><code>/inspection-for-food</code><span class="pq-st is-review">In review</span></li><li><i></i><code>/inspection-for-mining</code><span class="pq-st is-queued">Queued</span></li></ul>
+            <div class="pq-progress"><span><i></i></span><small>20–50 pages, measured before scaling</small></div>
           </div>
-          <div class="ih-card ih-growth pg-ok"><span class="ih-up"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Every page unique</b><small>real data, human review</small></span></div>
+          <div class="ih-card pq-uniq"><span class="ih-ico ih-ico-ai"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Every page unique</b><small>real data, human review</small></span></div>
+          <div class="ih-card pq-tplok"><span class="ih-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span><b>Expert-reviewed template</b><small>Signed off before launch</small></span><span class="pq-ok">Approved</span></div>
         </div>
       </div>
     </section>

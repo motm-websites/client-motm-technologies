@@ -1030,25 +1030,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   -webkit-mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%)}
 .ca-hero .container{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
 main:has(> .ca-hero:first-child){padding-top:0}
-.ca-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+.ca-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
 
 .ca-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
   font-family:var(--font-display);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 1px 2px rgba(17,17,17,0.04)}
 .ca-kicker-dot{width:8px;height:8px;border-radius:50%;background:var(--brand-accent);box-shadow:0 0 0 4px rgba(205,62,45,0.15);animation:caPulse 2.4s ease-in-out infinite}
 @keyframes caPulse{50%{box-shadow:0 0 0 7px rgba(205,62,45,0.05)}}
-.ca-hero h1{margin:0 0 1.4rem;max-width:16ch;font-family:var(--font-display);font-size:clamp(2.3rem,4.6vw,3.7rem);font-weight:700;line-height:1.04;letter-spacing:-0.04em}
+.ca-hero h1{margin:0 0 1.4rem;max-width:16ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.04;letter-spacing:-0.04em}
 .ca-hero h1 .ca-mark{position:relative;color:var(--brand-accent);white-space:nowrap}
 .ca-hero h1 .ca-mark::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
   transform-origin:left;animation:caUnderline .9s var(--ease-out,ease-out) .5s both}
 @keyframes caUnderline{from{transform:scaleX(0)}to{transform:none}}
 .ca-lede{margin:0 0 1rem;max-width:54ch;font-size:1.0625rem;line-height:1.75;color:#4a4a4a}
 .ca-lede strong{color:var(--brand-fg);font-weight:600}
-.ca-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
-.ca-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
-.ca-actions .btn-primary{box-shadow:0 14px 30px -12px rgba(205,62,45,0.6)}
-.ca-actions .btn-primary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease-out,ease-out)}
-.ca-actions .btn-primary:hover svg{transform:translateX(4px)}
-.ca-actions .btn-outline{background:#fff;border-color:#d9d3cd}
+.ca-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.ca-actions .btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;min-height:52px;padding:.85rem 1.35rem;border-radius:999px;font-size:.92rem}
+.ca-actions .btn-primary{box-shadow:0 10px 24px -12px rgba(205,62,45,0.55)}
+.ca-actions .btn-primary svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.ca-actions .btn-primary:hover svg{transform:translateX(3px)}
+.ca-actions .btn-outline{color:var(--brand-fg,#111);background:#fff;border-color:#d9d3cd}
+.ca-actions .btn-outline:hover{color:var(--brand-accent,#cd3e2d);background:#fff;border-color:var(--brand-accent,#cd3e2d)}
+.ca-actions .btn:focus-visible{outline:3px solid rgba(205,62,45,0.4);outline-offset:3px}
 
 .ca-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:2.75rem 0 0;padding:1.5rem 0 0;border-top:1px solid #e3ded9;list-style:none}
 .ca-steps li{display:flex;flex-direction:column;gap:.3rem}
@@ -1056,13 +1058,17 @@ main:has(> .ca-hero:first-child){padding-top:0}
 .ca-steps .t{font-family:var(--font-display);font-size:.95rem;font-weight:600;line-height:1.3}
 .ca-steps .d{font-size:.825rem;line-height:1.5;color:#6a6a6a}
 /* Visual: expert-reviewed article */
-.ca-visual{position:relative;padding:1.5rem 1.5rem 3.25rem 0}
-.ca-doc{position:relative;z-index:1;background:#fff;border:1px solid #e3ded9;border-radius:18px;box-shadow:0 50px 90px -45px rgba(17,17,17,0.4),0 2px 6px rgba(17,17,17,0.04);
+.ca-visual{position:relative;padding:2.75rem 1.5rem 2.75rem 2rem}
+.ca-doc{position:relative;z-index:1;background:#fff;border:1px solid #e6e1dc;border-radius:22px;box-shadow:0 50px 90px -45px rgba(17,17,17,0.4),0 2px 6px rgba(17,17,17,0.04);
   overflow:hidden;animation:caIn .9s var(--ease-out,ease-out) both}
 @keyframes caIn{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
 .ca-chrome{display:flex;align-items:center;gap:.4rem;padding:.75rem 1rem;border-bottom:1px solid #eee9e4;background:#fbfaf9}
 .ca-chrome i{width:9px;height:9px;border-radius:50%;background:#e2dcd6}
-.ca-chrome span{margin-left:.6rem;font-size:.72rem;font-weight:500;color:#8a8580;letter-spacing:.02em}
+.ca-chrome span{flex:1;margin-left:.6rem;font-family:var(--font-display);font-size:.9rem;font-weight:700;color:var(--brand-fg,#111)}
+.ca-chrome .ca-status{flex:none;display:inline-flex;align-items:center;gap:.4rem;margin:0;padding:.25rem .6rem;border-radius:999px;background:#fff4e0;color:#9a5b00;font-family:inherit;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ca-chrome .ca-status b{width:7px;height:7px;border-radius:50%;background:currentColor;animation:caLive 1.8s ease-out infinite}
+@keyframes caLive{from{box-shadow:0 0 0 0 rgba(154,91,0,0.4)}to{box-shadow:0 0 0 7px rgba(154,91,0,0)}}
+.ca-title b{display:block;font-family:var(--font-display);font-size:1.15rem;font-weight:700;line-height:1.3;letter-spacing:-0.01em;color:var(--brand-fg,#111)}
 .ca-body{display:flex;flex-direction:column;gap:1rem;padding:1.4rem 1.4rem 1.5rem}
 .ca-tag{align-self:flex-start;font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .6rem;border-radius:999px;background:#fdf3f1;color:var(--brand-accent)}
 .ca-title .as-bar{height:13px;background:#3a3a3a}
@@ -1083,20 +1089,22 @@ main:has(> .ca-hero:first-child){padding-top:0}
 .ca-chips span{font-size:.66rem;padding:.22rem .5rem;border-radius:6px;background:#f5f2ef;color:#6a6a6a}
 .ca-cta{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .8rem;border-radius:8px;background:var(--brand-accent);color:#fff;font-size:.74rem;font-weight:600}
 .ca-cta svg{width:13px;height:13px}
-.ca-review{position:absolute;z-index:2;top:0;right:0;width:200px;padding:.9rem 1rem;border-radius:14px;background:rgba(255,255,255,0.96);border:1px solid #e6e1dc;
+.ca-review{position:absolute;z-index:2;top:40%;right:0;width:200px;padding:.9rem 1rem;border-radius:14px;background:rgba(255,255,255,0.96);border:1px solid #e6e1dc;
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 24px 50px -24px rgba(17,17,17,0.4);animation:caIn .8s var(--ease-out,ease-out) 1s both,caFloat 6s ease-in-out 1.8s infinite}
 .ca-review p{margin:0 0 .6rem;font-size:.64rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8a8580}
 .ca-review ul{display:flex;flex-direction:column;gap:.4rem;margin:0;padding:0;list-style:none}
 .ca-review li{display:flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:500;color:var(--brand-fg)}
 .ca-review li i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#e9f5ef;color:#24734f;font-style:normal}
 .ca-review li i::before{content:'';width:7px;height:4px;margin-top:-2px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
-.ca-badge{position:absolute;z-index:2;left:-1rem;bottom:0;display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem .7rem .75rem;border-radius:14px;
-  background:var(--brand-fg);color:#fff;box-shadow:0 24px 44px -20px rgba(17,17,17,0.55);animation:caIn .8s var(--ease-out,ease-out) 1.6s both,caFloat 6s ease-in-out 2.4s infinite}
-.ca-badge .c{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brand-accent)}
-.ca-badge small{display:block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,0.6)}
-.ca-badge strong{font-family:var(--font-display);font-size:.92rem}
+.ca-badge{position:absolute;z-index:2;left:0;bottom:0;display:flex;align-items:center;gap:.7rem;padding:.7rem .95rem .7rem .7rem;border-radius:14px;
+  background:rgba(255,255,255,0.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(17,17,17,0.07);box-shadow:0 24px 50px -24px rgba(17,17,17,0.35);
+  animation:caIn .8s var(--ease-out,ease-out) 1.6s both,caFloat 6s ease-in-out 2.4s infinite}
+.ca-badge .c{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--brand-accent);color:#fff}
+.ca-badge strong{display:block;font-family:var(--font-display);font-size:.86rem;font-weight:700;line-height:1.2;color:var(--brand-fg,#111)}
+.ca-badge small{display:block;font-size:.72rem;color:#8a8580}
+.ca-badge em{padding:.2rem .55rem;border-radius:999px;background:#eaf6ee;color:#1f7a3f;font-size:.68rem;font-style:normal;font-weight:700;white-space:nowrap}
 .ca-badge svg,.ca-cta svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ca-badge svg{width:14px;height:14px}
+.ca-badge svg{width:16px;height:16px}
 @keyframes caFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .as-bar{display:block;height:7px;border-radius:7px;background:#e3ded9}
 
@@ -1104,22 +1112,24 @@ main:has(> .ca-hero:first-child){padding-top:0}
   .ca-hero{padding:calc(72px + 3rem) 0 3.5rem}
   .ca-grid{grid-template-columns:1fr}
   .ca-visual{max-width:540px;width:100%;margin:0 auto}
-  .ca-badge{left:.5rem}
 }
 @media (max-width:560px){
   .ca-hero h1{font-size:clamp(2rem,8.5vw,2.4rem)}
   .ca-hero h1 .ca-mark{white-space:normal}
   .ca-kicker{max-width:100%;font-size:.68rem;letter-spacing:.08em;line-height:1.4}
-  .ca-actions .btn{width:100%;justify-content:center}
+  .ca-actions{gap:.5rem}
+  .ca-actions .btn{flex:1 1 100%;width:auto;justify-content:center}
   .ca-steps{grid-template-columns:1fr;gap:.9rem}
   .ca-steps li{flex-direction:row;align-items:baseline;gap:.75rem}
   .ca-steps .d{display:none}
   .ca-visual{padding:0 0 1rem}
+  .ca-title b{font-size:1rem}
   .ca-review{position:relative;width:auto;margin:-1rem .75rem 0;top:auto;right:auto}
   .ca-badge{position:relative;left:auto;bottom:auto;margin:-1rem 0 0 auto;width:max-content}
 }
 @media (prefers-reduced-motion:reduce){
-  .ca-kicker-dot,.ca-doc,.ca-review,.ca-badge,.ca-hero h1 .ca-mark::after{animation:none}
+  .ca-kicker-dot,.ca-doc,.ca-review,.ca-badge,.ca-chrome .ca-status b,.ca-hero h1 .ca-mark::after{animation:none}
+  .ca-actions .btn-primary svg{transition:none}
 }
 
 /* ─── BUYER JOURNEY (content types) ──────────────────────────────────── */
@@ -2560,10 +2570,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="ca-visual" aria-hidden="true">
           <div class="ca-doc">
-            <div class="ca-chrome"><i></i><i></i><i></i><span>Technical guide</span></div>
+            <div class="ca-chrome"><i></i><i></i><i></i><span>Draft article</span><span class="ca-status"><b></b>Expert review</span></div>
             <div class="ca-body">
               <span class="ca-tag">Technical guide</span>
-              <div class="ca-title"><span class="as-bar" style="width:92%"></span><span class="as-bar" style="width:58%"></span></div>
+              <div class="ca-title"><b>How to specify precision castings for high-pressure valves</b></div>
               <div class="ca-byline"><span class="ca-av"><b></b><b></b></span><span><strong>Written with your engineer</strong><small>Reviewed by a subject-matter expert</small></span></div>
               <div class="ca-lines"><span class="as-bar" style="width:100%"></span><span class="as-bar" style="width:94%"></span><span class="as-bar" style="width:70%"></span></div>
               <div class="ca-quote"><span class="as-bar" style="width:90%"></span><span class="as-bar" style="width:62%"></span></div>
@@ -2571,7 +2581,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
           </div>
           <div class="ca-review"><p>Expert review</p><ul><li><i></i>Accuracy</li><li><i></i>Readability</li><li><i></i>Search performance</li></ul></div>
-          <div class="ca-badge"><span class="c"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span><small>Expert reviewed</small><strong>Ready to publish</strong></span></div>
+          <div class="ca-badge"><span class="c"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span><strong>Expert reviewed</strong><small>Ready to publish</small></span><em>Approved</em></div>
         </div>
       </div>
     </section>

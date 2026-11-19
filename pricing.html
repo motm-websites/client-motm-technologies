@@ -1038,15 +1038,20 @@ main:has(> .ab-hero:first-child){padding-top:0}
 
 /* hero */
 .ab-hero{position:relative;overflow:hidden;isolation:isolate;padding:calc(72px + 4.5rem) 0 5rem;background:#f7f6f4}
-.ab-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 520px at 85% 40%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
-.ab-hero::after{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
-  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%)}
+.ab-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(700px 520px at 85% 35%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
+.ab-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%)}
 .ab-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
 .ab-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
   font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
 .ab-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
-.ab-hero h1{margin:0 0 1.4rem;max-width:17ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.3rem,4.6vw,3.7rem);font-weight:700;line-height:1.04;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
-.ab-hero h1 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-hero h1{margin:0 0 1.4rem;max-width:15ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.02;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+.ab-hero h1 em{position:relative;font-style:normal;color:var(--brand-accent);white-space:nowrap}
+.ab-hero h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
+  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+@keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
 .ab-hero .ab-lead{margin:0}
 .ab-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
 .ab-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
@@ -1102,23 +1107,52 @@ main:has(> .ab-hero:first-child){padding-top:0}
 .ab-dark .ab-lead strong{color:#fff}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* hero: how pricing works */
-.pz-flow{position:relative;padding:1.5rem;border-radius:24px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 50px 90px -45px rgba(17,17,17,0.4)}
-.pz-flow > small{display:block;margin:0 0 1rem .25rem;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
-.pz-flow ol{position:relative;display:flex;flex-direction:column;gap:.75rem;margin:0;padding:0;list-style:none}
-.pz-flow ol::before{content:'';position:absolute;left:calc(1.1rem + 21px);top:2rem;bottom:2rem;width:2px;background:repeating-linear-gradient(#e3d6d2 0 6px,transparent 6px 12px)}
-.pz-flow li{position:relative;display:flex;align-items:center;gap:1rem;padding:1.1rem;border-radius:16px;background:#f7f6f4;border:1px solid #eee9e4}
-.pz-flow li .ab-ico{background:#fff;border:1px solid #f0dcd7}
-.pz-flow li b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.02rem}
-.pz-flow li span small{display:block;margin-top:.2rem;font-size:.84rem;line-height:1.45;color:#5f5953}
-.pz-flow li em{flex:none;margin-left:auto;padding:.3rem .65rem;border-radius:999px;font-style:normal;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#fff;border:1px solid #e6e1dc;color:#5f5953}
-.pz-flow li.is-on{background:#111;border-color:#111;color:#fff}
+/* hero: how pricing works, as a panel with floating cards */
+.pz-visual{position:relative;padding:2.75rem 1.5rem 2.75rem 2rem}
+.pz-flow{padding:1.5rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -40px rgba(17,17,17,0.35);animation:pzIn .9s var(--ease-out,ease-out) both}
+@keyframes pzIn{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+.pz-head{display:flex;align-items:center;gap:.75rem;padding-bottom:1rem;margin-bottom:1.1rem;border-bottom:1px solid #f0ece8}
+.pz-dots{display:flex;gap:5px}.pz-dots i{width:9px;height:9px;border-radius:50%;background:#e6e1dc}
+.pz-head b{flex:1;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;color:var(--brand-fg,#111)}
+.pz-badge{padding:.25rem .6rem;border-radius:999px;background:#fdf3f1;color:var(--brand-accent-2,#942d20);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pz-flow ol{position:relative;display:flex;flex-direction:column;gap:.6rem;margin:0;padding:0;list-style:none}
+.pz-flow ol::before{content:'';position:absolute;left:calc(.9rem + 19px);top:2rem;bottom:2rem;width:2px;background:repeating-linear-gradient(rgba(205,62,45,0.4) 0 4px,transparent 4px 8px)}
+.pz-flow li{position:relative;display:flex;align-items:center;gap:.9rem;padding:.9rem;border-radius:14px;background:#fbfaf9;border:1px solid #efeae5}
+.pz-flow li .ab-ico{position:relative;width:38px;height:38px;border-radius:11px;background:#fff;border:1px solid #f0dcd7}
+.pz-flow li .ab-ico svg{width:18px;height:18px}
+.pz-flow li b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.98rem;color:var(--brand-fg,#111)}
+.pz-flow li span small{display:block;margin-top:.15rem;font-size:.8rem;line-height:1.45;color:#5f5953}
+.pz-flow li em{flex:none;margin-left:auto;padding:.2rem .55rem;border-radius:999px;font-style:normal;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#f0ece8;color:#6b6560}
+.pz-flow li.is-on{background:rgba(205,62,45,0.06);border-color:rgba(205,62,45,0.3)}
 .pz-flow li.is-on .ab-ico{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d);color:#fff}
-.pz-flow li.is-on span small{color:rgba(255,255,255,0.65)}
-.pz-flow li.is-on em{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d);color:#fff}
-.pz-note{position:absolute;right:-1rem;top:-1.25rem;display:flex;align-items:center;gap:.5rem;padding:.6rem .9rem;border-radius:12px;background:var(--brand-accent,#cd3e2d);color:#fff;
-  font-size:.82rem;font-weight:600;box-shadow:0 18px 36px -16px rgba(205,62,45,0.7)}
-.pz-note .ab-svg{width:16px;height:16px}
+.pz-flow li.is-on em{background:#eaf6ee;color:#1f7a3f}
+.pz-card{position:absolute;z-index:2;display:flex;align-items:center;gap:.7rem;padding:.7rem .95rem .7rem .7rem;border-radius:14px;background:rgba(255,255,255,0.96);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(17,17,17,0.07);box-shadow:0 24px 50px -24px rgba(17,17,17,0.35);
+  animation:pzIn .8s var(--ease-out,ease-out) both,pzFloat 6s ease-in-out infinite}
+@keyframes pzFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pz-card-quote{top:0;right:0;animation-delay:.5s,1.3s}
+.pz-card-pack{left:0;bottom:0;animation-delay:.75s,1.8s}
+.pz-ico{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.pz-ico.is-accent{background:var(--brand-accent,#cd3e2d);color:#fff}
+.pz-ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pz-card b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.86rem;font-weight:700;line-height:1.2;color:var(--brand-fg,#111)}
+.pz-card small{display:block;font-size:.72rem;color:#8a8580}
+/* hero CTAs: simple pills, labels on one line; the pair wraps as whole buttons if space runs out */
+.ab-hero .ab-actions{gap:.75rem}
+.ab-hero .ab-actions .btn{flex:0 0 auto;gap:.5rem;white-space:nowrap;min-height:52px;padding:.85rem 1.35rem;border-radius:999px;font-size:.92rem}
+.ab-hero .ab-actions .btn-primary{box-shadow:0 10px 24px -12px rgba(205,62,45,0.55)}
+.ab-hero .ab-actions .btn-primary svg{flex:none;width:18px;height:18px;transition:transform .2s}
+.ab-hero .ab-actions .btn-primary:hover svg{transform:translateX(3px)}
+.ab-hero .ab-actions .btn-outline{color:var(--brand-fg,#111);background:#fff;border-color:#d9d3cd}
+.ab-hero .ab-actions .btn-outline:hover{color:var(--brand-accent,#cd3e2d);background:#fff;border-color:var(--brand-accent,#cd3e2d)}
+.ab-hero .ab-actions .btn:focus-visible{outline:3px solid rgba(205,62,45,0.4);outline-offset:3px}
+@media (max-width:620px){
+  .pz-visual{padding:2.75rem .25rem 2.75rem}
+  .ab-hero .ab-actions{gap:.5rem}
+  .ab-hero .ab-actions .btn{flex:1 1 100%;width:auto;justify-content:center;white-space:normal;text-align:center}
+}
+@media (max-width:560px){.ab-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}.ab-hero h1 em{white-space:normal}}
+@media (prefers-reduced-motion:reduce){.pz-flow,.pz-card,.ab-hero h1 em::after{animation:none}.ab-hero .ab-actions .btn-primary svg{transition:none}}
 
 /* packages */
 .pk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
@@ -1202,8 +1236,7 @@ main:has(> .ab-hero:first-child){padding-top:0}
   .ab-hero{padding:calc(72px + 3rem) 0 4rem}
   .ab-hero-grid,.roi-grid,.cq-grid,.fq-wrap,.ct-panel,.ab-head{grid-template-columns:1fr}
   .ab-head{align-items:start;margin-bottom:2rem}
-  .pz-flow{max-width:560px;width:100%;margin:0 auto}
-  .pz-note{right:1rem}
+  .pz-visual{max-width:560px;width:100%;margin:0 auto}
   .fq-side{position:static}
 }
 @media (max-width:620px){
@@ -1213,8 +1246,7 @@ main:has(> .ab-hero:first-child){padding-top:0}
   .roi-op{padding:0;text-align:center;font-size:1.1rem}
   .roi-cost{grid-template-columns:1fr}
   .ab-actions .btn,.ct-panel .btn{width:100%;justify-content:center}
-  .pz-flow{padding:1rem}
-  .pz-note{position:static;width:fit-content;margin:0 0 1rem}
+  .pz-flow{padding:1.15rem}
   .pz-flow li em{display:none}
   .fq-a{padding-left:1.25rem}
   .ct-panel{border-radius:20px}
@@ -2208,14 +2240,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p class="ab-lead">Buyers searching for "[service] pricing" want a straight answer. Here is how our packages are structured and what moves the price. The free audit gives you a scoped quote before you commit.</p>
           <div class="ab-actions"><a href="audit.html" class="btn btn-primary">Get a Scoped Quote With My Free Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="#what-are-the-motm-packages" class="btn btn-outline">See the Packages</a></div>
         </div>
-        <div class="pz-flow" aria-label="How pricing works">
-          <span class="pz-note" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Quote before you commit</span>
-          <small>How pricing works</small>
-          <ol>
+        <div class="pz-visual">
+          <div class="pz-flow" aria-label="How pricing works">
+            <div class="pz-head" aria-hidden="true"><span class="pz-dots"><i></i><i></i><i></i></span><b>How pricing works</b><span class="pz-badge">3 steps</span></div>
+            <ol>
             <li class="is-on"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span><b>Free audit</b><small>Search and AI scorecard, competitor gaps and a 90-day roadmap</small></span><em>Free</em></li>
             <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span><b>Scoped quote</b><small>An exact price based on your competition, scope and starting point</small></span><em>Step 2</em></li>
             <li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span><b>Choose a package</b><small>Sprint, ongoing program or pilot, with optional outreach</small></span><em>Step 3</em></li>
           </ol>
+          </div>
+          <div class="pz-card pz-card-quote" aria-hidden="true"><span class="pz-ico is-accent"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span><b>Quote before you commit</b><small>No surprises on price</small></span></div>
+          <div class="pz-card pz-card-pack" aria-hidden="true"><span class="pz-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span><b>Scoped to your market</b><small>Sprint, program or pilot</small></span></div>
         </div>
       </div>
     </section>

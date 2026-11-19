@@ -1071,15 +1071,20 @@ main:has(> .ab-hero:first-child){padding-top:0}
 
 /* hero */
 .ab-hero{position:relative;overflow:hidden;isolation:isolate;padding:calc(72px + 4.5rem) 0 5rem;background:#f7f6f4}
-.ab-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 520px at 85% 40%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
-.ab-hero::after{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
-  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%)}
+.ab-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(700px 520px at 85% 35%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
+.ab-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%)}
 .ab-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
 .ab-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
   font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
 .ab-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
-.ab-hero h1{margin:0 0 1.4rem;max-width:17ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.3rem,4.6vw,3.7rem);font-weight:700;line-height:1.04;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
-.ab-hero h1 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-hero h1{margin:0 0 1.4rem;max-width:15ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.02;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+.ab-hero h1 em{position:relative;font-style:normal;color:var(--brand-accent);white-space:nowrap}
+.ab-hero h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
+  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+@keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
 .ab-hero .ab-lead{margin:0}
 .ab-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
 .ab-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
@@ -1093,18 +1098,55 @@ main:has(> .ab-hero:first-child){padding-top:0}
 .in-facts dt{order:2;font-size:.78rem;color:#6b6560}
 .in-facts dd{margin:0 0 .2rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.6rem;font-weight:700;letter-spacing:-0.03em;line-height:1.1;color:var(--brand-fg,#111)}
 .in-facts dd{order:1}
-.ab-photo{position:relative;padding:0 0 4rem 0}
-.ab-photo-frame{overflow:hidden;border-radius:24px;border:1px solid #e3ded9;aspect-ratio:4/3.3;box-shadow:0 50px 90px -45px rgba(17,17,17,0.45)}
-.ab-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.in-feature{position:absolute;left:-1.5rem;right:2.5rem;bottom:0;display:flex;align-items:center;gap:1rem;padding:1.15rem 1.25rem;border-radius:18px;background:#fff;border:1px solid #ebe6e1;
-  box-shadow:0 30px 60px -30px rgba(17,17,17,0.4);color:var(--brand-fg,#111);text-decoration:none;transition:transform .3s,border-color .3s}
-.in-feature:hover{transform:translateY(-3px);border-color:rgba(205,62,45,0.4)}
-.in-feature:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:3px}
-.in-feature .ab-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
-.in-feature small{display:block;margin-bottom:.3rem;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
-.in-feature b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;font-weight:600;line-height:1.35}
-.in-feature > .ab-svg{flex:none;margin-left:auto;color:var(--brand-accent,#cd3e2d);transition:transform .3s}
-.in-feature:hover > .ab-svg{transform:translateX(4px)}
+.ig-visual{position:relative;padding:2.75rem 1.5rem 2.75rem 2rem}
+.ig-panel{padding:1.5rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -40px rgba(17,17,17,0.35);animation:igIn .9s var(--ease-out,ease-out) both}
+@keyframes igIn{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+.ig-head{display:flex;align-items:center;gap:.75rem;padding-bottom:1rem;margin-bottom:1rem;border-bottom:1px solid #f0ece8}
+.ig-dots{display:flex;gap:5px}.ig-dots i{width:9px;height:9px;border-radius:50%;background:#e6e1dc}
+.ig-head b{flex:1;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;color:var(--brand-fg,#111)}
+.ig-live{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .6rem;border-radius:999px;background:#eaf6ee;color:#1f7a3f;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ig-live i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:igPulse 1.8s ease-out infinite}
+@keyframes igPulse{from{box-shadow:0 0 0 0 rgba(31,122,63,0.45)}to{box-shadow:0 0 0 7px rgba(31,122,63,0)}}
+.ig-list{display:grid;gap:.45rem;margin:0;padding:0;list-style:none}
+.ig-list a{display:grid;grid-template-columns:28px minmax(0,1fr) 18px;align-items:center;gap:.8rem;padding:.7rem .8rem;border-radius:14px;border:1px solid #efeae5;background:#fbfaf9;color:inherit;text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+.ig-list a:hover{border-color:rgba(205,62,45,0.4);background:#fff;transform:translateX(3px)}
+.ig-list a:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.ig-n{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#f2eeea;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.72rem;font-weight:700;color:#8a8580}
+.ig-t small{display:block;margin-bottom:.15rem;font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.ig-t b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.88rem;font-weight:600;line-height:1.35;color:var(--brand-fg,#111)}
+.ig-list .ab-svg{width:16px;height:16px;color:#b5ada6;transition:transform .2s,color .2s}
+.ig-list a:hover .ab-svg{color:var(--brand-accent,#cd3e2d);transform:translateX(3px)}
+.ig-list .is-lead a{background:rgba(205,62,45,0.06);border-color:rgba(205,62,45,0.3)}
+.ig-list .is-lead .ig-n{background:var(--brand-accent,#cd3e2d);color:#fff}
+.ig-list .is-lead .ab-svg{color:var(--brand-accent,#cd3e2d)}
+.ig-card{position:absolute;z-index:2;display:flex;align-items:center;gap:.7rem;padding:.7rem .95rem .7rem .7rem;border-radius:14px;background:rgba(255,255,255,0.96);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(17,17,17,0.07);box-shadow:0 24px 50px -24px rgba(17,17,17,0.35);pointer-events:none;
+  animation:igIn .8s var(--ease-out,ease-out) both,igFloat 6s ease-in-out infinite}
+@keyframes igFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ig-card-plain{top:0;right:0;animation-delay:.5s,1.3s}
+.ig-card-rev{left:0;bottom:0;animation-delay:.75s,1.8s}
+.ig-card .ab-ico{width:30px;height:30px;border-radius:9px}
+.ig-card .ab-ico svg{width:16px;height:16px}
+.ig-card-plain .ab-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
+.ig-card b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.86rem;font-weight:700;line-height:1.2;color:var(--brand-fg,#111)}
+.ig-card small{display:block;font-size:.72rem;color:#8a8580}
+.ig-card em{font-style:normal;padding:.2rem .55rem;border-radius:999px;background:#eaf6ee;color:#1f7a3f;font-size:.68rem;font-weight:700;white-space:nowrap}
+/* hero CTAs: simple pills, labels on one line; the pair wraps as whole buttons if space runs out */
+.ab-hero .ab-actions{gap:.75rem}
+.ab-hero .ab-actions .btn{flex:0 0 auto;gap:.5rem;white-space:nowrap;min-height:52px;padding:.85rem 1.35rem;border-radius:999px;font-size:.92rem}
+.ab-hero .ab-actions .btn-primary{box-shadow:0 10px 24px -12px rgba(205,62,45,0.55)}
+.ab-hero .ab-actions .btn-primary svg{flex:none;width:18px;height:18px;transition:transform .2s}
+.ab-hero .ab-actions .btn-primary:hover svg{transform:translateX(3px)}
+.ab-hero .ab-actions .btn-outline{color:var(--brand-fg,#111);background:#fff;border-color:#d9d3cd}
+.ab-hero .ab-actions .btn-outline:hover{color:var(--brand-accent,#cd3e2d);background:#fff;border-color:var(--brand-accent,#cd3e2d)}
+.ab-hero .ab-actions .btn:focus-visible{outline:3px solid rgba(205,62,45,0.4);outline-offset:3px}
+@media (max-width:620px){
+  .ig-visual{padding:2.75rem .25rem 2.75rem}
+  .ig-panel{padding:1.15rem}
+  .ab-hero .ab-actions{gap:.5rem}
+  .ab-hero .ab-actions .btn{flex:1 1 100%;width:auto;justify-content:center;white-space:normal;text-align:center}
+}
+@media (max-width:560px){.ab-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}.ab-hero h1 em{white-space:normal}}
 
 /* guide library */
 .lb-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1.75rem}
@@ -1258,8 +1300,7 @@ main:has(> .ab-hero:first-child){padding-top:0}
   .ab-hero{padding:calc(72px + 3rem) 0 4rem}
   .ab-hero-grid,.tp-grid,.fq-wrap,.ct-panel,.ab-head{grid-template-columns:1fr}
   .ab-head{align-items:start;margin-bottom:2rem}
-  .ab-photo{max-width:560px;width:100%;margin:0 auto}
-  .in-feature{left:1rem;right:1rem}
+  .ig-visual{max-width:560px;width:100%;margin:0 auto}
   .fq-side{position:static}
   .lb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -1271,8 +1312,6 @@ main:has(> .ab-hero:first-child){padding-top:0}
   .pr-item:last-child{border-bottom:0}
   .pr-val{margin-top:1.25rem}
   .ab-actions .btn,.ct-panel .btn{width:100%;justify-content:center}
-  .ab-photo{padding-bottom:0}
-  .in-feature{position:relative;left:auto;right:auto;margin:-2.5rem .75rem 0}
   .in-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   .in-facts div{padding:0 .75rem}
   .in-facts dd{font-size:1.2rem}
@@ -1283,8 +1322,9 @@ main:has(> .ab-hero:first-child){padding-top:0}
   .ck-cta{padding:1.25rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .lb-card,.rp-card,.in-feature,.rs-links a,.fq-item,.fq-pm,.fq-pm::after{transition:none}
-  .lb-card:hover,.rp-card:hover,.in-feature:hover,.rs-links a:hover{transform:none}
+  .lb-card,.rp-card,.ig-list a,.ig-list .ab-svg,.ab-hero .ab-actions .btn-primary svg,.rs-links a,.fq-item,.fq-pm,.fq-pm::after{transition:none}
+  .ig-panel,.ig-card,.ig-live i,.ab-hero h1 em::after{animation:none}
+  .lb-card:hover,.rp-card:hover,.ig-list a:hover,.rs-links a:hover{transform:none}
 }
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
@@ -2336,9 +2376,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="ab-actions"><a href="audit.html" class="btn btn-primary">Get My Free Visibility Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="contact.html" class="btn btn-outline">Subscribe for Updates</a></div>
           <dl class="in-facts"><div><dt>Practical guides</dt><dd>11</dd></div><div><dt>Free checklists planned</dt><dd>4</dd></div><div><dt>Core guides reviewed</dt><dd>2&times; a year</dd></div></dl>
         </div>
-        <div class="ab-photo">
-          <div class="ab-photo-frame"><img src="assets/insights-hero-bg.jpg" alt="" width="1376" height="768" fetchpriority="high"></div>
-          <a class="in-feature" href="blog/seo-vs-aeo-vs-geo.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><path d="M11 12h2"/></svg></span><span><small>Start here</small><b>SEO vs AEO vs GEO: What Does a B2B Company Actually Need?</b></span><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        <div class="ig-visual">
+          <div class="ig-panel">
+            <div class="ig-head" aria-hidden="true"><span class="ig-dots"><i></i><i></i><i></i></span><b>Reading list</b><span class="ig-live"><i></i>Updated</span></div>
+            <ol class="ig-list" aria-label="Featured guides"><li class="is-lead"><a href="blog/seo-vs-aeo-vs-geo.html"><span class="ig-n">01</span><span class="ig-t"><small>Start here &middot; Strategy</small><b>SEO vs AEO vs GEO: What Does a B2B Company Actually Need?</b></span><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li><li><a href="blog/get-recommended-by-chatgpt.html"><span class="ig-n">02</span><span class="ig-t"><small>AI visibility</small><b>How to Get Your B2B Company Recommended by ChatGPT</b></span><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li><li><a href="blog/how-ai-shortlists-b2b-vendors.html"><span class="ig-n">03</span><span class="ig-t"><small>AI visibility</small><b>How AI Tools Shortlist B2B Vendors</b></span><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li><li><a href="blog/semantic-seo-for-b2b.html"><span class="ig-n">05</span><span class="ig-t"><small>Content</small><b>Semantic SEO for B2B: A Practical Guide to Topical Authority</b></span><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li></ol>
+          </div>
+          <div class="ig-card ig-card-plain" aria-hidden="true"><span class="ab-ico"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span><span><b>Plain English</b><small>Examples and next steps</small></span></div>
+          <div class="ig-card ig-card-rev" aria-hidden="true"><span class="ab-ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span><span><b>Core guides reviewed</b><small>Twice a year</small></span><em>Current</em></div>
         </div>
       </div>
     </section>

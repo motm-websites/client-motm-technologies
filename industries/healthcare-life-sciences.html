@@ -1045,20 +1045,30 @@ main:has(> .sa-hero:first-child){padding-top:0}
 
 /* hero */
 .sa-hero{position:relative;overflow:hidden;isolation:isolate;padding:calc(72px + 4.5rem) 0 5rem;background:#f7f6f4}
-.sa-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 520px at 85% 40%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
-.sa-hero::after{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
-  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%)}
-.sa-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+.sa-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(700px 520px at 85% 35%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
+.sa-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%)}
+.sa-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
 .sa-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
   font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
 .sa-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
-.sa-hero h1{margin:0 0 1.4rem;max-width:16ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.4rem,4.8vw,3.9rem);font-weight:700;line-height:1.03;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
-.sa-hero h1 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.sa-hero h1{margin:0 0 1.4rem;max-width:15ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.02;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+.sa-hero h1 em{position:relative;font-style:normal;color:var(--brand-accent);white-space:nowrap}
+.sa-hero h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
+  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+@keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
 .sa-hero .ab-lead{margin:0}
-.sa-flow{position:relative;padding:1.25rem;border-radius:22px;background:#fff;border:1px solid #e3ded9;box-shadow:0 50px 90px -45px rgba(17,17,17,0.4);animation:saIn .9s var(--ease-out,ease-out) both}
+.sa-visual{position:relative;padding:2.75rem 1.5rem 2.75rem 2rem}
+.sa-flow{position:relative;padding:1.5rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 50px 90px -45px rgba(17,17,17,0.4);animation:saIn .9s var(--ease-out,ease-out) both}
 @keyframes saIn{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
-.sa-flow-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 .9rem;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
-.sa-flow-h span{display:flex;gap:.3rem}.sa-flow-h span i{width:8px;height:8px;border-radius:50%;background:#e2dcd6}
+.sa-flow-h{display:flex;align-items:center;gap:.75rem;margin:0 0 1.1rem;padding-bottom:1rem;border-bottom:1px solid #f0ece8}
+.sa-flow-h span{display:flex;gap:5px}.sa-flow-h span i{width:9px;height:9px;border-radius:50%;background:#e6e1dc}
+.sa-flow-h b{flex:1;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;color:var(--brand-fg,#111)}
+.sa-live{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .6rem;border-radius:999px;background:#eaf6ee;color:#1f7a3f;font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sa-live i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:saLive 1.8s ease-out infinite}
+@keyframes saLive{from{box-shadow:0 0 0 0 rgba(31,122,63,0.45)}to{box-shadow:0 0 0 7px rgba(31,122,63,0)}}
 .sa-q{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;padding:.7rem .8rem;border-radius:12px;border:1px solid #eee9e4;background:#fbfaf9;
   animation:saIn .7s var(--ease-out,ease-out) both}
 .sa-q + .sa-q{margin-top:.5rem}
@@ -1066,14 +1076,33 @@ main:has(> .sa-hero:first-child){padding-top:0}
 .sa-q .ab-svg{width:15px;height:15px;color:#8a8580}
 .sa-q-t{font-size:.86rem;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sa-tag{font-size:.66rem;font-weight:600;padding:.22rem .55rem;border-radius:999px;background:#fdf3f1;color:var(--brand-accent-2,#942d20);white-space:nowrap}
-.sa-arrow{display:flex;justify-content:center;margin:.75rem 0}
-.sa-arrow span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f5f2ef;color:#8a8580}
-.sa-arrow .ab-svg{width:15px;height:15px}
-.sa-demo{display:flex;align-items:center;gap:.85rem;padding:.9rem 1rem;border-radius:14px;background:var(--brand-fg,#111);color:#fff;animation:saIn .7s var(--ease-out,ease-out) 1s both}
-.sa-demo .ab-ico{width:38px;height:38px;background:var(--brand-accent,#cd3e2d);color:#fff}
-.sa-demo b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem}
-.sa-demo small{display:block;font-size:.75rem;color:rgba(255,255,255,0.6)}
-.sa-demo em{margin-left:auto;font-style:normal;font-size:.7rem;font-weight:600;padding:.25rem .6rem;border-radius:999px;background:rgba(255,255,255,0.12)}
+.sa-card{position:absolute;z-index:2;display:flex;align-items:center;gap:.7rem;padding:.7rem .95rem .7rem .7rem;border-radius:14px;background:rgba(255,255,255,0.96);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(17,17,17,0.07);box-shadow:0 24px 50px -24px rgba(17,17,17,0.35);animation:saIn .8s var(--ease-out,ease-out) both,saFloat 6s ease-in-out infinite}
+@keyframes saFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.sa-card-ai{top:0;right:0;animation-delay:.9s,1.7s}
+.sa-demo{left:0;bottom:0;animation-delay:1.1s,2.2s}
+.sa-card .ab-ico{width:30px;height:30px;border-radius:9px}
+.sa-card .ab-ico svg{width:16px;height:16px}
+.sa-card-ai .ab-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
+.sa-card b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.86rem;font-weight:700;line-height:1.2;color:var(--brand-fg,#111)}
+.sa-card small{display:block;font-size:.72rem;color:#8a8580}
+.sa-demo em{margin-left:.25rem;font-style:normal;font-size:.68rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;background:#eaf6ee;color:#1f7a3f}
+/* hero CTAs: simple pills, labels on one line; the pair wraps as whole buttons if space runs out */
+.sa-hero .ab-actions{gap:.75rem}
+.sa-hero .ab-actions .btn{flex:0 0 auto;gap:.5rem;white-space:nowrap;min-height:52px;padding:.85rem 1.35rem;border-radius:999px;font-size:.92rem}
+.sa-hero .ab-actions .btn-primary{box-shadow:0 10px 24px -12px rgba(205,62,45,0.55)}
+.sa-hero .ab-actions .btn-primary svg{flex:none;width:18px;height:18px;transition:transform .2s}
+.sa-hero .ab-actions .btn-primary:hover svg{transform:translateX(3px)}
+.sa-hero .ab-actions .btn-outline{color:var(--brand-fg,#111);background:#fff;border-color:#d9d3cd}
+.sa-hero .ab-actions .btn-outline:hover{color:var(--brand-accent,#cd3e2d);background:#fff;border-color:var(--brand-accent,#cd3e2d)}
+.sa-hero .ab-actions .btn:focus-visible{outline:3px solid rgba(205,62,45,0.4);outline-offset:3px}
+@media (max-width:620px){
+  .sa-visual{padding:2.75rem .25rem 2.75rem}
+  .sa-flow{padding:1.15rem}
+  .sa-hero .ab-actions{gap:.5rem}
+  .sa-hero .ab-actions .btn{flex:1 1 100%;width:auto;justify-content:center;white-space:normal;text-align:center}
+}
+@media (max-width:560px){.sa-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}.sa-hero h1 em{white-space:normal}}
 
 /* search patterns */
 .sp-list{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none}
@@ -1225,7 +1254,7 @@ main:has(> .sa-hero:first-child){padding-top:0}
   .sa-hero{padding:calc(72px + 3rem) 0 4rem}
   .sa-hero-grid,.ab-split,.ab-head,.ex-wrap,.fq-wrap,.ct-panel{grid-template-columns:1fr}
   .ab-head{align-items:start;margin-bottom:2rem}
-  .sa-flow{max-width:560px;width:100%;margin:0 auto}
+  .sa-visual{max-width:560px;width:100%;margin:0 auto}
   .ex-page,.fq-side{position:static}
   .ex-page{max-width:460px}
 }
@@ -1248,7 +1277,8 @@ main:has(> .sa-hero:first-child){padding-top:0}
   .ct-panel .btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
-  .sa-flow,.sa-q,.sa-demo{animation:none}
+  .sa-flow,.sa-q,.sa-card,.sa-live i,.sa-hero h1 em::after{animation:none}
+  .sa-hero .ab-actions .btn-primary svg{transition:none}
   .bd-card,.sp-item,.fq-item,.fq-pm,.fq-pm::after,.ct-rel a{transition:none}
   .bd-card:hover,.sp-item:hover{transform:none}
 }
@@ -2268,14 +2298,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p class="ab-lead">Clinical, technical, regulatory and procurement teams each look for different evidence before they buy. Growth Torque builds reviewed, cited pages for every one of them, so search engines and AI tools describe your products accurately.</p>
           <div class="ab-actions"><a href="../audit.html" class="btn btn-primary">Get My Free Healthcare and Life Sciences Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="../contact.html#book-call" class="btn btn-outline">Talk to the Team</a></div>
         </div>
-        <div class="sa-flow" aria-hidden="true">
-          <div class="sa-flow-h">Stakeholder searches<span><i></i><i></i><i></i></span></div>
-          <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">infusion management solution for hospitals</span><span class="sa-tag">Clinical</span></div>
-          <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">GMP compliant excipient supplier</span><span class="sa-tag">Procurement</span></div>
-          <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">Class II device regulatory approval requirements</span><span class="sa-tag">Regulatory</span></div>
-          <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">single-use bioreactor validation documentation</span><span class="sa-tag">Technical</span></div>
-          <div class="sa-arrow"><span><svg class="ab-svg" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span></div>
-          <div class="sa-demo"><span class="ab-ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg></span><span><b>Documentation requested</b><small>From a reviewed, cited page</small></span><em>New</em></div>
+        <div class="sa-visual" aria-hidden="true">
+          <div class="sa-flow">
+            <div class="sa-flow-h"><span><i></i><i></i><i></i></span><b>Buyer searches</b><em class="sa-live"><i></i>Live</em></div>
+            <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">infusion management solution for hospitals</span><span class="sa-tag">Clinical</span></div>
+            <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">GMP compliant excipient supplier</span><span class="sa-tag">Procurement</span></div>
+            <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">Class II device regulatory approval requirements</span><span class="sa-tag">Regulatory</span></div>
+            <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">single-use bioreactor validation documentation</span><span class="sa-tag">Technical</span></div>
+          </div>
+          <div class="sa-card sa-card-ai"><span class="ab-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>Reviewed and cited</b><small>Evidence for every stakeholder</small></span></div>
+          <div class="sa-card sa-demo"><span class="ab-ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg></span><span><b>Documentation requested</b><small>From a reviewed, cited page</small></span><em>New</em></div>
         </div>
       </div>
     </section>

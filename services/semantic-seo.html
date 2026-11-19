@@ -1025,12 +1025,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .page-hero.ih-hero{position:relative;display:block;min-height:0;overflow:hidden;isolation:isolate;padding:calc(68px + 5rem) 0 5.5rem;
   background:#f7f6f4;color:var(--brand-fg,#111)}
 .page-hero.ih-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(620px 460px at 88% 30%,rgba(205,62,45,0.12),transparent 70%),
-    radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
+  background:radial-gradient(700px 520px at 85% 35%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
 .page-hero.ih-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:linear-gradient(rgba(17,17,17,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,17,0.045) 1px,transparent 1px);background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 60% 70% at 75% 40%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 75% 40%,#000 15%,transparent 75%)}
+  background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%)}
 .ih-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2.5rem,5vw,5rem);align-items:center}
 
 .ih-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.5rem;padding:.4rem .9rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
@@ -1352,19 +1350,60 @@ main:has(> .ab-hero:first-child){padding-top:0}
 .sr-trust li{display:flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:500;color:#5f5953}
 .sr-trust .ab-svg{width:16px;height:16px;color:var(--brand-accent,#cd3e2d)}
 
-/* hero visual: topic graph */
-.sg-label{font-size:.78rem;font-weight:600;color:#3d3d3d;white-space:nowrap}
-.sg-dots{display:flex;gap:.3rem;margin-left:auto}
-.sg-dots i{width:8px;height:8px;border-radius:50%;background:#e3ded9}
-.sg-dots i:first-child{background:var(--brand-accent,#cd3e2d)}
-.sg-graph{display:block;width:100%;height:auto}
-.sg-graph line{stroke:#e0d6d1;stroke-width:1.5}
-.sg-graph circle{fill:#f2eeea;stroke:#e3ded9;stroke-width:1}
-.sg-graph circle.hub{fill:var(--brand-accent,#cd3e2d);stroke:none}
-.sg-cap{display:block;margin-top:.5rem;font-size:.7rem;font-weight:600;color:#8a8580;text-align:center}
-.sg-ai b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.82rem;font-weight:700;line-height:1.2;color:var(--brand-fg,#111)}
-.sg-ai small{display:block;font-size:.68rem;color:#8a8580}
-.sg-ai{padding:.7rem .95rem .7rem .7rem}
+/* hero visual: topic map panel + floating cards */
+#home-hero .ih-visual{padding:2.75rem 1.5rem 2.75rem 2rem}
+.tm-panel{padding:1.5rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -40px rgba(17,17,17,0.35);animation:ihIn .9s var(--ease-out,ease-out) both}
+.tm-head{display:flex;align-items:center;gap:.75rem;padding-bottom:1rem;margin-bottom:1rem;border-bottom:1px solid #f0ece8}
+.tm-dots{display:flex;gap:5px}.tm-dots i{width:9px;height:9px;border-radius:50%;background:#e6e1dc}
+.tm-head b{flex:1;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;color:var(--brand-fg,#111)}
+.tm-live{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .6rem;border-radius:999px;background:#eaf6ee;color:#1f7a3f;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tm-live i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:tmPulse 1.8s ease-out infinite}
+@keyframes tmPulse{from{box-shadow:0 0 0 0 rgba(31,122,63,0.45)}to{box-shadow:0 0 0 7px rgba(31,122,63,0)}}
+.tm-graph{display:block;width:100%;height:auto;margin:0 0 1.1rem;font-family:var(--font-display,'Space Grotesk',sans-serif)}
+.tm-graph line{stroke:rgba(205,62,45,0.45);stroke-width:1.5;stroke-dasharray:4 4;animation:tmFlow 1.6s linear infinite}
+.tm-graph .tm-x{fill:none;stroke:#e0d8d2;stroke-width:1.5}
+@keyframes tmFlow{to{stroke-dashoffset:-16}}
+.tm-node rect{fill:#f7f5f3;stroke:#e3ded9}
+.tm-node text{font-size:12px;font-weight:600;fill:#3d3d3d;text-anchor:middle}
+.tm-hub rect{fill:var(--brand-accent,#cd3e2d)}
+.tm-hub text{font-size:13px;font-weight:700;fill:#fff;text-anchor:middle}
+.tm-cap{margin:0 0 .65rem;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9a928b}
+.tm-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tm-tags span{padding:.25rem .65rem;border-radius:999px;border:1px solid #e3ded9;background:#f7f5f3;font-size:.7rem;font-weight:700;color:#5f5953}
+.tm-tags .is-on{border-color:rgba(205,62,45,0.4);background:rgba(205,62,45,0.1);color:var(--brand-accent,#cd3e2d)}
+#home-hero .ih-card{display:flex;align-items:center;gap:.7rem;padding:.7rem .95rem .7rem .7rem}
+#home-hero .tm-ai{top:0;right:0;animation-delay:.35s,.8s}
+#home-hero .tm-schema{left:0;bottom:0;animation-delay:.6s,1.6s}
+#home-hero .ih-card b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.86rem;font-weight:700;line-height:1.2;color:var(--brand-fg,#111)}
+#home-hero .ih-card small{display:block;font-size:.72rem;color:#8a8580}
+.tm-ok{padding:.2rem .55rem;border-radius:999px;background:#eaf6ee;color:#1f7a3f;font-size:.68rem;font-weight:700;white-space:nowrap}
+/* hero heading: same treatment as services/aeo.html (.aeo-mark underline), slightly smaller */
+#home-hero h1{margin:0 0 1.4rem;max-width:17ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.04;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+#home-hero h1 .accent-word{position:relative;color:var(--brand-accent);white-space:nowrap}
+#home-hero h1 .accent-word::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
+  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+@keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
+@media (max-width:560px){#home-hero h1{font-size:clamp(2rem,8vw,2.4rem)}}
+/* hero layout: same container, gutters and equal columns as the inbound page hero */
+#home-hero .container.ih-grid{max-width:1200px;padding-inline:clamp(1.25rem,5vw,3rem);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem)}
+@media (max-width:960px){#home-hero .container.ih-grid{grid-template-columns:1fr}}
+/* hero CTAs: simple pills, labels on one line; the pair wraps as whole buttons if space runs out */
+#home-hero .ih-actions{flex-wrap:wrap;gap:.75rem}
+#home-hero .ih-actions .btn{flex:0 0 auto;gap:.5rem;white-space:nowrap;min-height:52px;padding:.85rem 1.35rem;border-radius:999px;font-size:.92rem;box-shadow:none}
+#home-hero .ih-actions .ih-primary{box-shadow:0 10px 24px -12px rgba(205,62,45,0.55)}
+#home-hero .ih-actions .ih-primary svg{flex:none;width:18px;height:18px;transition:transform .2s}
+#home-hero .ih-actions .ih-primary:hover svg{transform:translateX(3px)}
+#home-hero .ih-actions .ih-secondary{color:var(--brand-fg,#111);background:#fff;border-color:#d9d3cd}
+#home-hero .ih-actions .ih-secondary:hover{color:var(--brand-accent,#cd3e2d);background:#fff;border-color:var(--brand-accent,#cd3e2d)}
+#home-hero .ih-actions .btn:focus-visible{outline:3px solid rgba(205,62,45,0.4);outline-offset:3px}
+@media (max-width:620px){
+  #home-hero .ih-visual{padding:2.75rem .25rem 2.75rem}
+  .tm-panel{padding:1.15rem}
+  #home-hero .ih-actions{gap:.5rem}
+  #home-hero .ih-actions .btn{flex:1 1 100%;width:auto;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){#home-hero .ih-actions .ih-primary svg{transition:none}.tm-panel,.tm-live i,.tm-graph line,#home-hero h1 .accent-word::after{animation:none}}
+
 
 
 /* why it matters */
@@ -2457,13 +2496,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </ul>
         </div>
         <div class="ih-visual" aria-hidden="true">
-          <div class="ih-frame"><img src="../assets/method-hero-bg.jpg" alt="" width="1376" height="768" fetchpriority="high"></div>
-          <div class="ih-card ih-search"><span class="ih-ico"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="sg-label">Topic cluster</span><span class="sg-dots"><i></i><i></i><i></i><i></i></span></div>
-          <div class="ih-card ih-answer">
-            <svg class="sg-graph" viewBox="0 0 200 110"><line x1="100" y1="55" x2="30" y2="22"/><line x1="100" y1="55" x2="170" y2="22"/><line x1="100" y1="55" x2="35" y2="92"/><line x1="100" y1="55" x2="165" y2="92"/><line x1="30" y1="22" x2="35" y2="92"/><line x1="170" y1="22" x2="165" y2="92"/><circle cx="30" cy="22" r="10"/><circle cx="170" cy="22" r="10"/><circle cx="35" cy="92" r="10"/><circle cx="165" cy="92" r="10"/><circle class="hub" cx="100" cy="55" r="16"/></svg>
-            <span class="sg-cap">Pillar page + linked supporting pages</span>
+          <div class="tm-panel">
+            <div class="tm-head"><span class="tm-dots"><i></i><i></i><i></i></span><b>Topic map</b><span class="tm-live"><i></i>Connected</span></div>
+            <svg class="tm-graph" viewBox="0 0 320 170"><path class="tm-x" d="M62 38 Q40 85 62 132"/><path class="tm-x" d="M258 38 Q280 85 258 132"/><line x1="160" y1="85" x2="62" y2="38"/><line x1="160" y1="85" x2="258" y2="38"/><line x1="160" y1="85" x2="62" y2="132"/><line x1="160" y1="85" x2="258" y2="132"/><g class="tm-node"><rect x="12" y="24" width="100" height="28" rx="14"/><text x="62" y="42">Use cases</text></g><g class="tm-node"><rect x="208" y="24" width="100" height="28" rx="14"/><text x="258" y="42">Comparisons</text></g><g class="tm-node"><rect x="12" y="118" width="100" height="28" rx="14"/><text x="62" y="136">Standards</text></g><g class="tm-node"><rect x="208" y="118" width="100" height="28" rx="14"/><text x="258" y="136">Pricing FAQ</text></g><g class="tm-hub"><rect x="105" y="66" width="110" height="38" rx="19"/><text x="160" y="90">Pillar guide</text></g></svg>
+            <p class="tm-cap">Entities search engines recognise</p>
+            <div class="tm-tags"><span class="is-on">Your company</span><span class="is-on">Products</span><span class="is-on">Standards</span><span>Experts</span><span>Locations</span></div>
           </div>
-          <div class="ih-card ih-growth sg-ai"><span class="ih-up"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span><b>Described correctly</b><small>by search and AI tools</small></span></div>
+          <div class="ih-card tm-ai"><span class="ih-ico ih-ico-ai"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span><b>Described correctly</b><small>by search and AI tools</small></span></div>
+          <div class="ih-card tm-schema"><span class="ih-ico"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span><span><b>Structured data</b><small>Organization · Product · FAQ</small></span><span class="tm-ok">Valid</span></div>
         </div>
       </div>
     </section>

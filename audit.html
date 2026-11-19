@@ -1021,47 +1021,57 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @media (max-width:768px){.pc-section{padding:3.5rem 0}.pc-container{padding:0 1.25rem}.pc-btns .btn{width:100%;justify-content:center}.page-hero:has(.pc-hero-quick) .page-hero-content{padding-top:6.5rem;padding-bottom:3rem}}
 @media (prefers-reduced-motion:reduce){.pc-faq-item summary::after{transition:none}}
 
-/* Scorecard visual */
-.ux-visual{position:relative;padding:2.5rem 1.25rem 2.75rem 2rem}
-.ux-b{display:block;height:7px;border-radius:6px;background:#e7e2dd}
-.ux-b-h{height:11px;background:#d9d2cb}
-.ux-b-faint{background:#efebe7}
-.ux-report{position:relative;padding:1.4rem 1.5rem 1.3rem;background:#fff;border:1px solid #e3ded9;border-radius:18px;
-  box-shadow:0 40px 80px -40px rgba(17,17,17,0.35),0 1px 2px rgba(17,17,17,0.05);animation:uxIn 1s var(--ease-out,ease-out) both}
+/* hero visual: sample audit panel + floating cards */
+.ux-visual{position:relative;padding:2.75rem 1.5rem 2.75rem 2rem}
+.ux-report{padding:1.5rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -40px rgba(17,17,17,0.35);animation:uxIn .9s var(--ease-out,ease-out) both}
 @keyframes uxIn{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
-.ux-top{display:flex;align-items:center;gap:1.1rem;padding-bottom:1.15rem;margin-bottom:1.1rem;border-bottom:1px solid #efebe7}
-.ux-gauge{position:relative;flex:none;width:84px;height:84px;display:grid;place-items:center}
-.ux-gauge svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.ux-gauge circle{fill:none;stroke-width:9;stroke-linecap:round}
-.ux-g-track{stroke:#f0ece8}
-.ux-g-fill{stroke:var(--brand-accent,#cd3e2d);stroke-dasharray:100;stroke-dashoffset:100;animation:uxRing 1.6s var(--ease-out,ease-out) .6s forwards}
-@keyframes uxRing{to{stroke-dashoffset:58}}
-.ux-g-dot{width:26px;height:10px;border-radius:5px;background:#d9d2cb}
-.ux-titles{flex:1;display:grid;gap:.55rem}
-.ux-tags{display:flex;gap:.4rem;margin-top:.2rem}
-.ux-tag{width:54px;height:18px;border-radius:999px;border:1px solid #e3ded9;background:#f7f5f3}
-.ux-tag.is-ai{border-color:rgba(205,62,45,0.4);background:rgba(205,62,45,0.1)}
-.ux-rows{display:grid;gap:.75rem}
-.ux-row{display:grid;grid-template-columns:22px minmax(0,1fr) 44px;align-items:center;gap:.8rem;opacity:0;animation:uxIn .6s var(--ease-out,ease-out) var(--d) forwards}
-.ux-mark{display:grid;place-items:center;width:22px;height:22px;border-radius:7px}
+.ux-head{display:flex;align-items:center;gap:.75rem;padding-bottom:1rem;margin-bottom:1.1rem;border-bottom:1px solid #f0ece8}
+.ux-dots{display:flex;gap:5px}.ux-dots i{width:9px;height:9px;border-radius:50%;background:#e6e1dc}
+.ux-head b{flex:1;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;color:var(--brand-fg,#111)}
+.ux-badge{padding:.25rem .6rem;border-radius:999px;background:#f0ece8;color:#6b6560;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ux-cap{margin:0 0 .7rem;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9a928b}
+.ux-checks{display:grid;gap:.45rem;margin:0 0 1.2rem;padding:0;list-style:none}
+.ux-checks li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:.7rem;margin:0;padding:.55rem .7rem;border-radius:12px;background:#fbfaf9;border:1px solid #efeae5;
+  font-size:.84rem;font-weight:600;color:var(--brand-fg,#111);animation:uxIn .6s var(--ease-out,ease-out) both}
+.ux-checks li::before{display:none}
+.ux-checks li:nth-child(1){animation-delay:.3s}.ux-checks li:nth-child(2){animation-delay:.45s}.ux-checks li:nth-child(3){animation-delay:.6s}.ux-checks li:nth-child(4){animation-delay:.75s}
+.ux-mark{display:grid;place-items:center;width:24px;height:24px;border-radius:7px}
 .ux-mark svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.ux-pill{height:14px;border-radius:999px}
-.ux-ok .ux-mark{background:rgba(63,174,106,0.14);color:#2f9a5a}.ux-ok .ux-pill{background:rgba(63,174,106,0.18)}
-.ux-warn .ux-mark{background:rgba(224,160,40,0.16);color:#c08214}.ux-warn .ux-pill{background:rgba(224,160,40,0.2)}
-.ux-bad .ux-mark{background:rgba(205,62,45,0.13);color:var(--brand-accent,#cd3e2d)}.ux-bad .ux-pill{background:rgba(205,62,45,0.22)}
-
-.ux-card{position:absolute;z-index:2;display:flex;align-items:center;gap:.7rem;padding:.7rem .85rem;background:rgba(255,255,255,0.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  border:1px solid rgba(17,17,17,0.07);border-radius:14px;box-shadow:0 24px 50px -24px rgba(17,17,17,0.38);animation:uxIn .9s var(--ease-out,ease-out) both,uxFloat 6s ease-in-out infinite}
-@keyframes uxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.ux-ico{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
-.ux-ico-solid{background:var(--brand-accent,#cd3e2d);color:#fff;box-shadow:0 8px 18px -8px rgba(205,62,45,0.7)}
+.ux-checks em{padding:.15rem .5rem;border-radius:999px;font-style:normal;font-size:.66rem;font-weight:700;white-space:nowrap}
+.ux-ok .ux-mark,.ux-ok em{background:#eaf6ee;color:#1f7a3f}
+.ux-warn .ux-mark,.ux-warn em{background:#fff4e0;color:#9a5b00}
+.ux-bad .ux-mark,.ux-bad em{background:rgba(205,62,45,0.1);color:var(--brand-accent,#cd3e2d)}
+.ux-checks .ux-bad{border-color:rgba(205,62,45,0.3)}
+.ux-tools{display:flex;flex-wrap:wrap;gap:.35rem}
+.ux-tools span{padding:.22rem .6rem;border-radius:999px;border:1px solid #e3ded9;background:#f7f5f3;font-size:.68rem;font-weight:700;color:#5f5953}
+.ux-card{position:absolute;z-index:2;display:flex;align-items:center;gap:.7rem;padding:.7rem .95rem .7rem .7rem;border-radius:14px;background:rgba(255,255,255,0.96);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(17,17,17,0.07);box-shadow:0 24px 50px -24px rgba(17,17,17,0.35);
+  animation:uxIn .8s var(--ease-out,ease-out) both,uxFloat 6s ease-in-out infinite}
+@keyframes uxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ux-card-plan{top:0;right:0;animation-delay:.9s,1.7s}
+.ux-card-person{left:0;bottom:0;animation-delay:1.1s,2.2s}
+.ux-ico{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.ux-ico-solid{background:var(--brand-accent,#cd3e2d);color:#fff}
 .ux-ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ux-lines{display:grid;gap:.45rem;width:110px}
-.ux-lens{left:0;top:0;animation-delay:.5s,1.4s}
-.ux-ai{right:0;bottom:0;animation-delay:.8s,2.2s}
-.ux-cites{display:flex;gap:.35rem}
-.ux-cites span{width:40px;height:16px;border-radius:999px;border:1px solid #e3ded9;background:#f7f5f3}
-.ux-cites .is-miss{border-style:dashed;border-color:rgba(205,62,45,0.55);background:transparent}
+.ux-card b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.86rem;font-weight:700;line-height:1.2;color:var(--brand-fg,#111)}
+.ux-card small{display:block;font-size:.72rem;color:#8a8580}
+.ux-card em{font-style:normal;padding:.2rem .55rem;border-radius:999px;background:#eaf6ee;color:#1f7a3f;font-size:.68rem;font-weight:700;white-space:nowrap}
+/* hero CTAs: simple pills, labels on one line; the pair wraps as whole buttons if space runs out */
+.ab-hero .ab-actions{gap:.75rem}
+.ab-hero .ab-actions .btn{flex:0 0 auto;gap:.5rem;white-space:nowrap;min-height:52px;padding:.85rem 1.35rem;border-radius:999px;font-size:.92rem}
+.ab-hero .ab-actions .btn-primary{box-shadow:0 10px 24px -12px rgba(205,62,45,0.55)}
+.ab-hero .ab-actions .btn-primary svg{flex:none;width:18px;height:18px;transition:transform .2s}
+.ab-hero .ab-actions .btn-primary:hover svg{transform:translateX(3px)}
+.ab-hero .ab-actions .btn-outline{color:var(--brand-fg,#111);background:#fff;border-color:#d9d3cd}
+.ab-hero .ab-actions .btn-outline:hover{color:var(--brand-accent,#cd3e2d);background:#fff;border-color:var(--brand-accent,#cd3e2d)}
+.ab-hero .ab-actions .btn:focus-visible{outline:3px solid rgba(205,62,45,0.4);outline-offset:3px}
+@media (max-width:620px){
+  .ux-visual{padding:2.75rem .25rem 2.75rem}
+  .ux-report{padding:1.15rem}
+  .ab-hero .ab-actions{gap:.5rem}
+  .ab-hero .ab-actions .btn{flex:1 1 100%;width:auto;justify-content:center;white-space:normal;text-align:center}
+}
+@media (max-width:560px){.ab-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}.ab-hero h1 em{white-space:normal}}
 
 /* ─── AUDIT PAGE (redesign; shares the about-page ab-* system) ───────── */
 main:has(> .ab-hero:first-child){padding-top:0}
@@ -1081,15 +1091,20 @@ main:has(> .ab-hero:first-child){padding-top:0}
 
 /* hero */
 .ab-hero{position:relative;overflow:hidden;isolation:isolate;padding:calc(72px + 4.5rem) 0 5rem;background:#f7f6f4}
-.ab-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 520px at 85% 40%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
-.ab-hero::after{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
-  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%)}
+.ab-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(700px 520px at 85% 35%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
+.ab-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%)}
 .ab-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
 .ab-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
   font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
 .ab-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
-.ab-hero h1{margin:0 0 1.4rem;max-width:17ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.3rem,4.6vw,3.7rem);font-weight:700;line-height:1.04;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
-.ab-hero h1 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-hero h1{margin:0 0 1.4rem;max-width:15ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.02;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+.ab-hero h1 em{position:relative;font-style:normal;color:var(--brand-accent);white-space:nowrap}
+.ab-hero h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
+  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+@keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
 .ab-hero .ab-lead{margin:0}
 .ab-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
 .ab-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
@@ -1273,11 +1288,7 @@ main:has(> .ab-hero:first-child){padding-top:0}
 }
 @media (max-width:620px){
   .cv-grid,.tf-grid,.dl-grid,.hw-steps,.rq-fields{grid-template-columns:1fr}
-  .ab-hero h1{font-size:clamp(2rem,8vw,2.4rem)}
   .ab-actions .btn{width:100%;justify-content:center}
-  .ux-visual{padding:2rem .5rem 2.25rem 1rem}
-  .ux-gauge{width:68px;height:68px}
-  .ux-lines{width:80px}
   .wc-table th,.wc-table td{padding:.9rem .5rem}
   .wc-table tbody th{font-size:.9rem}
   .rp-doc li{padding:1rem 1.1rem}
@@ -1285,9 +1296,8 @@ main:has(> .ab-hero:first-child){padding-top:0}
   .fq-a{padding-left:1.25rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .ux-report,.ux-card{animation:none}
-  .ux-row{animation:none;opacity:1}
-  .ux-g-fill{animation:none;stroke-dashoffset:58}
+  .ux-report,.ux-card,.ux-checks li,.ab-hero h1 em::after{animation:none}
+  .ab-hero .ab-actions .btn-primary svg{transition:none}
   .cv-card,.ws-list li,.rp-doc li,.fq-item,.fq-pm,.fq-pm::after{transition:none}
   .cv-card:hover{transform:none}
 }
@@ -2318,7 +2328,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>A real person walks you through it</li>
           </ul>
         </div>
-        <div class="ux-visual" aria-hidden="true"><div class="ux-report"><div class="ux-top"><div class="ux-gauge"><svg viewBox="0 0 100 100"><circle class="ux-g-track" cx="50" cy="50" r="40"/><circle class="ux-g-fill" cx="50" cy="50" r="40" pathLength="100"/></svg><span class="ux-g-dot"></span></div><div class="ux-titles"><span class="ux-b ux-b-h" style="width:72%"></span><span class="ux-b ux-b-faint" style="width:48%"></span><span class="ux-tags"><span class="ux-tag"></span><span class="ux-tag is-ai"></span></span></div></div><div class="ux-rows"><div class="ux-row ux-ok" style="--d:0.70s"><span class="ux-mark"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span><span class="ux-b" style="width:62%"></span><span class="ux-pill"></span></div><div class="ux-row ux-ok" style="--d:0.88s"><span class="ux-mark"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span><span class="ux-b" style="width:48%"></span><span class="ux-pill"></span></div><div class="ux-row ux-warn" style="--d:1.06s"><span class="ux-mark"><svg viewBox="0 0 24 24"><path d="M12 7v6"/><path d="M12 17h.01"/></svg></span><span class="ux-b" style="width:70%"></span><span class="ux-pill"></span></div><div class="ux-row ux-bad" style="--d:1.24s"><span class="ux-mark"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span class="ux-b" style="width:54%"></span><span class="ux-pill"></span></div><div class="ux-row ux-bad" style="--d:1.42s"><span class="ux-mark"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span class="ux-b" style="width:66%"></span><span class="ux-pill"></span></div></div></div><div class="ux-card ux-lens"><span class="ux-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="ux-lines"><span class="ux-b" style="width:78%"></span><span class="ux-b ux-b-faint" style="width:50%"></span></span></div><div class="ux-card ux-ai"><span class="ux-ico ux-ico-solid"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span class="ux-cites"><span></span><span class="is-miss"></span><span></span></span></div></div>
+        <div class="ux-visual" aria-hidden="true"><div class="ux-report"><div class="ux-head"><span class="ux-dots"><i></i><i></i><i></i></span><b>Visibility audit</b><span class="ux-badge">Sample</span></div><p class="ux-cap">What buyers see when they search</p><ul class="ux-checks"><li class="ux-ok"><span class="ux-mark"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span><span>Found for your brand name</span><em>Strong</em></li><li class="ux-warn"><span class="ux-mark"><svg viewBox="0 0 24 24"><path d="M12 8v5"/><path d="M12 17h.01"/></svg></span><span>Found for category searches</span><em>Partial</em></li><li class="ux-warn"><span class="ux-mark"><svg viewBox="0 0 24 24"><path d="M12 8v5"/><path d="M12 17h.01"/></svg></span><span>Found for comparison searches</span><em>Partial</em></li><li class="ux-bad"><span class="ux-mark"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span>Named in AI recommendations</span><em>Missing</em></li></ul><p class="ux-cap">AI tools tested</p><div class="ux-tools"><span>ChatGPT</span><span>Gemini</span><span>Perplexity</span><span>Claude</span></div></div><div class="ux-card ux-card-plan"><span class="ux-ico ux-ico-solid"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><span><b>90-day roadmap</b><small>Ready to start using</small></span></div><div class="ux-card ux-card-person"><span class="ux-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><b>Walked through by a specialist</b><small>Plain English, no obligation</small></span><em>Free</em></div></div>
       </div>
     </section>
 
