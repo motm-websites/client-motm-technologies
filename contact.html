@@ -874,10 +874,10 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
 /* ─── CONTACT HERO (light split with conversation + booking visual) ──── */
 .page-hero.kx-hero{position:relative;display:block;min-height:0;overflow:hidden;isolation:isolate;padding:calc(68px + 5rem) 0 5.5rem;background:#f7f6f4;color:var(--brand-fg,#111)}
 .page-hero.kx-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(640px 480px at 82% 40%,rgba(205,62,45,0.12),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
+  background:radial-gradient(700px 520px at 85% 35%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
 .page-hero.kx-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:linear-gradient(rgba(17,17,17,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,17,0.045) 1px,transparent 1px);background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 60% 70% at 75% 45%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 75% 45%,#000 15%,transparent 75%)}
+  background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%)}
 .page-hero.kx-hero .container.kx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,4.5vw,4.5rem);align-items:center}
 .kx-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.5rem;padding:.4rem .9rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
   font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111);box-shadow:0 1px 2px rgba(17,17,17,0.04)}
@@ -893,45 +893,37 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
 .page-hero.kx-hero .kx-secondary{color:var(--brand-fg,#111);background:#fff;border-color:#d9d3cd}
 .page-hero.kx-hero .kx-secondary:hover{color:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d)}
 
-/* Visual */
-.kx-visual{position:relative;min-height:440px}
-.kx-b{display:block;height:7px;border-radius:6px;background:#e7e2dd}
-.kx-b-h{height:10px;background:#d9d2cb}
-.kx-b-faint{background:#efebe7}
-.kx-thread{position:absolute;left:0;top:4%;width:70%;padding:1.1rem 1.15rem 1.25rem;background:#fff;border:1px solid #e3ded9;border-radius:18px;
-  box-shadow:0 40px 80px -40px rgba(17,17,17,0.35),0 1px 2px rgba(17,17,17,0.05);animation:kxIn 1s var(--ease-out,ease-out) both}
+/* Visual: conversation panel + floating cards */
+.kx-visual{position:relative;padding:2.75rem 1.5rem 2.75rem 2rem}
+.kx-thread{padding:1.5rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -40px rgba(17,17,17,0.35);animation:kxIn .9s var(--ease-out,ease-out) both}
 @keyframes kxIn{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
-.kx-head{position:relative;display:flex;align-items:center;gap:.7rem;padding-bottom:.9rem;margin-bottom:1rem;border-bottom:1px solid #efebe7}
-.kx-avatar{flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#e9a196,var(--brand-accent,#cd3e2d))}
-.kx-titles{flex:1;display:grid;gap:.45rem}
-.kx-online{position:absolute;left:27px;top:26px;width:10px;height:10px;border:2px solid #fff;border-radius:50%;background:#3fae6a;box-shadow:0 0 0 3px rgba(63,174,106,0.18)}
-.kx-msg{display:grid;gap:.45rem;width:72%;padding:.75rem .85rem;margin-bottom:.65rem;border-radius:14px;animation:kxIn .7s var(--ease-out,ease-out) both}
+.kx-head{display:flex;align-items:center;gap:.75rem;padding-bottom:1rem;margin-bottom:1.1rem;border-bottom:1px solid #f0ece8}
+.kx-avatar{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#e9a196,var(--brand-accent,#cd3e2d));color:#fff;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:700}
+.kx-titles{flex:1;min-width:0}
+.kx-titles b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;color:var(--brand-fg,#111)}
+.kx-titles small{display:block;font-size:.74rem;color:#7a736d}
+.kx-live{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .6rem;border-radius:999px;background:#eaf6ee;color:#1f7a3f;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.kx-live i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:kxPulseG 1.8s ease-out infinite}
+@keyframes kxPulseG{from{box-shadow:0 0 0 0 rgba(31,122,63,0.45)}to{box-shadow:0 0 0 7px rgba(31,122,63,0)}}
+.kx-msg{width:82%;padding:.75rem .9rem;margin-bottom:.6rem;border-radius:14px;font-size:.86rem;line-height:1.5;color:#3d3d3d;animation:kxIn .7s var(--ease-out,ease-out) both}
 .kx-in{background:#f4f1ee;border-bottom-left-radius:4px}
-.kx-out{margin-left:auto;background:rgba(205,62,45,0.1);border:1px solid rgba(205,62,45,0.2);border-bottom-right-radius:4px}
-.kx-out .kx-b{background:rgba(205,62,45,0.35)}
+.kx-out{margin-left:auto;background:rgba(205,62,45,0.08);border:1px solid rgba(205,62,45,0.2);border-bottom-right-radius:4px;color:var(--brand-fg,#111)}
 .kx-msg:nth-child(2){animation-delay:.35s}.kx-msg:nth-child(3){animation-delay:.7s}
 .kx-typing{display:flex;gap:5px;width:max-content;padding:.7rem .85rem;margin-bottom:0;animation-delay:1.05s}
 .kx-typing span{width:7px;height:7px;border-radius:50%;background:#b9b1a9;animation:kxDot 1.2s ease-in-out infinite}
 .kx-typing span:nth-child(2){animation-delay:.15s}.kx-typing span:nth-child(3){animation-delay:.3s}
 @keyframes kxDot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
-
-.kx-card{position:absolute;z-index:2;background:rgba(255,255,255,0.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(17,17,17,0.07);
-  border-radius:14px;box-shadow:0 24px 50px -24px rgba(17,17,17,0.38);animation:kxIn .9s var(--ease-out,ease-out) both,kxFloat 6s ease-in-out infinite}
-@keyframes kxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.kx-card{position:absolute;z-index:2;display:flex;align-items:center;gap:.7rem;padding:.7rem .95rem .7rem .7rem;border-radius:14px;background:rgba(255,255,255,0.96);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(17,17,17,0.07);box-shadow:0 24px 50px -24px rgba(17,17,17,0.35);
+  animation:kxIn .8s var(--ease-out,ease-out) both,kxFloat 6s ease-in-out infinite}
+@keyframes kxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .kx-ico{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
-.kx-ico-solid{width:34px;height:34px;background:var(--brand-accent,#cd3e2d);color:#fff;box-shadow:0 8px 18px -8px rgba(205,62,45,0.7)}
+.kx-ico-solid{background:var(--brand-accent,#cd3e2d);color:#fff}
 .kx-ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.kx-cal{right:0;bottom:6%;width:44%;padding:.95rem 1rem 1rem;animation-delay:.5s,1.5s}
-.kx-cal-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem}
-.kx-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.kx-day{aspect-ratio:1;border-radius:6px;background:#f2eeea}
-.kx-day.is-off{background:transparent;border:1px dashed #e7e2dd}
-.kx-day.is-on{background:var(--brand-accent,#cd3e2d);box-shadow:0 6px 12px -6px rgba(205,62,45,0.8)}
-.kx-slots{display:flex;gap:6px;margin-top:.8rem}
-.kx-slots span{flex:1;height:18px;border-radius:999px;border:1px solid #e3ded9;background:#f7f5f3}
-.kx-slots .is-on{border-color:var(--brand-accent,#cd3e2d);background:rgba(205,62,45,0.12)}
-.kx-sent{right:8%;top:0;display:flex;align-items:center;gap:.7rem;padding:.7rem .9rem;animation-delay:.8s,2.2s}
-.kx-lines{display:grid;gap:.45rem;width:110px}
+.kx-card b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.86rem;font-weight:700;line-height:1.2;color:var(--brand-fg,#111)}
+.kx-card small{display:block;font-size:.72rem;color:#8a8580}
+.kx-sent{top:0;right:0;animation-delay:1.3s,2.1s}
+.kx-cal{left:0;bottom:0;animation-delay:1.5s,2.6s}
 
 @media (max-width:960px){
   .page-hero.kx-hero{padding:calc(68px + 3.5rem) 0 4rem}
@@ -942,13 +934,41 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
 @media (max-width:560px){
   .page-hero.kx-hero h1{font-size:clamp(2rem,8vw,2.4rem)}
   .kx-actions .btn{width:100%;justify-content:center}
-  .kx-visual{min-height:380px}
-  .kx-thread{width:82%}
-  .kx-cal{width:56%;bottom:0}
-  .kx-lines{width:80px}
 }
 @media (prefers-reduced-motion:reduce){
-  .kx-thread,.kx-msg,.kx-card,.kx-kicker-dot,.kx-typing span{animation:none}
+  .kx-thread,.kx-msg,.kx-card,.kx-kicker-dot,.kx-typing span,.kx-live i,.page-hero.kx-hero h1 em::after{animation:none}
+  .page-hero.kx-hero .kx-primary svg{transition:none}
+}
+/* compact hero: the form section peeks above the fold, with a soft fade into it */
+.page-hero.kx-hero{padding:calc(68px + 3rem) 0 3rem;background:linear-gradient(180deg,#f7f6f4 0%,#f7f6f4 72%,#fff 100%)}
+/* heading: services/aeo.html treatment (kept compact) */
+.page-hero.kx-hero h1{max-width:15ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.02;letter-spacing:-0.04em;margin-bottom:1.1rem}
+.page-hero.kx-hero h1 em{position:relative;font-style:normal;color:var(--brand-accent);white-space:nowrap}
+.page-hero.kx-hero h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
+  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+@keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
+/* CTAs: simple pills like the other heroes */
+.page-hero.kx-hero .kx-actions{gap:.75rem}
+.page-hero.kx-hero .kx-actions .btn{flex:0 0 auto;gap:.5rem;white-space:nowrap;min-height:52px;padding:.85rem 1.35rem;border-radius:999px;font-size:.92rem}
+.page-hero.kx-hero .kx-primary{box-shadow:0 10px 24px -12px rgba(205,62,45,0.55)}
+.page-hero.kx-hero .kx-primary svg{flex:none;width:18px;height:18px;transition:transform .2s}
+.page-hero.kx-hero .kx-primary:hover svg{transform:translateX(3px)}
+.page-hero.kx-hero .kx-secondary:hover{background:#fff}
+.page-hero.kx-hero .kx-actions .btn:focus-visible{outline:3px solid rgba(205,62,45,0.4);outline-offset:3px}
+.kx-kicker{margin-bottom:1.1rem}
+.kx-lede{margin-bottom:1.75rem}
+#contact-audit-form{padding-top:2.5rem;scroll-margin-top:68px}
+@media (max-width:960px){
+  .page-hero.kx-hero{padding:calc(68px + 2.5rem) 0 2.5rem}
+  /* decorative chat mock-up would push the form far down on narrow screens */
+  .kx-visual{display:none}
+}
+@media (max-width:560px){
+  .page-hero.kx-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}
+  .page-hero.kx-hero h1 em{white-space:normal}
+  .page-hero.kx-hero .kx-actions{gap:.5rem}
+  .page-hero.kx-hero .kx-actions .btn{flex:1 1 100%;width:auto;justify-content:center;white-space:normal;text-align:center}
+  #contact-audit-form{padding-top:2rem}
 }
 </style>
 <style id="cx-page">
@@ -2067,11 +2087,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="container kx-grid">
         <div class="kx-copy">
           <p class="kx-kicker"><span class="kx-kicker-dot" aria-hidden="true"></span>Contact Us</p>
-          <h1 id="contact-hero-heading">Let's Find Out Where You Actually Stand</h1>
+          <h1 id="contact-hero-heading">Let's Find Out Where You <em>Actually Stand</em></h1>
           <p class="kx-lede">Whether you want a full audit, have one question or want to talk to a person before committing, we are happy to help. No sales scripts and no pressure.</p>
           <div class="kx-actions"><a href="#contact-audit-form" class="btn btn-primary kx-primary">Request My Free Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="#book-call" class="btn btn-outline kx-secondary">Book a Call With the Team</a></div>
         </div>
-        <div class="kx-visual" aria-hidden="true"><div class="kx-thread"><div class="kx-head"><span class="kx-avatar"></span><span class="kx-titles"><span class="kx-b kx-b-h" style="width:58%"></span><span class="kx-b kx-b-faint" style="width:34%"></span></span><span class="kx-online"></span></div><div class="kx-msg kx-in"><span class="kx-b" style="width:100%"></span><span class="kx-b" style="width:72%"></span></div><div class="kx-msg kx-out"><span class="kx-b" style="width:100%"></span><span class="kx-b" style="width:56%"></span></div><div class="kx-msg kx-in kx-typing"><span></span><span></span><span></span></div></div><div class="kx-card kx-cal"><div class="kx-cal-head"><span class="kx-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="kx-b kx-b-h" style="width:50%"></span></div><div class="kx-days"><span class="kx-day"></span><span class="kx-day"></span><span class="kx-day"></span><span class="kx-day"></span><span class="kx-day"></span><span class="kx-day is-off"></span><span class="kx-day is-off"></span><span class="kx-day"></span><span class="kx-day"></span><span class="kx-day is-on"></span><span class="kx-day"></span><span class="kx-day"></span><span class="kx-day is-off"></span><span class="kx-day is-off"></span></div><div class="kx-slots"><span></span><span class="is-on"></span><span></span></div></div><div class="kx-card kx-sent"><span class="kx-ico kx-ico-solid"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span><span class="kx-lines"><span class="kx-b" style="width:80%"></span><span class="kx-b kx-b-faint" style="width:52%"></span></span></div></div>
+        <div class="kx-visual" aria-hidden="true"><div class="kx-thread"><div class="kx-head"><span class="kx-avatar">GT</span><span class="kx-titles"><b>Growth Torque team</b><small>A person reads every enquiry</small></span><span class="kx-live"><i></i>Online</span></div><div class="kx-msg kx-in">We rank for our brand name, but buyers never find us for category searches.</div><div class="kx-msg kx-out">Let's check where you actually stand. We'll start with a free audit.</div><div class="kx-msg kx-in kx-typing"><span></span><span></span><span></span></div></div><div class="kx-card kx-sent"><span class="kx-ico kx-ico-solid"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span><b>Request received</b><small>A real person will review it</small></span></div><div class="kx-card kx-cal"><span class="kx-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><span><b>Prefer to talk?</b><small>Book a call with the team</small></span></div></div>
       </div>
     </section>
 
@@ -2123,8 +2143,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   </div>
                 </div>
                 <div class="form-row">
-                  <label for="audit-phone">Phone <span class="fx-hint">(optional)</span></label>
-                  <input type="tel" id="audit-phone" name="phone" autocomplete="tel" placeholder="+91 98765 43210">
+                  <label for="audit-phone">Phone <span class="req" aria-label="required">*</span></label>
+                  <input type="tel" id="audit-phone" name="phone" autocomplete="tel" placeholder="+91 98765 43210" required>
                 </div>
               </fieldset>
               <fieldset class="fx-step">
@@ -2394,7 +2414,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           var phone = (document.getElementById('audit-phone') || {}).value || '';
           var message = (document.getElementById('audit-message') || {}).value || '';
 
-          if (!website.trim() || !name.trim() || !email.trim() || !message.trim()) {
+          if (!website.trim() || !name.trim() || !email.trim() || !phone.trim() || !message.trim()) {
             showMsg('error', 'Please fill in all required fields before submitting.');
             return;
           }
