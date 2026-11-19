@@ -17,13 +17,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <title>Logistics SEO &amp; AI Visibility for 3PL and Freight | Growth Torque</title>
   <link rel="canonical" href="https://growthtorque.com/industries/logistics-supply-chain.html">
   <meta name="description" content="SEO and AI visibility for logistics and supply chain providers: lane, service and capability pages that win quote requests from Google and AI shortlists.">
-  <meta name="keywords" content="logistics SEO, freight forwarder SEO, 3PL SEO, supply chain marketing, lane pages, warehousing SEO, cold chain SEO">
   <meta name="theme-color" content="#cd3e2d">
   <meta property="og:title" content="Logistics SEO &amp; AI Visibility for 3PL and Freight | Growth Torque">
   <meta property="og:description" content="SEO and AI visibility for logistics and supply chain providers: lane, service and capability pages that win quote requests from Google and AI shortlists.">
   <meta property="og:type" content="website">
   <!-- DEPLOY STEP: update og:url and og:image with the live absolute URL -->
-  <meta property="og:url" content="">
+  <meta property="og:url" content="https://growthtorque.com/industries/logistics-supply-chain.html">
   <meta property="og:image" content="">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1045,20 +1044,30 @@ main:has(> .sa-hero:first-child){padding-top:0}
 
 /* hero */
 .sa-hero{position:relative;overflow:hidden;isolation:isolate;padding:calc(72px + 4.5rem) 0 5rem;background:#f7f6f4}
-.sa-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 520px at 85% 40%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
-.sa-hero::after{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
-  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%)}
-.sa-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+.sa-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(700px 520px at 85% 35%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
+.sa-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%)}
+.sa-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
 .sa-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
   font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
 .sa-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
-.sa-hero h1{margin:0 0 1.4rem;max-width:16ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.4rem,4.8vw,3.9rem);font-weight:700;line-height:1.03;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
-.sa-hero h1 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.sa-hero h1{margin:0 0 1.4rem;max-width:15ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.02;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+.sa-hero h1 em{position:relative;font-style:normal;color:var(--brand-accent);white-space:nowrap}
+.sa-hero h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
+  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+@keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
 .sa-hero .ab-lead{margin:0}
-.sa-flow{position:relative;padding:1.25rem;border-radius:22px;background:#fff;border:1px solid #e3ded9;box-shadow:0 50px 90px -45px rgba(17,17,17,0.4);animation:saIn .9s var(--ease-out,ease-out) both}
+.sa-visual{position:relative;padding:2.75rem 1.5rem 2.75rem 2rem}
+.sa-flow{position:relative;padding:1.5rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 50px 90px -45px rgba(17,17,17,0.4);animation:saIn .9s var(--ease-out,ease-out) both}
 @keyframes saIn{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
-.sa-flow-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 .9rem;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
-.sa-flow-h span{display:flex;gap:.3rem}.sa-flow-h span i{width:8px;height:8px;border-radius:50%;background:#e2dcd6}
+.sa-flow-h{display:flex;align-items:center;gap:.75rem;margin:0 0 1.1rem;padding-bottom:1rem;border-bottom:1px solid #f0ece8}
+.sa-flow-h span{display:flex;gap:5px}.sa-flow-h span i{width:9px;height:9px;border-radius:50%;background:#e6e1dc}
+.sa-flow-h b{flex:1;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;color:var(--brand-fg,#111)}
+.sa-live{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .6rem;border-radius:999px;background:#eaf6ee;color:#1f7a3f;font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sa-live i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:saLive 1.8s ease-out infinite}
+@keyframes saLive{from{box-shadow:0 0 0 0 rgba(31,122,63,0.45)}to{box-shadow:0 0 0 7px rgba(31,122,63,0)}}
 .sa-q{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;padding:.7rem .8rem;border-radius:12px;border:1px solid #eee9e4;background:#fbfaf9;
   animation:saIn .7s var(--ease-out,ease-out) both}
 .sa-q + .sa-q{margin-top:.5rem}
@@ -1066,14 +1075,33 @@ main:has(> .sa-hero:first-child){padding-top:0}
 .sa-q .ab-svg{width:15px;height:15px;color:#8a8580}
 .sa-q-t{font-size:.86rem;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sa-tag{font-size:.66rem;font-weight:600;padding:.22rem .55rem;border-radius:999px;background:#fdf3f1;color:var(--brand-accent-2,#942d20);white-space:nowrap}
-.sa-arrow{display:flex;justify-content:center;margin:.75rem 0}
-.sa-arrow span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f5f2ef;color:#8a8580}
-.sa-arrow .ab-svg{width:15px;height:15px}
-.sa-demo{display:flex;align-items:center;gap:.85rem;padding:.9rem 1rem;border-radius:14px;background:var(--brand-fg,#111);color:#fff;animation:saIn .7s var(--ease-out,ease-out) 1s both}
-.sa-demo .ab-ico{width:38px;height:38px;background:var(--brand-accent,#cd3e2d);color:#fff}
-.sa-demo b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem}
-.sa-demo small{display:block;font-size:.75rem;color:rgba(255,255,255,0.6)}
-.sa-demo em{margin-left:auto;font-style:normal;font-size:.7rem;font-weight:600;padding:.25rem .6rem;border-radius:999px;background:rgba(255,255,255,0.12)}
+.sa-card{position:absolute;z-index:2;display:flex;align-items:center;gap:.7rem;padding:.7rem .95rem .7rem .7rem;border-radius:14px;background:rgba(255,255,255,0.96);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(17,17,17,0.07);box-shadow:0 24px 50px -24px rgba(17,17,17,0.35);animation:saIn .8s var(--ease-out,ease-out) both,saFloat 6s ease-in-out infinite}
+@keyframes saFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.sa-card-ai{top:0;right:0;animation-delay:.9s,1.7s}
+.sa-demo{left:0;bottom:0;animation-delay:1.1s,2.2s}
+.sa-card .ab-ico{width:30px;height:30px;border-radius:9px}
+.sa-card .ab-ico svg{width:16px;height:16px}
+.sa-card-ai .ab-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
+.sa-card b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.86rem;font-weight:700;line-height:1.2;color:var(--brand-fg,#111)}
+.sa-card small{display:block;font-size:.72rem;color:#8a8580}
+.sa-demo em{margin-left:.25rem;font-style:normal;font-size:.68rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;background:#eaf6ee;color:#1f7a3f}
+/* hero CTAs: simple pills, labels on one line; the pair wraps as whole buttons if space runs out */
+.sa-hero .ab-actions{gap:.75rem}
+.sa-hero .ab-actions .btn{flex:0 0 auto;gap:.5rem;white-space:nowrap;min-height:52px;padding:.85rem 1.35rem;border-radius:999px;font-size:.92rem}
+.sa-hero .ab-actions .btn-primary{box-shadow:0 10px 24px -12px rgba(205,62,45,0.55)}
+.sa-hero .ab-actions .btn-primary svg{flex:none;width:18px;height:18px;transition:transform .2s}
+.sa-hero .ab-actions .btn-primary:hover svg{transform:translateX(3px)}
+.sa-hero .ab-actions .btn-outline{color:var(--brand-fg,#111);background:#fff;border-color:#d9d3cd}
+.sa-hero .ab-actions .btn-outline:hover{color:var(--brand-accent,#cd3e2d);background:#fff;border-color:var(--brand-accent,#cd3e2d)}
+.sa-hero .ab-actions .btn:focus-visible{outline:3px solid rgba(205,62,45,0.4);outline-offset:3px}
+@media (max-width:620px){
+  .sa-visual{padding:2.75rem .25rem 2.75rem}
+  .sa-flow{padding:1.15rem}
+  .sa-hero .ab-actions{gap:.5rem}
+  .sa-hero .ab-actions .btn{flex:1 1 100%;width:auto;justify-content:center;white-space:normal;text-align:center}
+}
+@media (max-width:560px){.sa-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}.sa-hero h1 em{white-space:normal}}
 
 /* search patterns */
 .sp-list{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none}
@@ -1225,7 +1253,7 @@ main:has(> .sa-hero:first-child){padding-top:0}
   .sa-hero{padding:calc(72px + 3rem) 0 4rem}
   .sa-hero-grid,.ab-split,.ab-head,.ex-wrap,.fq-wrap,.ct-panel{grid-template-columns:1fr}
   .ab-head{align-items:start;margin-bottom:2rem}
-  .sa-flow{max-width:560px;width:100%;margin:0 auto}
+  .sa-visual{max-width:560px;width:100%;margin:0 auto}
   .ex-page,.fq-side{position:static}
   .ex-page{max-width:460px}
 }
@@ -1248,7 +1276,8 @@ main:has(> .sa-hero:first-child){padding-top:0}
   .ct-panel .btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
-  .sa-flow,.sa-q,.sa-demo{animation:none}
+  .sa-flow,.sa-q,.sa-card,.sa-live i,.sa-hero h1 em::after{animation:none}
+  .sa-hero .ab-actions .btn-primary svg{transition:none}
   .bd-card,.sp-item,.fq-item,.fq-pm,.fq-pm::after,.ct-rel a{transition:none}
   .bd-card:hover,.sp-item:hover{transform:none}
 }
@@ -1285,11 +1314,30 @@ main:has(> .sa-hero:first-child){padding-top:0}
     "name": "Growth Torque",
     "parentOrganization": {
      "@type": "Organization",
-     "name": "MOTM Technologies"
+     "name": "MOTM Technologies",
+     "url": "https://motm.tech/"
     },
     "logo": "https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png",
     "email": "hello@motm.tech",
-    "telephone": "+91 88858 31688"
+    "telephone": "+91 88858 31688",
+    "url": "https://growthtorque.com/",
+    "description": "B2B SEO, AEO and GEO agency generating inbound and outbound leads in India and international markets.",
+    "contactPoint": [
+     {
+      "@type": "ContactPoint",
+      "telephone": "+91 88858 31688",
+      "email": "hello@motm.tech",
+      "contactType": "sales"
+     }
+    ],
+    "areaServed": [
+     "IN",
+     "GB",
+     "AE",
+     "US",
+     "AU",
+     "SG"
+    ]
    },
    "description": "Logistics SEO and AI visibility helps freight, 3PL and supply chain providers appear when shippers compare coverage, capacity, reliability and cost. Growth Torque builds lane, service and capability pages, plus comparisons that work in search and AI shortlists, so more searches become quote requests.",
    "audience": {
@@ -1354,11 +1402,30 @@ main:has(> .sa-hero:first-child){padding-top:0}
    "name": "Growth Torque",
    "parentOrganization": {
     "@type": "Organization",
-    "name": "MOTM Technologies"
+    "name": "MOTM Technologies",
+    "url": "https://motm.tech/"
    },
    "logo": "https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png",
    "email": "hello@motm.tech",
-   "telephone": "+91 88858 31688"
+   "telephone": "+91 88858 31688",
+   "url": "https://growthtorque.com/",
+   "description": "B2B SEO, AEO and GEO agency generating inbound and outbound leads in India and international markets.",
+   "contactPoint": [
+    {
+     "@type": "ContactPoint",
+     "telephone": "+91 88858 31688",
+     "email": "hello@motm.tech",
+     "contactType": "sales"
+    }
+   ],
+   "areaServed": [
+    "IN",
+    "GB",
+    "AE",
+    "US",
+    "AU",
+    "SG"
+   ]
   }
  ]
 }</script>
@@ -1973,8 +2040,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <li><a href="../services/programmatic-seo.html">Programmatic SEO</a></li>
             </ul>
           </li>
-          <li><a href="../services/aeo.html">AEO</a></li>
-          <li><a href="../services/geo.html">GEO</a></li>
+          <li class="nav-has-sub">
+            <button class="nav-sub-parent" aria-haspopup="true" aria-expanded="false" type="button">AI Visibility (AEO + GEO)<svg class="nav-sub-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <ul class="nav-subdropdown" role="list">
+              <li><a href="../services-ai-visibility.html">AI Visibility overview</a></li>
+              <li><a href="../services/aeo.html">AEO</a></li>
+              <li><a href="../services/geo.html">GEO</a></li>
+            </ul>
+          </li>
           <li><a href="../services/content-authority.html">Content &amp; Authority</a></li>
         </ul>
       </li>
@@ -2010,6 +2083,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="../audit.html">Tools / Audit</a></li>
         </ul>
       </li>
+      <!-- Markets dropdown -->
+      <li>
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false" type="button">
+          Markets
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="../market/uk.html">United Kingdom</a></li>
+          <li><a href="../market/uae-and-gcc.html">UAE &amp; GCC</a></li>
+        </ul>
+      </li>
       <!-- About dropdown (label links to About page) -->
       <li class="nav-split">
         <a href="../about.html" class="nav-parent" aria-haspopup="true" aria-expanded="false">
@@ -2023,7 +2109,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="../contact.html">Contact</a></li>
         </ul>
       </li>
-      <li><a href="../pricing.html">Pricing</a></li>
     </ul>
 
     <!-- Desktop CTA -->
@@ -2060,8 +2145,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <li><a href="../services/programmatic-seo.html">Programmatic SEO</a></li>
             </ul>
           </li>
-          <li><a href="../services/aeo.html">AEO</a></li>
-          <li><a href="../services/geo.html">GEO</a></li>
+          <li class="nav-mob-nested">
+            <button class="nav-mob-subparent" aria-haspopup="true" aria-expanded="false" type="button">AI Visibility (AEO + GEO)<svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <ul class="nav-mob-sub2" role="list">
+              <li><a href="../services-ai-visibility.html">AI Visibility overview</a></li>
+              <li><a href="../services/aeo.html">AEO</a></li>
+              <li><a href="../services/geo.html">GEO</a></li>
+            </ul>
+          </li>
           <li><a href="../services/content-authority.html">Content &amp; Authority</a></li>
         </ul>
       </li>
@@ -2097,6 +2188,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="../audit.html">Tools / Audit</a></li>
         </ul>
       </li>
+      <!-- Markets dropdown (mobile) -->
+      <li>
+        <button class="nav-mob-parent" aria-haspopup="true" aria-expanded="false" type="button">
+          Markets
+          <svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-mob-sub" role="list">
+          <li><a href="../market/uk.html">United Kingdom</a></li>
+          <li><a href="../market/uae-and-gcc.html">UAE &amp; GCC</a></li>
+        </ul>
+      </li>
       <!-- About (mobile): label links to About page, chevron opens submenu -->
       <li class="nav-mob-split">
         <a href="../about.html">About</a>
@@ -2110,7 +2214,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="../contact.html">Contact</a></li>
         </ul>
       </li>
-      <li><a href="../pricing.html">Pricing</a></li>
     </ul>
     <div class="nav-mobile-cta">
       <a href="../audit.html">Get My Free Visibility Audit</a>
@@ -2275,14 +2378,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p class="ab-lead">Shippers search by lane, mode and requirement, then compare coverage, transit time and tracking. Growth Torque builds lane and service pages with the real details buyers and AI tools look for.</p>
           <div class="ab-actions"><a href="../audit.html" class="btn btn-primary">Get My Free Logistics and Supply Chain Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="../contact.html#book-call" class="btn btn-outline">Talk to the Team</a></div>
         </div>
-        <div class="sa-flow" aria-hidden="true">
-          <div class="sa-flow-h">Shipper searches<span><i></i><i></i><i></i></span></div>
-          <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">freight forwarder for Shanghai to Rotterdam</span><span class="sa-tag">Lane page</span></div>
-          <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">3PL for e-commerce in the Midlands</span><span class="sa-tag">Service page</span></div>
-          <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">temperature-controlled freight Spain to UK</span><span class="sa-tag">Capability page</span></div>
-          <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">LCL sea freight rates</span><span class="sa-tag">Rates guide</span></div>
-          <div class="sa-arrow"><span><svg class="ab-svg" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span></div>
-          <div class="sa-demo"><span class="ab-ico"><svg viewBox="0 0 24 24"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span><b>Quote request</b><small>Lane, cargo and volume, from a lane page</small></span><em>New</em></div>
+        <div class="sa-visual" aria-hidden="true">
+          <div class="sa-flow">
+            <div class="sa-flow-h"><span><i></i><i></i><i></i></span><b>Shipper searches</b><em class="sa-live"><i></i>Live</em></div>
+            <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">freight forwarder for Shanghai to Rotterdam</span><span class="sa-tag">Lane page</span></div>
+            <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">3PL for e-commerce in the Midlands</span><span class="sa-tag">Service page</span></div>
+            <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">temperature-controlled freight Spain to UK</span><span class="sa-tag">Capability page</span></div>
+            <div class="sa-q"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sa-q-t">LCL sea freight rates</span><span class="sa-tag">Rates guide</span></div>
+          </div>
+          <div class="sa-card sa-card-ai"><span class="ab-ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span><b>Recommended by AI</b><small>Lanes, coverage and transit times described clearly</small></span></div>
+          <div class="sa-card sa-demo"><span class="ab-ico"><svg viewBox="0 0 24 24"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span><b>Quote request</b><small>Lane, cargo and volume, from a lane page</small></span><em>New</em></div>
         </div>
       </div>
     </section>
@@ -2850,7 +2955,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="footer-wordmark" role="img" aria-label="Growth Torque"><span class="fw-a">Growth&nbsp;</span><span class="fw-b">Torque</span></span>
       </div>
       <p class="footer-tagline">
-        Revenue growth through intelligent inbound, outbound, and AI-native visibility strategies.
+        Growth Torque is a B2B SEO, AEO and GEO agency and a brand of MOTM Technologies.
       </p>
       <ul class="footer-contact-list">
         <li>
@@ -2947,16 +3052,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </a>
         </li>
         <li>
-          <a href="../pricing.html">
-            Pricing
+          <a href="../contact.html">
+            Contact
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
               <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </li>
         <li>
-          <a href="../contact.html">
-            Contact
+          <a href="../index.html#b2b-lead-generation-in-india">
+            India
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="../market/uk.html">
+            United Kingdom
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="../market/uae-and-gcc.html">
+            UAE and GCC
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
               <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>

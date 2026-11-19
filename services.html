@@ -101,40 +101,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     .page-hero-actions { display: flex; flex-wrap: wrap; gap: 0.875rem; }
 
-/* Visual */
-.ih-visual{position:relative;padding:2.5rem 1.5rem 2.75rem 2.5rem}
-.ih-frame{position:relative;aspect-ratio:4/4.6;overflow:hidden;border-radius:22px;border:1px solid #e3ded9;background:#ece8e4;
-  box-shadow:0 40px 80px -40px rgba(17,17,17,0.35)}
-.ih-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 50%;animation:ihZoom 1.6s var(--ease-out,ease-out) both}
-@keyframes ihZoom{from{transform:scale(1.08)}to{transform:none}}
-.ih-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(200deg,transparent 50%,rgba(17,17,17,0.18))}
-.ih-card{position:absolute;z-index:2;background:rgba(255,255,255,0.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(17,17,17,0.07);
-  border-radius:14px;box-shadow:0 24px 50px -24px rgba(17,17,17,0.35);animation:ihIn .9s var(--ease-out,ease-out) both,ihFloat 6s ease-in-out infinite}
-@keyframes ihIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
-@keyframes ihFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.ih-ico{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
-.ih-ico svg,.ih-up svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ih-bar{display:block;height:8px;border-radius:8px;background:#e7e2dd}
-
-.ih-search{top:0;left:0;width:64%;display:flex;align-items:center;gap:.7rem;padding:.7rem .9rem;animation-delay:.3s,.3s}
-.ih-bar-q{width:62%;background:#d8d1ca}
-.ih-caret{width:2px;height:16px;margin-left:-.35rem;background:var(--brand-accent,#cd3e2d);animation:ihBlink 1.1s steps(1) infinite}
-@keyframes ihBlink{50%{opacity:0}}
-
-.ih-answer{right:0;bottom:0;width:58%;padding:1rem 1.1rem 1.1rem;animation-delay:.55s,1.2s}
-.ih-answer-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.85rem}
-.ih-ico-ai{background:var(--brand-accent,#cd3e2d);color:#fff}
-.ih-line{height:6px;margin-top:.5rem;background:#ece8e4}
-.ih-cites{display:flex;gap:.4rem;margin-top:.9rem}
-.ih-cites span{height:18px;width:44px;border-radius:999px;border:1px solid #e3ded9;background:#f7f5f3}
-.ih-cites .is-you{width:56px;border-color:var(--brand-accent,#cd3e2d);background:rgba(205,62,45,0.12);box-shadow:0 0 0 3px rgba(205,62,45,0.08)}
-
-.ih-growth{left:0;bottom:22%;display:flex;align-items:center;gap:.7rem;padding:.75rem .85rem;animation-delay:.8s,2.2s}
-.ih-spark{width:70px;height:34px;fill:none;stroke:var(--brand-accent,#cd3e2d);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
-  stroke-dasharray:90;stroke-dashoffset:90;animation:ihDraw 1.4s var(--ease-out,ease-out) 1.2s forwards}
-@keyframes ihDraw{to{stroke-dashoffset:0}}
-.ih-up{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff}
-
 </style>
 
 <style>
@@ -325,7 +291,7 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
   <meta name="description" content="Growth Torque runs inbound and outbound B2B lead generation from a single research base. SEO, AEO, GEO, AI Visibility, expert content, and personalised outreach — all measured in qualified leads and pipeline.">
   <meta property="og:title" content="Services — Growth Torque">
   <meta property="og:description" content="Two channels. One research base. Real pipeline. Growth Torque covers the full B2B lead generation stack.">
-  <meta property="og:url" content="<!-- DEPLOY STEP: replace with live absolute URL -->">
+  <meta property="og:url" content="https://growthtorque.com/services.html">
   <meta property="og:image" content="<!-- DEPLOY STEP: replace with live absolute URL to og image -->">
   <meta name="theme-color" content="#ffffff">
 
@@ -1427,15 +1393,20 @@ main:has(> .ab-hero:first-child){padding-top:0}
 
 /* hero */
 .ab-hero{position:relative;overflow:hidden;isolation:isolate;padding:calc(72px + 4.5rem) 0 5rem;background:#f7f6f4}
-.ab-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 520px at 85% 40%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
-.ab-hero::after{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
-  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 80% 45%,#000 10%,transparent 72%)}
+.ab-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(700px 520px at 85% 35%,rgba(205,62,45,0.13),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.05),transparent 70%)}
+.ab-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(17,17,17,0.13) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 78% 42%,#000 10%,transparent 72%)}
 .ab-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
 .ab-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
   font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
 .ab-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
-.ab-hero h1{margin:0 0 1.4rem;max-width:17ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.3rem,4.6vw,3.7rem);font-weight:700;line-height:1.04;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
-.ab-hero h1 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-hero h1{margin:0 0 1.4rem;max-width:15ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.02;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+.ab-hero h1 em{position:relative;font-style:normal;color:var(--brand-accent);white-space:nowrap}
+.ab-hero h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
+  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+@keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
 .ab-hero .ab-lead{margin:0}
 .ab-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
 .ab-actions .btn{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.5rem;border-radius:10px}
@@ -1645,26 +1616,20 @@ main:has(> .ab-hero:first-child){padding-top:0}
   .ab-hero{padding:calc(72px + 3rem) 0 4rem}
   .ab-hero-grid,.ab-head,.in-grid,.tm-grid,.np-grid,.fq-wrap,.rq-grid{grid-template-columns:1fr}
   .ab-head{align-items:start;margin-bottom:2rem}
-  .ih-visual{max-width:520px;width:100%;margin:0 auto}
-  .ih-frame{aspect-ratio:4/3.4}
+  .tc-visual{max-width:540px;width:100%;margin:0 auto}
   .tm-img{aspect-ratio:16/9;min-height:0}
   .pp-grid{grid-template-columns:1fr}
   .fq-side{position:static}
 }
 @media (max-width:620px){
-  .ab-hero h1{font-size:clamp(2rem,8vw,2.4rem)}
   .ab-actions .btn{width:100%;justify-content:center}
-  .ih-visual{padding:1.75rem .75rem 2rem 1.25rem}
-  .ih-search{width:78%}
-  .ih-answer{width:70%}
-  .ih-growth{bottom:30%}
   .rc-grid,.ws2-grid,.qs-steps,.dv-grid,.np-vs,.rq-fields{grid-template-columns:1fr}
   .rc-card{flex-direction:column}
   .fq-a{padding-left:1.25rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .ih-card,.ih-frame img,.ih-caret{animation:none}
-  .ih-spark{animation:none;stroke-dashoffset:0}
+  .tc-panel,.tc-card,.tc-live i,.tc-bar i,.ab-hero h1 em::after{animation:none}
+  .ab-hero .ab-actions .btn-primary svg{transition:none}
   .ws2-card,.fq-item,.fq-pm,.fq-pm::after{transition:none}
   .ws2-card:hover{transform:none}
 }
@@ -1672,6 +1637,59 @@ main:has(> .ab-hero:first-child){padding-top:0}
 <style id="services-kit">
 /* ─── SERVICES HUB (extends the ab-* system) ───────────────────────── */
 .ab-hero .ab-lead + .ab-lead{margin-top:1rem;font-size:1rem;color:#5f5953}
+/* hero visual: one research base feeding two channels into pipeline */
+.tc-visual{position:relative;padding:2.75rem 1.5rem 2.75rem 2rem}
+.tc-panel{padding:1.5rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -40px rgba(17,17,17,0.35);animation:tcIn .9s var(--ease-out,ease-out) both}
+@keyframes tcIn{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+.tc-head{display:flex;align-items:center;gap:.75rem;padding-bottom:1rem;margin-bottom:1.1rem;border-bottom:1px solid #f0ece8}
+.tc-dots{display:flex;gap:5px}.tc-dots i{width:9px;height:9px;border-radius:50%;background:#e6e1dc}
+.tc-head b{flex:1;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;color:var(--brand-fg,#111)}
+.tc-live{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .6rem;border-radius:999px;background:#eaf6ee;color:#1f7a3f;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tc-live i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:tcPulse 1.8s ease-out infinite}
+@keyframes tcPulse{from{box-shadow:0 0 0 0 rgba(31,122,63,0.45)}to{box-shadow:0 0 0 7px rgba(31,122,63,0)}}
+.tc-base{display:flex;gap:.4rem;padding:.55rem;border-radius:14px;background:#111}
+.tc-base span{flex:1;padding:.45rem .3rem;border-radius:10px;background:rgba(255,255,255,0.08);text-align:center;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.8rem;font-weight:600;color:#fff}
+.tc-split,.tc-merge{display:grid;grid-template-columns:1fr 1fr;height:22px}
+.tc-split i,.tc-merge i{justify-self:center;width:2px;height:100%;background:repeating-linear-gradient(rgba(205,62,45,0.5) 0 4px,transparent 4px 8px)}
+.tc-channels{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.tc-ch{padding:.85rem;border-radius:14px;background:#fbfaf9;border:1px solid #efeae5}
+.tc-ico{display:grid;place-items:center;width:32px;height:32px;margin-bottom:.55rem;border-radius:10px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.tc-ico svg,.tc-cico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tc-ch b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.95rem;color:var(--brand-fg,#111)}
+.tc-ch small{display:block;margin:.1rem 0 .6rem;font-size:.74rem;color:#7a736d}
+.tc-tags{display:flex;flex-wrap:wrap;gap:.3rem}
+.tc-tags span{padding:.15rem .5rem;border-radius:999px;border:1px solid rgba(205,62,45,0.3);background:rgba(205,62,45,0.07);font-size:.66rem;font-weight:700;color:var(--brand-accent,#cd3e2d)}
+.tc-pipe{display:flex;align-items:center;gap:.8rem;padding:.75rem .9rem;border-radius:14px;background:rgba(205,62,45,0.06);border:1px solid rgba(205,62,45,0.3)}
+.tc-pipe > span:first-child{flex:none;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.88rem;font-weight:700;color:var(--brand-fg,#111)}
+.tc-bar{flex:1;height:8px;border-radius:6px;background:#f2e2de;overflow:hidden}
+.tc-bar i{display:block;width:78%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#f2a89c,var(--brand-accent,#cd3e2d));transform-origin:left;animation:tcFill 1.2s var(--ease-out,ease-out) .6s both}
+@keyframes tcFill{from{transform:scaleX(0)}}
+.tc-card{position:absolute;z-index:2;display:flex;align-items:center;gap:.7rem;padding:.7rem .95rem .7rem .7rem;border-radius:14px;background:rgba(255,255,255,0.96);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(17,17,17,0.07);box-shadow:0 24px 50px -24px rgba(17,17,17,0.35);
+  animation:tcIn .8s var(--ease-out,ease-out) both,tcFloat 6s ease-in-out infinite}
+@keyframes tcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.tc-card-measure{top:0;right:0;animation-delay:.5s,1.3s}
+.tc-card-team{left:0;bottom:0;animation-delay:.75s,1.8s}
+.tc-cico{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
+.tc-cico.is-accent{background:var(--brand-accent,#cd3e2d);color:#fff}
+.tc-card b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.86rem;font-weight:700;line-height:1.2;color:var(--brand-fg,#111)}
+.tc-card small{display:block;font-size:.72rem;color:#8a8580}
+/* hero CTAs: simple pills, labels on one line; the pair wraps as whole buttons if space runs out */
+.ab-hero .ab-actions{gap:.75rem}
+.ab-hero .ab-actions .btn{flex:0 0 auto;gap:.5rem;white-space:nowrap;min-height:52px;padding:.85rem 1.35rem;border-radius:999px;font-size:.92rem}
+.ab-hero .ab-actions .btn-primary{box-shadow:0 10px 24px -12px rgba(205,62,45,0.55)}
+.ab-hero .ab-actions .btn-primary svg{flex:none;width:18px;height:18px;transition:transform .2s}
+.ab-hero .ab-actions .btn-primary:hover svg{transform:translateX(3px)}
+.ab-hero .ab-actions .btn-outline{color:var(--brand-fg,#111);background:#fff;border-color:#d9d3cd}
+.ab-hero .ab-actions .btn-outline:hover{color:var(--brand-accent,#cd3e2d);background:#fff;border-color:var(--brand-accent,#cd3e2d)}
+.ab-hero .ab-actions .btn:focus-visible{outline:3px solid rgba(205,62,45,0.4);outline-offset:3px}
+@media (max-width:620px){
+  .tc-visual{padding:2.75rem .25rem 2.75rem}
+  .tc-panel{padding:1.15rem}
+  .ab-hero .ab-actions{gap:.5rem}
+  .ab-hero .ab-actions .btn{flex:1 1 100%;width:auto;justify-content:center;white-space:normal;text-align:center}
+}
+@media (max-width:560px){.ab-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}.ab-hero h1 em{white-space:normal}}
 
 /* section jump links */
 .sv-jump{padding:1.25rem 0;background:#fff;border-bottom:1px solid #f0ece8}
@@ -2385,8 +2403,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <li><a href="services/programmatic-seo.html">Programmatic SEO</a></li>
             </ul>
           </li>
-          <li><a href="services/aeo.html">AEO</a></li>
-          <li><a href="services/geo.html">GEO</a></li>
+          <li class="nav-has-sub">
+            <button class="nav-sub-parent" aria-haspopup="true" aria-expanded="false" type="button">AI Visibility (AEO + GEO)<svg class="nav-sub-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <ul class="nav-subdropdown" role="list">
+              <li><a href="services-ai-visibility.html">AI Visibility overview</a></li>
+              <li><a href="services/aeo.html">AEO</a></li>
+              <li><a href="services/geo.html">GEO</a></li>
+            </ul>
+          </li>
           <li><a href="services/content-authority.html">Content &amp; Authority</a></li>
         </ul>
       </li>
@@ -2422,6 +2446,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="audit.html">Tools / Audit</a></li>
         </ul>
       </li>
+      <!-- Markets dropdown -->
+      <li>
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false" type="button">
+          Markets
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="market/uk.html">United Kingdom</a></li>
+          <li><a href="market/uae-and-gcc.html">UAE &amp; GCC</a></li>
+        </ul>
+      </li>
       <!-- About dropdown (label links to About page) -->
       <li class="nav-split">
         <a href="about.html" class="nav-parent" aria-haspopup="true" aria-expanded="false">
@@ -2435,7 +2472,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </li>
-      <li><a href="pricing.html">Pricing</a></li>
     </ul>
 
     <!-- Desktop CTA -->
@@ -2472,8 +2508,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <li><a href="services/programmatic-seo.html">Programmatic SEO</a></li>
             </ul>
           </li>
-          <li><a href="services/aeo.html">AEO</a></li>
-          <li><a href="services/geo.html">GEO</a></li>
+          <li class="nav-mob-nested">
+            <button class="nav-mob-subparent" aria-haspopup="true" aria-expanded="false" type="button">AI Visibility (AEO + GEO)<svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <ul class="nav-mob-sub2" role="list">
+              <li><a href="services-ai-visibility.html">AI Visibility overview</a></li>
+              <li><a href="services/aeo.html">AEO</a></li>
+              <li><a href="services/geo.html">GEO</a></li>
+            </ul>
+          </li>
           <li><a href="services/content-authority.html">Content &amp; Authority</a></li>
         </ul>
       </li>
@@ -2509,6 +2551,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="audit.html">Tools / Audit</a></li>
         </ul>
       </li>
+      <!-- Markets dropdown (mobile) -->
+      <li>
+        <button class="nav-mob-parent" aria-haspopup="true" aria-expanded="false" type="button">
+          Markets
+          <svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-mob-sub" role="list">
+          <li><a href="market/uk.html">United Kingdom</a></li>
+          <li><a href="market/uae-and-gcc.html">UAE &amp; GCC</a></li>
+        </ul>
+      </li>
       <!-- About (mobile): label links to About page, chevron opens submenu -->
       <li class="nav-mob-split">
         <a href="about.html">About</a>
@@ -2522,7 +2577,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </li>
-      <li><a href="pricing.html">Pricing</a></li>
     </ul>
     <div class="nav-mobile-cta">
       <a href="audit.html">Get My Free Visibility Audit</a>
@@ -2691,7 +2745,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p class="ab-lead">Every service on this page feeds that shared base. Inbound brings qualified buyers to you through search and AI-generated answers. Outbound reaches buyers who are not searching yet. Both are measured in qualified leads and pipeline, not just rankings and click rates.</p>
           <div class="ab-actions"><a href="contact.html" class="btn btn-primary">Request a Free Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="our-method.html" class="btn btn-outline">See Our Method</a></div>
         </div>
-        <div class="ih-visual" aria-hidden="true"><div class="ih-frame"><img src="assets/two-channel-strategy.jpg" alt="" width="1200" height="896" fetchpriority="high"></div><div class="ih-card ih-search"><span class="ih-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="ih-bar ih-bar-q"></span><span class="ih-caret"></span></div><div class="ih-card ih-answer"><div class="ih-answer-head"><span class="ih-ico ih-ico-ai"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span class="ih-bar" style="width:46%"></span></div><span class="ih-bar ih-line" style="width:100%"></span><span class="ih-bar ih-line" style="width:84%"></span><span class="ih-bar ih-line" style="width:62%"></span><div class="ih-cites"><span></span><span class="is-you"></span><span></span></div></div><div class="ih-card ih-growth"><svg viewBox="0 0 64 32" class="ih-spark"><path d="M2 28 L14 22 L24 24 L36 14 L46 16 L62 4"/></svg><span class="ih-up"><svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span></div></div>
+        <div class="tc-visual" aria-hidden="true"><div class="tc-panel"><div class="tc-head"><span class="tc-dots"><i></i><i></i><i></i></span><b>One research base</b><span class="tc-live"><i></i>Shared</span></div><div class="tc-base"><span>Buyers</span><span>Market</span><span>Competitors</span></div><div class="tc-split"><i></i><i></i></div><div class="tc-channels"><div class="tc-ch"><span class="tc-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><b>Inbound</b><small>Buyers who are searching</small><div class="tc-tags"><span>SEO</span><span>AEO</span><span>GEO</span><span>Content</span></div></div><div class="tc-ch"><span class="tc-ico"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span><b>Outbound</b><small>Buyers not searching yet</small><div class="tc-tags"><span>Email</span><span>LinkedIn</span><span>Calls</span></div></div></div><div class="tc-merge"><i></i><i></i></div><div class="tc-pipe"><span>Qualified pipeline</span><span class="tc-bar"><i></i></span></div></div><div class="tc-card tc-card-measure"><span class="tc-cico is-accent"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><span><b>Measured in pipeline</b><small>Not just rankings and clicks</small></span></div><div class="tc-card tc-card-team"><span class="tc-cico"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><span><b>One team, one brief</b><small>No separate efforts</small></span></div></div>
       </div>
     </section>
 
@@ -3360,7 +3414,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="footer-wordmark" role="img" aria-label="Growth Torque"><span class="fw-a">Growth&nbsp;</span><span class="fw-b">Torque</span></span>
       </div>
       <p class="footer-tagline">
-        Revenue growth through intelligent inbound, outbound, and AI-native visibility strategies.
+        Growth Torque is a B2B SEO, AEO and GEO agency and a brand of MOTM Technologies.
       </p>
       <ul class="footer-contact-list">
         <li>
@@ -3457,16 +3511,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </a>
         </li>
         <li>
-          <a href="pricing.html">
-            Pricing
+          <a href="contact.html">
+            Contact
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
               <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </li>
         <li>
-          <a href="contact.html">
-            Contact
+          <a href="index.html#b2b-lead-generation-in-india">
+            India
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="market/uk.html">
+            United Kingdom
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="market/uae-and-gcc.html">
+            UAE and GCC
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
               <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>

@@ -14,16 +14,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>B2B Lead Generation, SEO &amp; AI Visibility Agency | Growth Torque</title>
+  <title>B2B Lead Generation &amp; SEO Agency India | Growth Torque</title>
   <link rel="canonical" href="https://growthtorque.com/">
-  <meta name="description" content="Growth Torque generates B2B leads with research-led inbound (SEO, AEO, GEO) and outbound outreach, for companies selling in India and international markets.">
-  <meta name="keywords" content="B2B lead generation services, B2B SEO agency, AI visibility agency, inbound lead generation, outbound lead generation, B2B appointment setting, answer engine optimization (AEO), generative engine optimization (GEO), international B2B lead generation, semantic SEO, programmatic SEO">
+  <link rel="alternate" hreflang="en-IN" href="https://growthtorque.com/">
+  <link rel="alternate" hreflang="en-GB" href="https://growthtorque.com/market/uk.html">
+  <link rel="alternate" hreflang="en-AE" href="https://growthtorque.com/market/uae-and-gcc.html">
+  <link rel="alternate" hreflang="x-default" href="https://growthtorque.com/">
+  <meta name="description" content="Research-led B2B lead generation for India and global markets: SEO, AEO, GEO and outbound outreach. Get a free search and AI visibility audit.">
   <meta name="theme-color" content="#cd3e2d">
-  <meta property="og:title" content="B2B Lead Generation, SEO &amp; AI Visibility Agency | Growth Torque">
-  <meta property="og:description" content="Growth Torque generates B2B leads with research-led inbound (SEO, AEO, GEO) and outbound outreach, for companies selling in India and international markets.">
+  <meta property="og:title" content="B2B Lead Generation &amp; SEO Agency India | Growth Torque">
+  <meta property="og:description" content="Research-led B2B lead generation for India and global markets: SEO, AEO, GEO and outbound outreach. Get a free search and AI visibility audit.">
   <meta property="og:type" content="website">
   <!-- DEPLOY STEP: update og:url and og:image with the live absolute URL -->
-  <meta property="og:url" content="">
+  <meta property="og:url" content="https://growthtorque.com/">
   <meta property="og:image" content="">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -373,70 +376,112 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
     #home-hero{background:#0d0f14}
     #home-hero .page-hero-bg{background-image:url('assets/home-hero-team.jpg');background-size:cover;background-position:right center;transform:none}
+    /* nudge the photo right: the layer extends 6% past the right edge (hero clips overflow), left edge stays at 0 so cover still fills it */
+    #home-hero .page-hero-bg{right:-6%}
     #home-hero .page-hero-scrim{display:block;background:linear-gradient(90deg,rgba(10,11,15,0.84) 0%,rgba(10,11,15,0.74) 34%,rgba(10,11,15,0.6) 48%,rgba(10,11,15,0.3) 58%,rgba(10,11,15,0) 68%)}
-    #home-hero .page-hero-inner{max-width:min(720px,max(48vw,620px))}
+    #home-hero .page-hero-inner{max-width:740px}
     #home-hero .page-hero-inner h1{font-size:clamp(2.35rem,3.5vw,3.35rem)}
-    @media (max-width:1279px) and (min-width:961px){#home-hero .page-hero-inner{max-width:max(52vw,580px)}#home-hero .hh-actions a.btn{padding:.85rem 1rem;font-size:.85rem}}
-    @media (max-width:700px) and (min-width:561px){#home-hero .hh-actions a.btn{padding:.85rem .9rem;font-size:.82rem}}
-    @media (max-width:960px){
+    @media (max-width:1279px) and (min-width:961px){#home-hero .page-hero-inner{max-width:720px}}
+        @media (max-width:960px){
       #home-hero .page-hero-inner{max-width:680px}
       #home-hero .page-hero-inner h1{font-size:clamp(1.9rem,6vw,2.6rem)}
       #home-hero .page-hero-scrim{display:block;background:linear-gradient(180deg,rgba(13,15,20,0.88) 0%,rgba(13,15,20,0.78) 60%,rgba(13,15,20,0.45) 100%)}
     }
-/* ─── HOMEPAGE HERO (editorial layout over the team photo) ───────────── */
+/* ─── HOMEPAGE HERO (premium content over the team photo; photo + scrim unchanged) ─── */
 #home-hero.hh-hero{min-height:calc(100vh - 72px);min-height:calc(100svh - 72px)}
-#home-hero .page-hero-content{padding:5rem 0 6rem}
-#home-hero .hh-inner{position:relative;padding-left:1.75rem;box-sizing:border-box}
-#home-hero .hh-inner::before{content:'';position:absolute;left:0;top:.4rem;bottom:.4rem;width:2px;border-radius:2px;
-  background:linear-gradient(180deg,var(--brand-accent,#cd3e2d),rgba(205,62,45,0.15) 70%,transparent);transform:scaleY(0);transform-origin:top;animation:hhLine 1.2s var(--ease-out,ease-out) .2s forwards}
-@keyframes hhLine{to{transform:scaleY(1)}}
-#home-hero .hh-inner::after{content:'';position:absolute;z-index:-1;left:-6rem;right:-7rem;top:-4rem;bottom:-4rem;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 45% 45%,rgba(10,11,15,0.72),rgba(10,11,15,0.45) 55%,transparent 80%);filter:blur(6px)}
-#home-hero .hh-inner{isolation:isolate}
-#home-hero .hh-inner h1,#home-hero .hh-lede{text-shadow:0 2px 18px rgba(0,0,0,0.55)}
-#home-hero .hh-rest{filter:drop-shadow(0 2px 14px rgba(0,0,0,0.6))}
-#home-hero .hh-inner h1{margin:0 0 1.6rem;font-family:var(--font-display,'Space Grotesk',sans-serif);line-height:1.06;letter-spacing:-0.03em;text-shadow:none;color:#fff;animation:hhUp .8s var(--ease-out,ease-out) .1s both}
-#home-hero .hh-lead{display:block;font-size:1em;font-weight:700}
-#home-hero .hh-rest{display:block;margin-top:.35em;font-size:.72em;font-weight:500;line-height:1.2;letter-spacing:-0.015em;
-  background:linear-gradient(90deg,#ffffff 0%,#ffd2c9 55%,#ff8f78 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-#home-hero .hh-lede{margin:0 0 2.4rem;max-width:52ch;font-size:1.0625rem;line-height:1.75;color:rgba(255,255,255,0.78);animation:hhUp .8s var(--ease-out,ease-out) .3s both}
-#home-hero .hh-actions{display:flex;flex-wrap:nowrap;align-items:stretch;gap:.85rem;animation:hhUp .8s var(--ease-out,ease-out) .5s both}
+#home-hero .page-hero-content{padding:5rem 0 6.5rem}
+/* align the hero copy with the left edge of the sections below (.pc-container) */
+#home-hero .page-hero-content > .container{max-width:1120px;margin:0 auto;padding:0 2rem}
+@media (max-width:768px){#home-hero .page-hero-content > .container{padding:0 1.25rem}}
+#home-hero .hh-inner{position:relative;isolation:isolate;box-sizing:border-box}
+/* soft dark halo behind the copy keeps it legible over the photo */
+#home-hero .hh-inner::after{content:'';position:absolute;z-index:-1;left:-6rem;right:-7rem;top:-4rem;bottom:-4rem;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 45% 45%,rgba(10,11,15,0.75),rgba(10,11,15,0.45) 55%,transparent 80%);filter:blur(6px)}
+
+/* label */
+#home-hero .hh-badge{display:inline-flex;align-items:center;gap:.65rem;margin:0 0 1.75rem;padding:.5rem 1.05rem .5rem .6rem;border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,255,255,0.14),rgba(255,255,255,0.04));border:1px solid rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,0.18),0 10px 30px -18px rgba(0,0,0,0.8);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff;
+  animation:hhUp .8s var(--ease-out,ease-out) both}
+#home-hero .hh-dot{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(205,62,45,0.25)}
+#home-hero .hh-dot::before{content:'';width:8px;height:8px;border-radius:50%;background:#ff6a55;box-shadow:0 0 12px rgba(255,106,85,0.9);animation:hhPulse 2.4s ease-in-out infinite}
+@keyframes hhPulse{50%{opacity:.55}}
+
+/* heading: bold first line, light second line */
+#home-hero .hh-inner h1{margin:0 0 1.6rem;font-family:var(--font-display,'Space Grotesk',sans-serif);line-height:1.03;letter-spacing:-0.04em;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,0.45);animation:hhUp .8s var(--ease-out,ease-out) .1s both}
+#home-hero .hh-lead{display:block;font-size:1em;font-weight:700;letter-spacing:-0.04em}
+/* key word: same treatment as the site's other hero headings (accent colour + thin underline drawn in), tuned for the dark photo */
+#home-hero .hh-mark{position:relative;display:inline-block;color:#ff7a66;white-space:nowrap}
+#home-hero .hh-mark::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.12em;border-radius:4px;background:rgba(255,122,102,0.45);transform-origin:left;animation:hhUnderline .9s var(--ease-out,ease-out) .5s both}
+@keyframes hhUnderline{from{transform:scaleX(0)}to{transform:none}}
+#home-hero .hh-rest{position:relative;display:block;margin-top:.7em;padding-top:.7em;max-width:26ch;font-size:.56em;font-weight:400;line-height:1.3;letter-spacing:-0.01em;color:rgba(255,255,255,0.8)}
+#home-hero .hh-rest::before{content:'';position:absolute;left:0;top:0;width:2.2em;height:2px;border-radius:2px;background:#ff6a55}
+
+/* paragraph with a slim accent rule */
+#home-hero .hh-def{position:relative;margin:0 0 2.4rem;padding-left:1.25rem;max-width:56ch;font-size:1.0625rem;line-height:1.8;color:rgba(255,255,255,0.84);text-shadow:0 1px 14px rgba(0,0,0,0.5);animation:hhUp .8s var(--ease-out,ease-out) .25s both}
+#home-hero .hh-def::before{content:'';position:absolute;left:0;top:.35em;bottom:.35em;width:2px;border-radius:2px;background:linear-gradient(180deg,#ff6a55,rgba(205,62,45,0.15))}
+
+/* CTAs: clear primary / secondary hierarchy, always on one row */
+#home-hero .hh-actions{display:flex;flex-wrap:nowrap;align-items:stretch;gap:.85rem;animation:hhUp .8s var(--ease-out,ease-out) .4s both}
 @keyframes hhUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-#home-hero .hh-actions .btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;flex:0 1 auto;min-width:0;padding:1rem 1.6rem;border-radius:12px;
-  font-weight:600;letter-spacing:.005em;text-align:center;white-space:normal;line-height:1.25;transition:transform .25s var(--ease-out,ease-out),box-shadow .25s,background .25s,color .25s,border-color .25s,filter .25s}
-@media (max-width:1440px){#home-hero .hh-actions{gap:.65rem}#home-hero .hh-actions .btn{padding:.9rem 1.2rem;font-size:.9rem}}
+#home-hero .hh-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;flex:0 1 auto;min-width:0;min-height:58px;border-radius:999px;font-size:.95rem;font-weight:600;letter-spacing:.005em;line-height:1.2;white-space:nowrap;
+  transition:transform .2s var(--ease-out,ease-out),box-shadow .2s,background .2s,color .2s,border-color .2s}
+#home-hero .hh-actions .btn svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 #home-hero .hh-actions .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
-#home-hero .hh-actions .btn:active{transform:translateY(0)}
-#home-hero .hh-primary{color:#fff;border:1px solid rgba(255,255,255,0.18);background:linear-gradient(180deg,#e2503d 0%,#cd3e2d 55%,#b53322 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),inset 0 -2px 0 rgba(0,0,0,0.14),0 18px 40px -14px rgba(205,62,45,0.85)}
-#home-hero .hh-primary::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:-75%;width:50%;pointer-events:none;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,0.32),transparent);transform:skewX(-20deg);transition:left .7s var(--ease-out,ease-out)}
-#home-hero .hh-primary:hover{color:#fff;background:linear-gradient(180deg,#e2503d 0%,#cd3e2d 55%,#b53322 100%);filter:brightness(1.07);transform:translateY(-2px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),inset 0 -2px 0 rgba(0,0,0,0.14),0 24px 48px -14px rgba(205,62,45,0.95)}
-#home-hero .hh-primary:hover::before{left:125%}
-#home-hero .hh-secondary{color:#fff;border:1px solid rgba(255,255,255,0.32);background:rgba(255,255,255,0.08);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12)}
-#home-hero .hh-secondary:hover{color:#111;border-color:#fff;background:#fff;transform:translateY(-2px);box-shadow:0 18px 40px -18px rgba(0,0,0,0.7)}
+#home-hero .hh-primary{padding:.4rem .4rem .4rem 1.6rem;color:#fff;border:0;background:linear-gradient(90deg,#cc3a2a,#e0563f);box-shadow:0 18px 40px -16px rgba(205,62,45,0.95),inset 0 1px 0 rgba(255,255,255,0.25)}
+#home-hero .hh-cta-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--brand-accent,#cd3e2d)}
+/* when the row is tight the label wraps inside the pill, so the fixed-size circle is never pushed past the button edge */
+#home-hero .hh-cta-t{flex:1 1 auto;min-width:0;white-space:normal}
+#home-hero .hh-primary{box-sizing:border-box;max-width:100%}
+#home-hero .hh-primary:hover{color:#fff;transform:translateY(-2px);box-shadow:0 22px 46px -16px rgba(205,62,45,1),inset 0 1px 0 rgba(255,255,255,0.25)}
+#home-hero .hh-primary:hover svg{transform:translateX(3px)}
+#home-hero .hh-secondary{padding:.9rem 1.5rem;color:#fff;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#home-hero .hh-secondary:hover{color:#111;border-color:#fff;background:#fff;transform:translateY(-2px)}
+#home-hero .hh-secondary:hover svg{transform:translateY(2px)}
+
+/* trust points as glass chips */
+#home-hero .hh-trust{display:flex;flex-wrap:wrap;gap:.6rem;margin:2.5rem 0 0;padding:0;list-style:none;animation:hhUp .8s var(--ease-out,ease-out) .55s both}
+#home-hero .hh-trust li{display:inline-flex;align-items:center;gap:.55rem;margin:0;padding:.55rem .95rem .55rem .6rem;border-radius:12px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:.86rem;font-weight:500;color:rgba(255,255,255,0.9)}
+#home-hero .hh-trust li::before{display:none}
+#home-hero .hh-trust svg{flex:none;width:22px;height:22px;padding:4px;border-radius:7px;background:rgba(205,62,45,0.9);fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;box-sizing:border-box}
+
+/* scroll cue */
 .hh-scroll{position:absolute;left:50%;bottom:1.6rem;z-index:3;transform:translateX(-50%);animation:hhUp .8s var(--ease-out,ease-out) 1s both}
 .hh-mouse{display:block;width:24px;height:38px;border:1.5px solid rgba(255,255,255,0.45);border-radius:14px;position:relative}
 .hh-mouse span{position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--brand-accent,#cd3e2d);animation:hhWheel 1.8s ease-in-out infinite}
 @keyframes hhWheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+@media (max-width:1279px){
+  #home-hero .hh-actions .btn{font-size:.9rem;white-space:normal;text-align:left}
+  #home-hero .hh-secondary{padding:.85rem 1.2rem}
+  #home-hero .hh-primary{padding-left:1.3rem}
+}
 @media (max-width:960px){
   #home-hero.hh-hero{min-height:0}
   #home-hero .page-hero-content{padding:4.5rem 0 5.5rem}
-  #home-hero .hh-inner{padding-left:1.25rem}
 }
 @media (max-width:560px){
-  #home-hero .hh-actions{gap:.5rem}
-  #home-hero .hh-actions .btn{flex:1 1 0;padding:.85rem .8rem;font-size:.82rem;border-radius:10px}
-  #home-hero .hh-rest{font-size:.78em}
+  #home-hero .hh-badge{font-size:.64rem;letter-spacing:.09em;margin-bottom:1.35rem}
+  #home-hero .hh-rest{font-size:.66em}
+  #home-hero .hh-def{padding-left:1rem;font-size:1rem}
+  #home-hero .hh-actions{gap:.55rem}
+  #home-hero .hh-actions .btn{flex:1 1 0;min-height:54px;font-size:.84rem;gap:.45rem}
+  #home-hero .hh-primary{padding:.35rem .35rem .35rem .95rem}
+  #home-hero .hh-cta-ico{width:36px;height:36px}
+  #home-hero .hh-secondary{padding:.7rem .85rem}
+  #home-hero .hh-actions .btn svg{width:16px;height:16px}
+  #home-hero .hh-trust{margin-top:2rem;gap:.45rem}
+  #home-hero .hh-trust li{font-size:.8rem;padding:.45rem .75rem .45rem .5rem}
   .hh-scroll{display:none}
 }
+/* desktop and laptop: the wider column fits both labels, so keep each on one line and stop the pills shrinking */
+@media (min-width:961px){#home-hero .hh-actions .btn{flex:0 0 auto}#home-hero .hh-cta-t{white-space:nowrap}}
+@media (max-width:380px){#home-hero .hh-secondary svg{display:none}#home-hero .hh-cta-ico{width:32px;height:32px}}
 @media (prefers-reduced-motion:reduce){
-  #home-hero .hh-inner::before{animation:none;transform:none}
-  #home-hero .hh-inner h1,#home-hero .hh-lede,#home-hero .hh-actions,.hh-scroll,.hh-mouse span{animation:none}
-  #home-hero .hh-actions .btn{transition:none}
+  #home-hero .hh-mark::after{animation:none}
+  #home-hero .hh-badge,#home-hero .hh-dot::before,#home-hero .hh-inner h1,#home-hero .hh-def,#home-hero .hh-actions,#home-hero .hh-trust,.hh-scroll,.hh-mouse span{animation:none}
+  #home-hero .hh-actions .btn,#home-hero .hh-actions .btn svg{transition:none}
   #home-hero .hh-actions .btn:hover{transform:none}
-  #home-hero .hh-primary::before{display:none}
 }
     .page-hero-content {
       position: relative;
@@ -1035,6 +1080,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .pc-hero-quick p{color:rgba(255,255,255,0.92);font-size:1rem;line-height:1.7;margin:0}
 .pc-hero-quick strong{color:#fff}
 .page-hero-inner .hero-lede + .hero-lede{margin-top:-1.25rem}
+/* India block: editorial rows (region, research, hubs) */
+.ib-section{position:relative;padding:5.5rem 0;background:#fdf6f4;border-top:1px solid #f3e1dc;border-bottom:1px solid #f3e1dc}
+.ib-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem 3.5rem;align-items:end;margin-bottom:2.75rem}
+.ib-head .pc-h2{margin:0;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.08}
+.ib-word{position:relative;color:var(--brand-accent,#cd3e2d);white-space:nowrap}
+.ib-word::after{content:'';position:absolute;left:0;right:0;bottom:.04em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22)}
+.ib-head .pc-p{margin:0;max-width:60ch}
+.ib-modes{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.1rem 0 0;padding:0;list-style:none}
+.ib-modes li{display:inline-flex;align-items:center;gap:.45rem;font-size:.82rem;font-weight:600;color:#3d3d3d}
+.ib-modes li + li::before{content:'';width:5px;height:5px;margin-right:.1rem;border-radius:50%;background:var(--brand-accent,#cd3e2d)}
+.ib-list{margin:0;padding:0;list-style:none;border-top:2px solid var(--brand-fg,#111)}
+.ib-row{position:relative;display:grid;grid-template-columns:5.5rem minmax(0,1fr) minmax(0,1.1fr);gap:1.5rem;align-items:center;padding:1.6rem 1.25rem 1.6rem 0;border-bottom:1px solid #ead8d3;transition:background .25s}
+.ib-row::before{content:'';position:absolute;left:0;top:-1px;bottom:-1px;width:3px;background:var(--brand-accent,#cd3e2d);transform:scaleY(0);transform-origin:top;transition:transform .3s}
+.ib-row:hover{background:#fff}
+.ib-row:hover::before{transform:scaleY(1)}
+.ib-dir{padding-left:1.25rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:3.4rem;font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--brand-accent,#cd3e2d)}
+.ib-main h3{margin:0 0 .35rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.3rem;font-weight:700;color:var(--brand-fg,#111)}
+.ib-main p{margin:0;font-size:.95rem;line-height:1.6;color:#4a4a4a}
+.ib-label{display:block;margin-bottom:.35rem;font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9a928b}
+.ib-hubs ul{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.ib-hubs li{padding:.3rem .7rem;border-radius:8px;background:#fff;border:1px solid #ead8d3;font-size:.8rem;font-weight:600;color:#3d3d3d}
+@media (max-width:900px){.ib-head{grid-template-columns:1fr;align-items:start}.ib-row{grid-template-columns:4rem minmax(0,1fr)}.ib-hubs{grid-column:2}}
+@media (max-width:560px){.ib-section{padding:3.5rem 0}.ib-row{grid-template-columns:1fr;gap:.75rem;padding:1.4rem 0 1.4rem 1rem}.ib-dir{padding-left:0;font-size:2.6rem}.ib-hubs{grid-column:auto}}
+@media (prefers-reduced-motion:reduce){.ib-row,.ib-row::before{transition:none}}
+.mt-go{display:inline-block;margin-top:.6rem;font-size:.85rem;font-weight:600;color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px}
+.io-section .pc-p.io-close{max-width:62ch;margin:1.75rem auto 0;text-align:center}
+/* definition box under the H1 (revision pack: entity statement) */
 .pc-section{padding:5rem 0;background:var(--brand-bg,#fff);color:var(--brand-fg,#111)}
 .pc-section.pc-alt{background:#f7f6f4}
 .pc-container{max-width:1120px;margin:0 auto;padding:0 2rem}
@@ -1908,60 +1980,35 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .pv-check::after{content:'';position:absolute;right:0;top:50%;width:.72em;height:.72em;margin-top:-.32em;border-radius:50%;background:var(--brand-accent,#cd3e2d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center/60% no-repeat;box-shadow:0 .15em .4em -.1em rgba(205,62,45,0.6);transform:scale(0) rotate(-30deg);transition:transform .5s cubic-bezier(.34,1.56,.64,1) .7s}
 .pv-title.in .pv-check::after{transform:none}
 @media (prefers-reduced-motion:reduce){.pv-word::after{transition:none;transform:skewX(-8deg)}.pv-check::after{transition:none;transform:none}}
-/* ─── WHICH B2B SECTORS DOES MOTM SERVE (split copy + sector tiles) ─── */
-.st-section{position:relative;padding:7rem 0;overflow:hidden;isolation:isolate}
-.st-section::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(620px 460px at 85% 50%,rgba(205,62,45,0.08),transparent 70%)}
-.sc-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.st-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);grid-template-areas:'copy tiles' 'close tiles';grid-template-rows:auto 1fr;column-gap:clamp(2.5rem,6vw,5.5rem);row-gap:0;align-items:start}
-.st-copy{grid-area:copy;align-self:end}
-.st-tiles{grid-area:tiles;align-self:center}
-.st-close{grid-area:close;align-self:start}
-.st-section .pc-h2{margin:0 0 1.5rem;max-width:14ch}
-.st-section .pc-h2.st-title{font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.08;letter-spacing:-0.03em;max-width:13ch}
-.st-word{color:var(--brand-accent,#cd3e2d)}
-.st-lead{display:inline-flex;align-items:center;gap:.75rem;margin:0 0 2.5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.15rem;font-weight:500;color:#4a4a4a}
-.st-lead::after{content:'';width:48px;height:2px;background:var(--brand-accent,#cd3e2d)}
-.st-close{margin:0;padding:1.4rem 1.5rem;border-radius:12px;background:#fff;border:1px solid #e6e1dc;font-family:var(--font-display,'Space Grotesk',sans-serif);
-  font-size:1.1rem;font-weight:500;line-height:1.45;letter-spacing:-0.01em;color:var(--brand-fg,#111);box-shadow:0 18px 40px -30px rgba(17,17,17,0.35);position:relative}
-.st-close::before{content:'';position:absolute;left:0;top:1.4rem;bottom:1.4rem;width:3px;border-radius:0 3px 3px 0;background:var(--brand-accent,#cd3e2d)}
-
-.st-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:0;padding:0;list-style:none}
-.st-tile{position:relative;margin:0;padding:0}
-.st-tile::before{display:none}
-.st-section a.st-link{position:relative;display:flex;align-items:center;gap:1rem;min-height:84px;padding:1rem 1.15rem;border-radius:14px;background:#fff;border:1px solid #e6e1dc;
-  color:var(--brand-fg,#111);text-decoration:none;overflow:hidden;isolation:isolate;transition:border-color .35s,box-shadow .35s,transform .35s var(--ease-out,ease-out),color .35s}
-.st-section a.st-link::before{content:'';position:absolute;inset:0;z-index:-1;background:#111;transform:translateY(101%);transition:transform .5s var(--ease-out,ease-out)}
-.st-ico{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d);transition:background .35s,color .35s}
-.st-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.st-name{flex:1;min-width:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:600;line-height:1.3;letter-spacing:-0.01em}
-.st-arrow{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid #e1dbd5;color:#8a847e;transition:background .35s,border-color .35s,color .35s,transform .45s var(--ease-out,ease-out)}
-.st-arrow svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.st-section a.st-link:hover,.st-section a.st-link:focus-visible{color:#fff;border-color:#111;transform:translateY(-3px);box-shadow:0 20px 40px -22px rgba(17,17,17,0.55)}
-.st-section a.st-link:hover::before,.st-section a.st-link:focus-visible::before{transform:none}
-.st-section a.st-link:hover .st-ico,.st-section a.st-link:focus-visible .st-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
-.st-section a.st-link:hover .st-arrow,.st-section a.st-link:focus-visible .st-arrow{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d);color:#fff;transform:rotate(45deg)}
-.st-section a.st-link:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:3px}
-.st-tiles .st-tile{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease-out,ease-out),transform .6s var(--ease-out,ease-out)}
-.st-tiles.in .st-tile{opacity:1;transform:none}
-.st-tiles.in .st-tile:nth-child(2){transition-delay:.05s}.st-tiles.in .st-tile:nth-child(3){transition-delay:.1s}.st-tiles.in .st-tile:nth-child(4){transition-delay:.15s}
-.st-tiles.in .st-tile:nth-child(5){transition-delay:.2s}.st-tiles.in .st-tile:nth-child(6){transition-delay:.25s}.st-tiles.in .st-tile:nth-child(7){transition-delay:.3s}.st-tiles.in .st-tile:nth-child(8){transition-delay:.35s}
-.st-tiles.reveal{opacity:1;transform:none}
-
-@media (max-width:960px){
-  .st-section{padding:5rem 0}
-  .st-grid{grid-template-columns:1fr;grid-template-areas:'copy' 'tiles' 'close';grid-template-rows:none;row-gap:2rem}
-  .st-section .pc-h2{max-width:none}
-  .st-lead{margin-bottom:1.5rem}
-}
-@media (max-width:560px){
-  .st-tiles{grid-template-columns:1fr}
-  .st-section a.st-link{min-height:72px}
-}
-@media (prefers-reduced-motion:reduce){
-  .st-tiles .st-tile{opacity:1;transform:none;transition:none}
-  .st-section a.st-link,.st-section a.st-link::before,.st-ico,.st-arrow{transition:none}
-  .st-section a.st-link:hover{transform:none}
-}
+/* ─── WHICH B2B SECTORS DOES MOTM SERVE (dark band, numbered sector cards) ─── */
+.sx-section{position:relative;padding:6rem 0;background:#0c0c0d;color:#fff;overflow:hidden;isolation:isolate}
+.sx-section::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(700px 460px at 100% 0%,rgba(205,62,45,0.28),transparent 65%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.12),transparent 70%)}
+.sx-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:1rem 3.5rem;align-items:end;margin-bottom:3rem}
+.sx-section .pc-h2{margin:0;padding-top:0;max-width:16ch;color:#fff;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.08;letter-spacing:-0.03em}
+.sx-section .pc-h2::before{display:none}
+.sx-word{color:#ff7a66}
+.sx-lead{margin:0;max-width:44ch;font-size:1.0625rem;line-height:1.7;color:rgba(255,255,255,0.72)}
+.sx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.sx-grid li{margin:0;padding:0}
+.sx-grid li::before{display:none}
+.sx-section a.sx-card{display:flex;flex-direction:column;height:100%;min-height:190px;padding:1.4rem;border-radius:18px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:#fff;text-decoration:none;
+  transition:transform .3s var(--ease-out,ease-out),background .3s,border-color .3s,box-shadow .3s}
+.sx-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.sx-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:rgba(205,62,45,0.18);color:#ff8a7a;transition:background .3s,color .3s}
+.sx-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sx-n{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.85rem;font-weight:700;color:rgba(255,255,255,0.35)}
+.sx-name{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.12rem;font-weight:600;line-height:1.3;letter-spacing:-0.01em}
+.sx-go{display:inline-flex;align-items:center;gap:.4rem;margin-top:auto;padding-top:1.25rem;font-size:.82rem;font-weight:600;color:rgba(255,255,255,0.55);transition:color .3s}
+.sx-go svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.sx-section a.sx-card:hover,.sx-section a.sx-card:focus-visible{transform:translateY(-4px);background:rgba(255,255,255,0.08);border-color:rgba(255,122,102,0.6);box-shadow:0 24px 48px -28px rgba(0,0,0,0.8)}
+.sx-section a.sx-card:hover .sx-ico,.sx-section a.sx-card:focus-visible .sx-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
+.sx-section a.sx-card:hover .sx-go,.sx-section a.sx-card:focus-visible .sx-go{color:#ff8a7a}
+.sx-section a.sx-card:hover .sx-go svg,.sx-section a.sx-card:focus-visible .sx-go svg{transform:translate(2px,-2px)}
+.sx-section a.sx-card:focus-visible{outline:2px solid #ff8a7a;outline-offset:3px}
+@media (max-width:1100px){.sx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.sx-section{padding:4.5rem 0}.sx-head{grid-template-columns:1fr;align-items:start;margin-bottom:2rem}}
+@media (max-width:560px){.sx-grid{grid-template-columns:1fr}.sx-section a.sx-card{min-height:0;padding:1.15rem}.sx-top{margin-bottom:1rem}}
+@media (prefers-reduced-motion:reduce){.sx-section a.sx-card,.sx-ico,.sx-go,.sx-go svg{transition:none}.sx-section a.sx-card:hover,.sx-section a.sx-card:focus-visible{transform:none}}
 
 /* ─── WHAT RESULTS DO REAL PROGRAMS DELIVER (dark proof panel) ───────── */
 .rr-section{padding:6rem 0;background:#fff}
@@ -2015,73 +2062,44 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .rr-bar{transform:none}.rr-ico{opacity:1}.rr-line path{opacity:.8}
 }
 
-/* ─── FREQUENTLY ASKED QUESTIONS (question index + answer panel) ─────── */
-.fz-section{position:relative;padding:7rem 0;background:#fff;overflow:hidden;isolation:isolate}
-.fz-section::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(700px 420px at 100% 100%,rgba(205,62,45,0.07),transparent 70%)}
-.fz-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
-.fz-eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
-.fz-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:currentColor}
-.fz-section .pc-h2{margin:0;padding-top:0}
-.fz-section .pc-h2::before{display:none}
-.fz-lead{margin:0;max-width:48ch;font-size:1.0625rem;line-height:1.7;color:#4a4a4a}
-.fz-board{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.25rem;align-items:stretch}
-.fz-tabs{display:none;flex-direction:column;gap:.4rem;padding:.5rem;border-radius:22px;background:#f7f6f4;border:1px solid #eee9e4}
-.fz-board.is-ready .fz-tabs{display:flex}
-.fz-tab{display:flex;align-items:center;gap:.9rem;width:100%;padding:1rem 1.1rem;border:0;border-radius:16px;background:transparent;font:inherit;text-align:left;color:#3d3d3d;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
-.fz-tab:hover{background:#fff}
-.fz-tab .fz-n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#fff;border:1px solid #e6e1dc;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.76rem;font-weight:700;color:#8a8580;transition:background .2s,color .2s,border-color .2s}
-.fz-tab .fz-q{flex:1;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.98rem;font-weight:600;line-height:1.35}
-.fz-tab .fz-go{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s}
-.fz-tab[aria-selected="true"]{background:#111;color:#fff;box-shadow:0 18px 36px -22px rgba(17,17,17,0.6)}
-.fz-tab[aria-selected="true"] .fz-n{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d);color:#fff}
-.fz-tab[aria-selected="true"] .fz-go{opacity:1;transform:none;color:#ff8a7a}
-.fz-tab:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
-.fz-panels{display:grid;gap:1rem}
-.fz-board:not(.is-ready){grid-template-columns:1fr}
-.fz-board:not(.is-ready) .fz-panels{grid-template-columns:repeat(2,minmax(0,1fr))}
-.fz-panel{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;padding:clamp(1.5rem,3.5vw,2.75rem);border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -50px rgba(17,17,17,0.4)}
-.fz-panel[hidden]{display:none}
-.fz-panel::before{content:attr(data-n);position:absolute;z-index:-1;right:1.5rem;top:.5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(5rem,10vw,8rem);font-weight:700;line-height:1;letter-spacing:-0.05em;color:#f6f1ee}
-.fz-board.is-ready .fz-panel{animation:fzIn .4s var(--ease-out,ease-out)}
-@keyframes fzIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.fz-kicker{margin:0 0 .9rem;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
-.fz-panel h3{margin:0 0 1.25rem;max-width:22ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.35rem,2.2vw,1.75rem);font-weight:700;line-height:1.25;letter-spacing:-0.02em;color:var(--brand-fg,#111)}
-.fz-ans p{margin:0;font-size:1.05rem;line-height:1.8;color:#3d3d3d}
-.fz-ans a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
-.fz-foot{display:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:auto;padding-top:1.75rem}
-.fz-board.is-ready .fz-foot{display:flex}
-.fz-ans{margin-bottom:2rem}
-.fz-next{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1rem;border:1px solid #e6e1dc;border-radius:10px;background:#fff;font:inherit;font-size:.9rem;font-weight:600;color:var(--brand-fg,#111);cursor:pointer;transition:border-color .2s,background .2s}
-.fz-next:hover{border-color:var(--brand-fg,#111)}
-.fz-next svg,.fz-cta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
-.fz-next:hover svg,.fz-cta:hover svg{transform:translateX(3px)}
-.fz-next:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
-.fz-section a.fz-cta{display:inline-flex;align-items:center;gap:.45rem;font-size:.9rem;font-weight:600;color:var(--brand-accent,#cd3e2d);text-decoration:none}
-.fz-section a.fz-cta:hover{color:var(--brand-accent-2,#942d20)}
-.fz-count{font-size:.8rem;font-weight:600;color:#8a8580}
-@media (max-width:900px){
-  .fz-section{padding:5rem 0}
-  .fz-head{grid-template-columns:1fr;align-items:start;margin-bottom:2rem}
-  .fz-board,.fz-board.is-ready{grid-template-columns:1fr}
-  .fz-board.is-ready .fz-tabs{display:none}
-  .fz-board.is-ready .fz-foot{display:none}
-  .fz-board .fz-panels,.fz-board:not(.is-ready) .fz-panels{grid-template-columns:1fr}
-  .fz-panel[hidden]{display:flex}
-  .fz-board.is-ready .fz-panel{animation:none}
-  .fz-panel{box-shadow:none}
-  .fz-panel::before{display:none}
-  .fz-ans{margin-bottom:0}
-}
-@media (max-width:560px){
-  .fz-panel{padding:1.4rem 1.25rem;border-radius:18px}
-  .fz-panel h3{font-size:1.15rem}
-  .fz-ans p{font-size:.98rem}
-}
-@media (prefers-reduced-motion:reduce){
-  .fz-tab,.fz-tab .fz-n,.fz-tab .fz-go{transition:none}
-  .fz-board.is-ready .fz-panel{animation:none}
-}
+/* ─── FREQUENTLY ASKED QUESTIONS (centred list with dividers) ──────── */
+.fq2-section{position:relative;padding:6rem 0;background:#fff}
+.fq2-head{max-width:720px;margin:0 auto 2.75rem;text-align:center}
+.fq2-section .pc-h2{margin:0 auto 1rem;padding-top:0;max-width:none;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.1}
+.fq2-section .pc-h2::before{display:none}
+.fq2-word{position:relative;color:var(--brand-accent,#cd3e2d);white-space:nowrap}
+.fq2-word::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22)}
+.fq2-lead{margin:0 auto;max-width:52ch;font-size:1.0625rem;line-height:1.7;color:#4a4a4a}
+.fq2-list{max-width:860px;margin:0 auto;border-top:1px solid #e6e1dc}
+.fq2-item{border-bottom:1px solid #e6e1dc}
+.fq2-item summary{display:flex;align-items:center;gap:1.25rem;padding:1.5rem .25rem;list-style:none;cursor:pointer}
+.fq2-item summary::-webkit-details-marker{display:none}
+.fq2-item summary:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px;border-radius:8px}
+.fq2-n{flex:none;width:2rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.85rem;font-weight:700;color:#c9c1ba;transition:color .25s}
+.fq2-item summary h3{flex:1;margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.05rem,1.6vw,1.25rem);font-weight:600;line-height:1.4;color:var(--brand-fg,#111);transition:color .25s}
+.fq2-item summary:hover h3{color:var(--brand-accent,#cd3e2d)}
+.fq2-pm{position:relative;flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #ddd6cf;transition:background .25s,border-color .25s}
+.fq2-pm::before,.fq2-pm::after{content:'';position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:var(--brand-fg,#111);transition:background .25s}
+.fq2-pm::after{transform:rotate(90deg);transition:transform .3s,background .25s}
+.fq2-item[open] .fq2-n{color:var(--brand-accent,#cd3e2d)}
+.fq2-item[open] .fq2-pm{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d)}
+.fq2-item[open] .fq2-pm::before,.fq2-item[open] .fq2-pm::after{background:#fff}
+.fq2-item[open] .fq2-pm::after{transform:rotate(0)}
+.fq2-a{padding:0 calc(38px + 1.25rem) 1.6rem calc(2rem + 1.25rem + .25rem)}
+.fq2-a p{margin:0;max-width:64ch;font-size:1rem;line-height:1.8;color:#4a4a4a}
+.fq2-a a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.fq2-help{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.75rem 1.25rem;max-width:860px;margin:2.5rem auto 0;text-align:center}
+.fq2-help p{margin:0;font-size:1rem;color:#4a4a4a}
+.fq2-help b{color:var(--brand-fg,#111)}
+.fq2-section .fq2-help a{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.65rem 1.2rem;border-radius:999px;background:var(--brand-fg,#111);color:#fff;font-size:.9rem;font-weight:600;text-decoration:none;transition:background .2s}
+.fq2-section .fq2-help a:hover{background:var(--brand-accent,#cd3e2d)}
+.fq2-help a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.fq2-help a:hover svg{transform:translateX(3px)}
+.fq2-help a:focus-visible{outline:3px solid rgba(205,62,45,0.45);outline-offset:3px}
+@media (max-width:900px){.fq2-section{padding:4.5rem 0}}
+@media (max-width:560px){.fq2-item summary{gap:.85rem;padding:1.2rem 0}.fq2-n{width:1.6rem}.fq2-pm{width:32px;height:32px}.fq2-a{padding:0 0 1.3rem}.fq2-head{margin-bottom:2rem}}
+@media (prefers-reduced-motion:reduce){.fq2-n,.fq2-item summary h3,.fq2-pm,.fq2-pm::before,.fq2-pm::after,.fq2-help a,.fq2-help a svg{transition:none}}
+
 /* ─── Section headings: shared simple accent style ─── */
 #what-results-do-real-programs-deliver .pc-h2.hx-title,#why-choose-motm .pc-h2.hx-title,#frequently-asked-questions .pc-h2.hx-title,#contact .hx-title{font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.08;letter-spacing:-0.03em}
 #contact .hx-contact{max-width:18ch}
@@ -2147,20 +2165,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
    "name": "Growth Torque",
    "parentOrganization": {
     "@type": "Organization",
-    "name": "Growth Torque"
+    "name": "MOTM Technologies",
+    "url": "https://motm.tech/"
    },
    "logo": "https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-technologies.png",
    "email": "hello@motm.tech",
    "telephone": "+91 88858 31688",
    "areaServed": [
-    "India",
-    "United Kingdom",
-    "Europe",
-    "United Arab Emirates",
-    "Australia",
-    "United States",
-    "Canada",
-    "Singapore"
+    "IN",
+    "GB",
+    "AE",
+    "US",
+    "AU",
+    "SG"
+   ],
+   "url": "https://growthtorque.com/",
+   "description": "B2B SEO, AEO and GEO agency generating inbound and outbound leads in India and international markets.",
+   "contactPoint": [
+    {
+     "@type": "ContactPoint",
+     "telephone": "+91 88858 31688",
+     "email": "hello@motm.tech",
+     "contactType": "sales"
+    }
    ]
   },
   {
@@ -2182,7 +2209,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
    ],
    "parentOrganization": {
     "@type": "Organization",
-    "name": "Growth Torque"
+    "name": "MOTM Technologies",
+    "url": "https://motm.tech/"
    },
    "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -2250,7 +2278,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      "name": "Does Growth Torque generate leads in international markets?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. We run research, content and outreach for India and for markets such as the UK and Europe, the UAE, Australia, the USA and Singapore. Each market gets its own keyword, prompt and account research and, where needed, its own regional pages. Outreach follows the rules of the buyer's country, such as GDPR and PECR in the UK and EU, CAN-SPAM in the USA and the Spam Act in Australia, with an easy opt-out."
+      "text": "Yes. We run research, content and outreach for India and for markets such as the UK, the UAE, the USA, Australia and Singapore. Each market gets its own keyword, prompt and account research and, where needed, its own pages. Outreach follows the rules of the buyer's country, with an easy opt-out."
      }
     },
     {
@@ -2258,7 +2286,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      "name": "What is the difference between SEO, AEO and GEO?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "SEO earns rankings in search results. AEO (answer engine optimization) structures content so AI Overviews, featured snippets and voice assistants can quote it. GEO (generative engine optimization) builds your presence across tools like ChatGPT, Gemini and Perplexity. They overlap heavily, so Growth Torque runs them as one program. The full comparison is in SEO vs AEO vs GEO."
+      "text": "SEO earns rankings, AEO earns quoted answers on results pages, and GEO earns recommendations inside AI assistants. We run them as one program. The full comparison is in our guide, SEO vs AEO vs GEO."
      }
     },
     {
@@ -2266,7 +2294,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      "name": "How does Growth Torque measure success?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "We track qualified leads, meetings and pipeline influence first, for both inbound and outbound. Then come rankings, citations and AI mention rate. AI visibility is scored with the Growth Torque AI Visibility Index, a 0 to 100 score defined on the AI Visibility page."
+      "text": "We track qualified leads, meetings and pipeline first, then rankings, citations and AI mention rate. AI visibility is scored with the Growth Torque AI Visibility Index, a 0 to 100 score defined on the AI Visibility page."
      }
     },
     {
@@ -2274,7 +2302,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      "name": "Can Growth Torque work alongside our current agency or in-house team?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. We can lead the program, take over one workstream such as outbound or AI visibility, or advise and train your team. The free audit is useful as an independent second opinion."
+      "text": "Yes. We can lead the program, take over one workstream such as outbound or AI visibility, or advise and train your team. The free audit also works as an independent second opinion."
      }
     }
    ]
@@ -2892,8 +2920,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <li><a href="services/programmatic-seo.html">Programmatic SEO</a></li>
             </ul>
           </li>
-          <li><a href="services/aeo.html">AEO</a></li>
-          <li><a href="services/geo.html">GEO</a></li>
+          <li class="nav-has-sub">
+            <button class="nav-sub-parent" aria-haspopup="true" aria-expanded="false" type="button">AI Visibility (AEO + GEO)<svg class="nav-sub-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <ul class="nav-subdropdown" role="list">
+              <li><a href="services-ai-visibility.html">AI Visibility overview</a></li>
+              <li><a href="services/aeo.html">AEO</a></li>
+              <li><a href="services/geo.html">GEO</a></li>
+            </ul>
+          </li>
           <li><a href="services/content-authority.html">Content &amp; Authority</a></li>
         </ul>
       </li>
@@ -2929,6 +2963,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="audit.html">Tools / Audit</a></li>
         </ul>
       </li>
+      <!-- Markets dropdown -->
+      <li>
+        <button class="nav-parent" aria-haspopup="true" aria-expanded="false" type="button">
+          Markets
+          <svg class="nav-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="market/uk.html">United Kingdom</a></li>
+          <li><a href="market/uae-and-gcc.html">UAE &amp; GCC</a></li>
+        </ul>
+      </li>
       <!-- About dropdown (label links to About page) -->
       <li class="nav-split">
         <a href="about.html" class="nav-parent" aria-haspopup="true" aria-expanded="false">
@@ -2942,7 +2989,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </li>
-      <li><a href="pricing.html">Pricing</a></li>
     </ul>
 
     <!-- Desktop CTA -->
@@ -2979,8 +3025,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <li><a href="services/programmatic-seo.html">Programmatic SEO</a></li>
             </ul>
           </li>
-          <li><a href="services/aeo.html">AEO</a></li>
-          <li><a href="services/geo.html">GEO</a></li>
+          <li class="nav-mob-nested">
+            <button class="nav-mob-subparent" aria-haspopup="true" aria-expanded="false" type="button">AI Visibility (AEO + GEO)<svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <ul class="nav-mob-sub2" role="list">
+              <li><a href="services-ai-visibility.html">AI Visibility overview</a></li>
+              <li><a href="services/aeo.html">AEO</a></li>
+              <li><a href="services/geo.html">GEO</a></li>
+            </ul>
+          </li>
           <li><a href="services/content-authority.html">Content &amp; Authority</a></li>
         </ul>
       </li>
@@ -3016,6 +3068,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="audit.html">Tools / Audit</a></li>
         </ul>
       </li>
+      <!-- Markets dropdown (mobile) -->
+      <li>
+        <button class="nav-mob-parent" aria-haspopup="true" aria-expanded="false" type="button">
+          Markets
+          <svg class="nav-mob-chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <ul class="nav-mob-sub" role="list">
+          <li><a href="market/uk.html">United Kingdom</a></li>
+          <li><a href="market/uae-and-gcc.html">UAE &amp; GCC</a></li>
+        </ul>
+      </li>
       <!-- About (mobile): label links to About page, chevron opens submenu -->
       <li class="nav-mob-split">
         <a href="about.html">About</a>
@@ -3029,7 +3094,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </li>
-      <li><a href="pricing.html">Pricing</a></li>
     </ul>
     <div class="nav-mobile-cta">
       <a href="audit.html">Get My Free Visibility Audit</a>
@@ -3193,9 +3257,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="page-hero-content">
         <div class="container">
           <div class="page-hero-inner hh-inner">
-            <h1 id="hero-heading"><span class="hh-lead">B2B Lead Generation That Starts With Research:</span> <span class="hh-rest">Inbound, Outbound and AI Search, in India and Abroad</span></h1>
-            <p class="hero-lede hh-lede">Some buyers are searching for a supplier like you today. Others will not search until a project lands on their desk. Growth Torque reaches both. We make you easy to find when buyers research, and we research and approach the right companies before they do.</p>
-            <div class="page-hero-actions hh-actions"><a href="audit.html" class="btn btn-primary hh-primary">Get My Free Visibility Audit</a><a href="#inbound-outbound" class="btn btn-outline hh-secondary">See Inbound and Outbound Services</a></div>
+            <p class="hh-badge"><span class="hh-dot" aria-hidden="true"></span>Research-led B2B lead generation</p>
+            <h1 id="hero-heading"><span class="hh-lead">B2B Lead Generation That Starts With <span class="hh-mark">Research</span></span> <span class="hh-rest">SEO, AEO, GEO and Outbound for India and Global Markets</span></h1>
+            <p class="hh-def">Growth Torque is a B2B lead generation agency in India. We combine inbound work (SEO, AEO and GEO) with researched outbound outreach, so buyers can find you on Google and in AI answers, and you can reach target accounts directly, in India, the UK, the UAE and other markets.</p>
+            <div class="page-hero-actions hh-actions"><a href="audit.html" class="btn btn-primary hh-primary"><span class="hh-cta-t">Get My Free Visibility Audit</span><span class="hh-cta-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a><a href="#inbound-outbound" class="btn btn-outline hh-secondary"><span class="hh-cta-t">See Inbound and Outbound Services</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a></div>
+            <ul class="hh-trust" aria-label="What we cover"><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg>SEO, AEO and GEO</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg>Researched outbound</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg>India, UK, UAE and more</li></ul>
           </div>
         </div>
       </div>
@@ -3242,9 +3308,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="bj-journey reveal"><svg class="bj-path" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="bj-path-base" d="M0 70 C 90 70, 110 30, 125 30 S 250 95, 375 95 S 500 30, 625 30 S 750 95, 875 95 S 960 60, 1000 60"/><path class="bj-path-draw" d="M0 70 C 90 70, 110 30, 125 30 S 250 95, 375 95 S 500 30, 625 30 S 750 95, 875 95 S 960 60, 1000 60" pathLength="1"/></svg>
 <ul class="bj-list" role="list">
 <li class="bj-item"><div class="bj-node"><span class="bj-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="bj-num" aria-hidden="true">01</span></div><p class="bj-text"><strong class="bj-title">Google still drives the volume.</strong> Category, comparison and problem searches remain the main entry points.</p></li>
-<li class="bj-item"><div class="bj-node"><span class="bj-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span><span class="bj-num" aria-hidden="true">02</span></div><p class="bj-text"><strong class="bj-title">AI answers shape the shortlist.</strong> A buyer who asks ChatGPT "which vendors should I consider?" may pick who to contact before visiting a website.</p></li>
+<li class="bj-item"><div class="bj-node"><span class="bj-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span><span class="bj-num" aria-hidden="true">02</span></div><p class="bj-text"><strong class="bj-title">AI answers shape the shortlist.</strong> A buyer who asks an AI tool which vendors to consider may choose who to contact before visiting a website.</p></li>
 <li class="bj-item"><div class="bj-node"><span class="bj-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span><span class="bj-num" aria-hidden="true">03</span></div><p class="bj-text"><strong class="bj-title">Many buyers never search for you.</strong> Only research-led outreach reaches those who do not yet know the problem or your company.</p></li>
-<li class="bj-item"><div class="bj-node"><span class="bj-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="bj-num" aria-hidden="true">04</span></div><p class="bj-text"><strong class="bj-title">Trust wins the enquiry.</strong> Named experts, clear facts and real results decide who gets the call.</p></li>
+<li class="bj-item"><div class="bj-node"><span class="bj-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="bj-num" aria-hidden="true">04</span></div><p class="bj-text"><strong class="bj-title">Trust wins the enquiry.</strong> Clear facts, consistent company details and honest evidence decide who gets the call.</p></li>
 </ul></div>
 </div></section>
 <section class="pc-section pc-alt io-section" id="inbound-outbound" aria-labelledby="inbound-outbound-h"><div class="pc-container"><p class="hx-eyebrow reveal is-center is-dark">Our approach</p><h2 class="pc-h2 reveal" id="inbound-outbound-h">How does Growth Torque generate B2B leads?</h2>
@@ -3260,10 +3326,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <tr role="row"><td role="rowheader"><span class="io-label"><span class="io-row-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>First results</span></td><td role="cell" data-label="Inbound lead generation">Technical and content wins in weeks, steady lead growth in three to six months</td><td role="cell" data-label="Outbound lead generation">First conversations within weeks of launch</td></tr>
 <tr role="row"><td role="rowheader"><span class="io-label"><span class="io-row-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8"/></svg></span>Learn more</span></td><td role="cell" data-label="Inbound lead generation"><a href="services-inbound-lead-generation.html" class="io-link">Inbound lead generation<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></td><td role="cell" data-label="Outbound lead generation"><a href="services-outbound-lead-generation.html" class="io-link">Outbound lead generation<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></td></tr>
 </tbody></table></div>
+<p class="pc-p io-close reveal">Inbound compounds over time and outbound produces conversations sooner. Both run from the same research.</p>
 </div></section>
 <section class="pc-section rs-section" id="why-does-every-program-start-with-research" aria-labelledby="why-does-every-program-start-with-research-h"><div class="pc-container">
 <div class="rs-intro"><div class="rs-intro-copy"><p class="hx-eyebrow reveal">Research first</p><h2 class="pc-h2 reveal rs-title" id="why-does-every-program-start-with-research-h">Why does every program start with <span class="rs-word">research</span>?</h2>
-<p class="pc-p reveal">Research costs less than guessing. It stops outreach to companies that will never buy and pages written for searches nobody makes. Before we publish or send anything, we study five things.</p></div>
+<p class="pc-p reveal">Research costs less than guessing. It stops outreach to companies that will never buy and pages written for searches nobody makes.</p></div>
 <div class="rs-visual reveal" aria-hidden="true"><svg viewBox="0 0 360 300" focusable="false"><text class="rs-v-head" x="38" y="22">RESEARCH BRIEF · 5 AREAS</text><rect class="row-bar" x="38" y="34" width="216" height="40" rx="10"/><circle class="row-dot" cx="52" cy="49" r="6"/><text class="row-label" x="68" y="54">Market and customer</text><text class="row-sub" x="68" y="69">→ Ideal customer profile</text><rect class="row-bar r2" x="38" y="80" width="216" height="40" rx="10"/><circle class="row-dot r2" cx="52" cy="95" r="6"/><text class="row-label r2" x="68" y="100">Search and keywords</text><text class="row-sub" x="68" y="115">→ Which pages we build first</text><rect class="row-bar r3" x="38" y="126" width="216" height="40" rx="10"/><circle class="row-dot r3" cx="52" cy="141" r="6"/><text class="row-label r3" x="68" y="146">AI prompts</text><text class="row-sub" x="68" y="161">→ AEO and GEO priorities</text><rect class="row-bar r4" x="38" y="172" width="216" height="40" rx="10"/><circle class="row-dot r4" cx="52" cy="187" r="6"/><text class="row-label r4" x="68" y="192">Accounts and contacts</text><text class="row-sub" x="68" y="207">→ Outbound lists</text><rect class="row-bar r5" x="38" y="218" width="216" height="40" rx="10"/><circle class="row-dot r5" cx="52" cy="233" r="6"/><text class="row-label r5" x="68" y="238">Competitors</text><text class="row-sub" x="68" y="253">→ Gaps worth closing</text><text class="rs-v-foot" x="38" y="286">5 areas researched → 1 evidence-based plan</text><g class="lens"><circle class="lens-ring" cx="300" cy="52" r="40"/><line class="lens-handle" x1="322" y1="74" x2="344" y2="96"/><circle class="lens-glass" cx="300" cy="52" r="28"/><path class="lens-shine" d="M286 42a16 16 0 0 1 12-8"/></g></svg></div></div>
 <div class="pc-table-wrap rs-table-wrap reveal"><table class="pc-table rs-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Research</th><th scope="col" role="columnheader">What we find</th><th scope="col" role="columnheader">What it changes</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="rowheader"><span class="rs-step" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="rs-name">Market and customer</span></td><td role="cell" data-label="What we find">Who buys, who influences and what triggers a purchase</td><td role="cell" data-label="What it changes"><span class="rs-out"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg><span>Ideal customer profile and messaging</span></span></td></tr>
@@ -3275,17 +3342,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 <section class="pc-section mt-section" id="which-markets-does-motm-serve" aria-labelledby="which-markets-does-motm-serve-h"><div class="pc-container">
 <div class="mt-head"><div class="hx-headgroup"><p class="hx-eyebrow reveal is-dark">Markets</p><h2 class="pc-h2 reveal mt-title" id="which-markets-does-motm-serve-h">Which <span class="mt-word">markets</span> does Growth Torque serve?</h2></div>
-<p class="pc-p mt-intro reveal">We serve B2B companies in India and companies that sell to international buyers. Search habits, language and buying rules differ by country, so we research and write market by market instead of translating one master page.</p></div>
+<p class="pc-p mt-intro reveal">We serve B2B companies in India and companies that sell to international buyers. Search habits, language, standards and outreach rules differ by country, so we research and write market by market instead of translating one master page.</p></div>
 <p class="mt-legend reveal"><span>Market</span><span>What we adapt</span></p>
 <ol class="mt-grid reveal" role="list">
-<li class="mt-ticket"><div class="mt-stub" aria-hidden="true"><span class="mt-num">01</span><span class="mt-plane"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="mt-code">IN</span></div><div class="mt-body"><h3 class="mt-market">India</h3><p class="mt-adapt"><span class="mt-label">What we adapt</span>Industry buyer language, regional search habits, trade directories and marketplaces</p></div></li>
-<li class="mt-ticket"><div class="mt-stub" aria-hidden="true"><span class="mt-num">02</span><span class="mt-plane"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="mt-code">UK · EU</span></div><div class="mt-body"><h3 class="mt-market">United Kingdom and Europe</h3><p class="mt-adapt"><span class="mt-label">What we adapt</span>British spelling, local standards, GDPR and PECR-aware outreach, hreflang setup</p></div></li>
-<li class="mt-ticket"><div class="mt-stub" aria-hidden="true"><span class="mt-num">03</span><span class="mt-plane"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="mt-code">UAE · GCC</span></div><div class="mt-body"><h3 class="mt-market">UAE and Gulf region</h3><p class="mt-adapt"><span class="mt-label">What we adapt</span>English first, Arabic where needed, regional directories, local business hours</p></div></li>
-<li class="mt-ticket"><div class="mt-stub" aria-hidden="true"><span class="mt-num">04</span><span class="mt-plane"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="mt-code">AU</span></div><div class="mt-body"><h3 class="mt-market">Australia</h3><p class="mt-adapt"><span class="mt-label">What we adapt</span>Australian terminology, local directories and Spam Act-aware outreach</p></div></li>
-<li class="mt-ticket"><div class="mt-stub" aria-hidden="true"><span class="mt-num">05</span><span class="mt-plane"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="mt-code">US · CA</span></div><div class="mt-body"><h3 class="mt-market">United States and Canada</h3><p class="mt-adapt"><span class="mt-label">What we adapt</span>US terminology, review platforms, CAN-SPAM and CASL-aware outreach</p></div></li>
-<li class="mt-ticket"><div class="mt-stub" aria-hidden="true"><span class="mt-num">06</span><span class="mt-plane"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="mt-code">SG · SEA</span></div><div class="mt-body"><h3 class="mt-market">Singapore and Southeast Asia</h3><p class="mt-adapt"><span class="mt-label">What we adapt</span>English first, local languages where needed, regional directories and trade bodies</p></div></li>
+<li class="mt-ticket"><div class="mt-stub" aria-hidden="true"><span class="mt-num">01</span><span class="mt-plane"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="mt-code">IN</span></div><div class="mt-body"><h3 class="mt-market">India</h3><p class="mt-adapt"><span class="mt-label">What we adapt</span>Industry buyer language, regional search habits, trade directories and marketplaces, INR pricing</p><a class="mt-go" href="#b2b-lead-generation-in-india">See India below</a></div></li>
+<li class="mt-ticket"><div class="mt-stub" aria-hidden="true"><span class="mt-num">02</span><span class="mt-plane"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="mt-code">UK</span></div><div class="mt-body"><h3 class="mt-market">United Kingdom</h3><p class="mt-adapt"><span class="mt-label">What we adapt</span>British spelling, UK standards and terms, GBP, UK GDPR and PECR-aware outreach, hreflang</p><a class="mt-go" href="market/uk.html">See the UK page</a></div></li>
+<li class="mt-ticket"><div class="mt-stub" aria-hidden="true"><span class="mt-num">03</span><span class="mt-plane"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="mt-code">UAE · GCC</span></div><div class="mt-body"><h3 class="mt-market">UAE and GCC</h3><p class="mt-adapt"><span class="mt-label">What we adapt</span>English first, Arabic where needed, regional directories, AED, UAE data-protection-aware outreach</p><a class="mt-go" href="market/uae-and-gcc.html">See the UAE and GCC page</a></div></li>
+<li class="mt-ticket"><div class="mt-stub" aria-hidden="true"><span class="mt-num">04</span><span class="mt-plane"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="mt-code">US · AU · SG</span></div><div class="mt-body"><h3 class="mt-market">United States, Australia, Singapore</h3><p class="mt-adapt"><span class="mt-label">What we adapt</span>Local terminology, review platforms and outreach rules. Available on request; market pages follow.</p><a class="mt-go" href="contact.html">Contact us</a></div></li>
 </ol>
 <p class="pc-p mt-note reveal"><span class="mt-note-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span><span>Another market in mind? Tell us. See <a href="blog/international-seo-b2b.html">International SEO for B2B</a> for how we choose priorities.</span></p>
+</div></section>
+<section class="pc-section ib-section" id="b2b-lead-generation-in-india" aria-labelledby="b2b-lead-generation-in-india-h"><div class="pc-container">
+<div class="ib-head reveal">
+<div><p class="hx-eyebrow">India</p><h2 class="pc-h2" id="b2b-lead-generation-in-india-h">B2B lead generation in <span class="ib-word">India</span></h2></div>
+<div><p class="pc-p">India&rsquo;s B2B buyers research in English, in regional contexts and in industry-specific language. A buyer in a Pune engineering cluster, a Bengaluru software firm and a Delhi NCR logistics company do not search the same way. We research the questions, directories and marketplaces each audience uses, then build pages and outreach around them.</p>
+<ul class="ib-modes" aria-label="How Indian B2B buyers research"><li>English</li><li>Regional context</li><li>Industry language</li></ul></div>
+</div>
+<ol class="ib-list reveal" aria-label="Regions, typical hubs and what we research">
+<li class="ib-row"><span class="ib-dir" aria-hidden="true">W</span><div class="ib-main"><h3>West</h3><p><span class="ib-label">What we research</span>Engineering, automotive, chemicals and export buyers</p></div><div class="ib-hubs"><span class="ib-label">Typical industrial and business hubs</span><ul><li>Pune</li><li>Mumbai</li><li>Ahmedabad</li></ul></div></li>
+<li class="ib-row"><span class="ib-dir" aria-hidden="true">S</span><div class="ib-main"><h3>South</h3><p><span class="ib-label">What we research</span>Software, electronics, manufacturing and pharma buyers</p></div><div class="ib-hubs"><span class="ib-label">Typical industrial and business hubs</span><ul><li>Bengaluru</li><li>Chennai</li><li>Hyderabad</li><li>Coimbatore</li></ul></div></li>
+<li class="ib-row"><span class="ib-dir" aria-hidden="true">N</span><div class="ib-main"><h3>North</h3><p><span class="ib-label">What we research</span>Industrial, textiles, logistics and services buyers</p></div><div class="ib-hubs"><span class="ib-label">Typical industrial and business hubs</span><ul><li>Delhi NCR</li><li>Ludhiana</li></ul></div></li>
+<li class="ib-row"><span class="ib-dir" aria-hidden="true">E</span><div class="ib-main"><h3>East</h3><p><span class="ib-label">What we research</span>Heavy industry, trade and services buyers</p></div><div class="ib-hubs"><span class="ib-label">Typical industrial and business hubs</span><ul><li>Kolkata</li></ul></div></li>
+</ol>
 </div></section>
 <section class="pc-section sl-section" id="what-does-motm-do" aria-labelledby="what-does-motm-do-h"><div class="pc-container">
 <div class="sl-head"><span class="sl-watermark" aria-hidden="true">MOTM</span><div class="hx-headgroup"><p class="hx-eyebrow reveal">Services</p><h2 class="pc-h2 reveal sl-title-h" id="what-does-motm-do-h">What does <span class="sl-pill">Growth Torque</span> do?</h2></div>
@@ -3337,110 +3415,62 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <section class="pc-section pv-section" id="proof-you-can-check" aria-labelledby="proof-you-can-check-h"><div class="pc-container">
-<div class="pv-head"><p class="hx-eyebrow reveal is-center">Proof</p><h2 class="pc-h2 reveal pv-title" id="proof-you-can-check-h"><span class="pv-word">Proof</span> you can <span class="pv-check">check</span></h2></div>
+<div class="pv-head"><p class="hx-eyebrow reveal is-center">Method</p><h2 class="pc-h2 reveal pv-title" id="proof-you-can-check-h"><span class="pv-word">How we work</span> and <span class="pv-check">report</span></h2></div>
 <div class="pv-board reveal">
 <ul class="pv-list" role="list">
-<li class="pv-item pv-l pv-i1"><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.5 6.5c4 .5 5 3 7 4.5M8.5 17.5c4-.5 5-3 7-4.5"/></svg></span><p class="pv-value"><span class="pk-big">2</span> <span class="pk-unit">channels</span></p><p class="pv-text">Inbound and outbound run from one research base, one team and one report</p><span class="pv-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span></li>
-<li class="pv-item pv-r pv-i2"><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span><p class="pv-value"><span class="pk-big">4</span></p><p class="pv-text">AI tools tested every month with a real buyer-prompt basket: ChatGPT, Gemini, Perplexity and Claude</p><span class="pv-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span></li>
-<li class="pv-item pv-l pv-i3"><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><p class="pv-value"><span class="pk-big">100%</span></p><p class="pv-text">Technical claims reviewed by a subject-matter expert before they publish</p><span class="pv-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span></li>
-<li class="pv-item pv-r pv-i4"><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 17v-3M12 17v-5M15 17v-2"/></svg></span><p class="pv-value"><span class="pk-big">1</span> <span class="pk-unit">report</span></p><p class="pv-text">Rankings, AI mentions, leads, meetings and pipeline together, with the method shown</p><span class="pv-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span></li>
+<li class="pv-item pv-l pv-i1"><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.5 6.5c4 .5 5 3 7 4.5M8.5 17.5c4-.5 5-3 7-4.5"/></svg></span><p class="pv-value"><span class="pk-big">1</span> <span class="pk-unit">research base</span></p><p class="pv-text"><strong>One research base.</strong> Inbound and outbound run from the same market, buyer and competitor research, with one report.</p><span class="pv-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span></li>
+<li class="pv-item pv-r pv-i2"><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span><p class="pv-value"><span class="pk-big">4</span> <span class="pk-unit">AI tools</span></p><p class="pv-text"><strong>AI tools tested monthly.</strong> A fixed basket of buyer questions is run in ChatGPT, Gemini, Perplexity and Claude, and scored with a published method.</p><span class="pv-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span></li>
+<li class="pv-item pv-l pv-i3"><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><p class="pv-value"><span class="pk-big">1</span> <span class="pk-unit">report</span></p><p class="pv-text"><strong>Commercial metrics first.</strong> Rankings, AI mentions, leads, meetings and pipeline are reported together.</p><span class="pv-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span></li>
+<li class="pv-item pv-r pv-i4"><span class="pv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 17v-3M12 17v-5M15 17v-2"/></svg></span><p class="pv-value"><span class="pk-big">0</span> <span class="pk-unit">empty promises</span></p><p class="pv-text"><strong>No guarantees we cannot keep.</strong> We never promise rankings, AI citations or a fixed number of meetings. We promise a documented method and honest reporting.</p><span class="pv-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span></li>
 </ul>
 <div class="pv-seal" aria-hidden="true"><svg class="pv-ring" viewBox="0 0 200 200"><defs><path id="pvCirc" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs><circle cx="100" cy="100" r="92" class="pv-r1"/><circle cx="100" cy="100" r="64" class="pv-r2"/></svg><span class="pv-core"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span></div>
 </div>
-<p class="pc-p pv-note reveal"><span class="pv-note-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span>We never promise rankings, AI citations or a fixed number of meetings. We promise a documented method and honest reporting. Our measurement method is public: read the <a href="research/ai-visibility-benchmark.html">Growth Torque AI Visibility Benchmark</a> and the definitions in our <a href="glossary.html">glossary</a>.</span></p>
+<p class="pc-p pv-note reveal"><span class="pv-note-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Read the <a href="research/ai-visibility-benchmark.html">AI Visibility Benchmark method</a> and the <a href="glossary.html">glossary</a>.</span></p>
 </div></section>
-<section class="pc-section pc-alt st-section" id="which-b2b-sectors-does-motm-serve" aria-labelledby="which-b2b-sectors-does-motm-serve-h"><div class="pc-container st-grid">
-<div class="st-copy"><p class="hx-eyebrow reveal">Industries</p><h2 class="pc-h2 reveal st-title" id="which-b2b-sectors-does-motm-serve-h">Which B2B <span class="st-word">sectors</span> does Growth Torque serve?</h2>
-<p class="st-lead reveal">We run dedicated programs for</p></div>
-<ol class="st-tiles reveal" role="list">
-<li class="st-tile"><a href="industries/saas-technology.html" class="st-link"><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.5 18z"/></svg></span><span class="st-name">SaaS and technology</span><span class="st-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a><span class="sc-sr">,</span></li>
-<li class="st-tile"><a href="industries/it-managed-services.html" class="st-link"><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><span class="st-name">IT and managed services</span><span class="st-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a><span class="sc-sr">,</span></li>
-<li class="st-tile"><a href="industries/manufacturing-industrial.html" class="st-link"><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 21V10l6 4V10l6 4V6l6-3v18z"/><path d="M3 21h18"/></svg></span><span class="st-name">manufacturing and industrial</span><span class="st-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a><span class="sc-sr">,</span></li>
-<li class="st-tile"><a href="industries/professional-services.html" class="st-link"><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span class="st-name">professional services</span><span class="st-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a><span class="sc-sr">,</span></li>
-<li class="st-tile"><a href="industries/financial-services-fintech.html" class="st-link"><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span><span class="st-name">financial services and fintech</span><span class="st-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a><span class="sc-sr">,</span></li>
-<li class="st-tile"><a href="industries/healthcare-life-sciences.html" class="st-link"><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.4 8.8 11.4 8.8 11.4s8.8-6 8.8-11.4z"/><path d="M8 12h2.5l1.5-2.5 1.5 4 1-1.5H16"/></svg></span><span class="st-name">healthcare and life sciences</span><span class="st-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a><span class="sc-sr">,</span></li>
-<li class="st-tile"><a href="industries/logistics-supply-chain.html" class="st-link"><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="16.5" cy="18" r="2"/></svg></span><span class="st-name">logistics and supply chain</span><span class="st-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a><span class="sc-sr">,</span></li>
-<li class="st-tile"><a href="industries/business-services.html" class="st-link"><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></span><span class="st-name"><span class="sc-sr">and </span>business services</span><span class="st-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a><span class="sc-sr">.</span></li>
-</ol>
-<p class="st-close reveal">Each has its own buyer language, so each gets its own strategy.</p>
-</div></section>
-<section class="pc-section rr-section" id="what-results-do-real-programs-deliver" aria-labelledby="what-results-do-real-programs-deliver-h"><div class="pc-container">
-<div class="rr-panel reveal">
-<div class="rr-copy"><p class="hx-eyebrow reveal is-dark">Results</p><h2 class="pc-h2 reveal hx-title" id="what-results-do-real-programs-deliver-h">What <span class="hx-word hx-word-dark">results</span> do real programs deliver?</h2>
-<p class="pc-p rr-text">Our <a href="case-studies.html">case studies</a> show the challenge, the work and the outcome in plain numbers. For cost and scope, see <a href="pricing.html">pricing</a>.</p>
-<div class="pc-btns rr-btns"><a href="case-studies.html" class="btn btn-primary rr-btn">Read Our Case Studies<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+<section class="pc-section sx-section" id="which-b2b-sectors-does-motm-serve" aria-labelledby="which-b2b-sectors-does-motm-serve-h"><div class="pc-container">
+<div class="sx-head reveal">
+<div><p class="hx-eyebrow is-dark">Industries</p><h2 class="pc-h2" id="which-b2b-sectors-does-motm-serve-h">Which B2B <span class="sx-word">sectors</span> does Growth Torque serve?</h2></div>
+<p class="sx-lead">We run dedicated programs for eight B2B sectors. Each has its own buyer language, so each gets its own strategy.</p>
 </div>
-<div class="rr-visual" aria-hidden="true"><div class="rr-chart"><div class="rr-step" style="--h:28%;--d:0.30s"><span class="rr-bar"></span><span class="rr-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></span></div><div class="rr-step" style="--h:55%;--d:0.55s"><span class="rr-bar"></span><span class="rr-ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span></div><div class="rr-step is-out" style="--h:100%;--d:0.80s"><span class="rr-bar"></span><span class="rr-ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M16 8h4v4"/></svg></span></div></div><svg class="rr-line" viewBox="0 0 300 100" preserveAspectRatio="none"><path d="M10 86 C80 80 120 60 150 52 S240 20 290 8"/></svg></div>
-</div>
+<ul class="sx-grid reveal" aria-label="Sectors we serve">
+<li><a class="sx-card" href="industries/saas-technology.html"><span class="sx-top"><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.5 18z"/></svg></span><span class="sx-n" aria-hidden="true">01</span></span><span class="sx-name">SaaS and technology</span><span class="sx-go">View sector<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li>
+<li><a class="sx-card" href="industries/it-managed-services.html"><span class="sx-top"><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><span class="sx-n" aria-hidden="true">02</span></span><span class="sx-name">IT and managed services</span><span class="sx-go">View sector<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li>
+<li><a class="sx-card" href="industries/manufacturing-industrial.html"><span class="sx-top"><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 21V10l6 4V10l6 4V6l6-3v18z"/><path d="M3 21h18"/></svg></span><span class="sx-n" aria-hidden="true">03</span></span><span class="sx-name">Manufacturing and industrial</span><span class="sx-go">View sector<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li>
+<li><a class="sx-card" href="industries/professional-services.html"><span class="sx-top"><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span class="sx-n" aria-hidden="true">04</span></span><span class="sx-name">Professional services</span><span class="sx-go">View sector<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li>
+<li><a class="sx-card" href="industries/financial-services-fintech.html"><span class="sx-top"><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span><span class="sx-n" aria-hidden="true">05</span></span><span class="sx-name">Financial services and fintech</span><span class="sx-go">View sector<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li>
+<li><a class="sx-card" href="industries/healthcare-life-sciences.html"><span class="sx-top"><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.4 8.8 11.4 8.8 11.4s8.8-6 8.8-11.4z"/><path d="M8 12h2.5l1.5-2.5 1.5 4 1-1.5H16"/></svg></span><span class="sx-n" aria-hidden="true">06</span></span><span class="sx-name">Healthcare and life sciences</span><span class="sx-go">View sector<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li>
+<li><a class="sx-card" href="industries/logistics-supply-chain.html"><span class="sx-top"><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="16.5" cy="18" r="2"/></svg></span><span class="sx-n" aria-hidden="true">07</span></span><span class="sx-name">Logistics and supply chain</span><span class="sx-go">View sector<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li>
+<li><a class="sx-card" href="industries/business-services.html"><span class="sx-top"><span class="sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></span><span class="sx-n" aria-hidden="true">08</span></span><span class="sx-name">Business services</span><span class="sx-go">View sector<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li>
+</ul>
 </div></section>
 <section class="pc-section pc-alt wq-section" id="why-choose-motm" aria-labelledby="why-choose-motm-h"><div class="pc-container">
 <div class="wq-head reveal"><div><p class="wq-eyebrow">Why Growth Torque</p><h2 class="pc-h2 hx-title" id="why-choose-motm-h">Why choose <span class="hx-word">Growth Torque</span>?</h2></div><a href="our-method.html" class="wq-more">See how the method works<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
 <ul class="wq-bento reveal" role="list">
-<li class="wq-photo"><img src="assets/expert-review-team.jpg" alt="Expert reviewer annotating a research report, representing Growth Torque&#x27;s 100% expert review process" loading="lazy"><div class="wq-badge"><b>100%</b><span>expert review of technical claims before publishing</span></div></li>
+<li class="wq-photo"><img src="assets/expert-review-team.jpg" alt="A research report being annotated, representing Growth Torque&#x27;s published measurement method" loading="lazy"><div class="wq-badge"><b>A method you can inspect</b><span>Our AI visibility measurement is published, so you can repeat it yourself.</span></div></li>
 <li class="wq-card is-dark"><div class="wq-top"><span class="wq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M11 8v6"/></svg></span><span class="wq-num" aria-hidden="true">01</span></div><h3 class="wq-title">Research before action</h3><p class="wq-text">Nothing is written or sent until we know the buyer, the market and the competition.</p><ul class="wq-chips" aria-hidden="true"><li>Buyer</li><li class="wq-sep" aria-hidden="true">→</li><li>Market</li><li class="wq-sep" aria-hidden="true">→</li><li>Competition</li></ul></li>
 <li class="wq-card"><div class="wq-top"><span class="wq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2"/><path d="M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18.5 2v4h-4"/><path d="M5.5 22v-4h4"/></svg></span><span class="wq-num" aria-hidden="true">02</span></div><h3 class="wq-title">One partner for inbound and outbound</h3><p class="wq-text">A sales reply improves the next page, and a page that ranks improves the next message.</p><ul class="wq-chips" aria-hidden="true"><li>Sales reply</li><li class="wq-sep" aria-hidden="true">→</li><li>Page</li><li class="wq-sep" aria-hidden="true">→</li><li>Message</li></ul></li>
-<li class="wq-card"><div class="wq-top"><span class="wq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span><span class="wq-num" aria-hidden="true">03</span></div><h3 class="wq-title">Built for international markets</h3><p class="wq-text">Language, directories and outreach rules are handled per country.</p><ul class="wq-chips" aria-hidden="true"><li>India</li><li>UK &amp; EU</li><li>UAE</li><li>USA</li><li>Australia</li><li>Singapore</li></ul></li>
+<li class="wq-card"><div class="wq-top"><span class="wq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span><span class="wq-num" aria-hidden="true">03</span></div><h3 class="wq-title">Built for India and international markets</h3><p class="wq-text">Language, directories, standards and outreach rules are handled per country.</p><ul class="wq-chips" aria-hidden="true"><li>India</li><li>UK &amp; EU</li><li>UAE</li><li>USA</li><li>Australia</li><li>Singapore</li></ul></li>
 <li class="wq-card is-red"><div class="wq-top"><span class="wq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M16 8h4v4"/></svg></span><span class="wq-num" aria-hidden="true">04</span></div><h3 class="wq-title">Commercial metrics first</h3><p class="wq-text">We report qualified leads, meetings and pipeline alongside rankings.</p><ul class="wq-chips" aria-hidden="true"><li>Qualified leads</li><li>Meetings</li><li>Pipeline</li><li>Rankings</li></ul></li>
 </ul>
 </div></section>
-<section class="pc-section fz-section" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container">
-<div class="fz-head reveal"><div><p class="fz-eyebrow">FAQ</p><h2 class="pc-h2 hx-title" id="frequently-asked-questions-h">Frequently asked <span class="hx-word">questions</span></h2></div><p class="fz-lead">Straight answers about how inbound, outbound and AI visibility work together.</p></div>
-<div class="fz-board reveal" data-fz>
-<div class="fz-tabs" role="tablist" aria-orientation="vertical" aria-label="Questions">
-<button type="button" class="fz-tab" role="tab" id="fz-t1" aria-controls="fz-p1" aria-selected="true" tabindex="0"><span class="fz-n">01</span><span class="fz-q">What is the difference between inbound and outbound lead generation?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
-<button type="button" class="fz-tab" role="tab" id="fz-t2" aria-controls="fz-p2" aria-selected="false" tabindex="-1"><span class="fz-n">02</span><span class="fz-q">How does Growth Torque research prospects for outbound?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
-<button type="button" class="fz-tab" role="tab" id="fz-t3" aria-controls="fz-p3" aria-selected="false" tabindex="-1"><span class="fz-n">03</span><span class="fz-q">Does Growth Torque generate leads in international markets?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
-<button type="button" class="fz-tab" role="tab" id="fz-t4" aria-controls="fz-p4" aria-selected="false" tabindex="-1"><span class="fz-n">04</span><span class="fz-q">What is the difference between SEO, AEO and GEO?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
-<button type="button" class="fz-tab" role="tab" id="fz-t5" aria-controls="fz-p5" aria-selected="false" tabindex="-1"><span class="fz-n">05</span><span class="fz-q">How does Growth Torque measure success?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
-<button type="button" class="fz-tab" role="tab" id="fz-t6" aria-controls="fz-p6" aria-selected="false" tabindex="-1"><span class="fz-n">06</span><span class="fz-q">Can Growth Torque work alongside our current agency or in-house team?</span><svg class="fz-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+<section class="pc-section fq2-section" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="pc-container">
+<div class="fq2-head reveal">
+<p class="hx-eyebrow is-center">FAQ</p>
+<h2 class="pc-h2" id="frequently-asked-questions-h">Frequently asked <span class="fq2-word">questions</span></h2>
+<p class="fq2-lead">Straight answers about how inbound, outbound and AI visibility work together.</p>
 </div>
-<div class="fz-panels">
-<div class="fz-panel" id="fz-p1" aria-labelledby="fz-t1" data-n="01"><p class="fz-kicker">Question 01</p><h3>What is the difference between inbound and outbound lead generation?</h3><div class="fz-ans"><p>Inbound brings buyers to you: they find your pages on Google or in an AI answer and get in touch. Outbound goes to them: we research target accounts and start conversations by email, LinkedIn and phone. Inbound compounds over time, outbound produces conversations sooner, and the two share the same research. See the <a href="revenue-engine.html">Revenue Engine</a>.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="2">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
-<div class="fz-panel" id="fz-p2" aria-labelledby="fz-t2" data-n="02"><p class="fz-kicker">Question 02</p><h3>How does Growth Torque research prospects for outbound?</h3><div class="fz-ans"><p>We start from your ideal customer profile, then build account lists from company websites, trade directories, industry news and professional networks. For each account we identify decision-makers, verify contacts and note a real reason to reach out, such as a new plant, a tender or a hire. You approve the list and the message before anything is sent.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="3">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
-<div class="fz-panel" id="fz-p3" aria-labelledby="fz-t3" data-n="03"><p class="fz-kicker">Question 03</p><h3>Does Growth Torque generate leads in international markets?</h3><div class="fz-ans"><p>Yes. We run research, content and outreach for India and for markets such as the UK and Europe, the UAE, Australia, the USA and Singapore. Each market gets its own keyword, prompt and account research and, where needed, its own regional pages. Outreach follows the rules of the buyer's country, such as GDPR and PECR in the UK and EU, CAN-SPAM in the USA and the Spam Act in Australia, with an easy opt-out.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="4">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
-<div class="fz-panel" id="fz-p4" aria-labelledby="fz-t4" data-n="04"><p class="fz-kicker">Question 04</p><h3>What is the difference between SEO, AEO and GEO?</h3><div class="fz-ans"><p>SEO earns rankings in search results. <a href="services/aeo.html">AEO</a> (answer engine optimization) structures content so AI Overviews, featured snippets and voice assistants can quote it. <a href="services/geo.html">GEO</a> (generative engine optimization) builds your presence across tools like ChatGPT, Gemini and Perplexity. They overlap heavily, so Growth Torque runs them as one program. The full comparison is in <a href="blog/seo-vs-aeo-vs-geo.html">SEO vs AEO vs GEO</a>.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="5">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
-<div class="fz-panel" id="fz-p5" aria-labelledby="fz-t5" data-n="05"><p class="fz-kicker">Question 05</p><h3>How does Growth Torque measure success?</h3><div class="fz-ans"><p>We track qualified leads, meetings and pipeline influence first, for both inbound and outbound. Then come rankings, citations and AI mention rate. AI visibility is scored with the Growth Torque AI Visibility Index, a 0 to 100 score defined on the <a href="services-ai-visibility.html">AI Visibility page</a>.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="6">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
-<div class="fz-panel" id="fz-p6" aria-labelledby="fz-t6" data-n="06"><p class="fz-kicker">Question 06</p><h3>Can Growth Torque work alongside our current agency or in-house team?</h3><div class="fz-ans"><p>Yes. We can lead the program, take over one workstream such as outbound or AI visibility, or advise and train your team. The free <a href="audit.html">audit</a> is useful as an independent second opinion.</p></div><div class="fz-foot"><button type="button" class="fz-next" data-next="1">Next question<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><a href="contact.html#book-call" class="fz-cta">Still have a question? Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
+<div class="fq2-list reveal">
+<details class="fq2-item" open name="home-faq"><summary><span class="fq2-n" aria-hidden="true">01</span><h3>What is the difference between inbound and outbound lead generation?</h3><span class="fq2-pm" aria-hidden="true"></span></summary><div class="fq2-a"><p>Inbound brings buyers to you: they find your pages on Google or in an AI answer and get in touch. Outbound goes to them: we research target accounts and start conversations by email, LinkedIn and phone. Inbound compounds over time, outbound produces conversations sooner, and the two share the same research. See the <a href="revenue-engine.html">Revenue Engine</a>.</p></div></details>
+<details class="fq2-item" name="home-faq"><summary><span class="fq2-n" aria-hidden="true">02</span><h3>How does Growth Torque research prospects for outbound?</h3><span class="fq2-pm" aria-hidden="true"></span></summary><div class="fq2-a"><p>We start from your ideal customer profile, then build account lists from company websites, trade directories, industry news and professional networks. For each account we identify decision-makers, verify contacts and note a real reason to reach out, such as a new plant, a tender or a hire. You approve the list and the message before anything is sent.</p></div></details>
+<details class="fq2-item" name="home-faq"><summary><span class="fq2-n" aria-hidden="true">03</span><h3>Does Growth Torque generate leads in international markets?</h3><span class="fq2-pm" aria-hidden="true"></span></summary><div class="fq2-a"><p>Yes. We run research, content and outreach for India and for markets such as the UK, the UAE, the USA, Australia and Singapore. Each market gets its own keyword, prompt and account research and, where needed, its own pages. Outreach follows the rules of the buyer&#x27;s country, with an easy opt-out.</p></div></details>
+<details class="fq2-item" name="home-faq"><summary><span class="fq2-n" aria-hidden="true">04</span><h3>What is the difference between SEO, AEO and GEO?</h3><span class="fq2-pm" aria-hidden="true"></span></summary><div class="fq2-a"><p>SEO earns rankings, AEO earns quoted answers on results pages, and GEO earns recommendations inside AI assistants. We run them as one program. The full comparison is in our guide, <a href="blog/seo-vs-aeo-vs-geo.html">SEO vs AEO vs GEO</a>.</p></div></details>
+<details class="fq2-item" name="home-faq"><summary><span class="fq2-n" aria-hidden="true">05</span><h3>How does Growth Torque measure success?</h3><span class="fq2-pm" aria-hidden="true"></span></summary><div class="fq2-a"><p>We track qualified leads, meetings and pipeline first, then rankings, citations and AI mention rate. AI visibility is scored with the Growth Torque AI Visibility Index, a 0 to 100 score defined on the <a href="services-ai-visibility.html">AI Visibility page</a>.</p></div></details>
+<details class="fq2-item" name="home-faq"><summary><span class="fq2-n" aria-hidden="true">06</span><h3>Can Growth Torque work alongside our current agency or in-house team?</h3><span class="fq2-pm" aria-hidden="true"></span></summary><div class="fq2-a"><p>Yes. We can lead the program, take over one workstream such as outbound or AI visibility, or advise and train your team. The free <a href="audit.html">audit</a> also works as an independent second opinion.</p></div></details>
 </div>
-</div>
-</div>
-<script>
-(function () {
-  var board = document.querySelector("[data-fz]");
-  if (!board) return;
-  var tabs = Array.prototype.slice.call(board.querySelectorAll(".fz-tab"));
-  var panels = Array.prototype.slice.call(board.querySelectorAll(".fz-panel"));
-  function select(i, focus) {
-    tabs.forEach(function (t, j) {
-      var on = j === i;
-      t.setAttribute("aria-selected", on ? "true" : "false");
-      t.tabIndex = on ? 0 : -1;
-      panels[j].hidden = !on;
-    });
-    if (focus) tabs[i].focus();
-  }
-  panels.forEach(function (p) { p.setAttribute("role", "tabpanel"); p.tabIndex = 0; });
-  tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { select(i); });
-    t.addEventListener("keydown", function (e) {
-      var k = e.key, n = tabs.length, to = null;
-      if (k === "ArrowDown" || k === "ArrowRight") to = (i + 1) % n;
-      else if (k === "ArrowUp" || k === "ArrowLeft") to = (i - 1 + n) % n;
-      else if (k === "Home") to = 0;
-      else if (k === "End") to = n - 1;
-      if (to !== null) { e.preventDefault(); select(to, true); }
-    });
-  });
-  board.querySelectorAll(".fz-next").forEach(function (b) {
-    b.addEventListener("click", function () { select(parseInt(b.getAttribute("data-next"), 10) - 1, true); });
-  });
-  board.classList.add("is-ready");
-  select(0);
-})();
-</script>
-</section>
+<div class="fq2-help reveal"><p><b>Still have a question?</b> Talk it through with our team on a short call.</p><a href="contact.html#book-call">Book a call<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+</div></section>
 <section class="pc-section pc-cta-band vis-cta" id="find-out-where-you-stand-in-google-ai-answers-and-your-targe" aria-labelledby="find-out-where-you-stand-in-google-ai-answers-and-your-targe-h"><div class="pc-container pc-cta-inner">
-<div class="vis-cta-copy"><p class="hx-eyebrow reveal is-dark">Free audit</p><h2 class="pc-h2 reveal" id="find-out-where-you-stand-in-google-ai-answers-and-your-targe-h">Find out where you stand in Google, AI answers and your target market</h2><p class="pc-p reveal">Your free Search + AI Visibility Audit shows your visibility, your competitors and a prioritized 90-day roadmap. Tell us your target markets and we will outline the accounts worth contacting. No obligation.</p>
+<div class="vis-cta-copy"><p class="hx-eyebrow reveal is-dark">Free audit</p><h2 class="pc-h2 reveal" id="find-out-where-you-stand-in-google-ai-answers-and-your-targe-h">Find out where you stand in Google, AI answers and your target market</h2><p class="pc-p reveal">Your free Search + AI Visibility Audit shows your visibility, your competitors and a prioritised 90-day roadmap. Tell us your target markets and we will outline the accounts worth contacting. No obligation.</p>
 <div class="pc-btns reveal"><a href="audit.html" class="btn btn-primary">Get My Free Visibility Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="contact.html#book-call" class="btn btn-outline">Talk to the Team</a></div></div>
 <div class="vis-cta-visual reveal" aria-hidden="true">
   <div class="vis-panel vis-search">
@@ -3970,7 +4000,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="footer-wordmark" role="img" aria-label="Growth Torque"><span class="fw-a">Growth&nbsp;</span><span class="fw-b">Torque</span></span>
       </div>
       <p class="footer-tagline">
-        Revenue growth through intelligent inbound, outbound, and AI-native visibility strategies.
+        Growth Torque is a B2B SEO, AEO and GEO agency and a brand of MOTM Technologies.
       </p>
       <ul class="footer-contact-list">
         <li>
@@ -4067,16 +4097,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </a>
         </li>
         <li>
-          <a href="pricing.html">
-            Pricing
+          <a href="contact.html">
+            Contact
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
               <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </li>
         <li>
-          <a href="contact.html">
-            Contact
+          <a href="index.html#b2b-lead-generation-in-india">
+            India
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="market/uk.html">
+            United Kingdom
+            <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="market/uae-and-gcc.html">
+            UAE and GCC
             <svg class="link-arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
               <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
