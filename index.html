@@ -3476,8 +3476,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <input type="email" id="f-email" name="email" placeholder="you@company.com" required autocomplete="email">
                 </div>
                 <div class="form-field">
-                  <label for="f-phone">Phone</label>
-                  <input type="tel" id="f-phone" name="phone" placeholder="+91 or international" autocomplete="tel">
+                  <label for="f-phone">Phone <span class="req" aria-label="required" style="color:var(--brand-accent);margin-left:2px">*</span></label>
+                  <input type="tel" id="f-phone" name="phone" placeholder="+91 or international" autocomplete="tel" required>
                 </div>
                 <div class="form-field">
                   <label for="f-company">Company</label>
@@ -3606,8 +3606,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         var company = (form.querySelector('#f-company') || {}).value || '';
         var message = (form.querySelector('#f-message') || {}).value || '';
 
-        if (!name.trim() || !email.trim()) {
-          showStatus('Please enter your name and email address.', 'error');
+        if (!name.trim() || !email.trim() || !phone.trim()) {
+          showStatus('Please enter your name, email address and phone number.', 'error');
           return;
         }
 

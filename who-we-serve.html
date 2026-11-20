@@ -2553,8 +2553,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
               <div class="form-row">
                 <div class="form-field">
-                  <label for="cf-phone">Phone</label>
-                  <input type="tel" id="cf-phone" name="phone" placeholder="+91 or international" autocomplete="tel">
+                  <label for="cf-phone">Phone <span class="req" aria-label="required" style="color:var(--brand-accent);margin-left:2px">*</span></label>
+                  <input type="tel" id="cf-phone" name="phone" placeholder="+91 or international" autocomplete="tel" required>
                 </div>
                 <div class="form-field">
                   <label for="cf-company">Company</label>
@@ -2724,9 +2724,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         var company = companyEl ? companyEl.value.trim() : '';
         var message = messageEl ? messageEl.value.trim() : '';
 
-        if (!name || !email) {
+        if (!name || !email || !phone) {
           feedback.className = 'form-msg error';
-          feedback.textContent = 'Please fill in your name and email address.';
+          feedback.textContent = 'Please fill in your name, email address and phone number.';
           return;
         }
 

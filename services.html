@@ -2891,8 +2891,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <input type="email" id="cf-email" name="email" placeholder="you@company.com" autocomplete="email" required>
             </div>
             <div class="rq-field">
-              <label for="cf-phone">Phone <small>(optional)</small></label>
-              <input type="tel" id="cf-phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel">
+              <label for="cf-phone">Phone <span class="req" aria-label="required" style="color:var(--brand-accent);margin-left:2px">*</span></label>
+              <input type="tel" id="cf-phone" name="phone" placeholder="+1 555 000 0000" autocomplete="tel" required>
             </div>
             <div class="rq-field">
               <label for="cf-company">Company <small>(optional)</small></label>
@@ -3053,8 +3053,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           };
 
           // Basic validation
-          if (!payload.name || !payload.email || !payload.message) {
-            statusEl.textContent = 'Please fill in your name, email and message.';
+          if (!payload.name || !payload.email || !payload.phone || !payload.message) {
+            statusEl.textContent = 'Please fill in your name, email, phone and message.';
             statusEl.className = 'form-message error';
             return;
           }

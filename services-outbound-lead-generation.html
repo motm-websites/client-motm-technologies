@@ -2867,8 +2867,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <input type="email" id="cf-email" name="email" placeholder="you@company.com" autocomplete="email">
             </div>
             <div class="rq-field">
-              <label for="cf-phone">Phone <small>(optional)</small></label>
-              <input type="tel" id="cf-phone" name="phone" placeholder="+1 234 567 8900" autocomplete="tel">
+              <label for="cf-phone">Phone <span class="req" aria-label="required" style="color:var(--brand-accent);margin-left:2px">*</span></label>
+              <input type="tel" id="cf-phone" name="phone" placeholder="+1 234 567 8900" autocomplete="tel" required>
             </div>
             <div class="rq-field">
               <label for="cf-company">Company <small>(optional)</small></label>
@@ -3034,6 +3034,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         var phone = (document.getElementById('cf-phone') || {}).value || '';
         var company = (document.getElementById('cf-company') || {}).value || '';
         var message = (document.getElementById('cf-message') || {}).value || '';
+
+        if (!phone.trim()) {
+          msgEl.textContent = 'Please enter your phone number.';
+          msgEl.className = 'form-message error';
+          msgEl.style.display = 'block';
+          return;
+        }
 
         var submitBtn = form.querySelector('button[type="submit"]');
         if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
