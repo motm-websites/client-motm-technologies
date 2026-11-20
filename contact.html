@@ -2195,8 +2195,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <legend><span aria-hidden="true">2</span>Your company</legend>
                 <div class="form-grid-2">
                   <div class="form-row">
-                    <label for="audit-website">Company website <span class="req" aria-label="required">*</span></label>
-                    <input type="url" id="audit-website" name="website" autocomplete="url" placeholder="https://your-site.com" required>
+                    <label for="audit-website">Company Name / URL</label>
+                    <input type="text" id="audit-website" name="website" autocomplete="organization" placeholder="Company Name / URL">
                   </div>
                   <div class="form-row">
                     <label for="audit-industry">Industry</label>
@@ -2458,7 +2458,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           var phone = (document.getElementById('audit-phone') || {}).value || '';
           var message = (document.getElementById('audit-message') || {}).value || '';
 
-          if (!website.trim() || !name.trim() || !email.trim() || !phone.trim() || !message.trim()) {
+          if (!name.trim() || !email.trim() || !phone.trim() || !message.trim()) {
             showMsg('error', 'Please fill in all required fields before submitting.');
             return;
           }
