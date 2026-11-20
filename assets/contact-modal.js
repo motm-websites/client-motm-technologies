@@ -14,6 +14,9 @@
   var CTA_CLASS = /(^|\s)(btn|fz-cta|fq-link)(\s|$)/;
   function isCta(a) {
     if (!a || a.closest('#nav, #footer')) return false;
+    // every "book a call" link opens the popup, plain text links and contact.html's own "#book-call" included
+    var u = new URL(a.href, location.href);
+    if (u.hash === '#book-call' && /(^|\/)contact(\.html)?$/.test(u.pathname)) return true;
     if (!/(^|\/)contact\.html(#.*)?$/.test(a.getAttribute('href') || '')) return false;
     return CTA_CLASS.test(a.className || '') || !!a.closest('.fq-help');
   }
@@ -81,7 +84,8 @@
   function open(link) {
     if (!modal) build();
     // resolve contact.html relative to the link, so subfolder pages work too
-    var url = new URL(link.getAttribute('href').split('#')[0], location.href);
+    var url = new URL(link.href, location.href);
+    url.hash = '';
     url.searchParams.set('modal', '1');
     if (frameSrc !== url.href) { // reuse the loaded form on later opens
       modal.classList.remove('is-ready');

@@ -3011,56 +3011,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </script>
 </footer>
 
-  <!-- FLOATING BOOK-A-CALL BUTTON -->
-  <style id="book-call-float">
-  .bc-float{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:990;display:inline-flex;align-items:center;gap:.6rem;padding:.5rem 1.15rem .5rem .5rem;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:#111;color:#fff;text-decoration:none;
-    font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.92rem;font-weight:600;letter-spacing:.01em;line-height:1;
-    box-shadow:0 18px 40px -16px rgba(17,17,17,0.55);will-change:transform;transition:background .25s ease,box-shadow .25s ease,opacity .2s ease,visibility .2s}
-  .bc-float.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-  .bc-float:hover,.bc-float:focus-visible{background:var(--brand-accent,#cd3e2d);color:#fff;box-shadow:0 20px 44px -14px rgba(205,62,45,0.65)}
-  .bc-float:focus-visible{outline:2px solid #fff;outline-offset:-5px}
-  .bc-float-ico{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--brand-accent,#cd3e2d);transition:background .25s ease,transform .25s ease}
-  .bc-float:hover .bc-float-ico,.bc-float:focus-visible .bc-float-ico{background:rgba(255,255,255,0.2);transform:rotate(-8deg) scale(1.06)}
-  .bc-float-ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  @media (max-width:768px){
-    .bc-float{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));gap:.5rem;padding:.42rem 1rem .42rem .42rem;font-size:.88rem}
-    .bc-float-ico{width:34px;height:34px}
-  }
-  @media (prefers-reduced-motion:reduce){.bc-float,.bc-float-ico{transition:none}.bc-float:hover .bc-float-ico{transform:none}}
-  @media print{.bc-float{display:none}}
-  </style>
-  <a class="bc-float" id="bc-float" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Fq49IiWrB2ZS85tokKUW_Oi3rFPPiUUDj_5A52HiZXbANmo6XOVlvIPh_cxtjQOrwFFqvKHX3" target="_blank" rel="noopener noreferrer" aria-label="Book a Call (opens Google Calendar booking page in a new tab)">
-    <span class="bc-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span>
-    <span class="bc-float-txt">Book a Call</span>
-  </a>
-  <script>
-    /* Keep the Book a Call button above the footer once the footer scrolls into view */
-    (function () {
-      'use strict';
-      try {
-        var btn = document.getElementById('bc-float');
-        var footer = document.getElementById('footer') || document.querySelector('footer');
-        if (!btn || !footer) return;
-        var gap = 16, ticking = false;
-        function update() {
-          ticking = false;
-          var base = parseFloat(window.getComputedStyle(btn).bottom) || 0;
-          var footerTop = footer.getBoundingClientRect().top;
-          var lift = window.innerHeight - footerTop + gap - base;
-          // No room above the footer (it fills the screen): hide instead of covering the nav
-          var hide = footerTop - gap - btn.offsetHeight < 88;
-          btn.style.transform = lift > 0 && !hide ? 'translateY(' + (-lift) + 'px)' : '';
-          btn.classList.toggle('is-hidden', hide);
-        }
-        function onChange() {
-          if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-        }
-        window.addEventListener('scroll', onChange, { passive: true });
-        window.addEventListener('resize', onChange);
-        update();
-      } catch (e) {}
-    })();
-  </script>
+  <!-- FLOATING LET'S TALK GROWTH BUTTON (assets/growth-cta.js) -->
+  <script src="../assets/growth-cta.js" defer></script>
 <script src="../assets/contact-modal.js" defer></script>
 </body>
 </html>
