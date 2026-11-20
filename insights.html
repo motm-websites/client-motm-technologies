@@ -1231,6 +1231,9 @@ main:has(> .ab-hero:first-child){padding-top:0}
 /* checklists */
 .ck-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
 .ck-card{position:relative;display:flex;flex-direction:column;padding:1.5rem;border-radius:18px;background:#fff;border:1px solid #e6e1dc}
+.ck-card{transition:border-color .25s,transform .25s}
+.ck-card:hover{border-color:rgba(205,62,45,0.35);transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){.ck-card{transition:none}.ck-card:hover{transform:none}}
 .ck-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
 .ck-badge{padding:.3rem .65rem;border-radius:999px;border:1px dashed #d9c2bd;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#a0574c}
 .ck-card h3{margin:0 0 1.25rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.1rem;font-weight:700;line-height:1.3}
@@ -1241,10 +1244,17 @@ main:has(> .ab-hero:first-child){padding-top:0}
 .ck-cta .ab-actions{margin:0}
 
 /* trust */
-.pr-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:22px;overflow:hidden;border:1px solid #e6e1dc;background:#fff}
+.pr-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:22px;overflow:hidden;border:1px solid #e6e1dc;background:#fff}
 .pr-item{display:flex;flex-direction:column;padding:2.25rem 1.75rem;border-right:1px solid #eee9e4}
 .pr-item:last-child{border-right:0}
 .pr-val{display:block;margin:1.75rem 0 .6rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2rem,3.2vw,2.6rem);font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
+.pr-item{position:relative;transition:background .25s}
+.pr-item::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--brand-accent,#cd3e2d);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.pr-item:hover{background:#fdfaf8}
+.pr-item:hover::before{transform:scaleX(1)}
+.pr-top{display:flex;align-items:center;justify-content:space-between}
+.pr-top i{font-style:normal;font-family:var(--font-display);font-weight:700;font-size:1.4rem;color:#ece7e3}
+@media (prefers-reduced-motion:reduce){.pr-item,.pr-item::before{transition:none}}
 .pr-item p{margin:0;font-size:.95rem;line-height:1.55;color:#4a4a4a}
 
 /* faq */
@@ -1294,6 +1304,9 @@ main:has(> .ab-hero:first-child){padding-top:0}
   .rp-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.5rem}
   .rp-steps::before{display:none}
   .pr-item{padding:2rem 1.4rem}
+  .pr-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pr-item:nth-child(2n){border-right:0}
+  .pr-item:nth-child(-n+2){border-bottom:1px solid #eee9e4}
 }
 @media (max-width:900px){
   .ab-sec{padding:4rem 0}
@@ -2621,15 +2634,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></div>
 
 <section class="ab-sec ab-warm" id="which-free-checklists-are-planned" aria-labelledby="which-free-checklists-are-planned-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Free resources</p><h2 class="ab-h2" id="which-free-checklists-are-planned-h">Checklists coming soon, get them first</h2></div><p class="ab-lead">Practical templates to put the guides to work: a technical SEO checklist, a prompt-basket template, a topic cluster planning sheet and a programmatic SEO quality checklist.</p></div>
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Free resources</p><h2 class="ab-h2" id="which-free-checklists-are-planned-h">Checklists coming soon, get them first</h2></div><p class="ab-lead">Practical templates to put the guides to work, each one built to sit alongside a guide you can read today.</p></div>
+<ul class="ck-grid">
+<li class="ck-card reveal"><div class="ck-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></span><span class="ck-badge">Coming soon</span></div><h3>Technical SEO checklist</h3><p class="ck-pair">Pairs with<a href="blog/technical-seo-checklist-b2b.html">Technical SEO Checklist for B2B Websites</a></p></li>
+<li class="ck-card reveal"><div class="ck-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 10h8M8 14h5"/></svg></span><span class="ck-badge">Coming soon</span></div><h3>Prompt-basket template</h3><p class="ck-pair">Pairs with<a href="blog/prompt-basket.html">What Is a Prompt Basket?</a></p></li>
+<li class="ck-card reveal"><div class="ck-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 7 3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg></span><span class="ck-badge">Coming soon</span></div><h3>Topic cluster planning sheet</h3><p class="ck-pair">Pairs with<a href="blog/semantic-seo-for-b2b.html">Semantic SEO for B2B</a></p></li>
+<li class="ck-card reveal"><div class="ck-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="ck-badge">Coming soon</span></div><h3>Programmatic SEO quality checklist</h3><p class="ck-pair">Pairs with<a href="blog/programmatic-seo-for-b2b.html">Programmatic SEO for B2B</a></p></li>
+</ul>
 <div class="ck-cta reveal"><p>Want them as soon as they are ready? Let us know.</p><div class="ab-actions"><a href="contact.html" class="btn btn-primary">Get the Free Checklists<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
 </div></section>
 
 <section class="ab-sec" id="why-trust-our-insights" aria-labelledby="why-trust-our-insights-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Our standards</p><h2 class="ab-h2" id="why-trust-our-insights-h">Why trust our insights?</h2></div><p class="ab-lead">Written by the Growth Torque research team. Every guide shows its publication and update dates, links its statistics to the original source, and says how data was collected. When we are unsure, we say so.</p></div>
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Our standards</p><h2 class="ab-h2" id="why-trust-our-insights-h">Why trust our insights?</h2></div><p class="ab-lead">Every guide is written by the Growth Torque research team and held to the same four standards.</p></div>
 <div class="pr-strip reveal">
-<div class="pr-item"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="pr-val">Sourced</span><p>Statistics linked to their original source</p></div>
-<div class="pr-item"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="pr-val">Dated</span><p>Clear publication and update dates</p></div>
+<div class="pr-item"><div class="pr-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><i>01</i></div><span class="pr-val">Sourced</span><p>Statistics linked to their original source</p></div>
+<div class="pr-item"><div class="pr-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><i>02</i></div><span class="pr-val">Dated</span><p>Clear publication and update dates</p></div>
+<div class="pr-item"><div class="pr-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><i>03</i></div><span class="pr-val">Method shown</span><p>We say how the data was collected</p></div>
+<div class="pr-item"><div class="pr-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><i>04</i></div><span class="pr-val">Honest</span><p>When we are unsure, we say so</p></div>
 </div>
 </div></section>
 

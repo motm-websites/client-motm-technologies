@@ -1040,9 +1040,7 @@ main:has(> .geo-hero:first-child){padding-top:0}
 .geo-hero h1 .geo-mark::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
   transform-origin:left;animation:geoUnderline .9s var(--ease-out,ease-out) .5s both}
 @keyframes geoUnderline{from{transform:scaleX(0)}to{transform:none}}
-.geo-lede{margin:0 0 1rem;max-width:54ch;font-size:1.0625rem;line-height:1.75;color:#4a4a4a}
 .geo-def{max-width:58ch;margin:0 0 1.4rem;padding:.9rem 1.1rem;border-left:3px solid var(--brand-accent,#cd3e2d);border-radius:0 10px 10px 0;background:#fff;font-size:.98rem;line-height:1.65;color:#333}
-.geo-lede strong{color:var(--brand-fg);font-weight:600}
 .geo-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
 .geo-actions .btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;min-height:52px;padding:.85rem 1.35rem;border-radius:999px;font-size:.92rem}
 .geo-actions .btn-primary{box-shadow:0 10px 24px -12px rgba(205,62,45,0.55)}
@@ -1199,33 +1197,76 @@ main:has(> .geo-hero:first-child){padding-top:0}
 .rq-facts li.err{border-color:#f2dcd7;background:#fdf8f7}
 .rq-facts li.err span{background:rgba(205,62,45,0.14);color:var(--brand-accent-2,#942d20)}
 
-/* ─── FIVE LEVERS (entity map) ───────────────────────────────────────── */
-.lv-map{position:relative;background:#fff;border:1px solid #e3ded9;border-radius:18px;box-shadow:0 40px 80px -45px rgba(17,17,17,0.35)}
-.lv-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 1rem;border-bottom:1px solid #eee9e4;background:#fbfaf9;border-radius:18px 18px 0 0;
-  font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8a8580}
-.lv-top span{display:flex;gap:.3rem}
-.lv-top span i{width:8px;height:8px;border-radius:50%;background:#e2dcd6}
-.lv-canvas{position:relative;height:290px;margin:0 1rem}
-.lv-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.lv-lines line{stroke:#e0c9c4;stroke-width:1.5;stroke-dasharray:4 5;vector-effect:non-scaling-stroke}
-.lv-core,.lv-node{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;transition:box-shadow .25s,background .25s}
-.lv-core{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.85rem 1.15rem;border-radius:16px;background:var(--brand-fg,#111);color:#fff;text-align:center;
-  box-shadow:0 0 0 8px rgba(205,62,45,0.08),0 20px 40px -20px rgba(17,17,17,0.5)}
-.lv-core strong{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.95rem;white-space:nowrap}
-.lv-core small{font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,0.6);white-space:nowrap}
-.lv-node{display:flex;align-items:center;gap:.45rem;padding:.5rem .75rem;border-radius:10px;background:#fff;border:1px solid #e6e1dc;font-size:.75rem;font-weight:600;color:var(--brand-fg,#111);white-space:nowrap;
-  box-shadow:0 10px 24px -18px rgba(17,17,17,0.4)}
-.lv-node svg{width:14px;height:14px;flex:none;fill:none;stroke:var(--brand-accent,#cd3e2d);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.lv-core .ch-pin,.lv-node .ch-pin{top:-.55rem;right:-.6rem;translate:none}
-.lv-foot{position:relative;display:flex;align-items:center;gap:.6rem;margin:0 1rem 1rem;padding:.65rem .85rem;border-radius:10px;background:#f7f6f4;border:1px dashed #d9d2cb;font-size:.72rem;color:#6a6a6a}
-.lv-foot svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--brand-accent,#cd3e2d);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.lv-foot .ch-pin{right:-.6rem}
-.ch-list.lv-list .ch-item:last-child:nth-child(odd){grid-column:1/-1}
-.ch-wrap:has(.ch-item[data-n="1"]:hover) .lv-core,
-.ch-wrap:has(.ch-item[data-n="2"]:hover) [data-n="2"].lv-node,
-.ch-wrap:has(.ch-item[data-n="3"]:hover) [data-n="3"].lv-node,
-.ch-wrap:has(.ch-item[data-n="4"]:hover) [data-n="4"].lv-node,
-.ch-wrap:has(.ch-item[data-n="5"]:hover) .lv-foot{box-shadow:0 0 0 2px rgba(205,62,45,0.35),0 0 0 6px rgba(205,62,45,0.08)}
+/* ─── FIVE LEVERS (bento) ─── */
+.gv-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:2.5rem}
+.gv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.gv-card{display:flex;flex-direction:column;padding:1.6rem;border-radius:20px;background:#fff;border:1px solid #e6e1dc;transition:border-color .25s,box-shadow .25s,transform .25s}
+.gv-card:hover{border-color:#e0c9c4;box-shadow:0 24px 48px -32px rgba(17,17,17,0.35);transform:translateY(-3px)}
+.gv-wide{grid-column:span 2}.gv-full{grid-column:1/-1}
+.gv-top{display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+.gv-n{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--brand-accent,#cd3e2d);color:#fff;font-family:var(--font-display);font-weight:700;font-size:.8rem}
+.gv-lbl{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.gv-card h3{margin:0 0 .5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:700;line-height:1.25;color:var(--brand-fg,#111)}
+.gv-card p{margin:0;font-size:.92rem;line-height:1.65;color:#4a4a4a}
+.gv-card code{font-size:.82em;padding:.05em .3em;border-radius:4px;background:#f3efeb;color:#3a3a3a}
+.gv-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:auto 0 0;padding:1.25rem 0 0;list-style:none}
+.gv-chips li{padding:.35rem .7rem;border-radius:99px;background:#f7f4f1;border:1px solid #ece6e0;font-size:.78rem;font-weight:500;color:#4a4a4a}
+.gv-dark{position:relative;isolation:isolate;overflow:hidden;background:#111;border-color:#111}
+.gv-dark::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(420px 300px at 100% 0%,rgba(205,62,45,0.32),transparent 70%)}
+.gv-dark h3{color:#fff}.gv-dark p{color:rgba(255,255,255,0.75)}.gv-dark .gv-lbl{color:rgba(255,255,255,0.55)}
+.gv-dark code{background:rgba(255,255,255,0.1);color:#ffb3a8}
+.gv-dark a{color:#ff7a68}
+.gv-ent{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-top:auto;padding-top:1.4rem}
+.gv-ent span{padding:.4rem .75rem;border-radius:10px;background:rgba(255,255,255,0.07);border:1px dashed rgba(255,255,255,0.25);font-size:.78rem;color:rgba(255,255,255,0.85)}
+.gv-ent .gv-core{background:var(--brand-accent,#cd3e2d);border:0;color:#fff;font-weight:700}
+.gv-ent em{margin-left:auto;font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;color:#ff7a68}
+.gv-code{margin:auto 0 0;padding:1rem 1.1rem;margin-top:1.25rem;border-radius:12px;background:#111;color:#e8e3de;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;line-height:1.7;white-space:pre-wrap}
+.gv-code span{color:#8a8580}.gv-code b{font-weight:600;color:#ff7a68}
+.gv-full{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:.5rem 2.5rem;align-items:center}
+.gv-full .gv-top,.gv-full h3,.gv-full p{grid-column:1}
+.gv-cycle{grid-column:2;grid-row:1/span 3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:0;padding:0;list-style:none;counter-reset:gv}
+.gv-cycle li{position:relative;padding:.9rem .75rem;border-radius:12px;background:#fdf5f3;border:1px solid #f2dcd7;font-size:.82rem;font-weight:600;text-align:center;color:var(--brand-fg,#111);counter-increment:gv}
+.gv-cycle li::before{content:counter(gv);display:block;margin-bottom:.25rem;font-family:var(--font-display);font-size:.75rem;color:var(--brand-accent,#cd3e2d)}
+.gv-cycle li:not(:last-child)::after{content:'';position:absolute;right:-.45rem;top:50%;width:.4rem;height:2px;background:#e0c9c4}
+@media (max-width:960px){
+  .gv-head{grid-template-columns:1fr;align-items:start}
+  .gv-grid{grid-template-columns:1fr 1fr}
+  .gv-wide{grid-column:1/-1}
+  .gv-full{grid-template-columns:1fr}
+  .gv-cycle{grid-column:1;grid-row:auto;margin-top:1rem}
+}
+@media (max-width:620px){
+  .gv-grid{grid-template-columns:1fr}
+  .gv-cycle{grid-template-columns:1fr 1fr}
+  .gv-cycle li::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){.gv-card{transition:none}.gv-card:hover{transform:none}}
+
+/* ─── CRAWLER ACCESS ─── */
+.ca-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.ca-steps{position:relative;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:1rem}
+.ca-steps::before{content:'';position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:repeating-linear-gradient(#e0c9c4 0 5px,transparent 5px 10px)}
+.ca-steps li{position:relative;display:flex;gap:1rem;align-items:flex-start}
+.ca-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fff;border:1.5px solid var(--brand-accent,#cd3e2d);color:var(--brand-accent,#cd3e2d)}
+.ca-steps li:last-child .ca-ico{background:var(--brand-accent,#cd3e2d);color:#fff}
+.ca-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ca-steps small{display:block;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
+.ca-steps h3{margin:.15rem 0 .3rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.1rem;font-weight:700;color:var(--brand-fg,#111)}
+.ca-steps p{margin:0;font-size:.92rem;line-height:1.6;color:#4a4a4a}
+.ca-panel{padding:1.5rem;border-radius:22px;background:#111;color:#fff;box-shadow:0 40px 80px -45px rgba(17,17,17,0.6)}
+.ca-panel-h{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:1rem;margin-bottom:.4rem;border-bottom:1px dashed rgba(255,255,255,0.16)}
+.ca-panel-h b{font-family:var(--font-display);font-size:1.05rem}
+.ca-panel-h span{font-size:.72rem;padding:.25rem .6rem;border-radius:99px;background:rgba(205,62,45,0.22);color:#ffb3a8;white-space:nowrap}
+.ca-rows{margin:0;padding:0;list-style:none}
+.ca-rows li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:.75rem;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,0.07)}
+.ca-rows code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem;color:#fff}
+.ca-seg{display:inline-flex;padding:3px;border-radius:99px;background:rgba(255,255,255,0.08)}
+.ca-seg i{padding:.25rem .6rem;border-radius:99px;font-style:normal;font-size:.72rem;font-weight:600;color:rgba(255,255,255,0.55)}
+.ca-rows em{font-style:normal;font-size:.72rem;font-weight:600;color:#ff7a68}
+.ca-note{display:flex;gap:.75rem;align-items:flex-start;margin-top:1rem;padding:.85rem 1rem;border-radius:12px;background:rgba(255,255,255,0.05);font-size:.82rem;line-height:1.5;color:rgba(255,255,255,0.7)}
+.ca-note code{flex:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;padding:.2rem .5rem;border-radius:7px;background:rgba(255,122,104,0.12);color:#ff7a68}
+@media (max-width:960px){.ca-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.ca-rows em{display:none}.ca-rows li{grid-template-columns:1fr auto}}
 
 /* ─── INTERNATIONAL (status variant) ─────────────────────────────────── */
 .in-st{font-size:.7rem;font-weight:700;padding:.3rem .6rem;border-radius:999px;background:#f1eeeb;color:#8a8580;white-space:nowrap}
@@ -1288,17 +1329,11 @@ main:has(> .geo-hero:first-child){padding-top:0}
   .ms-grid.ms-5{grid-template-columns:1fr}
   .ms-5 .ms-card:last-child{grid-column:auto}
   .fx-row{grid-template-columns:1fr;gap:.25rem}
-  .lv-canvas{height:250px;margin:0 .5rem}
-  .lv-node{font-size:.68rem;padding:.4rem .55rem}
-  .lv-node svg{display:none}
   .rq-eq{justify-content:flex-start}
 }
 @media (max-width:480px){
   .rs-track.rs-4{padding-left:0}
   .rs-track.rs-4::before{display:none}
-}
-@media (prefers-reduced-motion:reduce){
-  .lv-core,.lv-node,.lv-foot{transition:none}
 }
 /* ─── ANSWER SURFACES ────────────────────────────────────────────────── */
 .as-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:2.5rem}
@@ -1358,64 +1393,9 @@ main:has(> .geo-hero:first-child){padding-top:0}
   .rs-marker{position:relative;left:auto;margin:0 0 -.75rem 1.25rem;width:40px;height:40px}
   .rs-card{padding:1.6rem 1.15rem 1.15rem}
 }
-/* ─── PAGE CHANGES ───────────────────────────────────────────────────── */
-.ch-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
-.ch-side{position:sticky;top:100px}
-.ch-side .pc-h2{margin-bottom:1rem}
-.ch-side .as-intro{margin-bottom:2rem}
-.ch-page{position:relative;background:#fff;border:1px solid #e3ded9;border-radius:16px;box-shadow:0 40px 80px -45px rgba(17,17,17,0.35);overflow:visible}
-.ch-chrome{display:flex;align-items:center;gap:.35rem;padding:.6rem .85rem;border-bottom:1px solid #eee9e4;background:#fbfaf9;border-radius:16px 16px 0 0}
-.ch-chrome i{width:8px;height:8px;border-radius:50%;background:#e2dcd6}
-.ch-chrome .ch-crumb{display:flex;gap:.3rem;margin-left:.6rem}
-.ch-chrome .ch-crumb span{width:34px;height:6px;border-radius:6px;background:#e3ded9}
-.ch-in{display:flex;flex-direction:column;gap:.9rem;padding:1.15rem 1.15rem 1.25rem}
-.ch-el{position:relative;transition:box-shadow .25s,background .25s;border-radius:8px}
-.ch-q{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem;font-weight:700;line-height:1.3;color:var(--brand-fg,#111);padding-right:1.75rem}
-.ch-ans{padding:.7rem .8rem;background:#fdf5f3;border-left:3px solid var(--brand-accent,#cd3e2d);border-radius:0 8px 8px 0}
-.ch-ans .as-bar{background:#ecd3cd}
-.ch-tag{display:inline-block;margin-top:.5rem;font-size:.62rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
-.ch-tbl{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;background:#eee9e4;border-radius:8px}
-.ch-tbl span{height:16px;background:#fff}
-.ch-tbl span:nth-child(-n+3){background:#3a3a3a}
-.ch-author{display:flex;align-items:center;gap:.6rem}
-.ch-author b{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#e2d6cf,#c9bbb2)}
-.ch-author div{flex:1}
-.ch-author .as-bar{width:55%}.ch-author .as-bar + .as-bar{width:35%;margin-top:.35rem}
-.ch-link{display:inline-flex;align-items:center;gap:.4rem;align-self:flex-start;padding:.3rem 1.1rem .3rem .65rem;border-radius:999px;border:1px dashed #d4ccc5;font-size:.68rem;color:#6a6a6a}
-.ch-schema{position:absolute;top:-.6rem;right:1rem;z-index:2;padding:.25rem .55rem;border-radius:6px;background:var(--brand-fg,#111);color:#fff;font:600 .66rem/1.2 ui-monospace,SFMono-Regular,Consolas,monospace}
-.ch-pin{position:absolute;z-index:3;right:-.7rem;top:50%;translate:0 -50%;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
-  background:#fff;border:2px solid var(--brand-accent,#cd3e2d);color:var(--brand-accent,#cd3e2d);font-size:.66rem;font-weight:700;transition:transform .25s,background .25s,color .25s}
-.ch-schema .ch-pin{right:auto;left:-.75rem}
-
-.ch-list{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0;padding:0;list-style:none}
-.ch-item{position:relative;padding:1.35rem 1.35rem 1.4rem;background:#fff;border:1px solid #e6e1dc;border-radius:16px;transition:border-color .25s,box-shadow .25s,transform .25s}
-.ch-item:hover{border-color:#e0c9c4;box-shadow:0 24px 48px -32px rgba(17,17,17,0.35);transform:translateY(-3px)}
-.ch-n{display:grid;place-items:center;width:30px;height:30px;margin-bottom:.9rem;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff;font-size:.78rem;font-weight:700}
-.ch-item h3{margin:0 0 .45rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:700;line-height:1.3;color:var(--brand-fg,#111)}
-.ch-item p{margin:0;font-size:.9rem;line-height:1.6;color:#4a4a4a}
-.ch-item code{font-size:.82em;padding:.05em .3em;border-radius:4px;background:#f3efeb;color:#3a3a3a}
-.ch-item q{color:var(--brand-fg,#111);font-weight:500}
-
-/* link list hover to page pins */
-.ch-wrap:has(.ch-item[data-n="1"]:hover) .ch-pin[data-n="1"],
-.ch-wrap:has(.ch-item[data-n="2"]:hover) .ch-pin[data-n="2"],
-.ch-wrap:has(.ch-item[data-n="3"]:hover) .ch-pin[data-n="3"],
-.ch-wrap:has(.ch-item[data-n="4"]:hover) .ch-pin[data-n="4"],
-.ch-wrap:has(.ch-item[data-n="5"]:hover) .ch-pin[data-n="5"],
-.ch-wrap:has(.ch-item[data-n="6"]:hover) .ch-pin[data-n="6"]{background:var(--brand-accent,#cd3e2d);color:#fff;transform:scale(1.25)}
-.ch-wrap:has(.ch-item[data-n="1"]:hover) .ch-el[data-n="1"],
-.ch-wrap:has(.ch-item[data-n="2"]:hover) .ch-el[data-n="2"],
-.ch-wrap:has(.ch-item[data-n="3"]:hover) .ch-el[data-n="3"],
-.ch-wrap:has(.ch-item[data-n="5"]:hover) .ch-el[data-n="5"],
-.ch-wrap:has(.ch-item[data-n="6"]:hover) .ch-el[data-n="6"]{box-shadow:0 0 0 2px rgba(205,62,45,0.35),0 0 0 6px rgba(205,62,45,0.08)}
 @media (max-width:960px){
   .as-head{grid-template-columns:1fr;align-items:start}
-  .ch-wrap{grid-template-columns:1fr}
-  .ch-side{position:static}
-  .lv-map{max-width:460px}
 }
-@media (max-width:760px){.ch-list{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.ch-item,.ch-pin,.ch-el{transition:none}.ch-item:hover{transform:none}}
 /* ─── SHARED (lower sections) ────────────────────────────────────────── */
 .x-ico{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:11px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
 .x-ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -2690,8 +2670,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p class="geo-kicker"><span class="geo-kicker-dot" aria-hidden="true"></span>GEO Services (Generative Engine Optimization)</p>
           <h1 id="hero-heading">Get <span class="geo-mark">Recommended</span> by ChatGPT, Gemini and Perplexity</h1>
           <p class="geo-def">Generative engine optimization (GEO) is the work of making AI assistants such as ChatGPT, Gemini, Perplexity and Claude know your company accurately and recommend it when buyers ask for suppliers. It combines consistent company facts, citable content and independent mentions.</p>
-          <p class="geo-lede">When a buyer asks an AI tool "who are the best suppliers of this in the UK?", the answer is not ten blue links. It is a short list of names. GEO is how you earn <strong>a place on that list, in every market where you sell</strong>.</p>
-          <p class="geo-lede">Growth Torque starts by finding out what AI tools say about you today, why competitors are named instead and which sources they trust.</p>
           <div class="geo-actions"><a href="../audit.html" class="btn btn-primary">Get My Free GEO Check<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="../contact.html#book-call" class="btn btn-outline">Book a Strategy Call</a></div>
           <ol class="geo-steps" aria-label="How GEO works">
             <li><span class="n">01</span><span class="t">See what AI says</span><span class="d">Buyer prompts tested in four AI tools, per market.</span></li>
@@ -2767,31 +2745,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </ol>
 </div></section>
 <section class="pc-section" id="what-are-the-five-levers-of-geo" aria-labelledby="what-are-the-five-levers-of-geo-h"><div class="pc-container">
-<div class="ch-wrap">
-<div class="ch-side reveal">
+<div class="gv-head reveal">
 <h2 class="pc-h2" id="what-are-the-five-levers-of-geo-h">What are the five levers of GEO?</h2>
 <p class="as-intro">AI tools build a picture of your company from everything they can find. Five levers decide whether that picture is clear, trusted and current.</p>
-<div class="lv-map" aria-hidden="true">
-<div class="lv-top">How AI tools see you<span><i></i><i></i><i></i></span></div>
-<div class="lv-canvas">
-<svg class="lv-lines" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="50" x2="24" y2="16"/><line x1="50" y1="50" x2="76" y2="16"/><line x1="50" y1="50" x2="24" y2="84"/><line x1="50" y1="50" x2="76" y2="84"/></svg>
-<span class="lv-node" data-n="2" style="--x:24%;--y:16%"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Your pages<span class="ch-pin" data-n="2">2</span></span>
-<span class="lv-node" data-n="3" style="--x:76%;--y:16%"><svg viewBox="0 0 24 24"><path d="M4 22h14a2 2 0 0 0 2-2V4H8v16a2 2 0 0 1-4 0v-9h4"/><path d="M12 8h4"/><path d="M12 12h4"/></svg>Trade press<span class="ch-pin" data-n="3">3</span></span>
-<span class="lv-core" style="--x:50%;--y:50%"><small>Entity</small><strong>Your company</strong><span class="ch-pin" data-n="1">1</span></span>
-<span class="lv-node" data-n="4" style="--x:24%;--y:84%"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><path d="M9 14h.01"/><path d="M15 14h.01"/></svg>AI crawlers<span class="ch-pin" data-n="4">4</span></span>
-<span class="lv-node" data-n="3" style="--x:76%;--y:84%"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>Reviews</span>
 </div>
-<div class="lv-foot"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>Retested monthly, errors traced to source<span class="ch-pin" data-n="5">5</span></div>
-</div>
-</div>
-<ol class="ch-list lv-list">
-<li class="ch-item reveal" data-n="1"><span class="ch-n" aria-hidden="true">1</span><h3>Entity clarity</h3><p>AI tools build a picture of your company from many sources. If your name, services, location or leadership differ between your website, profiles and directories, the picture blurs. We align them and add <code>Organization</code> schema with <code>sameAs</code> links to every official profile.</p></li>
-<li class="ch-item reveal" data-n="2"><span class="ch-n" aria-hidden="true">2</span><h3>Citable content</h3><p>AI tools quote specifics: numbers, standards, specification tables, definitions and case study results. We publish original, expert-reviewed pages built from your own data and experience. The method links to <a href="semantic-seo.html">semantic SEO</a>.</p></li>
-<li class="ch-item reveal" data-n="3"><span class="ch-n" aria-hidden="true">3</span><h3>Independent mentions</h3><p>What others say about you carries weight. We earn mentions in trade publications, industry directories and associations, review platforms and relevant professional communities, through genuine contributions and never spam. See <a href="../blog/how-ai-shortlists-b2b-vendors.html">How AI Tools Shortlist B2B Vendors</a>.</p></li>
-<li class="ch-item reveal" data-n="4"><span class="ch-n" aria-hidden="true">4</span><h3>Crawl access</h3><p>Pages that AI crawlers cannot reach cannot be cited. We review robots.txt and firewall rules for AI search crawlers such as <code>OAI-SearchBot</code>, <code>PerplexityBot</code> and <code>ClaudeBot</code>, and you decide what to allow. We may add an llms.txt file, but we treat it as optional because, as far as we know, no major AI provider has confirmed that it changes answers.</p></li>
-<li class="ch-item reveal" data-n="5"><span class="ch-n" aria-hidden="true">5</span><h3>Monitoring and correction</h3><p>We repeat the tests monthly, trace wrong statements to their sources, fix them and confirm the fix in the next cycle.</p></li>
+<ol class="gv-grid">
+<li class="gv-card gv-dark gv-wide reveal"><div class="gv-top"><span class="gv-n">01</span><span class="gv-lbl">Lever 1</span></div><h3>Entity clarity</h3><p>AI tools build a picture of your company from many sources. If your name, services, location or leadership differ between your website, profiles and directories, the picture blurs. We align them and add <code>Organization</code> schema with <code>sameAs</code> links to every official profile.</p><div class="gv-ent" aria-hidden="true"><span class="gv-core">Your company</span><span>Website</span><span>LinkedIn</span><span>Directories</span><span>Profiles</span><em>sameAs</em></div></li>
+<li class="gv-card  reveal"><div class="gv-top"><span class="gv-n">02</span><span class="gv-lbl">Lever 2</span></div><h3>Citable content</h3><p>AI tools quote specifics: numbers, standards, specification tables, definitions and case study results. We publish original, expert-reviewed pages built from your own data and experience. The method links to <a href="semantic-seo.html">semantic SEO</a>.</p><ul class="gv-chips" aria-hidden="true"><li>Numbers</li><li>Standards</li><li>Spec tables</li><li>Definitions</li><li>Case study results</li></ul></li>
+<li class="gv-card  reveal"><div class="gv-top"><span class="gv-n">03</span><span class="gv-lbl">Lever 3</span></div><h3>Independent mentions</h3><p>What others say about you carries weight. We earn mentions in trade publications, industry directories and associations, review platforms and relevant professional communities, through genuine contributions and never spam. See <a href="../blog/how-ai-shortlists-b2b-vendors.html">How AI Tools Shortlist B2B Vendors</a>.</p><ul class="gv-chips" aria-hidden="true"><li>Trade publications</li><li>Directories</li><li>Associations</li><li>Review platforms</li><li>Communities</li></ul></li>
+<li class="gv-card gv-wide reveal"><div class="gv-top"><span class="gv-n">04</span><span class="gv-lbl">Lever 4</span></div><h3>Crawl access</h3><p>Pages that AI crawlers cannot reach cannot be cited. We review robots.txt and firewall rules for AI search crawlers such as <code>OAI-SearchBot</code>, <code>PerplexityBot</code> and <code>ClaudeBot</code>, and you decide what to allow. We may add an llms.txt file, but we treat it as optional because, as far as we know, no major AI provider has confirmed that it changes answers.</p><pre class="gv-code" aria-hidden="true"><span># robots.txt</span>
+User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+<b>&rarr; you decide what to allow</b></pre></li>
+<li class="gv-card gv-full reveal"><div class="gv-top"><span class="gv-n">05</span><span class="gv-lbl">Lever 5</span></div><h3>Monitoring and correction</h3><p>We repeat the tests monthly, trace wrong statements to their sources, fix them and confirm the fix in the next cycle.</p><ol class="gv-cycle" aria-hidden="true"><li>Test monthly</li><li>Trace to source</li><li>Fix</li><li>Confirm next cycle</li></ol></li>
 </ol>
-</div>
 </div></section>
 <section class="pc-section pc-alt" id="how-does-geo-work-for-international-markets" aria-labelledby="how-does-geo-work-for-international-markets-h"><div class="pc-container">
 <div class="x-split">
@@ -2849,6 +2817,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 <section class="pc-section" id="how-we-handle-ai-crawler-access" aria-labelledby="how-we-handle-ai-crawler-access-h"><div class="pc-container">
 <div class="as-head reveal"><h2 class="pc-h2" id="how-we-handle-ai-crawler-access-h">How we handle AI crawler access</h2><p class="as-intro">Pages that AI crawlers cannot reach cannot be cited. We review robots.txt and firewall rules for AI search crawlers such as OAI-SearchBot, PerplexityBot and ClaudeBot, and you decide what to allow.</p></div>
+<div class="ca-grid">
+<ol class="ca-steps">
+<li class="reveal"><span class="ca-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><div><small>Step 1</small><h3>We review robots.txt</h3><p>We check which AI search crawlers your robots.txt lets in.</p></div></li>
+<li class="reveal"><span class="ca-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></span><div><small>Step 2</small><h3>We check firewall rules</h3><p>We look for firewall rules that block AI search crawlers.</p></div></li>
+<li class="reveal"><span class="ca-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><div><small>Step 3</small><h3>You decide what to allow</h3><p>Access is your choice. We show you what each crawler can reach today.</p></div></li>
+</ol>
+<div class="ca-panel reveal" aria-hidden="true">
+<div class="ca-panel-h"><b>AI crawler access</b><span>robots.txt + firewall</span></div>
+<ul class="ca-rows"><li><code>OAI-SearchBot</code><span class="ca-seg"><i>Allow</i><i>Block</i></span><em>Your call</em></li><li><code>PerplexityBot</code><span class="ca-seg"><i>Allow</i><i>Block</i></span><em>Your call</em></li><li><code>ClaudeBot</code><span class="ca-seg"><i>Allow</i><i>Block</i></span><em>Your call</em></li></ul>
+<div class="ca-note"><code>llms.txt</code><span>Optional. As far as we know, no major AI provider has confirmed it changes answers.</span></div>
+</div>
+</div>
 </div></section>
 <section class="pc-section pc-alt" id="what-can-geo-not-promise" aria-labelledby="what-can-geo-not-promise-h"><div class="pc-container">
 <div class="x-split">

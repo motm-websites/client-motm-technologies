@@ -1237,9 +1237,18 @@ main:has(> .ab-hero:first-child){padding-top:0}
 
 /* limits */
 .lm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
-.lm-card{display:flex;flex-direction:column;gap:1rem;padding:1.5rem;border-radius:18px;background:#fff;border:1px solid #e6e1dc}
+.lm-card{display:flex;flex-direction:column;padding:1.5rem;border-radius:18px;background:#fff;border:1px solid #e6e1dc;border-top:3px solid #e0a94a;transition:transform .25s,box-shadow .25s}
+.lm-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(0,0,0,0.25)}
+.lm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
+.lm-top i{font-style:normal;font-family:var(--font-display);font-weight:700;font-size:1.4rem;color:#ece7e3}
 .lm-card .ab-ico{background:#fff6e6;color:#b7791f}
-.lm-card p{margin:0;font-size:.98rem;line-height:1.65;color:#3d3d3d}
+.lm-card h3{margin:0 0 .5rem;font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--brand-fg,#111)}
+.lm-card p{margin:0;font-size:.95rem;line-height:1.65;color:#3d3d3d}
+.lm-fix{margin-top:auto;padding:1rem;border-radius:12px;background:#f7f6f4}
+.lm-card > p{margin-bottom:1.25rem}
+.lm-fix small{display:block;margin-bottom:.3rem;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.lm-fix p{font-size:.88rem;color:#4a4a4a}
+@media (prefers-reduced-motion:reduce){.lm-card{transition:none}.lm-card:hover{transform:none}}
 
 /* repeat it yourself */
 .rt-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none;counter-reset:rt}
@@ -2335,7 +2344,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p class="ab-kicker"><i aria-hidden="true"></i>AI Visibility Benchmark (Research)</p>
           <h1 id="hero-heading">Growth Torque B2B AI Visibility <em>Benchmark</em>: Method</h1>
           <p class="ab-def">The Growth Torque AI Visibility Benchmark is a published method for measuring how often AI assistants name a company when buyers ask for suppliers. Each company is tested with 40 buyer questions, run 3 times in each of 4 AI tools, and scored for mention, citation, accuracy and position.</p>
-          <p class="ab-lead">Most claims about AI visibility cannot be checked. We publish the method so you can inspect it, repeat it and challenge it. Published data is the kind of original source other sites and AI tools can cite.</p>
           <div class="ab-actions"><a href="#how-was-the-study-designed" class="btn btn-primary">Inspect the Method<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a><a href="../audit.html" class="btn btn-outline">Get My Free AI Visibility Check</a></div>
         </div>
         <div class="bv-visual"><div class="bv-panel"><div class="bv-head"><span class="bv-dots"><i></i><i></i><i></i></span><b>Benchmark report</b><span class="bv-live"><i></i>Monthly</span></div><ul class="bv-facts"><li><b>40</b><small>questions</small></li><li><b>4</b><small>AI tools</small></li><li><b>3</b><small>runs each</small></li><li><b>480</b><small>answers</small></li></ul><p class="bv-status"><b>Results status:</b> first dataset in preparation. We publish results only from completed runs.</p><div class="bv-tools"><span>ChatGPT</span><span>Gemini</span><span>Perplexity</span><span>Claude</span></div></div><div class="bv-card bv-card-method"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg></span><span><b>Method published</b><small>Inspect, repeat, challenge</small></span></div><div class="bv-card bv-card-cite"><span class="ab-ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><span><b>Method published</b><small>Inspect, repeat, challenge</small></span><em>Open</em></div></div>
@@ -2406,11 +2414,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec" id="what-are-the-limits-of-this-study" aria-labelledby="what-are-the-limits-of-this-study-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Limits</p><h2 class="ab-h2" id="what-are-the-limits-of-this-study-h">What are the limits of this study?</h2></div><p class="ab-lead">Read every figure with these three caveats in mind.</p></div>
+<div class="ab-head reveal"><div><p class="ab-eyebrow">Limits</p><h2 class="ab-h2" id="what-are-the-limits-of-this-study-h">What are the limits of this study?</h2></div><p class="ab-lead">Read every figure with these three caveats in mind, and how each one is handled.</p></div>
 <ul class="lm-grid reveal">
-<li class="lm-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><p>AI answers vary between runs, tools and model versions, so every figure is a snapshot with a date.</p></li>
-<li class="lm-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><p>Tools with live web search may answer differently from tools without it.</p></li>
-<li class="lm-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><p>Correlation is not proof: pages that rank well may differ from competitors in many ways at once.</p></li>
+<li class="lm-card"><div class="lm-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><i>01</i></div><h3>Answers change between runs</h3><p>AI answers vary between runs, tools and model versions, so every figure is a snapshot with a date.</p><div class="lm-fix"><small>How we account for it</small><p>Each prompt runs three times, and runs repeat monthly so trends, not single snapshots, are reported.</p></div></li>
+<li class="lm-card"><div class="lm-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><i>02</i></div><h3>Web search changes answers</h3><p>Tools with live web search may answer differently from tools without it.</p><div class="lm-fix"><small>How we account for it</small><p>Each answer is logged with the tool, model version, date and whether web search was on.</p></div></li>
+<li class="lm-card"><div class="lm-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><i>03</i></div><h3>Correlation is not proof</h3><p>Pages that rank well may differ from competitors in many ways at once.</p><div class="lm-fix"><small>How to read it</small><p>Treat a pattern as a lead to test, not as the cause.</p></div></li>
 </ul>
 </div></section>
 

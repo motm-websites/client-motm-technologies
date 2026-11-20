@@ -1578,14 +1578,29 @@ main:has(> .ab-hero:first-child){padding-top:0}
 
 /* international */
 .in-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
-.in-card{padding:1.75rem;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 40px 80px -50px rgba(17,17,17,0.4)}
-.in-card > small{display:block;margin-bottom:1rem;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a8580}
-.in-markets{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.5rem;padding:0;list-style:none}
-.in-markets li{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .85rem;border-radius:999px;background:#f7f6f4;border:1px solid #ebe5df;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.92rem;font-weight:600;color:var(--brand-fg,#111)}
-.in-markets li::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--brand-accent,#cd3e2d)}
-.in-checks{display:flex;flex-direction:column;gap:.6rem;margin:0;padding:1.25rem 0 0;list-style:none;border-top:1px solid #f0ece8}
-.in-checks li{display:flex;align-items:center;gap:.7rem;font-size:.95rem;color:#3d3d3d}
-.in-checks .ab-svg{width:18px;height:18px;flex:none;color:#2f9a5a}
+.in-diff{margin:1.5rem 0 1.75rem;padding:0;list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.in-diff li{display:flex;align-items:center;gap:.9rem;padding:.85rem 1rem;border-radius:14px;background:#fff;border:1px solid #e6e1dc;font-weight:500;color:var(--brand-fg,#111)}
+.in-diff b{font-family:var(--font-display);font-size:.8rem;color:var(--brand-accent,#cd3e2d)}
+.in-link{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;color:var(--brand-accent,#cd3e2d);text-decoration:none}
+.in-link:hover{text-decoration:underline}
+.in-link svg,.in-markets a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.in-link:hover svg,.in-markets a:hover svg{transform:translateX(3px)}
+.in-card{position:relative;isolation:isolate;overflow:hidden;padding:1.75rem;border-radius:24px;background:#111;color:#fff;box-shadow:0 40px 80px -45px rgba(17,17,17,0.6)}
+.in-card::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(420px 300px at 100% 0%,rgba(205,62,45,0.3),transparent 70%)}
+.in-card-h{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:1rem;margin-bottom:.5rem;border-bottom:1px dashed rgba(255,255,255,0.16)}
+.in-card-h b{font-family:var(--font-display);font-size:1.05rem}
+.in-card-h span{font-size:.72rem;padding:.25rem .6rem;border-radius:99px;background:rgba(205,62,45,0.22);color:#ffb3a8}
+.in-markets{margin:0;padding:0;list-style:none}
+.in-markets li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.85rem;padding:.75rem 0;border-bottom:1px solid rgba(255,255,255,0.07);font-size:.95rem}
+.in-markets code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;padding:.25rem .5rem;border-radius:7px;background:rgba(255,122,104,0.12);color:#ff7a68}
+.in-markets em{font-style:normal;font-size:.78rem;color:rgba(255,255,255,0.5)}
+.in-markets a{display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;font-weight:600;color:#fff;text-decoration:none}
+.in-markets a:hover{color:#ff7a68}
+.in-checks{display:flex;flex-direction:column;gap:.55rem;margin:1.25rem 0 0;padding:0;list-style:none}
+.in-checks li{display:flex;align-items:center;gap:.7rem;font-size:.92rem;color:rgba(255,255,255,0.85)}
+.in-checks .ab-svg{width:18px;height:18px;flex:none;color:#5fd08a}
+@media (max-width:620px){.in-markets em{display:none}}
+@media (prefers-reduced-motion:reduce){.in-link svg,.in-markets a svg{transition:none}}
 
 /* timing + measurement */
 .tm-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,4vw,3.5rem);align-items:stretch}
@@ -1637,6 +1652,21 @@ main:has(> .ab-hero:first-child){padding-top:0}
 .np-alt .ab-svg{flex:none;color:var(--brand-accent,#cd3e2d)}
 .rq-alt{margin:1.25rem 0 0;font-size:.92rem;color:rgba(255,255,255,0.65)}
 .ab-sec .rq-alt a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* india regions */
+.rg-grid{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.rg-card{display:flex;flex-direction:column;padding:1.5rem;border-radius:18px;background:#fff;border:1px solid #e6e1dc;transition:border-color .25s,transform .25s}
+.rg-card:hover{border-color:rgba(205,62,45,0.35);transform:translateY(-4px)}
+.rg-top{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.rg-top h3{margin:0;font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--brand-fg,#111)}
+.rg-top .ab-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rg-hubs{margin:0 0 1.25rem;padding-bottom:1.1rem;border-bottom:1px dashed #e6e1dc;font-size:.95rem;font-weight:500;line-height:1.5;color:#2a2a2a}
+.rg-card small{display:block;margin-bottom:.55rem;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-accent,#cd3e2d)}
+.rg-tags{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.35rem}
+.rg-tags li{padding:.3rem .65rem;border-radius:99px;background:#f7f4f1;font-size:.8rem;color:#4a4a4a}
+@media (max-width:1060px){.rg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.rg-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rg-card{transition:none}.rg-card:hover{transform:none}}
 
 @media (max-width:1060px){
   .jr-grid{grid-template-columns:1fr}
@@ -2874,27 +2904,47 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec ab-warm" id="b2b-lead-generation-in-india" aria-labelledby="b2b-lead-generation-in-india-h"><div class="ab-wrap">
 <div class="ab-head reveal"><div><p class="ab-eyebrow">India</p><h2 class="ab-h2" id="b2b-lead-generation-in-india-h">B2B lead generation in India</h2></div><p class="ab-lead">India&rsquo;s B2B buyers research in English, in regional contexts and in industry-specific language. A buyer in a Pune engineering cluster, a Bengaluru software firm and a Delhi NCR logistics company do not search the same way. We research the questions, directories and marketplaces each audience uses, then build pages and outreach around them.</p></div>
-<div class="pc-table-wrap reveal"><table class="pc-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Region</th><th scope="col" role="columnheader">Typical industrial and business hubs</th><th scope="col" role="columnheader">What we research</th></tr></thead><tbody role="rowgroup">
-<tr role="row"><td role="rowheader">West</td><td role="cell" data-label="Typical industrial and business hubs">Pune, Mumbai, Ahmedabad</td><td role="cell" data-label="What we research">Engineering, automotive, chemicals and export buyers</td></tr>
-<tr role="row"><td role="rowheader">South</td><td role="cell" data-label="Typical industrial and business hubs">Bengaluru, Chennai, Hyderabad, Coimbatore</td><td role="cell" data-label="What we research">Software, electronics, manufacturing and pharma buyers</td></tr>
-<tr role="row"><td role="rowheader">North</td><td role="cell" data-label="Typical industrial and business hubs">Delhi NCR, Ludhiana</td><td role="cell" data-label="What we research">Industrial, textiles, logistics and services buyers</td></tr>
-<tr role="row"><td role="rowheader">East</td><td role="cell" data-label="Typical industrial and business hubs">Kolkata</td><td role="cell" data-label="What we research">Heavy industry, trade and services buyers</td></tr>
-</tbody></table></div>
+<ul class="rg-grid">
+<li class="rg-card reveal"><div class="rg-top"><span class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>West</h3></div>
+<p class="rg-hubs">Pune, Mumbai, Ahmedabad</p>
+<small>Buyers we research</small><ul class="rg-tags"><li>Engineering</li><li>Automotive</li><li>Chemicals</li><li>Export</li></ul></li>
+<li class="rg-card reveal"><div class="rg-top"><span class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>South</h3></div>
+<p class="rg-hubs">Bengaluru, Chennai, Hyderabad, Coimbatore</p>
+<small>Buyers we research</small><ul class="rg-tags"><li>Software</li><li>Electronics</li><li>Manufacturing</li><li>Pharma</li></ul></li>
+<li class="rg-card reveal"><div class="rg-top"><span class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>North</h3></div>
+<p class="rg-hubs">Delhi NCR, Ludhiana</p>
+<small>Buyers we research</small><ul class="rg-tags"><li>Industrial</li><li>Textiles</li><li>Logistics</li><li>Services</li></ul></li>
+<li class="rg-card reveal"><div class="rg-top"><span class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>East</h3></div>
+<p class="rg-hubs">Kolkata</p>
+<small>Buyers we research</small><ul class="rg-tags"><li>Heavy industry</li><li>Trade</li><li>Services</li></ul></li>
+</ul>
 </div></section>
 
 <section class="ab-sec" id="does-inbound-lead-generation-work-in-international-markets" aria-labelledby="does-inbound-lead-generation-work-in-international-markets-h"><div class="ab-wrap in-grid">
 <div class="reveal">
 <p class="ab-eyebrow">International</p>
 <h2 class="ab-h2" id="does-inbound-lead-generation-work-in-international-markets-h">Does inbound lead generation work in international markets?</h2>
-<p class="ab-lead">Yes, when each market is treated as its own audience. Buyers in the UK, the UAE, Australia, the USA or Singapore use different terms, trust different directories and see different AI answers. We research and write per market, connect versions with hreflang and report leads by country. The method is in <a href="blog/international-seo-b2b.html">International SEO for B2B</a>.</p>
+<p class="ab-lead"><strong>Yes, when each market is treated as its own audience.</strong> Buyers in the UK, the UAE, Australia, the USA or Singapore differ in three ways:</p>
+<ul class="in-diff">
+<li><b>01</b>They use different terms</li>
+<li><b>02</b>They trust different directories</li>
+<li><b>03</b>They see different AI answers</li>
+</ul>
+<a class="in-link" href="blog/international-seo-b2b.html">Read the method: International SEO for B2B<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
 </div>
-<div class="in-card reveal" aria-hidden="true">
-<small>Each market is its own audience</small>
-<ul class="in-markets"><li>UK</li><li>UAE</li><li>Australia</li><li>USA</li><li>Singapore</li></ul>
+<div class="in-card reveal">
+<div class="in-card-h"><b>One version per market</b><span>hreflang</span></div>
+<ul class="in-markets">
+<li><code>en-GB</code><span>United Kingdom</span><a href="market/uk.html">Market page<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+<li><code>en-AE</code><span>UAE and GCC</span><a href="market/uae-and-gcc.html">Market page<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+<li><code>en-AU</code><span>Australia</span><em>Researched per market</em></li>
+<li><code>en-US</code><span>USA</span><em>Researched per market</em></li>
+<li><code>en-SG</code><span>Singapore</span><em>Researched per market</em></li>
+</ul>
 <ul class="in-checks">
-<li><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Research and writing per market</li>
-<li><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Versions connected with hreflang</li>
-<li><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Leads reported by country</li>
+<li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg>Research and writing per market</li>
+<li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg>Versions connected with hreflang</li>
+<li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg>Leads reported by country</li>
 </ul>
 </div>
 </div></section>
