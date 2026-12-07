@@ -1617,6 +1617,9 @@ main:has(> .ab-hero:first-child){padding-top:0}
 <!-- OpenAI Pixel -->
 <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Sa8RyPCg4dBVoCcQN99Q2G",debug:true});</script>
 <!-- End OpenAI Pixel -->
+<!-- OpenAI Pixel: lead_created -->
+<script>!function(w){if(w.__oaiqLeadTracking||typeof w.fetch!="function")return;w.__oaiqLeadTracking=1;var f=w.fetch,sent={},n=0;w.fetch=function(input,init){var p=f.apply(w,arguments);try{var u=new URL(typeof input=="string"?input:input&&input.url||String(input),location.href),m=String(init&&init.method||input&&input.method||"GET").toUpperCase();if(m=="POST"&&u.origin+u.pathname.replace(/\/$/,"")=="https://studio.forgegrowth.agency/api/leads"){var k=init&&typeof init.body=="string"?init.body:"#"+n++;p.then(function(r){try{if(r&&r.ok&&!sent[k]&&typeof w.oaiq=="function"){sent[k]=1;w.oaiq("measure","lead_created",{type:"customer_action"})}}catch(e){}},function(){})}}catch(e){}return p}}(window);</script>
+<!-- End OpenAI Pixel: lead_created -->
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
