@@ -1,11 +1,12 @@
 name: Google Tag Manager
 
-# The site has no shared layout, so GTM is added to every page by scripts/inject-gtm.js.
+# The site has no shared layout, so GTM is added to every page by scripts/inject-gtm.js
+# and the OpenAI Pixel by scripts/inject-openai-pixel.js (same job, so one commit for both).
 # Runs on every push (covers newly published pSEO pages) and daily as a safety net.
 on:
   push:
     branches: [main]
-    paths: ["**.html", "scripts/inject-gtm.js"]
+    paths: ["**.html", "scripts/inject-gtm.js", "scripts/inject-openai-pixel.js"]
   schedule:
     - cron: "15 0 * * *"   # daily, 00:15 UTC
   workflow_dispatch:
@@ -27,12 +28,14 @@ jobs:
           node-version: "20"
       - run: node scripts/inject-gtm.js --test
       - run: node scripts/inject-gtm.js
+      - run: node scripts/inject-openai-pixel.js --test
+      - run: node scripts/inject-openai-pixel.js
       - name: Commit if changed
         run: |
           git diff --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add -A -- '*.html'
-          git commit -m "chore: add Google Tag Manager to new pages"
+          git commit -m "chore: add Google Tag Manager and OpenAI Pixel to new pages"
           git pull --rebase origin main
           git push
