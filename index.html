@@ -375,7 +375,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       );
     }
     #home-hero{background:#0d0f14}
-    #home-hero .page-hero-bg{background-image:url('assets/home-hero-team.jpg');background-size:cover;background-position:right center;transform:none}
+    #home-hero .page-hero-bg{background-image:none;transform:none}
+    /* hero photo is a real <img> (AVIF/WebP/JPEG) so it is discovered early; cover + right center reproduces the former background crop */
+    #home-hero .page-hero-bg img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:right center}
     /* nudge the photo right: the layer extends 6% past the right edge (hero clips overflow), left edge stays at 0 so cover still fills it */
     #home-hero .page-hero-bg{right:-6%}
     #home-hero .page-hero-scrim{display:block;background:linear-gradient(90deg,rgba(10,11,15,0.84) 0%,rgba(10,11,15,0.74) 34%,rgba(10,11,15,0.6) 48%,rgba(10,11,15,0.3) 58%,rgba(10,11,15,0) 68%)}
@@ -3216,7 +3218,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- HERO -->
     <section class="page-hero hh-hero" id="home-hero" aria-labelledby="hero-heading">
-      <div class="page-hero-bg" aria-hidden="true"></div>
+      <div class="page-hero-bg" aria-hidden="true"><picture><source type="image/avif" srcset="assets/home-hero-team.avif"><source type="image/webp" srcset="assets/home-hero-team.webp"><img src="assets/home-hero-team.jpg" alt="" width="1600" height="901" fetchpriority="high" loading="eager" decoding="async"></picture></div>
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="page-hero-content">
         <div class="container">
