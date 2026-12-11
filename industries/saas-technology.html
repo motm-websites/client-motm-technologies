@@ -1032,6 +1032,21 @@ main:has(> .sa-hero:first-child){padding-top:0}
 .ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 .ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
 .ab-head .ab-lead{margin:0}
+/* section heading block: icon pill + accented h2 + divider (font sizes unchanged) */
+.ab-title{position:relative;padding-bottom:1.6rem;border-bottom:1px solid #e6e1dc}
+.ab-title::after{content:'';position:absolute;left:0;bottom:-1px;width:64px;height:2px;border-radius:2px;background:var(--brand-accent,#cd3e2d)}
+.ab-head > .ab-title + .ab-lead{padding-bottom:1.6rem}
+.ab-tag{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.1rem;padding:.3rem .9rem .3rem .3rem;border-radius:999px;background:#fdf5f3;border:1px solid #f2dcd7}
+.ab-tag .ab-eyebrow{margin:0}
+.ab-tag .ab-eyebrow::before{display:none}
+.ab-tag-ico{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff}
+.ab-tag-ico .ab-svg{width:14px;height:14px}
+.ab-tag-q{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.9rem;font-weight:700;line-height:1}
+.ab-title .ab-h2 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-dark .ab-title{border-bottom-color:rgba(255,255,255,0.14)}
+.ab-dark .ab-tag{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.14)}
+.ab-dark .ab-tag .ab-eyebrow{color:#ff7a68}
+.ab-dark .ab-title .ab-h2 em{color:#ff7a68}
 .ab-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
 .ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
 .ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1053,10 +1068,8 @@ main:has(> .sa-hero:first-child){padding-top:0}
 .sa-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
   font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
 .sa-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
-.sa-hero h1{margin:0 0 1.4rem;max-width:15ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.02;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
-.sa-hero h1 em{position:relative;font-style:normal;color:var(--brand-accent);white-space:nowrap}
-.sa-hero h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
-  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+.sa-hero h1{margin:0 0 1.25rem;max-width:18ch;font-family:var(--font-display);font-size:clamp(1.9rem,3.4vw,2.75rem);font-weight:700;line-height:1.15;letter-spacing:-0.02em;color:var(--brand-fg,#111)}
+.sa-hero h1 em{font-style:normal;color:var(--brand-accent);white-space:nowrap}
 @keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
 .sa-hero .ab-lead{margin:0}
 .sa-visual{position:relative;padding:2.75rem 1.5rem 2.75rem 2rem}
@@ -1101,7 +1114,7 @@ main:has(> .sa-hero:first-child){padding-top:0}
   .sa-hero .ab-actions{gap:.5rem}
   .sa-hero .ab-actions .btn{flex:1 1 100%;width:auto;justify-content:center}
 }
-@media (max-width:560px){.sa-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}.sa-hero h1 em{white-space:normal}}
+@media (max-width:560px){.sa-hero h1{font-size:clamp(1.75rem,7.5vw,2.15rem)}.sa-hero h1 em{white-space:normal}}
 
 /* search patterns */
 .sp-list{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none}
@@ -1130,15 +1143,38 @@ main:has(> .sa-hero:first-child){padding-top:0}
 .bd-card.is-dark .ab-ico{background:rgba(205,62,45,0.22);color:#ff8a7a}
 
 /* proof checklist */
-.pf-board{border-radius:20px;background:#fff;border:1px solid #e3ded9;box-shadow:0 40px 80px -50px rgba(17,17,17,0.35);overflow:hidden}
-.pf-board-h{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.4rem;border-bottom:1px solid #eee9e4;background:#fbfaf9;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.9rem;font-weight:700}
-.pf-board-h span{font-family:var(--font-body,'Inter',sans-serif);font-size:.72rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;background:#e9f5ef;color:#2f7a55}
-.pf-list{margin:0;padding:0;list-style:none}
-.pf-list li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;padding:1.1rem 1.4rem;border-bottom:1px solid #f0ece8;font-size:.98rem;line-height:1.5;color:var(--brand-fg,#111)}
-.pf-list li:last-child{border-bottom:0}
-.pf-list .ab-ico{width:40px;height:40px}
-.pf-ok{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2f9e6b;color:#fff}
+.pf-board{border-radius:22px;background:#faf8f6;border:1px solid #e6e1dc;overflow:hidden}
+.pf-board-h{display:flex;align-items:center;gap:1.25rem;padding:1rem 1.5rem;background:#111;color:#fff}
+.pf-h-t{flex:none;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.95rem;font-weight:700}
+.pf-bar{flex:1;display:block;height:6px;border-radius:3px;background:rgba(255,255,255,0.1);overflow:hidden}
+.pf-bar i{display:block;height:100%;width:100%;border-radius:3px;background:linear-gradient(90deg,var(--brand-accent,#cd3e2d),#2f9e6b)}
+.pf-h-n{flex:none;font-size:.72rem;font-weight:600;padding:.25rem .7rem;border-radius:999px;background:rgba(47,158,107,0.18);border:1px solid rgba(47,158,107,0.45);color:#7fd8ad}
+.pf-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:1.25rem;list-style:none}
+.pf-list li{position:relative;display:flex;flex-direction:column;padding:1.35rem 1.3rem 1.3rem;border-radius:16px;background:#fff;border:1px solid #ece6e1;font-size:.95rem;line-height:1.55;color:var(--brand-fg,#111);transition:border-color .25s,box-shadow .25s,transform .25s}
+.pf-list li:hover{border-color:rgba(47,158,107,0.45);box-shadow:0 18px 36px -26px rgba(17,17,17,0.35);transform:translateY(-2px)}
+.pf-list .ab-ico{width:44px;height:44px;margin-bottom:1.1rem}
+.pf-t{flex:1;margin-bottom:1.25rem}
+.pf-ok{position:absolute;top:1.35rem;right:1.3rem;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#2f9e6b;color:#fff;box-shadow:0 0 0 4px rgba(47,158,107,0.15)}
 .pf-ok .ab-svg{width:12px;height:12px;stroke-width:3}
+/* decorative mini previews, pinned to a shared baseline */
+.pf-viz{display:flex;align-items:center;gap:.4rem;height:40px;padding:0 .65rem;border-radius:10px;background:#f7f4f1;border:1px solid #efe9e4}
+.pf-v-cert i{font-style:normal;padding:.2rem .5rem;border-radius:6px;background:#fff;border:1px solid #e3dbd5;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.68rem;font-weight:700;letter-spacing:.04em;white-space:nowrap;color:var(--brand-fg,#111)}
+.pf-v-rate b{margin-right:auto;font-size:.8rem;letter-spacing:.08em;color:#e8a33d}
+.pf-v-rate i{width:20px;height:20px;margin-left:-8px;border-radius:50%;background:#d8cfc8;border:2px solid #f7f4f1}
+.pf-v-rate i:nth-of-type(2){background:#e58a7e}
+.pf-v-rate i:nth-of-type(3){background:var(--brand-accent,#cd3e2d)}
+.pf-v-range{position:relative}
+.pf-v-range::before{content:'';position:absolute;left:.65rem;right:.65rem;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:#e4dcd6}
+.pf-v-range i{position:absolute;left:28%;right:30%;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:var(--brand-accent,#cd3e2d)}
+.pf-v-range i::before,.pf-v-range i::after{content:'';position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;border:2px solid var(--brand-accent,#cd3e2d)}
+.pf-v-range i::before{left:-6px}
+.pf-v-range i::after{right:-6px}
+.pf-v-shot{gap:.35rem;padding:.45rem .65rem}
+.pf-v-shot::before{content:'';flex:1;align-self:stretch;border-radius:5px;background:linear-gradient(#e4dcd6 0 5px,#fff 5px);border:1px solid #e3dbd5}
+.pf-v-shot i{flex:none;width:18px;height:18px;border-radius:5px;background:#d8cfc8}
+.pf-v-shot i:first-of-type{background:var(--brand-accent,#cd3e2d)}
+@media (max-width:1060px){.pf-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.pf-list li{transition:none}.pf-list li:hover{transform:none}}
 
 /* AI shortlist (dark) */
 .ab-sec.ab-dark{position:relative;overflow:hidden;isolation:isolate;background:#111;color:#fff}
@@ -1253,6 +1289,7 @@ main:has(> .sa-hero:first-child){padding-top:0}
   .sa-hero{padding:calc(72px + 3rem) 0 4rem}
   .sa-hero-grid,.ab-split,.ab-head,.ex-wrap,.fq-wrap,.ct-panel{grid-template-columns:1fr}
   .ab-head{align-items:start;margin-bottom:2rem}
+  .ab-head > .ab-title + .ab-lead{padding-bottom:0}
   .sa-visual{max-width:560px;width:100%;margin:0 auto}
   .ex-page,.fq-side{position:static}
   .ex-page{max-width:460px}
@@ -1269,8 +1306,9 @@ main:has(> .sa-hero:first-child){padding-top:0}
   .ai-dia{grid-template-columns:1fr}
   .ai-mid{flex-direction:row;justify-content:center}
   .ai-mid span{rotate:90deg}
-  .pf-list li{grid-template-columns:auto 1fr}
-  .pf-ok{display:none}
+  .pf-list{grid-template-columns:1fr;padding:.85rem;gap:.75rem}
+  .pf-board-h{flex-wrap:wrap;gap:.6rem 1rem;padding:1rem 1.1rem}
+  .pf-bar{order:3;flex-basis:100%}
   .fq-a{padding-left:1.25rem}
   .ct-panel{border-radius:20px}
   .ct-panel .btn{width:100%;justify-content:center}
@@ -2384,8 +2422,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec" id="how-do-saas-buyers-search" aria-labelledby="how-do-saas-buyers-search-h"><div class="ab-wrap ab-split">
 <div class="reveal">
-<p class="ab-eyebrow">Buyer behavior</p>
-<h2 class="ab-h2" id="how-do-saas-buyers-search-h">How do SaaS buyers search?</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><p class="ab-eyebrow">Buyer behavior</p></div>
+<h2 class="ab-h2" id="how-do-saas-buyers-search-h">How do <em>SaaS buyers</em> search?</h2></div>
 <p class="ab-lead">Software buyers move fast and compare many tools. They search by job to be done, by integration and by competitor.</p>
 <ul class="sp-modes" aria-hidden="true"><li>Job to be done</li><li>Integration</li><li>Competitor</li></ul>
 </div>
@@ -2398,7 +2436,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-warm" id="what-does-motm-build-for-saas-companies" aria-labelledby="what-does-motm-build-for-saas-companies-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">What we build</p><h2 class="ab-h2" id="what-does-motm-build-for-saas-companies-h">What does Growth Torque build for SaaS companies?</h2></div><p class="ab-lead">Five types of pages and profiles, each matched to a way software buyers search and compare.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><p class="ab-eyebrow">What we build</p></div><h2 class="ab-h2" id="what-does-motm-build-for-saas-companies-h">What does Growth Torque <em>build</em> for SaaS companies?</h2></div><p class="ab-lead">Five types of pages and profiles, each matched to a way software buyers search and compare.</p></div>
 <ul class="bd-grid">
 <li class="bd-card reveal"><div class="bd-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="bd-kind">Use cases</span></div><h3>Use-case pages for each department and workflow.</h3></li>
 <li class="bd-card is-dark reveal"><div class="bd-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7H6a3 3 0 0 0 0 6h3"/><path d="M15 7h3a3 3 0 0 1 0 6h-3"/><path d="M8 10h8"/><path d="M12 17v4"/></svg></span><span class="bd-kind">Integrations</span></div><h3>One integration page per connected platform, with real setup steps and limits.</h3></li>
@@ -2408,23 +2446,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </ul>
 </div></section>
 
-<section class="ab-sec" id="what-proof-do-saas-buyers-need-to-see" aria-labelledby="what-proof-do-saas-buyers-need-to-see-h"><div class="ab-wrap ab-split">
-<div class="reveal"><p class="ab-eyebrow">Trust signals</p><h2 class="ab-h2" id="what-proof-do-saas-buyers-need-to-see-h">What proof do SaaS buyers need to see?</h2><p class="ab-lead">Buyers check these before they book a demo. We make sure each one is on the page and matches what you claim.</p></div>
+<section class="ab-sec" id="what-proof-do-saas-buyers-need-to-see" aria-labelledby="what-proof-do-saas-buyers-need-to-see-h"><div class="ab-wrap">
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><p class="ab-eyebrow">Trust signals</p></div><h2 class="ab-h2" id="what-proof-do-saas-buyers-need-to-see-h">What <em>proof</em> do SaaS buyers need to see?</h2></div><p class="ab-lead">Buyers check these before they book a demo. We make sure each one is on the page and matches what you claim.</p></div>
 <div class="pf-board reveal">
-<div class="pf-board-h" aria-hidden="true">Vendor checklist<span>4 of 4</span></div>
+<div class="pf-board-h" aria-hidden="true"><b class="pf-h-t">Vendor checklist</b><span class="pf-bar"><i></i></span><span class="pf-h-n">4 of 4 checked</span></div>
 <ul class="pf-list">
-<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>Security posture and certifications such as SOC 2 or ISO 27001, stated precisely.<span class="pf-ok" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span></li>
-<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span>Named customers, results and review-site ratings.<span class="pf-ok" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span></li>
-<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Clear pricing logic or ranges.<span class="pf-ok" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span></li>
-<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>Product screenshots and integration lists that match the page claim.<span class="pf-ok" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span></li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="pf-t">Security posture and certifications such as SOC 2 or ISO 27001, stated precisely.</span><span class="pf-ok" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span class="pf-viz pf-v-cert" aria-hidden="true"><i>SOC 2</i><i>ISO 27001</i></span></li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><span class="pf-t">Named customers, results and review-site ratings.</span><span class="pf-ok" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span class="pf-viz pf-v-rate" aria-hidden="true"><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b><i></i><i></i><i></i></span></li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span class="pf-t">Clear pricing logic or ranges.</span><span class="pf-ok" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span class="pf-viz pf-v-range" aria-hidden="true"><i></i></span></li>
+<li><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span><span class="pf-t">Product screenshots and integration lists that match the page claim.</span><span class="pf-ok" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span><span class="pf-viz pf-v-shot" aria-hidden="true"><i></i><i></i><i></i></span></li>
 </ul>
 </div>
 </div></section>
 
 <section class="ab-sec ab-dark" id="how-do-ai-tools-shortlist-saas-vendors" aria-labelledby="how-do-ai-tools-shortlist-saas-vendors-h"><div class="ab-wrap ab-split">
 <div class="reveal">
-<p class="ab-eyebrow">AI visibility</p>
-<h2 class="ab-h2" id="how-do-ai-tools-shortlist-saas-vendors-h">How do AI tools shortlist SaaS vendors?</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><p class="ab-eyebrow">AI visibility</p></div>
+<h2 class="ab-h2" id="how-do-ai-tools-shortlist-saas-vendors-h">How do <em>AI tools</em> shortlist SaaS vendors?</h2></div>
 <p class="ab-lead">AI tools frequently answer "best software for X" questions. They lean on review sites, comparison pages, documentation and third-party roundups. A product described differently on each source is harder to recommend, so we align naming, feature lists and positioning everywhere before building mentions.</p>
 <ul class="ai-align" aria-label="What we align"><li>Naming</li><li>Feature lists</li><li>Positioning</li></ul>
 </div>
@@ -2436,7 +2474,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec" id="what-does-an-example-page-look-like" aria-labelledby="what-does-an-example-page-look-like-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Example</p><h2 class="ab-h2" id="what-does-an-example-page-look-like-h">What does an example page look like?</h2></div></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 13h6M7 16h4"/></svg></span><p class="ab-eyebrow">Example</p></div><h2 class="ab-h2" id="what-does-an-example-page-look-like-h">What does an <em>example page</em> look like?</h2></div></div>
 <div class="ex-wrap">
 <div class="ex-page reveal" aria-hidden="true">
 <div class="ex-chrome"><i></i><i></i><i></i><span>/finance-teams</span></div>
@@ -2464,8 +2502,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec ab-warm" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
 <div class="fq-side reveal">
-<p class="ab-eyebrow">FAQ</p>
-<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><b class="ab-tag-q">?</b></span><p class="ab-eyebrow">FAQ</p></div>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked <em>questions</em></h2></div>
 <div class="fq-help"><b>Still have a question?</b><p>Talk it through with our team.</p><a href="../contact.html#book-call">Talk to the Team<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
 </div>
 <div class="fq-list">

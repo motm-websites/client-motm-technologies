@@ -1065,6 +1065,22 @@ main:has(> .ab-hero:first-child){padding-top:0}
 .ab-lead a,.ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 .ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
 .ab-head .ab-lead{margin:0}
+/* section heading block: icon pill + accented h2 + divider (font sizes unchanged) */
+.ab-title{position:relative;padding-bottom:1.6rem;border-bottom:1px solid #e6e1dc}
+.ab-title::after{content:'';position:absolute;left:0;bottom:-1px;width:64px;height:2px;border-radius:2px;background:var(--brand-accent,#cd3e2d)}
+.ab-head > .ab-title + .ab-lead{padding-bottom:1.6rem}
+.ab-tag{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.1rem;padding:.3rem .9rem .3rem .3rem;border-radius:999px;background:#fdf5f3;border:1px solid #f2dcd7}
+.ab-tag .ab-eyebrow{margin:0}
+.ab-tag .ab-eyebrow::before{display:none}
+.ab-tag-ico{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff}
+.ab-tag-ico .ab-svg{width:14px;height:14px}
+.ab-tag-q{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.9rem;font-weight:700;line-height:1}
+.ab-title .ab-h2 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-dark .ab-title{border-bottom-color:rgba(255,255,255,0.14)}
+.ab-dark .ab-tag{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.14)}
+.ab-dark .ab-tag .ab-eyebrow{color:#ff7a68}
+.ab-dark .ab-title .ab-h2 em{color:#ff7a68}
+.rs-card .ab-tag{background:#fff}
 .ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
 .ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -1079,10 +1095,8 @@ main:has(> .ab-hero:first-child){padding-top:0}
 .ab-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
   font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
 .ab-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
-.ab-hero h1{margin:0 0 1.4rem;max-width:15ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.02;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
-.ab-hero h1 em{position:relative;font-style:normal;color:var(--brand-accent);white-space:nowrap}
-.ab-hero h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
-  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+.ab-hero h1{margin:0 0 1.25rem;max-width:18ch;font-family:var(--font-display);font-size:clamp(1.9rem,3.4vw,2.75rem);font-weight:700;line-height:1.15;letter-spacing:-0.02em;color:var(--brand-fg,#111)}
+.ab-hero h1 em{font-style:normal;color:var(--brand-accent);white-space:nowrap}
 @keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
 .ab-hero .ab-lead{margin:0}
 .ab-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
@@ -1145,7 +1159,7 @@ main:has(> .ab-hero:first-child){padding-top:0}
   .ab-hero .ab-actions{gap:.5rem}
   .ab-hero .ab-actions .btn{flex:1 1 100%;width:auto;justify-content:center;white-space:normal;text-align:center}
 }
-@media (max-width:560px){.ab-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}.ab-hero h1 em{white-space:normal}}
+@media (max-width:560px){.ab-hero h1{font-size:clamp(1.75rem,7.5vw,2.15rem)}.ab-hero h1 em{white-space:normal}}
 
 /* guide library */
 .lb-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1.75rem}
@@ -1313,6 +1327,7 @@ main:has(> .ab-hero:first-child){padding-top:0}
   .ab-hero{padding:calc(72px + 3rem) 0 4rem}
   .ab-hero-grid,.tp-grid,.fq-wrap,.ct-panel,.ab-head{grid-template-columns:1fr}
   .ab-head{align-items:start;margin-bottom:2rem}
+  .ab-head > .ab-title + .ab-lead{padding-bottom:0}
   .ig-visual{max-width:560px;width:100%;margin:0 auto}
   .fq-side{position:static}
   .lb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2567,7 +2582,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- PDF CONTENT -->
 <section class="ab-sec" id="which-guides-are-available" aria-labelledby="which-guides-are-available-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">The library</p><h2 class="ab-h2" id="which-guides-are-available-h">Which guides are available?</h2></div><p class="ab-lead">Eleven practical guides for founders, sales leaders and marketers. Each one tells you what you will learn before you start.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span><p class="ab-eyebrow">The library</p></div><h2 class="ab-h2" id="which-guides-are-available-h">Which <em>guides</em> are available?</h2></div><p class="ab-lead">Eleven practical guides for founders, sales leaders and marketers. Each one tells you what you will learn before you start.</p></div>
 <div class="lb-bar">
 <div class="lb-filters" role="group" aria-label="Filter guides by topic" hidden>
 <button type="button" data-filter="all" aria-pressed="true">All <span>11</span></button>
@@ -2616,7 +2631,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-dark" id="what-is-the-best-order-to-read-them" aria-labelledby="what-is-the-best-order-to-read-them-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Reading path</p><h2 class="ab-h2" id="what-is-the-best-order-to-read-them-h">What is the best order to read them?</h2></div><p class="ab-lead">New to the subject? Read these four in order: the landscape first, then why AI visibility matters, then structure and scale.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg></span><p class="ab-eyebrow">Reading path</p></div><h2 class="ab-h2" id="what-is-the-best-order-to-read-them-h">What is the <em>best order</em> to read them?</h2></div><p class="ab-lead">New to the subject? Read these four in order: the landscape first, then why AI visibility matters, then structure and scale.</p></div>
 <ol class="rp-steps reveal">
 <li class="rp-step"><span class="rp-dot" aria-hidden="true">01</span><a class="rp-card" href="blog/seo-vs-aeo-vs-geo.html"><small>Start with the landscape</small><b>SEO vs AEO vs GEO</b><span>Read guide 01<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
 <li class="rp-step"><span class="rp-dot" aria-hidden="true">02</span><a class="rp-card" href="blog/get-recommended-by-chatgpt.html"><small>See why AI visibility matters</small><b>The ChatGPT guide</b><span>Read guide 02<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a></li>
@@ -2628,13 +2643,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="ab-sec"><div class="ab-wrap tp-grid">
 <section class="tp-card reveal" id="how-do-we-choose-topics" aria-labelledby="how-do-we-choose-topics-h">
-<p class="ab-eyebrow">Editorial approach</p>
-<h2 class="ab-h2" id="how-do-we-choose-topics-h">How do we choose topics?</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><p class="ab-eyebrow">Editorial approach</p></div>
+<h2 class="ab-h2" id="how-do-we-choose-topics-h">How do we choose <em>topics</em>?</h2></div>
 <ul class="tp-list"><li>Questions our clients and their buyers ask most often.</li><li>Gaps where existing advice is outdated, vague or wrong.</li><li>Changes in search and AI that affect real lead generation.</li><li>Topics where we can add original data, examples or expert opinion.</li></ul>
 </section>
 <section class="tp-card rs-card reveal" id="which-research-do-we-publish" aria-labelledby="which-research-do-we-publish-h">
-<p class="ab-eyebrow">Original research</p>
-<h2 class="ab-h2" id="which-research-do-we-publish-h">Which research do we publish?</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></span><p class="ab-eyebrow">Original research</p></div>
+<h2 class="ab-h2" id="which-research-do-we-publish-h">Which <em>research</em> do we publish?</h2></div>
 <p>Our AI Visibility Benchmark publishes the method and results of our prompt-basket runs. Definitions of every term are in the glossary.</p>
 <ul class="rs-links">
 <li><a href="research/ai-visibility-benchmark.html"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></span><span><b>AI Visibility Benchmark</b><small>Method and results of our prompt-basket runs</small></span><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
@@ -2644,7 +2659,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></div>
 
 <section class="ab-sec ab-warm" id="which-free-checklists-are-planned" aria-labelledby="which-free-checklists-are-planned-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Free resources</p><h2 class="ab-h2" id="which-free-checklists-are-planned-h">Checklists coming soon, get them first</h2></div><p class="ab-lead">Practical templates to put the guides to work, each one built to sit alongside a guide you can read today.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14 9.5h2M14 15.5h2"/></svg></span><p class="ab-eyebrow">Free resources</p></div><h2 class="ab-h2" id="which-free-checklists-are-planned-h"><em>Checklists</em> coming soon, get them first</h2></div><p class="ab-lead">Practical templates to put the guides to work, each one built to sit alongside a guide you can read today.</p></div>
 <ul class="ck-grid">
 <li class="ck-card reveal"><div class="ck-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></span><span class="ck-badge">Coming soon</span></div><h3>Technical SEO checklist</h3><p class="ck-pair">Pairs with<a href="blog/technical-seo-checklist-b2b.html">Technical SEO Checklist for B2B Websites</a></p></li>
 <li class="ck-card reveal"><div class="ck-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 10h8M8 14h5"/></svg></span><span class="ck-badge">Coming soon</span></div><h3>Prompt-basket template</h3><p class="ck-pair">Pairs with<a href="blog/prompt-basket.html">What Is a Prompt Basket?</a></p></li>
@@ -2655,7 +2670,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec" id="why-trust-our-insights" aria-labelledby="why-trust-our-insights-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Our standards</p><h2 class="ab-h2" id="why-trust-our-insights-h">Why trust our insights?</h2></div><p class="ab-lead">Every guide is written by the Growth Torque research team and held to the same four standards.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><p class="ab-eyebrow">Our standards</p></div><h2 class="ab-h2" id="why-trust-our-insights-h">Why <em>trust</em> our insights?</h2></div><p class="ab-lead">Every guide is written by the Growth Torque research team and held to the same four standards.</p></div>
 <div class="pr-strip reveal">
 <div class="pr-item"><div class="pr-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><i>01</i></div><span class="pr-val">Sourced</span><p>Statistics linked to their original source</p></div>
 <div class="pr-item"><div class="pr-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><i>02</i></div><span class="pr-val">Dated</span><p>Clear publication and update dates</p></div>
@@ -2666,8 +2681,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec ab-warm" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
 <div class="fq-side reveal">
-<p class="ab-eyebrow">FAQ</p>
-<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><b class="ab-tag-q">?</b></span><p class="ab-eyebrow">FAQ</p></div>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked <em>questions</em></h2></div>
 <div class="fq-help"><b>Have a topic in mind?</b><p>Send us your question and we will consider it for a future guide.</p><a href="contact.html">Request a Topic<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
 </div>
 <div class="fq-list">

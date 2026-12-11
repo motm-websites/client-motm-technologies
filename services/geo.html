@@ -1035,12 +1035,10 @@ main:has(> .geo-hero:first-child){padding-top:0}
   font-family:var(--font-display);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 1px 2px rgba(17,17,17,0.04)}
 .geo-kicker-dot{width:8px;height:8px;border-radius:50%;background:var(--brand-accent);box-shadow:0 0 0 4px rgba(205,62,45,0.15);animation:geoPulse 2.4s ease-in-out infinite}
 @keyframes geoPulse{50%{box-shadow:0 0 0 7px rgba(205,62,45,0.05)}}
-.geo-hero h1{margin:0 0 1.4rem;max-width:16ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.04;letter-spacing:-0.04em}
-.geo-hero h1 .geo-mark{position:relative;color:var(--brand-accent);white-space:nowrap}
-.geo-hero h1 .geo-mark::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
-  transform-origin:left;animation:geoUnderline .9s var(--ease-out,ease-out) .5s both}
+.geo-hero h1{margin:0 0 1.25rem;max-width:18ch;font-family:var(--font-display);font-size:clamp(1.9rem,3.4vw,2.75rem);font-weight:700;line-height:1.15;letter-spacing:-0.02em}
+.geo-hero h1 .geo-mark{color:var(--brand-accent);white-space:nowrap}
 @keyframes geoUnderline{from{transform:scaleX(0)}to{transform:none}}
-.geo-def{max-width:58ch;margin:0 0 1.4rem;padding:.9rem 1.1rem;border-left:3px solid var(--brand-accent,#cd3e2d);border-radius:0 10px 10px 0;background:#fff;font-size:.98rem;line-height:1.65;color:#333}
+.geo-def{max-width:58ch;margin:0 0 1.4rem;padding:.9rem 1.1rem;border-left:3px solid var(--brand-accent,#cd3e2d);border-radius:0 10px 10px 0;background:transparent;font-size:.98rem;line-height:1.65;color:#333}
 .geo-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
 .geo-actions .btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;min-height:52px;padding:.85rem 1.35rem;border-radius:999px;font-size:.92rem}
 .geo-actions .btn-primary{box-shadow:0 10px 24px -12px rgba(205,62,45,0.55)}
@@ -1111,7 +1109,7 @@ main:has(> .geo-hero:first-child){padding-top:0}
   .geo-visual{max-width:540px;width:100%;margin:0 auto}
 }
 @media (max-width:560px){
-  .geo-hero h1{font-size:clamp(2rem,8.5vw,2.4rem)}
+  .geo-hero h1{font-size:clamp(1.75rem,7.5vw,2.15rem)}
   .geo-hero h1 .geo-mark{white-space:normal}
   .geo-kicker{max-width:100%;font-size:.68rem;letter-spacing:.08em;line-height:1.4}
   .geo-actions{gap:.5rem}

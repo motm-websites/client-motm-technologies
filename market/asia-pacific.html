@@ -1033,6 +1033,21 @@ main:has(> .sa-hero:first-child){padding-top:0}
 .ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 .ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
 .ab-head .ab-lead{margin:0}
+/* section heading block: icon pill + accented h2 + divider (font sizes unchanged) */
+.ab-title{position:relative;padding-bottom:1.6rem;border-bottom:1px solid #e6e1dc}
+.ab-title::after{content:'';position:absolute;left:0;bottom:-1px;width:64px;height:2px;border-radius:2px;background:var(--brand-accent,#cd3e2d)}
+.ab-head > .ab-title + .ab-lead{padding-bottom:1.6rem}
+.ab-tag{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.1rem;padding:.3rem .9rem .3rem .3rem;border-radius:999px;background:#fdf5f3;border:1px solid #f2dcd7}
+.ab-tag .ab-eyebrow{margin:0}
+.ab-tag .ab-eyebrow::before{display:none}
+.ab-tag-ico{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff}
+.ab-tag-ico .ab-svg{width:14px;height:14px}
+.ab-tag-q{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.9rem;font-weight:700;line-height:1}
+.ab-title .ab-h2 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-dark .ab-title{border-bottom-color:rgba(255,255,255,0.14)}
+.ab-dark .ab-tag{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.14)}
+.ab-dark .ab-tag .ab-eyebrow{color:#ff7a68}
+.ab-dark .ab-title .ab-h2 em{color:#ff7a68}
 .ab-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
 .ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
 .ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1054,10 +1069,8 @@ main:has(> .sa-hero:first-child){padding-top:0}
 .sa-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
   font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
 .sa-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
-.sa-hero h1{margin:0 0 1.4rem;max-width:15ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.02;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
-.sa-hero h1 em{position:relative;font-style:normal;color:var(--brand-accent);white-space:nowrap}
-.sa-hero h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
-  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+.sa-hero h1{margin:0 0 1.25rem;max-width:18ch;font-family:var(--font-display);font-size:clamp(1.9rem,3.4vw,2.75rem);font-weight:700;line-height:1.15;letter-spacing:-0.02em;color:var(--brand-fg,#111)}
+.sa-hero h1 em{font-style:normal;color:var(--brand-accent);white-space:nowrap}
 @keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
 .sa-hero .ab-lead{margin:0}
 .lx-proof{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin:1.5rem 0 0;padding:0;list-style:none}
@@ -1100,7 +1113,7 @@ main:has(> .sa-hero:first-child){padding-top:0}
   .sa-hero .ab-actions{gap:.5rem}
   .sa-hero .ab-actions .btn{flex:1 1 100%;width:auto;justify-content:center}
 }
-@media (max-width:560px){.sa-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}.sa-hero h1 em{white-space:normal}}
+@media (max-width:560px){.sa-hero h1{font-size:clamp(1.75rem,7.5vw,2.15rem)}.sa-hero h1 em{white-space:normal}}
 
 /* search patterns */
 .sp-list{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none}
@@ -1228,22 +1241,31 @@ main:has(> .sa-hero:first-child){padding-top:0}
 .fq-a p{margin:0;font-size:.95rem;line-height:1.7;color:#4a4a4a}
 
 /* buyer search */
-.bs-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center}
-.bs-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:1rem}
-.bs-item{display:flex;gap:1rem;padding:1.25rem;border-radius:16px;background:#fff;border:1px solid var(--brand-border,#e2e2e2);transition:border-color .25s,transform .25s}
-.bs-item:hover{border-color:rgba(205,62,45,0.4);transform:translateX(4px)}
-.bs-item h3{margin:0 0 .3rem;font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:var(--brand-fg,#111)}
+.bs-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.bs-list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;counter-reset:bs}
+.bs-item{position:relative;display:flex;flex-direction:column;gap:1rem;padding:1.4rem 1.4rem 1.5rem;border-radius:18px;background:#fff;border:1px solid var(--brand-border,#e2e2e2);counter-increment:bs;transition:opacity .55s var(--ease-out,ease-out),transform .4s var(--ease-out,ease-out),border-color .25s,box-shadow .25s}
+.bs-item::after{content:counter(bs,decimal-leading-zero);position:absolute;top:1.3rem;right:1.4rem;font-family:var(--font-display);font-size:.85rem;font-weight:700;letter-spacing:.04em;color:#c9c1b9;transition:color .25s}
+.bs-item:first-child{grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:1.1rem;background:linear-gradient(135deg,#fff 55%,#fdf3f1)}
+.bs-item:first-child > div{padding-right:2rem}
+.bs-item:hover{border-color:rgba(205,62,45,0.4);box-shadow:0 22px 44px -30px rgba(17,17,17,0.3);transform:translateY(-3px)}
+.bs-item:hover::after{color:var(--brand-accent,#cd3e2d)}
+.bs-item h3{margin:0 0 .35rem;font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:var(--brand-fg,#111)}
 .bs-item p{margin:0;font-size:.93rem;line-height:1.65;color:#4a4a4a}
-.bs-chat{margin:0;padding:1.5rem;border-radius:22px;background:#111;color:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,0.45)}
+.bs-chat{position:sticky;top:100px;overflow:hidden;isolation:isolate;margin:0;padding:1.5rem;border-radius:22px;background:#111;color:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,0.45)}
+.bs-chat::before{content:'';position:absolute;z-index:-1;right:-30%;top:-25%;width:85%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(205,62,45,0.4),rgba(205,62,45,0) 65%)}
 .bs-chat small{display:block;margin-bottom:.5rem;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.55)}
+.bs-mk{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1.25rem;padding:0 0 1.1rem;border-bottom:1px solid rgba(255,255,255,0.1)}
+.bs-mk span{padding:.3rem .6rem;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);font-family:var(--font-display);font-size:.72rem;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,0.6)}
+.bs-mk span.is-on{background:var(--brand-accent,#cd3e2d);border-color:var(--brand-accent,#cd3e2d);color:#fff}
 .bs-q{margin-left:auto;max-width:90%;padding:1rem 1.1rem;border-radius:16px 16px 4px 16px;background:var(--brand-accent,#cd3e2d)}
 .bs-q small{color:rgba(255,255,255,0.8)}
 .bs-q p{margin:0;font-weight:500;line-height:1.5}
 .bs-a{margin-top:1rem;max-width:92%;padding:1rem 1.1rem;border-radius:16px 16px 16px 4px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12)}
-.bs-a ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
-.bs-a li{padding:.35rem .7rem;border-radius:99px;font-size:.82rem;background:rgba(255,255,255,0.08)}
-.bs-you{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1rem;padding-top:.9rem;border-top:1px dashed rgba(255,255,255,0.18);font-size:.9rem}
-.bs-you span{color:rgba(255,255,255,0.75)}
+.bs-a ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.bs-a li{display:flex;align-items:center;gap:.55rem;padding:.5rem .75rem;border-radius:10px;font-size:.85rem;background:rgba(255,255,255,0.06)}
+.bs-a li::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:#ff7a68}
+.bs-you{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.25rem;padding:.85rem 1rem;border-radius:12px;background:rgba(255,255,255,0.06);border:1px dashed rgba(255,122,104,0.45);font-size:.9rem}
+.bs-you span{color:rgba(255,255,255,0.8)}
 .bs-you b{color:#ff7a68;white-space:nowrap}
 
 /* adapt grid */
@@ -1295,12 +1317,17 @@ main:has(> .sa-hero:first-child){padding-top:0}
   .ab-sec{padding:4rem 0}
   .sa-hero{padding:calc(72px + 3rem) 0 4rem}
   .sa-hero-grid,.ab-split,.ab-head,.ex-wrap,.fq-wrap,.ct-panel,.bs-grid{grid-template-columns:1fr}
+  .bs-chat{position:static;max-width:560px}
   .ab-head{align-items:start;margin-bottom:2rem}
+  .ab-head > .ab-title + .ab-lead{padding-bottom:0}
   .lx-visual{max-width:560px;width:100%;margin:0 auto}
   .ex-page,.fq-side{position:static}
   .ex-page{max-width:460px}
 }
 @media (max-width:620px){
+  .bs-list{grid-template-columns:1fr}
+  .bs-item:first-child{flex-direction:column}
+  .bs-item:first-child > div{padding-right:0}
   .bd-grid,.ad-grid{grid-template-columns:1fr}
   .bd-card:last-child{grid-column:auto}
   .ab-actions .btn{width:100%;justify-content:center}
@@ -1318,7 +1345,7 @@ main:has(> .sa-hero:first-child){padding-top:0}
 @media (prefers-reduced-motion:reduce){
   .lx-card,.lx-row,.lx-badge,.lx-h em i,.sa-hero h1 em::after{animation:none}
   .sa-hero .ab-actions .btn-primary svg{transition:none}
-  .bd-card,.sp-item,.fq-item,.fq-pm,.fq-pm::after,.ct-rel a,.bs-item,.ad-card,.ad-card::after{transition:none}
+  .bd-card,.sp-item,.fq-item,.fq-pm,.fq-pm::after,.ct-rel a,.bs-item,.bs-item::after,.ad-card,.ad-card::after{transition:none}
   .bd-card:hover,.sp-item:hover,.bs-item:hover,.ad-card:hover{transform:none}
 }
 </style>
@@ -1470,92 +1497,62 @@ main:has(> .sa-hero:first-child){padding-top:0}
   }
  ]
 }</script>
-<style>.mk-def{max-width:58ch;margin:0 0 1.4rem;padding:.9rem 1.1rem;border-left:3px solid var(--brand-accent,#cd3e2d);border-radius:0 10px 10px 0;background:#fff;font-size:1rem;line-height:1.65;color:#333}.sa-q .sa-q-t b{font-weight:600}.mk-tbl a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}.mk-tbl td:first-child{min-width:9rem}.mk-tbl th{white-space:normal}.mk-note{margin:0;font-size:.95rem;line-height:1.7;color:#4a4a4a;max-width:70ch}.sa-hero h1.mk-h1{max-width:18ch}.mk-h1-sub{display:block;margin-top:.6rem;font-size:.42em;font-weight:600;line-height:1.3;letter-spacing:-0.01em;color:#3d3d3d}.mk-nw{white-space:nowrap}.mk-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* Market tickets (from index.html) */
-.mt-section{position:relative;overflow:hidden;isolation:isolate}
-.mt-section::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(640px 420px at 100% 0%,rgba(205,62,45,0.07),transparent 70%),radial-gradient(520px 380px at 0% 100%,rgba(205,62,45,0.04),transparent 70%)}
-.mt-word{color:var(--brand-accent,#cd3e2d)}
-.mt-legend{display:flex;gap:1rem;align-items:center;margin:0 0 1.25rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8a847e}
-.mt-legend span{display:inline-flex;align-items:center;gap:1rem}
-.mt-legend span + span::before{content:'';width:18px;height:1px;background:#cfc9c3}
-.mt-legend span:first-child{color:var(--brand-fg,#111)}
-
-.mt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin:0;padding:0;list-style:none}
-.mt-ticket{--cut:14px;position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);margin:0;padding:0;border-radius:16px;
-  filter:drop-shadow(0 16px 24px rgba(17,17,17,0.08));transition:transform .4s var(--ease-out,ease-out),filter .4s}
-.mt-ticket::before{display:none}
-.mt-stub,.mt-body{position:relative;background:#fff;border:1px solid #ebe6e1}
-.mt-stub{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:.75rem;padding:1.15rem 1rem;border-right:none;border-radius:16px 0 0 16px;
-  background:linear-gradient(160deg,#fdf3f1,#fff);
-  -webkit-mask:radial-gradient(circle var(--cut) at 100% 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--cut) at 100% 100%,transparent 98%,#000) bottom/100% 51% no-repeat;
-          mask:radial-gradient(circle var(--cut) at 100% 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--cut) at 100% 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
-.mt-body{padding:1.3rem 1.4rem 1.35rem 1.5rem;border-left:none;border-radius:0 16px 16px 0;
-  -webkit-mask:radial-gradient(circle var(--cut) at 0 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--cut) at 0 100%,transparent 98%,#000) bottom/100% 51% no-repeat;
-          mask:radial-gradient(circle var(--cut) at 0 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--cut) at 0 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
-.mt-body::before{content:'';position:absolute;left:0;top:var(--cut);bottom:var(--cut);border-left:2px dashed #e3dcd6}
-.mt-num{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.78rem;font-weight:600;letter-spacing:.08em;color:#b3aca5}
-.mt-plane{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff;box-shadow:0 8px 18px -8px rgba(205,62,45,0.7);transition:transform .5s var(--ease-out,ease-out)}
-.mt-plane svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mt-code{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:700;letter-spacing:.02em;line-height:1.15;color:var(--brand-fg,#111)}
-.mt-market{margin:0 0 .5rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:600;line-height:1.25;letter-spacing:-0.015em;color:var(--brand-fg,#111)}
+<style>.mk-def{max-width:58ch;margin:0 0 1.4rem;padding:.9rem 1.1rem;border-left:3px solid var(--brand-accent,#cd3e2d);border-radius:0 10px 10px 0;background:transparent;font-size:1rem;line-height:1.65;color:#333}.sa-q .sa-q-t b{font-weight:600}.mk-tbl a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}.mk-tbl td:first-child{min-width:9rem}.mk-tbl th{white-space:normal}.mk-note{margin:0;font-size:.95rem;line-height:1.7;color:#4a4a4a;max-width:70ch}.sa-hero h1.mk-h1{max-width:18ch}.mk-h1-sub{display:block;margin-top:.75rem;font-size:.42em;font-weight:500;line-height:1.45;letter-spacing:0;color:#555}.mk-nw{white-space:nowrap}.mk-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Markets: departures-board rows (columns align with the legend) */
+.mt-section{position:relative;overflow:hidden;isolation:isolate;--mt-cols:minmax(0,150px) minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.75fr);--mt-gap:1.5rem}
+.ab-sec.mt-section{background:#0c0c0d;color:#fff}
+.mt-section::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(720px 460px at 85% 10%,rgba(205,62,45,0.22),transparent 70%),radial-gradient(560px 420px at 0% 100%,rgba(205,62,45,0.12),transparent 70%),linear-gradient(180deg,#0c0c0d,#131314)}
+.mt-section::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.035) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 60% 40%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse 70% 60% at 60% 40%,#000 20%,transparent 80%)}
+.mt-word{color:#ff7a66}
+.mt-section .ab-lead a{color:#ff8a78}
+.mt-legend{display:grid;grid-template-columns:var(--mt-cols);column-gap:var(--mt-gap);margin:0;padding:0 1.5rem .85rem;border-bottom:1px solid rgba(255,255,255,0.12);font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,0.45)}
+.mt-legend span:first-child{grid-column:1/3;color:#fff}
+.mt-grid{display:flex;flex-direction:column;gap:.6rem;margin:.85rem 0 0;padding:0;list-style:none}
+.mt-ticket{position:relative;display:grid;grid-template-columns:var(--mt-cols);column-gap:var(--mt-gap);align-items:center;margin:0;padding:1.15rem 1.5rem;border-radius:16px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.08);overflow:hidden}
+.mt-ticket::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand-accent,#cd3e2d);transform:scaleY(0);transition:transform .35s var(--ease-out,ease-out)}
+.mt-body{display:contents}
+.mt-stub{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:.7rem;row-gap:.1rem;align-items:center}
+.mt-plane{grid-row:1/3;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff;box-shadow:0 0 0 4px rgba(205,62,45,0.18);transition:transform .5s var(--ease-out,ease-out)}
+.mt-plane svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mt-num{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.7rem;font-weight:600;letter-spacing:.1em;color:rgba(255,255,255,0.4)}
+.mt-code{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.05rem;font-weight:700;letter-spacing:.06em;line-height:1.15;color:#fff;white-space:nowrap}
+.mt-market{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.2rem;font-weight:600;line-height:1.25;letter-spacing:-0.015em;color:#fff;transition:color .25s}
 .mt-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.mt-adapt{margin:0;font-size:.95rem;line-height:1.6;color:var(--brand-text-secondary,#555)}
-.mt-ticket:hover{transform:translateY(-4px);filter:drop-shadow(0 22px 30px rgba(205,62,45,0.16))}
+.mk-mt-lang{justify-self:start;display:inline-block;margin:0;padding:.3rem .7rem;border-radius:10px;background:rgba(205,62,45,0.16);border:1px solid rgba(205,62,45,0.35);font-size:.75rem;font-weight:600;line-height:1.4;color:#ffb3a7}
+.mt-adapt{margin:0;font-size:.93rem;line-height:1.6;color:rgba(255,255,255,0.64)}
+.mt-ticket:hover{background:rgba(255,255,255,0.06);border-color:rgba(205,62,45,0.45)}
+.mt-ticket:hover::before{transform:none}
 .mt-ticket:hover .mt-plane{transform:translate(3px,-3px) rotate(-8deg)}
-.mt-ticket:hover .mt-market{color:var(--brand-accent,#cd3e2d)}
-.mt-grid .mt-ticket{opacity:0;translate:0 14px;transition:opacity .6s var(--ease-out,ease-out),translate .6s var(--ease-out,ease-out),transform .4s var(--ease-out,ease-out),filter .4s}
+.mt-ticket:hover .mt-market{color:#ff8a78}
+.mt-grid .mt-ticket{opacity:0;translate:0 14px;transition:opacity .6s var(--ease-out,ease-out),translate .6s var(--ease-out,ease-out),background .25s,border-color .25s}
 .mt-grid.in .mt-ticket{opacity:1;translate:0 0}
 .mt-grid.in .mt-ticket:nth-child(2){transition-delay:.06s,.06s,0s,0s}.mt-grid.in .mt-ticket:nth-child(3){transition-delay:.12s,.12s,0s,0s}
 .mt-grid.in .mt-ticket:nth-child(4){transition-delay:.18s,.18s,0s,0s}.mt-grid.in .mt-ticket:nth-child(5){transition-delay:.24s,.24s,0s,0s}.mt-grid.in .mt-ticket:nth-child(6){transition-delay:.3s,.3s,0s,0s}
 .mt-grid.reveal{opacity:1;transform:none}
-
 .mt-section .mt-note{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;width:fit-content;max-width:100%;margin:2.5rem auto 0;padding:.85rem 1.4rem .85rem .85rem;border-radius:999px;
-  background:#faf8f6;border:1px dashed rgba(205,62,45,0.45);font-size:.98rem;color:#4a4a4a}
-.mt-note-ico{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff}
+  background:rgba(255,255,255,0.04);border:1px dashed rgba(205,62,45,0.55);font-size:.98rem;color:rgba(255,255,255,0.78)}
+.mt-section .mt-note a:not(.btn){color:#ff8a78}.mt-section .mt-note a:not(.btn):hover{color:#fff}
+.mt-note-ico{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff;box-shadow:0 0 16px rgba(205,62,45,0.6)}
 .mt-note-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-@media (max-width:960px){
+/* tablet: market + code on top, language and adaptations beneath */
+@media (max-width:1060px){
+  .mt-legend{display:none}
+  .mt-grid{margin-top:0}
+  .mt-ticket{grid-template-columns:minmax(0,140px) minmax(0,1fr);row-gap:.6rem;align-items:start}
+  .mt-stub{grid-row:1/4;align-self:start}
+  .mt-market,.mk-mt-lang,.mt-adapt{grid-column:2}
 }
-@media (max-width:720px){
-  .mt-grid{grid-template-columns:1fr}
+@media (max-width:620px){
+  .mt-ticket{grid-template-columns:minmax(0,1fr);padding:1.1rem 1.15rem}
+  .mt-stub{grid-row:auto;grid-column:1;margin-bottom:.25rem}
+  .mt-market,.mk-mt-lang,.mt-adapt{grid-column:1}
   .mt-section .mt-note{flex-wrap:nowrap;border-radius:16px;align-items:flex-start;padding:1rem}
-}
-@media (max-width:420px){
-  .mt-ticket{grid-template-columns:92px minmax(0,1fr)}
-  .mt-code{font-size:.9rem}
 }
 @media (prefers-reduced-motion:reduce){
   .mt-grid .mt-ticket{opacity:1;translate:0 0;transition:none}
-  .mt-ticket:hover{transform:none}.mt-plane{transition:none}
+  .mt-plane,.mt-ticket::before,.mt-market{transition:none}
 }
-
-/* dark premium theme for the market tickets */
-.ab-sec.mt-section{background:#0c0c0d;color:#fff}
-.mt-section::before{background:radial-gradient(720px 460px at 85% 10%,rgba(205,62,45,0.22),transparent 70%),radial-gradient(560px 420px at 0% 100%,rgba(205,62,45,0.12),transparent 70%),linear-gradient(180deg,#0c0c0d,#131314)}
-.mt-section::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.035) 1px,transparent 1px);background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 60% 40%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse 70% 60% at 60% 40%,#000 20%,transparent 80%)}
-.mt-word{color:#ff7a66}
-.mt-legend{color:rgba(255,255,255,0.45)}.mt-legend span:first-child{color:#fff}.mt-legend span + span::before{background:rgba(255,255,255,0.25)}
-.mt-ticket{filter:drop-shadow(0 20px 30px rgba(0,0,0,0.55))}
-.mt-stub,.mt-body{background:#17171a;border-color:rgba(255,255,255,0.09)}
-.mt-stub{background:linear-gradient(160deg,rgba(205,62,45,0.28),#17171a 75%)}
-.mt-body::before{border-left-color:rgba(255,255,255,0.16)}
-.mt-num{color:rgba(255,255,255,0.4)}
-.mt-code{color:#fff}
-.mt-market{color:#fff}
-.mt-adapt{color:rgba(255,255,255,0.64)}
-.mt-plane{box-shadow:0 0 0 4px rgba(205,62,45,0.18),0 8px 20px -6px rgba(205,62,45,0.9)}
-.mt-ticket:hover{filter:drop-shadow(0 24px 34px rgba(205,62,45,0.28))}
-.mt-ticket:hover .mt-market{color:#ff8a78}
-.mt-ticket:hover .mt-stub,.mt-ticket:hover .mt-body{border-color:rgba(205,62,45,0.45)}
-.mt-stub,.mt-body{transition:border-color .35s}
-.mt-section .mt-note{background:rgba(255,255,255,0.04);border-color:rgba(205,62,45,0.55);color:rgba(255,255,255,0.78)}
-.mt-section .mt-note a:not(.btn){color:#ff8a78}.mt-section .mt-note a:not(.btn):hover{color:#fff}
-.mt-note-ico{box-shadow:0 0 16px rgba(205,62,45,0.6)}
-.mt-section .ab-lead a{color:#ff8a78}
-.mk-mt-lang{display:inline-block;margin:0 0 .65rem;padding:.25rem .65rem;border-radius:10px;background:rgba(205,62,45,0.16);border:1px solid rgba(205,62,45,0.35);font-size:.75rem;font-weight:600;line-height:1.4;color:#ffb3a7}
-.mt-section .mt-legend{margin-top:0}
 @media (min-width:1061px){.ad-grid.mk-adapt{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (min-width:621px){.mk-ad-wide{grid-column:span 2}}.mk-ad h3{margin-bottom:1rem}.mk-ad-dl{display:flex;flex-direction:column;flex:1;gap:1rem;margin:0}.mk-ad-dl dt{display:flex;align-items:center;gap:.4rem;margin:0 0 .3rem;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8a8580}.mk-ad-dl dd{margin:0;font-size:.93rem;line-height:1.6;color:#4a4a4a}.mk-ad-do{margin-top:auto;padding-top:1rem;border-top:1px dashed var(--brand-border,#e2e2e2)}.mk-ad-do dt{color:var(--brand-accent,#cd3e2d)}.mk-ad-do dt svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.mk-ad-do dd{color:var(--brand-fg,#111)}
 /* Research pipeline (from index.html) */
 .ab-warm .rs-step{background:#fff;box-shadow:0 0 0 1px var(--brand-border,#e2e2e2)}
@@ -2780,7 +2777,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
 <section class="ab-sec" id="why-market-by-market" aria-labelledby="why-market-by-market-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Market by market</p><h2 class="ab-h2" id="why-market-by-market-h">Why does Asia-Pacific need a market-by-market approach?</h2></div><p class="ab-lead">Language, search engines, messaging apps, trust signals and rules all change at each border.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><p class="ab-eyebrow">Market by market</p></div><h2 class="ab-h2" id="why-market-by-market-h">Why does Asia-Pacific need a <em>market-by-market</em> approach?</h2></div><p class="ab-lead">Language, search engines, messaging apps, trust signals and rules all change at each border.</p></div>
 <div class="bs-grid">
 <ol class="bs-list">
 <li class="bs-item reveal"><span class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/></svg></span><div><h3>Language</h3><p>English leads first conversations in Singapore, Australia, New Zealand, Hong Kong, Malaysia and the Philippines. Japan, South Korea, Indonesia, Thailand and Vietnam usually need local-language pages.</p></div></li>
@@ -2790,6 +2787,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <li class="bs-item reveal"><span class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><h3>Rules and calendars</h3><p>Consent rules, public holidays and working hours differ, so one send time and one script fit no two markets.</p></div></li>
 </ol>
 <figure class="bs-chat reveal" aria-label="A buyer in each country asks: Which suppliers should we shortlist here?">
+<div class="bs-mk" aria-hidden="true"><span>SG</span><span>AU</span><span class="is-on">JP</span><span>KR</span><span>ID</span><span>VN</span></div>
 <div class="bs-q"><small>A buyer in each country asks</small><p>&ldquo;Which suppliers should we shortlist here?&rdquo;</p></div>
 <div class="bs-a"><small>The answer changes with</small>
 <ul><li>Language of the question</li><li>Local search engine</li><li>National directories and trade bodies</li></ul>
@@ -2800,7 +2798,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-dark mt-section" id="which-markets-do-we-serve" aria-labelledby="which-markets-do-we-serve-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Markets</p><h2 class="ab-h2" id="which-markets-do-we-serve-h">Which Asia-Pacific markets does Growth Torque serve?</h2></div><p class="ab-lead">India is our home market and has its own <a href="../index.html#b2b-lead-generation-in-india">section on the homepage</a>. This page covers the rest of the region.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><p class="ab-eyebrow">Markets</p></div><h2 class="ab-h2" id="which-markets-do-we-serve-h">Which <em>Asia-Pacific markets</em> does Growth Torque serve?</h2></div><p class="ab-lead">India is our home market and has its own <a href="../index.html#b2b-lead-generation-in-india">section on the homepage</a>. This page covers the rest of the region.</p></div>
 <p class="mt-legend reveal"><span>Market</span><span>Language approach</span><span>What we adapt</span></p>
 <ol class="mt-grid reveal" role="list">
 <li class="mt-ticket"><div class="mt-stub" aria-hidden="true"><span class="mt-num">01</span><span class="mt-plane"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="mt-code">SG</span></div><div class="mt-body"><h3 class="mt-market">Singapore</h3><p class="mk-mt-lang"><span class="mt-label">Language approach: </span>English first</p><p class="mt-adapt"><span class="mt-label">What we adapt: </span>Singapore terms, Enterprise Singapore and trade association sources, PDPA and Do Not Call-aware outreach</p></div></li>
@@ -2814,7 +2812,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec" id="how-we-adapt-for-the-region" aria-labelledby="how-we-adapt-for-the-region-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Localization</p><h2 class="ab-h2" id="how-we-adapt-for-the-region-h">How do we adapt a program for the region?</h2></div><p class="ab-lead">We research and write for each country instead of translating one master page.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span><p class="ab-eyebrow">Localization</p></div><h2 class="ab-h2" id="how-we-adapt-for-the-region-h">How do we adapt a program for <em>the region</em>?</h2></div><p class="ab-lead">We research and write for each country instead of translating one master page.</p></div>
 <ul class="ad-grid mk-adapt">
 <li class="ad-card mk-ad reveal"><div class="ad-top"><span class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><i>01</i></div><h3>Keywords</h3><dl class="mk-ad-dl"><div class="mk-ad-in"><dt>Across the region</dt><dd>Buyers search in different languages, with local terms for the same product</dd></div><div class="mk-ad-do"><dt><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg>What we do</dt><dd>Research keywords in each country&rsquo;s language and spelling, not a translation of one list</dd></div></dl></li>
 <li class="ad-card mk-ad reveal"><div class="ad-top"><span class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span><i>02</i></div><h3>AI prompts</h3><dl class="mk-ad-dl"><div class="mk-ad-in"><dt>Across the region</dt><dd>Buyers ask ChatGPT, Gemini, Perplexity and Claude in English or their own language</dd></div><div class="mk-ad-do"><dt><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg>What we do</dt><dd>Test prompt baskets by market and language and note who is named</dd></div></dl></li>
@@ -2827,7 +2825,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-warm rs-section" id="what-do-we-research" aria-labelledby="what-do-we-research-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Research first</p><h2 class="ab-h2" id="what-do-we-research-h">What do we research before we publish or send anything?</h2></div><p class="ab-lead">The same five research areas behind <a href="../our-method.html">our method</a>, answered country by country.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v5h5v3"/><circle cx="16.5" cy="16.5" r="3"/><path d="m21 21-2.4-2.4"/></svg></span><p class="ab-eyebrow">Research first</p></div><h2 class="ab-h2" id="what-do-we-research-h">What do we <em>research</em> before we publish or send anything?</h2></div><p class="ab-lead">The same five research areas behind <a href="../our-method.html">our method</a>, answered country by country.</p></div>
 <div class="pc-table-wrap rs-table-wrap reveal"><table class="pc-table rs-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Research</th><th scope="col" role="columnheader">What we find in the region</th><th scope="col" role="columnheader">What it changes</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="rowheader"><span class="rs-step" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="rs-name">Market and customer</span></td><td role="cell" data-label="What we find in the region">Who buys, who influences and what triggers a purchase in each country</td><td role="cell" data-label="What it changes"><span class="rs-out"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg><span>Ideal customer profile and which country comes first</span></span></td></tr>
 <tr role="row"><td role="rowheader"><span class="rs-step" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="rs-name">Search and keywords</span></td><td role="cell" data-label="What we find in the region">The problem, comparison and category searches buyers use, by language</td><td role="cell" data-label="What it changes"><span class="rs-out"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg><span>Which pages we build first</span></span></td></tr>
@@ -2838,7 +2836,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-dark io-section" id="inbound-and-outbound-in-asia-pacific" aria-labelledby="inbound-and-outbound-in-asia-pacific-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Inbound and outbound</p><h2 class="ab-h2" id="inbound-and-outbound-in-asia-pacific-h">What do inbound and outbound look like in <span class="mk-nw">Asia-Pacific?</span></h2></div><p class="ab-lead">Both run from the same research, one or two countries at a time.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M7 7h12l-3-3"/><path d="M17 17H5l3 3"/></svg></span><p class="ab-eyebrow">Inbound and outbound</p></div><h2 class="ab-h2" id="inbound-and-outbound-in-asia-pacific-h">What do <em>inbound and outbound</em> look like in <span class="mk-nw">Asia-Pacific?</span></h2></div><p class="ab-lead">Both run from the same research, one or two countries at a time.</p></div>
 <div class="pc-table-wrap io-table-wrap reveal"><table class="pc-table io-table" role="table">
 <colgroup><col class="io-col-label"><col><col></colgroup>
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"></th>
@@ -2854,7 +2852,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-warm" id="which-sectors-across-asia-pacific" aria-labelledby="which-sectors-across-asia-pacific-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Sectors</p><h2 class="ab-h2" id="which-sectors-across-asia-pacific-h">Which sectors do we work in across Asia-Pacific?</h2></div><p class="ab-lead">What buyers check first differs by sector and by regulator, so each page leads with the proof that sector asks for.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span><p class="ab-eyebrow">Sectors</p></div><h2 class="ab-h2" id="which-sectors-across-asia-pacific-h">Which <em>sectors</em> do we work in across Asia-Pacific?</h2></div><p class="ab-lead">What buyers check first differs by sector and by regulator, so each page leads with the proof that sector asks for.</p></div>
 <ul class="mk-sx-grid reveal" aria-label="Asia-Pacific sectors we work in">
 <li><a class="mk-sx" href="../industries/manufacturing-industrial.html"><span class="mk-sx-top"><span class="mk-sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 21V10l6 4V10l6 4V6l6-3v18z"/><path d="M3 21h18"/></svg></span><span class="mk-sx-n" aria-hidden="true">01</span></span><span class="mk-sx-name">Manufacturing and industrial</span><span class="mk-sx-k">Buyers look for first</span><span class="mk-sx-d">ISO and local standards, specifications, lead times and trade show or directory presence</span><span class="mk-sx-go">View sector<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li>
 <li><a class="mk-sx" href="../industries/logistics-supply-chain.html"><span class="mk-sx-top"><span class="mk-sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="16.5" cy="18" r="2"/></svg></span><span class="mk-sx-n" aria-hidden="true">02</span></span><span class="mk-sx-name">Logistics and supply chain</span><span class="mk-sx-k">Buyers look for first</span><span class="mk-sx-d">Trade lane coverage, customs and port knowledge, and named references</span><span class="mk-sx-go">View sector<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li>
@@ -2868,8 +2866,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec" id="what-do-we-not-promise" aria-labelledby="what-do-we-not-promise-h"><div class="ab-wrap np-grid">
 <div class="reveal">
-<p class="ab-eyebrow">Our promise</p>
-<h2 class="ab-h2" id="what-do-we-not-promise-h">What do we not promise?</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><p class="ab-eyebrow">Our promise</p></div>
+<h2 class="ab-h2" id="what-do-we-not-promise-h">What do we <em>not promise</em>?</h2></div>
 <p class="ab-lead">We do not promise rankings, AI citations or a fixed number of meetings in any country. We promise a documented method and one report that connects rankings, AI mentions, leads, meetings and pipeline.</p>
 </div>
 <div class="np-vs reveal">
@@ -2881,8 +2879,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec ab-warm" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
 <div class="fq-side reveal">
-<p class="ab-eyebrow">FAQ</p>
-<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><b class="ab-tag-q">?</b></span><p class="ab-eyebrow">FAQ</p></div>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked <em>questions</em></h2></div>
 <div class="fq-help"><b>Still have a question?</b><p>Talk it through with our team.</p><a href="../contact.html#book-call">Talk to the Team<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
 </div>
 <div class="fq-list">

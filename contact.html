@@ -941,10 +941,8 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
 /* compact hero: the form section peeks above the fold, with a soft fade into it */
 .page-hero.kx-hero{padding:calc(68px + 3rem) 0 3rem;background:linear-gradient(180deg,#f7f6f4 0%,#f7f6f4 72%,#fff 100%)}
 /* heading: services/aeo.html treatment (kept compact) */
-.page-hero.kx-hero h1{max-width:15ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.02;letter-spacing:-0.04em;margin-bottom:1.1rem}
-.page-hero.kx-hero h1 em{position:relative;font-style:normal;color:var(--brand-accent);white-space:nowrap}
-.page-hero.kx-hero h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
-  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+.page-hero.kx-hero h1{max-width:18ch;font-family:var(--font-display);font-size:clamp(1.9rem,3.4vw,2.75rem);font-weight:700;line-height:1.15;letter-spacing:-0.02em;margin-bottom:1.1rem}
+.page-hero.kx-hero h1 em{font-style:normal;color:var(--brand-accent);white-space:nowrap}
 @keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
 /* CTAs: simple pills like the other heroes */
 .page-hero.kx-hero .kx-actions{gap:.75rem}
@@ -963,7 +961,7 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
   .kx-visual{display:none}
 }
 @media (max-width:560px){
-  .page-hero.kx-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}
+  .page-hero.kx-hero h1{font-size:clamp(1.75rem,7.5vw,2.15rem)}
   .page-hero.kx-hero h1 em{white-space:normal}
   .page-hero.kx-hero .kx-actions{gap:.5rem}
   .page-hero.kx-hero .kx-actions .btn{flex:1 1 100%;width:auto;justify-content:center;white-space:normal;text-align:center}

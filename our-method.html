@@ -1035,7 +1035,7 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
   .ab-hero .ab-actions{gap:.5rem}
   .ab-hero .ab-actions .btn{flex:1 1 100%;width:auto;justify-content:center;white-space:normal;text-align:center}
 }
-@media (max-width:560px){.ab-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}.ab-hero h1 em{white-space:normal}}
+@media (max-width:560px){.ab-hero h1{font-size:clamp(1.75rem,7.5vw,2.15rem)}.ab-hero h1 em{white-space:normal}}
 
 /* ─── AUDIT PAGE (redesign; shares the about-page ab-* system) ───────── */
 main:has(> .ab-hero:first-child){padding-top:0}
@@ -1064,10 +1064,8 @@ main:has(> .ab-hero:first-child){padding-top:0}
 .ab-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
   font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
 .ab-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
-.ab-hero h1{margin:0 0 1.4rem;max-width:20ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.02;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
-.ab-hero h1 em{position:relative;font-style:normal;color:var(--brand-accent);white-space:nowrap}
-.ab-hero h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
-  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+.ab-hero h1{margin:0 0 1.25rem;max-width:22ch;font-family:var(--font-display);font-size:clamp(1.9rem,3.4vw,2.75rem);font-weight:700;line-height:1.15;letter-spacing:-0.02em;color:var(--brand-fg,#111)}
+.ab-hero h1 em{font-style:normal;color:var(--brand-accent);white-space:nowrap}
 @keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
 .ab-hero .ab-lead{margin:0}
 .ab-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}

@@ -1070,7 +1070,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .ab-hero .ab-actions{gap:.5rem}
   .ab-hero .ab-actions .btn{flex:1 1 100%;width:auto;justify-content:center;white-space:normal;text-align:center}
 }
-@media (max-width:560px){.ab-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}.ab-hero h1 em{white-space:normal}}
+@media (max-width:560px){.ab-hero h1{font-size:clamp(1.75rem,7.5vw,2.15rem)}.ab-hero h1 em{white-space:normal}}
 
 /* ─── AUDIT PAGE (redesign; shares the about-page ab-* system) ───────── */
 main:has(> .ab-hero:first-child){padding-top:0}
@@ -1084,6 +1084,21 @@ main:has(> .ab-hero:first-child){padding-top:0}
 .ab-lead a,.ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 .ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
 .ab-head .ab-lead{margin:0}
+/* section heading block: icon pill + accented h2 + divider (font sizes unchanged) */
+.ab-title{position:relative;padding-bottom:1.6rem;border-bottom:1px solid #e6e1dc}
+.ab-title::after{content:'';position:absolute;left:0;bottom:-1px;width:64px;height:2px;border-radius:2px;background:var(--brand-accent,#cd3e2d)}
+.ab-head > .ab-title + .ab-lead{padding-bottom:1.6rem}
+.ab-tag{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.1rem;padding:.3rem .9rem .3rem .3rem;border-radius:999px;background:#fdf5f3;border:1px solid #f2dcd7}
+.ab-tag .ab-eyebrow{margin:0}
+.ab-tag .ab-eyebrow::before{display:none}
+.ab-tag-ico{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff}
+.ab-tag-ico .ab-svg{width:14px;height:14px}
+.ab-tag-q{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.9rem;font-weight:700;line-height:1}
+.ab-title .ab-h2 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-dark .ab-title{border-bottom-color:rgba(255,255,255,0.14)}
+.ab-dark .ab-tag{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.14)}
+.ab-dark .ab-tag .ab-eyebrow{color:#ff7a68}
+.ab-dark .ab-title .ab-h2 em{color:#ff7a68}
 .ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
 .ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -1099,10 +1114,8 @@ main:has(> .ab-hero:first-child){padding-top:0}
 .ab-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
   font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
 .ab-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
-.ab-hero h1{margin:0 0 1.4rem;max-width:15ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.02;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
-.ab-hero h1 em{position:relative;font-style:normal;color:var(--brand-accent);white-space:nowrap}
-.ab-hero h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
-  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+.ab-hero h1{margin:0 0 1.25rem;max-width:18ch;font-family:var(--font-display);font-size:clamp(1.9rem,3.4vw,2.75rem);font-weight:700;line-height:1.15;letter-spacing:-0.02em;color:var(--brand-fg,#111)}
+.ab-hero h1 em{font-style:normal;color:var(--brand-accent);white-space:nowrap}
 @keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
 .ab-hero .ab-lead{margin:0}
 .ab-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem}
@@ -1178,18 +1191,47 @@ main:has(> .ab-hero:first-child){padding-top:0}
 
 /* report anatomy */
 .rp-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.rp-stack{position:relative;padding:0 14px 18px 0}
+.rp-stack::before,.rp-stack::after{content:'';position:absolute;z-index:-1;inset:0 14px 18px 0;border-radius:22px;background:#fff;border:1px solid #e6e1dc}
+.rp-stack::before{transform:translate(14px,18px) rotate(2.2deg);background:#f7f3f0}
+.rp-stack::after{transform:translate(7px,9px) rotate(1deg)}
 .rp-doc{position:relative;border-radius:22px;background:#fff;border:1px solid #e6e1dc;box-shadow:0 50px 90px -45px rgba(17,17,17,0.4);overflow:hidden}
 .rp-doc-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem 1.5rem;background:#111;color:#fff}
 .rp-doc-top b{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1rem}
 .rp-doc-top small{display:block;margin-top:.1rem;font-size:.75rem;color:rgba(255,255,255,0.6)}
 .rp-doc-top span{flex:none;padding:.3rem .65rem;border-radius:999px;background:var(--brand-accent,#cd3e2d);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.rp-doc ol{margin:0;padding:.5rem 0;list-style:none;counter-reset:rp}
-.rp-doc li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.1rem;align-items:start;padding:1.05rem 1.5rem;counter-increment:rp;transition:background .25s}
-.rp-doc li + li{border-top:1px dashed #ebe5df}
-.rp-doc li:hover{background:#fdf8f7}
-.rp-doc li::before{content:counter(rp,decimal-leading-zero);display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#fdf3f1;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.82rem;font-weight:700;color:var(--brand-accent,#cd3e2d)}
+.rp-doc ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:0;padding:1.1rem;list-style:none;counter-reset:rp;background:#faf8f6}
+.rp-page{position:relative;display:flex;flex-direction:column;gap:.9rem;padding:1rem 1.1rem 1.1rem;border-radius:14px;background:#fff;border:1px solid #ece6e1;counter-increment:rp;transition:border-color .25s,box-shadow .25s,transform .25s}
+.rp-page.is-wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:1.25rem}
+.rp-page.is-wide .rp-viz{flex:0 0 38%}
+.rp-page::before{content:counter(rp,decimal-leading-zero);position:absolute;top:-.6rem;right:.9rem;padding:.1rem .5rem;border-radius:999px;background:#fff;border:1px solid #ece6e1;line-height:1.4;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#c9c1b9;transition:color .25s,border-color .25s}
+.rp-page:hover{border-color:rgba(205,62,45,0.4);box-shadow:0 18px 36px -26px rgba(17,17,17,0.35);transform:translateY(-2px)}
+.rp-page:hover::before{color:var(--brand-accent,#cd3e2d);border-color:rgba(205,62,45,0.4)}
 .rp-doc h3{margin:0 0 .2rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.02rem;font-weight:700;color:var(--brand-fg,#111)}
 .rp-doc p{margin:0;font-size:.9rem;line-height:1.5;color:#5f5953}
+/* decorative mini previews */
+.rp-viz{display:flex;height:58px;padding:.6rem .7rem;border-radius:10px;background:#f7f4f1;border:1px solid #efe9e4}
+.rp-v-sum{flex-direction:column;justify-content:center;gap:6px}
+.rp-v-sum i{display:block;height:6px;border-radius:3px;background:#e4dcd6}
+.rp-v-sum i:nth-child(1){width:88%;background:var(--brand-accent,#cd3e2d)}
+.rp-v-sum i:nth-child(2){width:70%}
+.rp-v-sum i:nth-child(3){width:52%}
+.rp-v-score{flex-direction:column;justify-content:center;gap:5px}
+.rp-v-score i{position:relative;display:block;height:5px;border-radius:3px;background:#e9e2dc;overflow:hidden}
+.rp-v-score i::after{content:'';position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:3px;background:var(--brand-accent,#cd3e2d)}
+.rp-v-score i:nth-child(even)::after{background:#e58a7e}
+.rp-v-comp{align-items:flex-end;gap:8px}
+.rp-v-comp i{flex:1;height:var(--h);border-radius:4px 4px 2px 2px;background:#ddd5ce}
+.rp-v-comp i:first-child{background:var(--brand-accent,#cd3e2d)}
+.rp-v-prio{position:relative;background-image:linear-gradient(#e6ded8,#e6ded8),linear-gradient(#e6ded8,#e6ded8);background-size:1px 100%,100% 1px;background-position:50% 0,0 50%;background-repeat:no-repeat;background-color:#f7f4f1}
+.rp-v-prio i{position:absolute;width:10px;height:10px;border-radius:50%;background:#d8cfc8}
+.rp-v-prio i:nth-child(1){left:18%;top:20%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.18)}
+.rp-v-prio i:nth-child(2){left:38%;top:58%}
+.rp-v-prio i:nth-child(3){left:72%;top:30%}
+.rp-v-road{align-items:center;gap:5px}
+.rp-v-road i{flex:1;height:8px;border-radius:4px;background:#e4dcd6}
+.rp-v-road i:nth-child(-n+2){background:var(--brand-accent,#cd3e2d)}
+.rp-v-road i:nth-child(3){background:#e58a7e}
 
 /* typical findings */
 .tf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
@@ -1278,6 +1320,7 @@ main:has(> .ab-hero:first-child){padding-top:0}
   .ab-hero{padding:calc(72px + 3rem) 0 4rem}
   .ab-hero-grid,.ab-head,.wc-grid,.rp-grid,.ws-grid,.fq-wrap,.rq-grid{grid-template-columns:1fr}
   .ab-head{align-items:start;margin-bottom:2rem}
+  .ab-head > .ab-title + .ab-lead{padding-bottom:0}
   .ux-visual{max-width:540px;width:100%;margin:0 auto}
   .pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pf-grid li{padding:1.5rem 1.25rem}
@@ -1290,15 +1333,20 @@ main:has(> .ab-hero:first-child){padding-top:0}
   .ab-actions .btn{width:100%;justify-content:center}
   .wc-table th,.wc-table td{padding:.9rem .5rem}
   .wc-table tbody th{font-size:.9rem}
-  .rp-doc li{padding:1rem 1.1rem}
+  .rp-doc ol{grid-template-columns:1fr;padding:.85rem}
+  .rp-page.is-wide{flex-direction:column;align-items:stretch}
+  .rp-stack{padding:0 8px 12px 0}
+  .rp-stack::before,.rp-stack::after{inset:0 8px 12px 0}
+  .rp-stack::before{transform:translate(8px,12px) rotate(1.5deg)}
+  .rp-stack::after{transform:translate(4px,6px) rotate(.7deg)}
   .rp-doc-top{padding:1rem 1.1rem}
   .fq-a{padding-left:1.25rem}
 }
 @media (prefers-reduced-motion:reduce){
   .ux-report,.ux-card,.ux-checks li,.ab-hero h1 em::after{animation:none}
   .ab-hero .ab-actions .btn-primary svg{transition:none}
-  .cv-card,.ws-list li,.rp-doc li,.fq-item,.fq-pm,.fq-pm::after{transition:none}
-  .cv-card:hover{transform:none}
+  .cv-card,.ws-list li,.rp-page,.rp-page::before,.fq-item,.fq-pm,.fq-pm::after{transition:none}
+  .cv-card:hover,.rp-page:hover{transform:none}
 }
 </style>
 <script type="application/ld+json">{
@@ -2404,7 +2452,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p class="ab-kicker"><i aria-hidden="true"></i>Free Search + AI Visibility Audit</p>
           <h1 id="hero-heading">Free Search + AI Visibility Audit for <em>B2B Companies</em></h1>
           <p class="ab-lead">Most companies check their brand name, see their own site and assume all is well. But buyers do not search for your name. They search for problems, categories and comparisons, and ask AI tools for recommendations. This audit shows the truth in plain English, with no obligation.</p>
-          <div class="ab-actions"><a href="#contact" class="btn btn-primary">Request My Free Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="contact.html#book-call" class="btn btn-outline">Talk to the Team</a></div>
+          <div class="ab-actions"><a href="#contact" class="btn btn-primary" id="hero-audit-cta" aria-haspopup="dialog">Request My Free Audit<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a href="contact.html#book-call" class="btn btn-outline">Talk to the Team</a></div>
           <ul class="ab-trust">
             <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>No cost</li>
             <li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>No obligation</li>
@@ -2426,7 +2474,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec" id="what-does-the-audit-cover" aria-labelledby="what-does-the-audit-cover-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Coverage</p><h2 class="ab-h2" id="what-does-the-audit-cover-h">What does the audit cover?</h2></div><p class="ab-lead">Seven areas, checked together, so every gap is traced back to its cause. Here is what we check in each one and what you learn.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><p class="ab-eyebrow">Coverage</p></div><h2 class="ab-h2" id="what-does-the-audit-cover-h">What does the audit <em>cover</em>?</h2></div><p class="ab-lead">Seven areas, checked together, so every gap is traced back to its cause. Here is what we check in each one and what you learn.</p></div>
 <ul class="cv-grid reveal">
 <li class="cv-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><h3>Google visibility</h3><dl><div><dt>We check</dt><dd>Rankings for buyer-intent searches</dd></div><div><dt>You learn</dt><dd>Where you win and where you are missing</dd></div></dl></li>
 <li class="cv-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><h3>Technical health</h3><dl><div><dt>We check</dt><dd>Speed, indexing, structure, mobile experience</dd></div><div><dt>You learn</dt><dd>Hidden errors holding you back</dd></div></dl></li>
@@ -2441,8 +2489,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec ab-warm" id="why-combine-search-and-ai-checks-in-one-audit" aria-labelledby="why-combine-search-and-ai-checks-in-one-audit-h"><div class="ab-wrap wc-grid">
 <div class="reveal">
-<p class="ab-eyebrow">Why both</p>
-<h2 class="ab-h2" id="why-combine-search-and-ai-checks-in-one-audit-h">Why combine search and AI checks in one audit?</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><p class="ab-eyebrow">Why both</p></div>
+<h2 class="ab-h2" id="why-combine-search-and-ai-checks-in-one-audit-h">Why combine <em>search and AI</em> checks in one audit?</h2></div>
 <p class="ab-lead">A traditional SEO audit may show healthy rankings while AI tools never mention you. An AI check on its own cannot explain why, because the cause is often a technical or content problem on your site. Examining both at once finds the real cause and the quickest fix.</p>
 </div>
 <div class="reveal">
@@ -2459,7 +2507,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec" id="what-will-you-receive" aria-labelledby="what-will-you-receive-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Deliverables</p><h2 class="ab-h2" id="what-will-you-receive-h">What will you receive?</h2></div><p class="ab-lead">Five things you keep, whether or not you work with us afterwards.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><p class="ab-eyebrow">Deliverables</p></div><h2 class="ab-h2" id="what-will-you-receive-h">What will you <em>receive</em>?</h2></div><p class="ab-lead">Five things you keep, whether or not you work with us afterwards.</p></div>
 <ul class="dl-grid reveal">
 <li class="dl-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.3 19a9 9 0 1 1 17.4 0"/></svg></span><p>A visibility scorecard for search and AI.</p></li>
 <li class="dl-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span><p>A list of quick wins you can fix within weeks.</p></li>
@@ -2470,7 +2518,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-dark" id="how-does-the-audit-work" aria-labelledby="how-does-the-audit-work-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Process</p><h2 class="ab-h2" id="how-does-the-audit-work-h">How does the audit work?</h2></div><p class="ab-lead">Four steps from a two-minute form to a roadmap you own.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M4 20h5v-5h5v-5h6"/><path d="M4 20V4"/></svg></span><p class="ab-eyebrow">Process</p></div><h2 class="ab-h2" id="how-does-the-audit-work-h">How does the audit <em>work</em>?</h2></div><p class="ab-lead">Four steps from a two-minute form to a roadmap you own.</p></div>
 <ol class="hw-steps reveal">
 <li class="hw-step"><span class="hw-num" aria-hidden="true">1</span><h3><span class="visually-hidden">Step 1: </span>Tell us the basics</h3><p>Share your website, sector, main services and target markets.</p><span class="hw-tag">About 2 minutes</span></li>
 <li class="hw-step"><span class="hw-num" aria-hidden="true">2</span><h3><span class="visually-hidden">Step 2: </span>We run the diagnostic</h3><p>Our team tests your search presence and AI visibility using a documented method, published on the <a href="research/ai-visibility-benchmark.html">benchmark page</a>.</p></li>
@@ -2481,24 +2529,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec" id="what-does-the-report-look-like" aria-labelledby="what-does-the-report-look-like-h"><div class="ab-wrap rp-grid">
 <div class="reveal">
-<p class="ab-eyebrow">The report</p>
-<h2 class="ab-h2" id="what-does-the-report-look-like-h">What does the report look like?</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><p class="ab-eyebrow">The report</p></div>
+<h2 class="ab-h2" id="what-does-the-report-look-like-h">What does the <em>report</em> look like?</h2></div>
 <p class="ab-lead">Five sections, written in plain English. It starts with what matters most and ends with a week-by-week plan, so you can act on it the day you receive it.</p>
 </div>
-<div class="rp-doc reveal">
+<div class="rp-stack reveal">
+<div class="rp-doc">
 <div class="rp-doc-top"><div><b>Search + AI Visibility Audit</b><small>Prepared for your company</small></div><span>5 sections</span></div>
 <ol>
-<li><div><h3>Executive summary</h3><p>Three headline findings and the biggest opportunity</p></div></li>
-<li><div><h3>Scorecard</h3><p>Ratings for technical health, content, authority and AI visibility</p></div></li>
-<li><div><h3>Competitor view</h3><p>Side-by-side comparison with three rivals</p></div></li>
-<li><div><h3>Priority actions</h3><p>Fixes ranked by impact and effort</p></div></li>
-<li><div><h3>90-day roadmap</h3><p>A week-by-week plan to start</p></div></li>
+<li class="rp-page is-wide"><span class="rp-viz rp-v-sum" aria-hidden="true"><i></i><i></i><i></i></span><div><h3>Executive summary</h3><p>Three headline findings and the biggest opportunity</p></div></li>
+<li class="rp-page"><span class="rp-viz rp-v-score" aria-hidden="true"><i style="--w:82%"></i><i style="--w:58%"></i><i style="--w:70%"></i><i style="--w:40%"></i></span><div><h3>Scorecard</h3><p>Ratings for technical health, content, authority and AI visibility</p></div></li>
+<li class="rp-page"><span class="rp-viz rp-v-comp" aria-hidden="true"><i style="--h:55%"></i><i style="--h:85%"></i><i style="--h:65%"></i><i style="--h:40%"></i></span><div><h3>Competitor view</h3><p>Side-by-side comparison with three rivals</p></div></li>
+<li class="rp-page"><span class="rp-viz rp-v-prio" aria-hidden="true"><i></i><i></i><i></i></span><div><h3>Priority actions</h3><p>Fixes ranked by impact and effort</p></div></li>
+<li class="rp-page"><span class="rp-viz rp-v-road" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><div><h3>90-day roadmap</h3><p>A week-by-week plan to start</p></div></li>
 </ol>
+</div>
 </div>
 </div></section>
 
 <section class="ab-sec ab-warm" id="what-typical-findings-does-an-audit-reveal" aria-labelledby="what-typical-findings-does-an-audit-reveal-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Typical findings</p><h2 class="ab-h2" id="what-typical-findings-does-an-audit-reveal-h">What typical findings does an audit reveal?</h2></div><p class="ab-lead">These four come up again and again. Each finding comes with a recommended fix and a priority.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span><p class="ab-eyebrow">Typical findings</p></div><h2 class="ab-h2" id="what-typical-findings-does-an-audit-reveal-h">What <em>typical findings</em> does an audit reveal?</h2></div><p class="ab-lead">These four come up again and again. Each finding comes with a recommended fix and a priority.</p></div>
 <ul class="tf-grid reveal">
 <li class="tf-card"><span class="tf-tag">Content</span><h3>Pages that compete for the same search</h3><ul aria-label="Included with this finding"><li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Recommended fix</li><li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Priority</li></ul></li>
 <li class="tf-card"><span class="tf-tag">Coverage</span><h3>Important services with no dedicated page</h3><ul aria-label="Included with this finding"><li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Recommended fix</li><li><svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Priority</li></ul></li>
@@ -2509,8 +2559,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec" id="who-should-request-an-audit" aria-labelledby="who-should-request-an-audit-h"><div class="ab-wrap ws-grid">
 <div class="reveal">
-<p class="ab-eyebrow">Is it for you?</p>
-<h2 class="ab-h2" id="who-should-request-an-audit-h">Who should request an audit?</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><p class="ab-eyebrow">Is it for you?</p></div>
+<h2 class="ab-h2" id="who-should-request-an-audit-h"><em>Who</em> should request an audit?</h2></div>
 <p class="ab-lead">If any of these sound familiar, the audit will show you why and what to do first.</p>
 </div>
 <ul class="ws-list reveal">
@@ -2524,8 +2574,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec ab-warm" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
 <div class="fq-side reveal">
-<p class="ab-eyebrow">FAQ</p>
-<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><b class="ab-tag-q">?</b></span><p class="ab-eyebrow">FAQ</p></div>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked <em>questions</em></h2></div>
 <div class="fq-help"><b>Prefer to talk it through?</b><p>Speak to the team about your goals before you request the audit.</p><a href="contact.html#book-call">Book a Call Instead<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
 </div>
 <div class="fq-list">
@@ -3201,6 +3251,413 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     })();
   </script>
 </footer>
+
+
+  <!-- ─── FREE AUDIT POPUP (hero CTA): URL → sample report → existing contact form ─── -->
+  <style id="audit-popup-css">
+.ap-modal{position:fixed;inset:0;z-index:2100;display:flex;align-items:center;justify-content:center;padding:20px}
+.ap-modal[hidden]{display:none}
+.ap-backdrop{position:absolute;inset:0;background:rgba(17,17,17,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:apFade .25s var(--ease-out,ease) both}
+.ap-panel{position:relative;width:100%;max-width:720px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fff;color:var(--brand-fg,#111);border-radius:20px;box-shadow:0 40px 90px -25px rgba(17,17,17,.55);animation:apRise .35s var(--ease-out,ease) both}
+.ap-panel::before{content:"";position:sticky;top:0;display:block;height:4px;background:var(--brand-accent,#cd3e2d);z-index:2}
+.ap-close{position:sticky;top:12px;float:right;margin:8px 12px -52px 0;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(17,17,17,.1);background:#fff;color:#111;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.ap-close:hover{background:var(--brand-accent,#cd3e2d);color:#fff;border-color:transparent}
+.ap-close:focus-visible,.ap-back:focus-visible{outline:2px solid var(--brand-accent,#cd3e2d);outline-offset:2px}
+.ap-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.ap-step{padding:clamp(1.5rem,4.5vw,2.5rem)}
+.ap-step[hidden]{display:none}
+.ap-kicker{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 .9rem;padding:.32rem .7rem;border-radius:999px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d);font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ap-kicker i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.ap-h{margin:0 0 .6rem;padding-right:2.75rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.45rem,3.4vw,1.9rem);line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.ap-h em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ap-sub{margin:0 0 1.5rem;color:var(--brand-text-secondary,#555);font-size:.98rem;line-height:1.6}
+.ap-url{display:flex;gap:.6rem}
+.ap-url-in{position:relative;flex:1;min-width:0}
+.ap-url-in svg{position:absolute;left:.95rem;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:#8a8580;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ap-url input{width:100%;height:54px;padding:0 1rem 0 2.75rem;border-radius:12px;border:1px solid #ddd6cf;background:#faf9f8;color:var(--brand-fg,#111);font:inherit;font-size:1rem;transition:border-color .2s,box-shadow .2s,background .2s}
+.ap-url input:focus{outline:none;background:#fff;border-color:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 3px rgba(205,62,45,.15)}
+.ap-url input[aria-invalid="true"]{border-color:var(--brand-accent,#cd3e2d)}
+.ap-url .btn{flex:none;height:54px;border-radius:12px;gap:.5rem;white-space:nowrap;justify-content:center}
+.ap-url .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ap-err{min-height:1.2em;margin:.55rem 0 0;font-size:.85rem;color:var(--brand-accent-2,#a8301f)}
+.ap-checks{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1.1rem 0 0;padding:0;list-style:none;font-size:.85rem;color:#555}
+.ap-checks li{display:inline-flex;align-items:center;gap:.4rem}
+.ap-checks svg{width:15px;height:15px;fill:none;stroke:var(--brand-accent,#cd3e2d);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ap-loading{padding:2.5rem 0 1rem;text-align:center}
+.ap-loading[hidden]{display:none}
+.ap-spin{width:46px;height:46px;margin:0 auto 1rem;border-radius:50%;border:3px solid #f0ece8;border-top-color:var(--brand-accent,#cd3e2d);animation:apSpin .8s linear infinite}
+.ap-loading p{margin:0;font-weight:600;font-family:var(--font-display,'Space Grotesk',sans-serif)}
+.ap-loading small{display:block;margin-top:.35rem;color:#8a8580;font-size:.85rem}
+.ap-back{display:inline-flex;align-items:center;gap:.35rem;margin:0 0 1rem;padding:.3rem 0;border:0;background:none;color:#555;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.ap-back:hover{color:var(--brand-accent,#cd3e2d)}
+.ap-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ap-formslot .rq-card{padding:0;box-shadow:none;border-radius:0;background:transparent}
+.ap-holder{min-height:200px}
+html.ap-open,html.ap-open body{overflow:hidden}
+/* report (step 2): analytics dashboard */
+.ap-rep{padding:1.1rem 1.4rem 0;font-variant-numeric:tabular-nums}
+.ap-rbar{display:flex;align-items:center;gap:.7rem;margin:0 3rem .85rem 0}
+.ap-rlogo{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--brand-accent,#cd3e2d);color:#fff;box-shadow:0 8px 18px -8px rgba(205,62,45,.7)}
+.ap-rlogo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ap-rbar-t{flex:1;min-width:0}
+.ap-rbar-t h2{margin:0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.1rem;font-weight:700;line-height:1.2;letter-spacing:-.01em;outline:none}
+.ap-rbar-t small{display:block;margin-top:.1rem;font-size:.75rem;color:#8a8580;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-pill{flex:none;display:inline-flex;align-items:center;gap:.4rem;padding:.26rem .6rem;border-radius:999px;background:#e7f5ec;color:#1f7a44;font-size:.65rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.ap-pill i{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(31,122,68,.18)}
+/* KPI strip */
+.ap-kpis{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 .7rem;border:1px solid #efeae5;border-radius:12px;background:#faf9f8}
+.ap-kpis div{padding:.5rem .8rem;border-left:1px solid #efeae5}
+.ap-kpis div:first-child{border-left:0}
+.ap-kpis dt{font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8a8580}
+.ap-kpis dd{margin:.05rem 0 0;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.25rem;font-weight:700;line-height:1.15}
+.ap-kpis dd small{margin-left:.25rem;font-family:var(--font-body,'Inter',sans-serif);font-size:.7rem;font-weight:500;color:#8a8580}
+/* shared card header */
+.ap-score header,.ap-mxw header,.ap-insw header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.55rem;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8580}
+.ap-top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:.7rem}
+/* score card */
+.ap-score{position:relative;overflow:hidden;isolation:isolate;padding:.8rem .9rem .85rem;border-radius:14px;background:#111;color:#fff}
+.ap-score::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(260px 150px at 100% 0%,rgba(205,62,45,.35),transparent 70%)}
+.ap-score header{color:rgba(255,255,255,.6)}
+.ap-gauge{position:relative;width:150px;margin:0 auto .5rem}
+.ap-gauge svg{display:block;width:150px;height:auto;overflow:visible}
+.ap-gauge > svg path{fill:none;stroke-width:10}
+.ap-gauge .trk{stroke:rgba(255,255,255,.08)}
+.ap-gauge .b1{stroke:#cd3e2d;stroke-dasharray:32.6 100;opacity:.9}
+.ap-gauge .b2{stroke:#e0a339;stroke-dasharray:32.6 100;stroke-dashoffset:-33.7;opacity:.85}
+.ap-gauge .b3{stroke:#2fa968;stroke-dasharray:32.6 100;stroke-dashoffset:-67.4;opacity:.85}
+.ap-gauge b{position:absolute;left:0;right:0;bottom:-2px;display:flex;flex-direction:column;align-items:center;gap:.15rem}
+.ap-gauge b svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ap-gauge b small{font-size:.66rem;font-weight:500;color:rgba(255,255,255,.6)}
+.ap-g0,.ap-g1{position:absolute;bottom:-3px;font-size:.6rem;color:rgba(255,255,255,.4)}
+.ap-g0{left:2px}.ap-g1{right:-4px}
+.ap-dims{display:flex;flex-direction:column;gap:.38rem;margin:0;padding:.6rem 0 0;border-top:1px solid rgba(255,255,255,.1);list-style:none}
+.ap-dims li{display:grid;grid-template-columns:5.4rem 1fr auto;align-items:center;gap:.55rem}
+.ap-dims em{font-style:normal;font-size:.74rem;color:rgba(255,255,255,.72)}
+.ap-skel{display:block;height:6px;border-radius:99px;background:linear-gradient(90deg,rgba(205,62,45,.14) 0%,rgba(205,62,45,.4) 40%,rgba(205,62,45,.14) 80%);background-size:200% 100%;animation:apShim 1.8s linear infinite}
+.ap-score .ap-skel{background-image:linear-gradient(90deg,rgba(255,255,255,.08) 0%,rgba(255,122,104,.5) 40%,rgba(255,255,255,.08) 80%)}
+.ap-lk{display:inline-flex;align-items:center;gap:.25rem;color:#a39c96}
+.ap-lk svg{display:block;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ap-score .ap-lk{color:rgba(255,255,255,.45)}
+.ap-lk-w{padding:.15rem .45rem;border-radius:999px;background:rgba(255,255,255,.08);letter-spacing:.04em}
+/* coverage matrix */
+.ap-mxw{padding:.8rem .9rem .5rem;border:1px solid #efeae5;border-radius:14px}
+.ap-legend{display:inline-flex;align-items:center;gap:.35rem;font-weight:600;letter-spacing:.03em;text-transform:none;font-size:.7rem}
+.ap-legend i{width:9px;height:9px;border-radius:3px;background:#2fa968}
+.ap-mx{width:100%;border-collapse:collapse;font-size:.8rem}
+.ap-mx th,.ap-mx td{padding:.42rem .25rem;text-align:center;border-top:1px solid #f3efeb}
+.ap-mx thead th{padding-top:0;border-top:0;font-size:.66rem;font-weight:600;color:#8a8580}
+.ap-mx th[scope=row],.ap-mx thead th:first-child{text-align:left}
+.ap-mx th[scope=row]{font-weight:600;white-space:nowrap}
+.ap-mx th[scope=row] .ap-pico{display:inline-grid;margin-right:.5rem;vertical-align:middle}
+.ap-mx td svg{display:inline-block;width:18px;height:18px;padding:3px;border-radius:5px;background:#e7f5ec;fill:none;stroke:#1f8a4c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.ap-mx-st span{display:inline-block;padding:.12rem .45rem;border-radius:999px;background:#f3f1ef;color:#555;font-size:.66rem;font-weight:600}
+.ap-pico{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#111;color:#fff;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:700;font-size:.68rem}
+/* insights */
+.ap-insw{margin-top:.8rem}
+.ap-insw header{margin-bottom:.45rem}
+.ap-count{font-weight:600;letter-spacing:0;text-transform:none;font-size:.72rem;color:#a39c96}
+.ap-ins{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:0;padding:0;list-style:none}
+.ap-ins li{display:flex;align-items:flex-start;gap:.55rem;padding:.6rem .7rem;border-radius:11px;border:1px solid #efeae5;border-left:3px solid var(--ap-c,#cd3e2d)}
+.ap-ins li:has(.md){--ap-c:#e0a339}
+.ap-tag{flex:none;margin-top:.05rem;padding:.14rem .42rem;border-radius:999px;font-size:.6rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.ap-tag.lo{background:#fdecea;color:var(--brand-accent,#cd3e2d)}
+.ap-tag.md{background:#fdf3e1;color:#9a6512}
+.ap-tag.hi{background:#e7f5ec;color:#1f7a44}
+.ap-ins b{display:block;font-size:.84rem;line-height:1.3}
+.ap-ins small{display:block;margin-top:.1rem;font-size:.74rem;line-height:1.35;color:#777}
+.ap-locked{position:relative;margin-top:.5rem;border-radius:12px;overflow:hidden}
+.ap-locked .ap-ins{filter:blur(4px);user-select:none;pointer-events:none;opacity:.75}
+.ap-lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.7rem;padding:.5rem;background:rgba(255,255,255,.55)}
+.ap-lock i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#111;color:#fff;box-shadow:0 10px 22px -10px rgba(17,17,17,.6)}
+.ap-lock i svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ap-lock b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.88rem}
+.ap-lock small{display:block;font-size:.74rem;color:#555}
+/* sticky CTA */
+.ap-cta{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:1rem;margin:.85rem -1.4rem 0;padding:.8rem 1.4rem;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:1px solid #efeae5}
+.ap-cta-t{flex:1;min-width:0}
+.ap-cta-t b{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.95rem}
+.ap-cta-t small{display:block;font-size:.74rem;color:#8a8580}
+.ap-cta .btn{flex:none;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.3rem;border-radius:11px;font-size:.95rem;white-space:nowrap;box-shadow:0 12px 26px -12px rgba(205,62,45,.7)}
+.ap-cta .btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes apShim{from{background-position:200% 0}to{background-position:0 0}}
+@media (max-width:600px){
+  .ap-rep{padding:1rem 1rem 0}
+  .ap-pill{display:none}
+  .ap-kpis div{padding:.45rem .5rem;text-align:center}
+  .ap-kpis dt{font-size:.58rem;letter-spacing:.03em}
+  .ap-kpis dd{font-size:1.1rem}
+  .ap-kpis dd small{display:none}
+  .ap-top{grid-template-columns:1fr}
+  .ap-score{display:grid;grid-template-columns:auto 1fr;gap:0 .9rem;align-items:center}
+  .ap-score header{grid-column:1/-1}
+  .ap-gauge{width:120px;margin:0}
+  .ap-gauge svg{width:120px}
+  .ap-dims{padding:0;border-top:0}
+  .ap-dims li{grid-template-columns:4.6rem 1fr auto;gap:.4rem}
+  .ap-mx-st{display:none}
+  .ap-ins{gap:.4rem}
+  .ap-ins li{flex-direction:column;gap:.3rem}
+  .ap-cta{flex-direction:column;align-items:stretch;gap:.5rem;margin:.8rem -1rem 0;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom))}
+  .ap-cta-t{text-align:center}
+  .ap-cta .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.ap-skel{animation:none}}
+@keyframes apFade{from{opacity:0}to{opacity:1}}
+@keyframes apRise{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes apSpin{to{transform:rotate(360deg)}}
+@media (max-width:600px){
+  .ap-modal{padding:0;align-items:flex-end}
+  .ap-panel{max-height:94vh;max-height:94dvh;border-radius:20px 20px 0 0}
+  .ap-url{flex-direction:column}
+  .ap-url .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .ap-backdrop,.ap-panel{animation:none}
+  .ap-spin{animation-duration:2s}
+}
+  </style>
+
+  <div class="ap-modal" id="audit-popup" hidden>
+    <div class="ap-backdrop" data-ap-close></div>
+    <div class="ap-panel" role="dialog" aria-modal="true" aria-labelledby="ap-title-1" tabindex="-1">
+      <button type="button" class="ap-close" data-ap-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+
+      <!-- Step 1: website URL -->
+      <div class="ap-step" data-ap-step="1">
+        <p class="ap-kicker"><i aria-hidden="true"></i>Free AI Visibility Check</p>
+        <h2 class="ap-h" id="ap-title-1">See how AI tools <em>see your brand</em></h2>
+        <p class="ap-sub">Enter your website to preview what a Growth Torque Search + AI Visibility audit looks like.</p>
+        <form class="ap-urlform" id="ap-urlform" novalidate>
+          <label for="ap-url" class="visually-hidden">Your website URL</label>
+          <div class="ap-url">
+            <div class="ap-url-in">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              <input type="text" id="ap-url" name="website" inputmode="url" autocomplete="url" placeholder="yourcompany.com" aria-describedby="ap-url-err" spellcheck="false" autocapitalize="off">
+            </div>
+            <button type="submit" class="btn btn-primary">Analyze Website<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+          </div>
+          <p class="ap-err" id="ap-url-err" aria-live="polite"></p>
+        </form>
+        <ul class="ap-checks">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>No cost</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>No login or access needed</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Takes seconds</li>
+        </ul>
+        <div class="ap-loading" id="ap-loading" hidden aria-live="polite">
+          <div class="ap-spin" aria-hidden="true"></div>
+          <p id="ap-load-msg">Preparing your report…</p>
+          <small>Setting up your AI Visibility Report</small>
+        </div>
+      </div>
+
+      <!-- Step 2: AI visibility report. No analysis runs here: results stay locked until the real audit; only audit scope is shown. -->
+      <div class="ap-step ap-rep" data-ap-step="2" hidden>
+        <div class="ap-rbar">
+          <span class="ap-rlogo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>
+          <span class="ap-rbar-t"><h2 id="ap-title-2" tabindex="-1">AI Visibility Report</h2><small><span data-ap-domain>your website</span> · <span id="ap-date"></span></small></span>
+          <span class="ap-pill"><i aria-hidden="true"></i>Audit ready</span>
+        </div>
+
+        <dl class="ap-kpis">
+          <div><dt>Audit areas</dt><dd>7</dd></div>
+          <div><dt>AI assistants</dt><dd>4</dd></div>
+          <div><dt>Search types</dt><dd>3</dd></div>
+          <div><dt>Roadmap</dt><dd>90<small>days</small></dd></div>
+        </dl>
+
+        <div class="ap-top">
+          <section class="ap-score" aria-label="AI visibility score">
+            <header><span>AI Visibility Score</span><span class="ap-lk ap-lk-w"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Locked</span></header>
+            <div class="ap-gauge" aria-hidden="true">
+              <svg viewBox="0 0 120 68">
+                <path class="trk" d="M10 60 A50 50 0 0 1 110 60" pathLength="100"/>
+                <path class="b1" d="M10 60 A50 50 0 0 1 110 60" pathLength="100"/>
+                <path class="b2" d="M10 60 A50 50 0 0 1 110 60" pathLength="100"/>
+                <path class="b3" d="M10 60 A50 50 0 0 1 110 60" pathLength="100"/>
+              </svg>
+              <b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><small>Scored in audit</small></b>
+              <span class="ap-g0">0</span><span class="ap-g1">100</span>
+            </div>
+            <ul class="ap-dims">
+              <li><em>Brand</em><i class="ap-skel" aria-hidden="true"></i><span class="ap-lk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="visually-hidden">Unlocks in audit</span></span></li>
+              <li><em>Category</em><i class="ap-skel" aria-hidden="true"></i><span class="ap-lk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="visually-hidden">Unlocks in audit</span></span></li>
+              <li><em>Comparison</em><i class="ap-skel" aria-hidden="true"></i><span class="ap-lk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="visually-hidden">Unlocks in audit</span></span></li>
+              <li><em>AI answers</em><i class="ap-skel" aria-hidden="true"></i><span class="ap-lk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="visually-hidden">Unlocks in audit</span></span></li>
+            </ul>
+          </section>
+
+          <section class="ap-mxw" aria-labelledby="ap-mx-h">
+            <header><span id="ap-mx-h">AI platform coverage</span><span class="ap-legend"><i></i>In scope</span></header>
+            <table class="ap-mx">
+              <thead><tr><th scope="col">Platform</th><th scope="col">Brand</th><th scope="col">Category</th><th scope="col">Compare</th><th scope="col" class="ap-mx-st">Status</th></tr></thead>
+              <tbody>
+              <tr><th scope="row"><span class="ap-pico">C</span>ChatGPT</th><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span class="visually-hidden">In scope</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span class="visually-hidden">In scope</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span class="visually-hidden">In scope</span></td><td class="ap-mx-st"><span>Included</span></td></tr>
+              <tr><th scope="row"><span class="ap-pico">G</span>Gemini</th><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span class="visually-hidden">In scope</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span class="visually-hidden">In scope</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span class="visually-hidden">In scope</span></td><td class="ap-mx-st"><span>Included</span></td></tr>
+              <tr><th scope="row"><span class="ap-pico">P</span>Perplexity</th><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span class="visually-hidden">In scope</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span class="visually-hidden">In scope</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span class="visually-hidden">In scope</span></td><td class="ap-mx-st"><span>Included</span></td></tr>
+              <tr><th scope="row"><span class="ap-pico">C</span>Claude</th><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span class="visually-hidden">In scope</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span class="visually-hidden">In scope</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg><span class="visually-hidden">In scope</span></td><td class="ap-mx-st"><span>Included</span></td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+
+        <section class="ap-insw" aria-labelledby="ap-ins-h">
+          <header><span id="ap-ins-h">Insights</span><span class="ap-count">6 areas · 2 shown</span></header>
+          <ul class="ap-ins">
+            <li><span class="ap-tag lo">AI</span><span><b>AI recommendations</b><small>Are you named when buyers ask AI?</small></span></li>
+            <li><span class="ap-tag md">Search</span><span><b>Buyer-intent searches</b><small>Where you win and where you are missing</small></span></li>
+          </ul>
+          <div class="ap-locked">
+            <ul class="ap-ins" aria-hidden="true">
+              <li><span class="ap-tag lo">Rivals</span><span><b>Competitor share of voice</b><small>Who gets recommended instead</small></span></li>
+              <li><span class="ap-tag md">Content</span><span><b>Content and topic gaps</b><small>Priority pages to fix first</small></span></li>
+            </ul>
+            <div class="ap-lock"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i><span><b>4 more insights + 90-day roadmap</b><small>Prepared for <span data-ap-domain>your website</span></small></span></div>
+          </div>
+        </section>
+
+        <div class="ap-cta">
+          <span class="ap-cta-t"><b>Unlock your full report</b><small>Free · No obligation · Walked through by a specialist</small></span>
+          <button type="button" class="btn btn-primary" id="ap-book">Book Free Consultation<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Step 3: the page's existing contact form is moved here (not duplicated) -->
+      <div class="ap-step" data-ap-step="3" hidden>
+        <button type="button" class="ap-back" id="ap-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Back to report</button>
+        <h2 class="ap-h" id="ap-title-3" tabindex="-1">Book your free <em>consultation</em></h2>
+        <div class="ap-formslot" id="ap-formslot"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var modal = document.getElementById('audit-popup');
+      var trigger = document.getElementById('hero-audit-cta');
+      if (!modal || !trigger) return;
+
+      var panel = modal.querySelector('.ap-panel');
+      var steps = modal.querySelectorAll('[data-ap-step]');
+      var urlForm = document.getElementById('ap-urlform');
+      var urlInput = document.getElementById('ap-url');
+      var urlErr = document.getElementById('ap-url-err');
+      var loading = document.getElementById('ap-loading');
+      var loadMsg = document.getElementById('ap-load-msg');
+      var formSlot = document.getElementById('ap-formslot');
+      var card = document.querySelector('#contact .rq-card'); // existing contact form card
+      var holder = null, lastFocus = null, timers = [], domain = '';
+
+      function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+      function show(n) {
+        steps.forEach(function (s) { s.hidden = s.getAttribute('data-ap-step') !== String(n); });
+        panel.setAttribute('aria-labelledby', 'ap-title-' + n);
+        panel.scrollTop = 0;
+      }
+
+      // Move the real contact form into the popup; it keeps its own fields, handlers and submission.
+      function borrowForm() {
+        if (!card || formSlot.contains(card)) return;
+        holder = document.createElement('div');
+        holder.className = 'rq-card ap-holder';
+        holder.setAttribute('aria-hidden', 'true');
+        card.parentNode.insertBefore(holder, card);
+        formSlot.appendChild(card);
+        card.classList.add('in'); // keep scroll-reveal state visible
+        var msg = card.querySelector('#f-message');
+        if (msg && domain && !msg.value.trim()) msg.value = 'Website: ' + domain + '\n';
+      }
+      function returnForm() {
+        if (holder && card) { holder.parentNode.replaceChild(card, holder); holder = null; }
+      }
+
+      function open(e) {
+        if (e && (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1)) return;
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        lastFocus = document.activeElement;
+        modal.hidden = false;
+        document.documentElement.classList.add('ap-open');
+        show(1);
+        urlForm.hidden = false; loading.hidden = true;
+        setTimeout(function () { urlInput.focus(); }, 30);
+        document.addEventListener('keydown', onKey);
+      }
+      function close() {
+        clearTimers();
+        modal.hidden = true;
+        document.documentElement.classList.remove('ap-open');
+        document.removeEventListener('keydown', onKey);
+        returnForm();
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+      function onKey(e) {
+        if (e.key === 'Escape') { close(); return; }
+        if (e.key !== 'Tab') return;
+        var f = Array.prototype.filter.call(panel.querySelectorAll('button,input,textarea,select,a[href],[tabindex]:not([tabindex="-1"])'), function (el) { return !el.disabled && el.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+
+      function parseDomain(v) {
+        v = (v || '').trim();
+        if (!v) return '';
+        if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+        try {
+          var h = new URL(v).hostname.replace(/^www\./i, '').toLowerCase();
+          return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(h) && !/\.\d+$/.test(h) ? h : '';
+        } catch (x) { return ''; }
+      }
+
+      function renderReport() {
+        modal.querySelectorAll('[data-ap-domain]').forEach(function (el) { el.textContent = domain; });
+        var dt = document.getElementById('ap-date');
+        if (dt) dt.textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        show(2);
+        document.getElementById('ap-title-2').focus({ preventScroll: true });
+      }
+
+      urlForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var d = parseDomain(urlInput.value);
+        if (!d) {
+          urlInput.setAttribute('aria-invalid', 'true');
+          urlErr.textContent = 'Please enter a valid website, for example yourcompany.com';
+          urlInput.focus();
+          return;
+        }
+        urlInput.removeAttribute('aria-invalid');
+        urlErr.textContent = '';
+        domain = d;
+        urlForm.hidden = true;
+        loading.hidden = false;
+        var msgs = ['Preparing your report…', 'Setting up search and AI coverage…', 'Almost ready…'];
+        loadMsg.textContent = msgs[0];
+        clearTimers();
+        timers.push(setTimeout(function () { loadMsg.textContent = msgs[1]; }, 650));
+        timers.push(setTimeout(function () { loadMsg.textContent = msgs[2]; }, 1300));
+        timers.push(setTimeout(function () { loading.hidden = true; urlForm.hidden = false; renderReport(); }, 1900));
+      });
+      urlInput.addEventListener('input', function () { urlInput.removeAttribute('aria-invalid'); urlErr.textContent = ''; });
+
+      document.getElementById('ap-book').addEventListener('click', function () {
+        if (!card) { close(); location.hash = 'contact'; return; }
+        borrowForm();
+        show(3);
+        var first = card.querySelector('#f-name');
+        if (first) first.focus({ preventScroll: true }); else document.getElementById('ap-title-3').focus();
+      });
+      document.getElementById('ap-back').addEventListener('click', function () { show(2); document.getElementById('ap-title-2').focus({ preventScroll: true }); });
+      modal.querySelectorAll('[data-ap-close]').forEach(function (el) { el.addEventListener('click', close); });
+
+      // Capture phase so the page's smooth-scroll handler on #contact links does not run for this button
+      document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('#hero-audit-cta')) open(e);
+      }, true);
+    })();
+  </script>
 
   <!-- FLOATING LET'S TALK GROWTH BUTTON (assets/growth-cta.js) -->
   <script src="assets/growth-cta.js" defer></script>

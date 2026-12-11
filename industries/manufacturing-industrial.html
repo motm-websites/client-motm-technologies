@@ -1032,6 +1032,21 @@ main:has(> .sa-hero:first-child){padding-top:0}
 .ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 .ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
 .ab-head .ab-lead{margin:0}
+/* section heading block: icon pill + accented h2 + divider (font sizes unchanged) */
+.ab-title{position:relative;padding-bottom:1.6rem;border-bottom:1px solid #e6e1dc}
+.ab-title::after{content:'';position:absolute;left:0;bottom:-1px;width:64px;height:2px;border-radius:2px;background:var(--brand-accent,#cd3e2d)}
+.ab-head > .ab-title + .ab-lead{padding-bottom:1.6rem}
+.ab-tag{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.1rem;padding:.3rem .9rem .3rem .3rem;border-radius:999px;background:#fdf5f3;border:1px solid #f2dcd7}
+.ab-tag .ab-eyebrow{margin:0}
+.ab-tag .ab-eyebrow::before{display:none}
+.ab-tag-ico{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff}
+.ab-tag-ico .ab-svg{width:14px;height:14px}
+.ab-tag-q{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.9rem;font-weight:700;line-height:1}
+.ab-title .ab-h2 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-dark .ab-title{border-bottom-color:rgba(255,255,255,0.14)}
+.ab-dark .ab-tag{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.14)}
+.ab-dark .ab-tag .ab-eyebrow{color:#ff7a68}
+.ab-dark .ab-title .ab-h2 em{color:#ff7a68}
 .ab-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
 .ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
 .ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1053,10 +1068,8 @@ main:has(> .sa-hero:first-child){padding-top:0}
 .sa-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
   font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
 .sa-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
-.sa-hero h1{margin:0 0 1.4rem;max-width:15ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.02;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
-.sa-hero h1 em{position:relative;font-style:normal;color:var(--brand-accent);white-space:nowrap}
-.sa-hero h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
-  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+.sa-hero h1{margin:0 0 1.25rem;max-width:18ch;font-family:var(--font-display);font-size:clamp(1.9rem,3.4vw,2.75rem);font-weight:700;line-height:1.15;letter-spacing:-0.02em;color:var(--brand-fg,#111)}
+.sa-hero h1 em{font-style:normal;color:var(--brand-accent);white-space:nowrap}
 @keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
 .sa-hero .ab-lead{margin:0}
 .sa-visual{position:relative;padding:2.75rem 1.5rem 2.75rem 2rem}
@@ -1101,7 +1114,7 @@ main:has(> .sa-hero:first-child){padding-top:0}
   .sa-hero .ab-actions{gap:.5rem}
   .sa-hero .ab-actions .btn{flex:1 1 100%;width:auto;justify-content:center}
 }
-@media (max-width:560px){.sa-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}.sa-hero h1 em{white-space:normal}}
+@media (max-width:560px){.sa-hero h1{font-size:clamp(1.75rem,7.5vw,2.15rem)}.sa-hero h1 em{white-space:normal}}
 
 /* search patterns */
 .sp-list{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none}
@@ -1253,6 +1266,7 @@ main:has(> .sa-hero:first-child){padding-top:0}
   .sa-hero{padding:calc(72px + 3rem) 0 4rem}
   .sa-hero-grid,.ab-split,.ab-head,.ex-wrap,.fq-wrap,.ct-panel{grid-template-columns:1fr}
   .ab-head{align-items:start;margin-bottom:2rem}
+  .ab-head > .ab-title + .ab-lead{padding-bottom:0}
   .sa-visual{max-width:560px;width:100%;margin:0 auto}
   .ex-page,.fq-side{position:static}
   .ex-page{max-width:460px}
@@ -2396,8 +2410,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec" id="how-do-manufacturing-buyers-search" aria-labelledby="how-do-manufacturing-buyers-search-h"><div class="ab-wrap ab-split">
 <div class="reveal">
-<p class="ab-eyebrow">Buyer behavior</p>
-<h2 class="ab-h2" id="how-do-manufacturing-buyers-search-h">How do manufacturing buyers search?</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><p class="ab-eyebrow">Buyer behavior</p></div>
+<h2 class="ab-h2" id="how-do-manufacturing-buyers-search-h">How do <em>manufacturing buyers</em> search?</h2></div>
 <p class="ab-lead">Engineers search with technical terms and want data before they speak to anyone. Buyers filter suppliers by certification and capability.</p>
 <ul class="sp-modes" aria-hidden="true"><li>Technical terms</li><li>Certification</li><li>Capability</li></ul>
 </div>
@@ -2410,7 +2424,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-warm" id="what-does-motm-build-for-manufacturing-companies" aria-labelledby="what-does-motm-build-for-manufacturing-companies-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">What we build</p><h2 class="ab-h2" id="what-does-motm-build-for-manufacturing-companies-h">What does Growth Torque build for manufacturing companies?</h2></div><p class="ab-lead">Five types of pages and tools, each matched to how engineers and buyers check a supplier.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><p class="ab-eyebrow">What we build</p></div><h2 class="ab-h2" id="what-does-motm-build-for-manufacturing-companies-h">What does Growth Torque <em>build</em> for manufacturing companies?</h2></div><p class="ab-lead">Five types of pages and tools, each matched to how engineers and buyers check a supplier.</p></div>
 <ul class="bd-grid">
 <li class="bd-card reveal"><div class="bd-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="bd-kind">Capabilities</span></div><h3>Capability pages per process with equipment, tolerances and volumes.</h3></li>
 <li class="bd-card is-dark reveal"><div class="bd-top"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 10v10"/></svg></span><span class="bd-kind">Materials</span></div><h3>Material and grade pages with specification tables.</h3></li>
@@ -2421,7 +2435,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec" id="what-proof-do-manufacturing-buyers-need-to-see" aria-labelledby="what-proof-do-manufacturing-buyers-need-to-see-h"><div class="ab-wrap ab-split">
-<div class="reveal"><p class="ab-eyebrow">Trust signals</p><h2 class="ab-h2" id="what-proof-do-manufacturing-buyers-need-to-see-h">What proof do manufacturing buyers need to see?</h2><p class="ab-lead">Buyers check these before they send a drawing. We make sure each one is on the page, with scope and figures stated plainly.</p></div>
+<div class="reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><p class="ab-eyebrow">Trust signals</p></div><h2 class="ab-h2" id="what-proof-do-manufacturing-buyers-need-to-see-h">What <em>proof</em> do manufacturing buyers need to see?</h2></div><p class="ab-lead">Buyers check these before they send a drawing. We make sure each one is on the page, with scope and figures stated plainly.</p></div>
 <div class="pf-board reveal">
 <div class="pf-board-h" aria-hidden="true">Supplier checklist<span>4 of 4</span></div>
 <ul class="pf-list">
@@ -2435,8 +2449,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec ab-dark" id="how-do-ai-tools-shortlist-manufacturing-vendors" aria-labelledby="how-do-ai-tools-shortlist-manufacturing-vendors-h"><div class="ab-wrap ab-split">
 <div class="reveal">
-<p class="ab-eyebrow">AI visibility</p>
-<h2 class="ab-h2" id="how-do-ai-tools-shortlist-manufacturing-vendors-h">How do AI tools shortlist manufacturing vendors?</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><p class="ab-eyebrow">AI visibility</p></div>
+<h2 class="ab-h2" id="how-do-ai-tools-shortlist-manufacturing-vendors-h">How do <em>AI tools</em> shortlist manufacturing vendors?</h2></div>
 <p class="ab-lead">AI tools answer supplier questions from specification tables, standards and directories. Facts hidden in PDF brochures or images are easy to miss. Putting capability data in plain HTML tables, and keeping directory listings consistent, makes it quotable.</p>
 <ul class="ai-align" aria-label="What makes data quotable"><li>HTML specification tables</li><li>Standards references</li><li>Consistent directory listings</li></ul>
 </div>
@@ -2448,7 +2462,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec" id="what-does-an-example-page-look-like" aria-labelledby="what-does-an-example-page-look-like-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Example</p><h2 class="ab-h2" id="what-does-an-example-page-look-like-h">What does an example page look like?</h2></div></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 13h6M7 16h4"/></svg></span><p class="ab-eyebrow">Example</p></div><h2 class="ab-h2" id="what-does-an-example-page-look-like-h">What does an <em>example page</em> look like?</h2></div></div>
 <div class="ex-wrap">
 <div class="ex-page reveal" aria-hidden="true">
 <div class="ex-chrome"><i></i><i></i><i></i><span>/capabilities/[process]</span></div>
@@ -2476,8 +2490,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec ab-warm" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
 <div class="fq-side reveal">
-<p class="ab-eyebrow">FAQ</p>
-<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><b class="ab-tag-q">?</b></span><p class="ab-eyebrow">FAQ</p></div>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked <em>questions</em></h2></div>
 <div class="fq-help"><b>Still have a question?</b><p>Talk it through with our team.</p><a href="../contact.html#book-call">Talk to the Team<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
 </div>
 <div class="fq-list">

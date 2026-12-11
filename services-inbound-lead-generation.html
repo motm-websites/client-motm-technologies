@@ -1424,6 +1424,21 @@ main:has(> .ab-hero:first-child){padding-top:0}
 .ab-lead a,.ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 .ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
 .ab-head .ab-lead{margin:0}
+/* section heading block: icon pill + accented h2 + divider (font sizes unchanged) */
+.ab-title{position:relative;padding-bottom:1.6rem;border-bottom:1px solid #e6e1dc}
+.ab-title::after{content:'';position:absolute;left:0;bottom:-1px;width:64px;height:2px;border-radius:2px;background:var(--brand-accent,#cd3e2d)}
+.ab-head > .ab-title + .ab-lead{padding-bottom:1.6rem}
+.ab-tag{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.1rem;padding:.3rem .9rem .3rem .3rem;border-radius:999px;background:#fdf5f3;border:1px solid #f2dcd7}
+.ab-tag .ab-eyebrow{margin:0}
+.ab-tag .ab-eyebrow::before{display:none}
+.ab-tag-ico{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff}
+.ab-tag-ico .ab-svg{width:14px;height:14px}
+.ab-tag-q{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.9rem;font-weight:700;line-height:1}
+.ab-title .ab-h2 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-dark .ab-title{border-bottom-color:rgba(255,255,255,0.14)}
+.ab-dark .ab-tag{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.14)}
+.ab-dark .ab-tag .ab-eyebrow{color:#ff7a68}
+.ab-dark .ab-title .ab-h2 em{color:#ff7a68}
 .ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
 .ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -1439,12 +1454,10 @@ main:has(> .ab-hero:first-child){padding-top:0}
 .ab-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
 .ab-hero h1{margin:0 0 1.4rem;max-width:17ch;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(2.3rem,4.6vw,3.7rem);font-weight:700;line-height:1.04;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
 /* hero heading: same treatment as services/aeo.html (.aeo-hero h1 / .aeo-mark) */
-.ab-hero h1{margin:0 0 1.4rem;max-width:15ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.02;letter-spacing:-0.04em}
-.ab-hero h1 em{position:relative;font-style:normal;color:var(--brand-accent);white-space:nowrap}
-.ab-hero h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
-  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+.ab-hero h1{margin:0 0 1.25rem;max-width:18ch;font-family:var(--font-display);font-size:clamp(1.9rem,3.4vw,2.75rem);font-weight:700;line-height:1.15;letter-spacing:-0.02em}
+.ab-hero h1 em{font-style:normal;color:var(--brand-accent);white-space:nowrap}
 @keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
-@media (max-width:560px){.ab-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}.ab-hero h1 em{white-space:normal}}
+@media (max-width:560px){.ab-hero h1{font-size:clamp(1.75rem,7.5vw,2.15rem)}.ab-hero h1 em{white-space:normal}}
 @media (prefers-reduced-motion:reduce){.ab-hero h1 em::after{animation:none}}
 .ab-hero .ab-lead{margin:0}
 .ab-actions{display:flex;gap:.75rem;margin-top:2rem}
@@ -1687,6 +1700,7 @@ main:has(> .ab-hero:first-child){padding-top:0}
   .ab-hero{padding:calc(72px + 3rem) 0 4rem}
   .ab-hero-grid,.ab-head,.in-grid,.tm-grid,.np-grid,.fq-wrap,.rq-grid{grid-template-columns:1fr}
   .ab-head{align-items:start;margin-bottom:2rem}
+  .ab-head > .ab-title + .ab-lead{padding-bottom:0}
   .ih-visual{max-width:520px;width:100%;margin:0 auto}
   .tm-img{aspect-ratio:16/9;min-height:0}
   .pp-grid{grid-template-columns:1fr}
@@ -2854,7 +2868,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
 <section class="ab-sec" id="how-does-inbound-lead-generation-work-for-b2b" aria-labelledby="how-does-inbound-lead-generation-work-for-b2b-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">How it works</p><h2 class="ab-h2" id="how-does-inbound-lead-generation-work-for-b2b-h">How does inbound lead generation work for B2B?</h2></div><p class="ab-lead">Five stages, from the first search to the sales hand-over. At each one, we build what the buyer needs next.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg></span><p class="ab-eyebrow">How it works</p></div><h2 class="ab-h2" id="how-does-inbound-lead-generation-work-for-b2b-h">How does <em>inbound lead generation</em> work for B2B?</h2></div><p class="ab-lead">Five stages, from the first search to the sales hand-over. At each one, we build what the buyer needs next.</p></div>
 <div class="jr-wrap reveal">
 <div class="jr-grid">
 <div class="jr-corner" aria-hidden="true"></div>
@@ -2880,7 +2894,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-warm" id="what-research-comes-first" aria-labelledby="what-research-comes-first-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Research first</p><h2 class="ab-h2" id="what-research-comes-first-h">What research comes first?</h2></div><p class="ab-lead">Before any page is written, we learn how your buyers think, search and decide.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><p class="ab-eyebrow">Research first</p></div><h2 class="ab-h2" id="what-research-comes-first-h">What <em>research</em> comes first?</h2></div><p class="ab-lead">Before any page is written, we learn how your buyers think, search and decide.</p></div>
 <ul class="rc-grid reveal">
 <li class="rc-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><h3>Buyer research</h3><p>We interview your sales team and best customers to learn who decides, what they worry about and which words they use.</p></div></li>
 <li class="rc-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><div><h3>Search research</h3><p>We map the problem, comparison, vendor and pricing searches in each target country, by buying stage and role.</p></div></li>
@@ -2890,7 +2904,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec" id="what-does-motm-do-to-generate-inbound-leads" aria-labelledby="what-does-motm-do-to-generate-inbound-leads-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Workstreams</p><h2 class="ab-h2" id="what-does-motm-do-to-generate-inbound-leads-h">What does Growth Torque do to generate inbound leads?</h2></div><p class="ab-lead">Six workstreams, run as one program. Each has its own page if you want the detail.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><p class="ab-eyebrow">Workstreams</p></div><h2 class="ab-h2" id="what-does-motm-do-to-generate-inbound-leads-h">What does Growth Torque do to generate <em>inbound leads</em>?</h2></div><p class="ab-lead">Six workstreams, run as one program. Each has its own page if you want the detail.</p></div>
 <ul class="ws2-grid reveal">
 <li class="ws2-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><small>Search visibility</small><h3>B2B SEO</h3><p>Rank for the problem, category and comparison searches that bring buyers</p><a href="services/b2b-seo.html">B2B SEO<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
 <li class="ws2-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><small>Scale</small><h3>Programmatic SEO</h3><p>Build many useful pages for industries, products or locations</p><a href="services/programmatic-seo.html">Programmatic SEO<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
@@ -2902,7 +2916,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-dark" id="how-do-we-turn-visitors-into-qualified-leads" aria-labelledby="how-do-we-turn-visitors-into-qualified-leads-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Conversion</p><h2 class="ab-h2" id="how-do-we-turn-visitors-into-qualified-leads-h">How do we turn visitors into qualified leads?</h2></div><p class="ab-lead">Traffic is only the start. These four steps turn visits into enquiries your sales team wants.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg></span><p class="ab-eyebrow">Conversion</p></div><h2 class="ab-h2" id="how-do-we-turn-visitors-into-qualified-leads-h">How do we turn visitors into <em>qualified leads</em>?</h2></div><p class="ab-lead">Traffic is only the start. These four steps turn visits into enquiries your sales team wants.</p></div>
 <ol class="qs-steps reveal">
 <li class="qs-step"><span class="qs-num" aria-hidden="true">01</span><h3><span class="visually-hidden">1. </span>Match the page to the intent</h3><p>A buyer reading a guide needs a checklist, not a sales call. A buyer on a pricing page needs a quote form. Every page offers the next step that fits.</p></li>
 <li class="qs-step"><span class="qs-num" aria-hidden="true">02</span><h3><span class="visually-hidden">2. </span>Keep forms short and honest</h3><p>We ask for what sales needs to qualify, and no more. Each form states what happens next and when.</p></li>
@@ -2913,7 +2927,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-warm" id="b2b-lead-generation-in-india" aria-labelledby="b2b-lead-generation-in-india-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">India</p><h2 class="ab-h2" id="b2b-lead-generation-in-india-h">B2B lead generation in India</h2></div><p class="ab-lead">India&rsquo;s B2B buyers research in English, in regional contexts and in industry-specific language. A buyer in a Pune engineering cluster, a Bengaluru software firm and a Delhi NCR logistics company do not search the same way. We research the questions, directories and marketplaces each audience uses, then build pages and outreach around them.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><p class="ab-eyebrow">India</p></div><h2 class="ab-h2" id="b2b-lead-generation-in-india-h">B2B lead generation in <em>India</em></h2></div><p class="ab-lead">India&rsquo;s B2B buyers research in English, in regional contexts and in industry-specific language. A buyer in a Pune engineering cluster, a Bengaluru software firm and a Delhi NCR logistics company do not search the same way. We research the questions, directories and marketplaces each audience uses, then build pages and outreach around them.</p></div>
 <ul class="rg-grid">
 <li class="rg-card reveal"><div class="rg-top"><span class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>West</h3></div>
 <p class="rg-hubs">Pune, Mumbai, Ahmedabad</p>
@@ -2932,8 +2946,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec" id="does-inbound-lead-generation-work-in-international-markets" aria-labelledby="does-inbound-lead-generation-work-in-international-markets-h"><div class="ab-wrap in-grid">
 <div class="reveal">
-<p class="ab-eyebrow">International</p>
-<h2 class="ab-h2" id="does-inbound-lead-generation-work-in-international-markets-h">Does inbound lead generation work in international markets?</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span><p class="ab-eyebrow">International</p></div>
+<h2 class="ab-h2" id="does-inbound-lead-generation-work-in-international-markets-h">Does inbound lead generation work in <em>international markets</em>?</h2></div>
 <p class="ab-lead"><strong>Yes, when each market is treated as its own audience.</strong> Buyers in the UK, the UAE, Australia, the USA or Singapore differ in three ways:</p>
 <ul class="in-diff">
 <li><b>01</b>They use different terms</li>
@@ -2960,7 +2974,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-warm" id="how-long-does-inbound-take-and-how-do-we-measure-it" aria-labelledby="how-long-does-inbound-take-and-how-do-we-measure-it-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Timing and measurement</p><h2 class="ab-h2" id="how-long-does-inbound-take-and-how-do-we-measure-it-h">How long does inbound take, and how do we measure it?</h2></div><p class="ab-lead">Four measures, in the order they usually move.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p class="ab-eyebrow">Timing and measurement</p></div><h2 class="ab-h2" id="how-long-does-inbound-take-and-how-do-we-measure-it-h">How long does inbound take, and how do we <em>measure</em> it?</h2></div><p class="ab-lead">Four measures, in the order they usually move.</p></div>
 <div class="tm-grid">
 <figure class="tm-img reveal"><img src="assets/reporting-unified-dashboard.jpg" alt="Unified reporting dashboard connecting search, AI visibility, leads and pipeline" loading="lazy"></figure>
 <ol class="tm-list reveal">
@@ -2973,7 +2987,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec" id="what-do-you-receive" aria-labelledby="what-do-you-receive-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Deliverables</p><h2 class="ab-h2" id="what-do-you-receive-h">What do you receive?</h2></div><p class="ab-lead">Four things you can hold us to.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><p class="ab-eyebrow">Deliverables</p></div><h2 class="ab-h2" id="what-do-you-receive-h">What do you <em>receive</em>?</h2></div><p class="ab-lead">Four things you can hold us to.</p></div>
 <ul class="dv-grid reveal">
 <li class="dv-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span><h3>Buyer and market research pack</h3><p>Ideal customer profile, keyword map and AI prompt set, by market</p></li>
 <li class="dv-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h3>90-day roadmap</h3><p>Technical fixes, priority pages and answer-ready rewrites in order</p></li>
@@ -2983,7 +2997,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-warm" id="proof-points" aria-labelledby="proof-points-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Proof</p><h2 class="ab-h2" id="proof-points-h">Proof points</h2></div><p class="ab-lead">Commitments built into every inbound program.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><p class="ab-eyebrow">Proof</p></div><h2 class="ab-h2" id="proof-points-h"><em>Proof</em> points</h2></div><p class="ab-lead">Commitments built into every inbound program.</p></div>
 <ul class="pp-grid reveal">
 <li class="pp-card"><b>Hours</b><p>Target response time for new enquiries, not days</p></li>
 <li class="pp-card"><b>4</b><p>Buyer-research inputs before any page is written</p></li>
@@ -2993,8 +3007,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec" id="what-can-inbound-not-promise" aria-labelledby="what-can-inbound-not-promise-h"><div class="ab-wrap np-grid">
 <div class="reveal">
-<p class="ab-eyebrow">Honest limits</p>
-<h2 class="ab-h2" id="what-can-inbound-not-promise-h">What can inbound not promise?</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><p class="ab-eyebrow">Honest limits</p></div>
+<h2 class="ab-h2" id="what-can-inbound-not-promise-h">What can inbound <em>not promise</em>?</h2></div>
 <p class="ab-lead">Inbound depends on demand that already exists and on search engines and AI tools we do not control. We do not promise rankings, citations or a fixed number of leads. We promise a researched plan, steady execution and honest reporting. If buyers are not yet searching for what you sell, outbound is the faster route.</p>
 </div>
 <div class="np-vs reveal">
@@ -3006,8 +3020,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec ab-warm" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
 <div class="fq-side reveal">
-<p class="ab-eyebrow">FAQ</p>
-<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><b class="ab-tag-q">?</b></span><p class="ab-eyebrow">FAQ</p></div>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked <em>questions</em></h2></div>
 <div class="fq-help"><b>Not sure inbound fits?</b><p>Talk it through with our team and we will tell you honestly which route is faster.</p><a href="contact.html#book-call">Book a Strategy Call<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
 </div>
 <div class="fq-list">

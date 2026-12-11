@@ -1088,7 +1088,7 @@ img,svg,video{max-width:100%;height:auto;display:block}</style>
   .ih-frame{aspect-ratio:4/3.4}
 }
 @media (max-width:560px){
-  .page-hero.ih-hero h1{font-size:clamp(2rem,8vw,2.4rem)}
+  .page-hero.ih-hero h1{font-size:clamp(1.75rem,7.5vw,2.15rem)}
   .ih-actions .btn{width:100%;justify-content:center}
   .ih-visual{padding:1.75rem .75rem 2rem 1.25rem}
   .ih-search{width:78%}
@@ -1117,6 +1117,21 @@ main:has(> .ab-hero:first-child){padding-top:0}
 .ab-lead a,.ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 .ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
 .ab-head .ab-lead{margin:0}
+/* section heading block: icon pill + accented h2 + divider (font sizes unchanged) */
+.ab-title{position:relative;padding-bottom:1.6rem;border-bottom:1px solid #e6e1dc}
+.ab-title::after{content:'';position:absolute;left:0;bottom:-1px;width:64px;height:2px;border-radius:2px;background:var(--brand-accent,#cd3e2d)}
+.ab-head > .ab-title + .ab-lead{padding-bottom:1.6rem}
+.ab-tag{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.1rem;padding:.3rem .9rem .3rem .3rem;border-radius:999px;background:#fdf5f3;border:1px solid #f2dcd7}
+.ab-tag .ab-eyebrow{margin:0}
+.ab-tag .ab-eyebrow::before{display:none}
+.ab-tag-ico{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff}
+.ab-tag-ico .ab-svg{width:14px;height:14px}
+.ab-tag-q{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.9rem;font-weight:700;line-height:1}
+.ab-title .ab-h2 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-dark .ab-title{border-bottom-color:rgba(255,255,255,0.14)}
+.ab-dark .ab-tag{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.14)}
+.ab-dark .ab-tag .ab-eyebrow{color:#ff7a68}
+.ab-dark .ab-title .ab-h2 em{color:#ff7a68}
 .ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
 .ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -1320,6 +1335,7 @@ main:has(> .ab-hero:first-child){padding-top:0}
   .ab-hero{padding:calc(72px + 3rem) 0 4rem}
   .ab-hero-grid,.ab-head,.in-grid,.tm-grid,.np-grid,.fq-wrap,.rq-grid{grid-template-columns:1fr}
   .ab-head{align-items:start;margin-bottom:2rem}
+  .ab-head > .ab-title + .ab-lead{padding-bottom:0}
   .ih-visual{max-width:520px;width:100%;margin:0 auto}
   .ih-frame{aspect-ratio:4/3.4}
   .tm-img{aspect-ratio:16/9;min-height:0}
@@ -1327,7 +1343,7 @@ main:has(> .ab-hero:first-child){padding-top:0}
   .fq-side{position:static}
 }
 @media (max-width:620px){
-  .ab-hero h1{font-size:clamp(2rem,8vw,2.4rem)}
+  .ab-hero h1{font-size:clamp(1.75rem,7.5vw,2.15rem)}
   .ab-actions .btn{width:100%;justify-content:center}
   .ih-visual{padding:1.75rem .75rem 2rem 1.25rem}
   .ih-search{width:78%}
@@ -1384,12 +1400,10 @@ main:has(> .ab-hero:first-child){padding-top:0}
 .ob-meet small{display:block;font-size:.72rem;color:#8a8580}
 .ob-fit{padding:.2rem .55rem;border-radius:999px;background:#eaf6ee;color:#1f7a3f;font-size:.68rem;font-weight:700;white-space:nowrap}
 /* hero heading: same treatment as services/aeo.html (.aeo-hero h1 / .aeo-mark) */
-#outbound-hero h1{margin:0 0 1.4rem;max-width:15ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.02;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
-#outbound-hero h1 .accent-word{position:relative;color:var(--brand-accent);white-space:nowrap}
-#outbound-hero h1 .accent-word::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
-  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+#outbound-hero h1{margin:0 0 1.25rem;max-width:18ch;font-family:var(--font-display);font-size:clamp(1.9rem,3.4vw,2.75rem);font-weight:700;line-height:1.15;letter-spacing:-0.02em;color:var(--brand-fg,#111)}
+#outbound-hero h1 .accent-word{color:var(--brand-accent);white-space:nowrap}
 @keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
-@media (max-width:560px){#outbound-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}#outbound-hero h1 .accent-word{white-space:normal}}
+@media (max-width:560px){#outbound-hero h1{font-size:clamp(1.75rem,7.5vw,2.15rem)}#outbound-hero h1 .accent-word{white-space:normal}}
 /* hero layout: same container, gutters and equal columns as the inbound page hero */
 #outbound-hero .container.ih-grid{max-width:1200px;padding-inline:clamp(1.25rem,5vw,3rem);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem)}
 /* hero CTAs: simple pills, labels on one line; the pair wraps as whole buttons if space runs out */
@@ -2684,7 +2698,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
 <section class="ab-sec" id="how-does-motm-run-outbound-lead-generation" aria-labelledby="how-does-motm-run-outbound-lead-generation-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">How it works</p><h2 class="ab-h2" id="how-does-motm-run-outbound-lead-generation-h">How does Growth Torque run outbound lead generation?</h2></div><p class="ab-lead">Five steps, from the first profile to a meeting your sales team can take. Each step ends with something you can review.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg></span><p class="ab-eyebrow">How it works</p></div><h2 class="ab-h2" id="how-does-motm-run-outbound-lead-generation-h">How does Growth Torque run <em>outbound lead generation</em>?</h2></div><p class="ab-lead">Five steps, from the first profile to a meeting your sales team can take. Each step ends with something you can review.</p></div>
 <div class="jr-wrap reveal">
 <div class="jr-grid">
 <div class="jr-corner" aria-hidden="true"></div>
@@ -2710,7 +2724,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-warm" id="what-research-goes-into-every-account" aria-labelledby="what-research-goes-into-every-account-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Research first</p><h2 class="ab-h2" id="what-research-goes-into-every-account-h">What research goes into every account?</h2></div><p class="ab-lead">Four checks on every account before a single message is written. This is what gives each message a reason to exist.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><p class="ab-eyebrow">Research first</p></div><h2 class="ab-h2" id="what-research-goes-into-every-account-h">What <em>research</em> goes into every account?</h2></div><p class="ab-lead">Four checks on every account before a single message is written. This is what gives each message a reason to exist.</p></div>
 <div class="rs-grid">
 <figure class="rs-img reveal"><img src="assets/outbound-research-base.jpg" alt="Research base behind every outbound account list" loading="lazy"><figcaption><b>4 checks</b> on every account: fit, people, trigger and context.</figcaption></figure>
 <ol class="rs-list reveal">
@@ -2723,7 +2737,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec" id="which-channels-do-we-use" aria-labelledby="which-channels-do-we-use-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Channels</p><h2 class="ab-h2" id="which-channels-do-we-use-h">Which channels do we use?</h2></div><p class="ab-lead">Three channels, run as one sequence by people, not automated blasts.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span><p class="ab-eyebrow">Channels</p></div><h2 class="ab-h2" id="which-channels-do-we-use-h">Which <em>channels</em> do we use?</h2></div><p class="ab-lead">Three channels, run as one sequence by people, not automated blasts.</p></div>
 <ul class="ch-grid reveal">
 <li class="ch-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><small>Inbox</small><h3>Email</h3><p>Short, specific messages sent from properly authenticated domains at sensible volumes. We set up SPF, DKIM and DMARC and watch deliverability so your messages reach inboxes.</p><ul class="ch-chips"><li>SPF</li><li>DKIM</li><li>DMARC</li><li>Deliverability checks</li></ul></li>
 <li class="ch-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></span><small>Network</small><h3>LinkedIn</h3><p>Relevant connection notes and follow-ups, written by people, not automated blasts. We respect platform rules and your reputation.</p><ul class="ch-chips"><li>Written by people</li><li>Platform rules respected</li></ul></li>
@@ -2737,8 +2751,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec ab-dark" id="what-does-good-outbound-look-like" aria-labelledby="what-does-good-outbound-look-like-h"><div class="ab-wrap gd-grid">
 <div class="reveal">
-<p class="ab-eyebrow">Standards</p>
-<h2 class="ab-h2" id="what-does-good-outbound-look-like-h">What does good outbound look like?</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><p class="ab-eyebrow">Standards</p></div>
+<h2 class="ab-h2" id="what-does-good-outbound-look-like-h">What does <em>good outbound</em> look like?</h2></div>
 <p class="ab-lead">Five rules every sequence follows, whatever the market.</p>
 <ul class="gd-list">
 <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>Messages under 120 words with one clear question.</li>
@@ -2761,8 +2775,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec" id="how-do-we-run-outbound-in-international-markets" aria-labelledby="how-do-we-run-outbound-in-international-markets-h"><div class="ab-wrap in-grid">
 <div class="reveal">
-<p class="ab-eyebrow">International</p>
-<h2 class="ab-h2" id="how-do-we-run-outbound-in-international-markets-h">How do we run outbound in international markets?</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span><p class="ab-eyebrow">International</p></div>
+<h2 class="ab-h2" id="how-do-we-run-outbound-in-international-markets-h">How do we run outbound in <em>international markets</em>?</h2></div>
 <p class="ab-lead">Each market gets its own list, language, timing and rules.</p>
 <ul class="ix-list">
 <li><b>Language and tone</b><span>Write in the buyer's terms, with local spelling and, where needed, a local language</span></li>
@@ -2786,7 +2800,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-warm" id="how-do-we-measure-outbound" aria-labelledby="how-do-we-measure-outbound-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Measurement</p><h2 class="ab-h2" id="how-do-we-measure-outbound-h">How do we measure outbound?</h2></div><p class="ab-lead">Four measures, from first contact to pipeline. Each one answers a different question.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></span><p class="ab-eyebrow">Measurement</p></div><h2 class="ab-h2" id="how-do-we-measure-outbound-h">How do we <em>measure</em> outbound?</h2></div><p class="ab-lead">Four measures, from first contact to pipeline. Each one answers a different question.</p></div>
 <div class="fn-grid">
 <ol class="fn-list reveal">
 <li class="fn-item" style="--w:100%"><div class="fn-bar"><b aria-hidden="true">01</b><h3>Accounts contacted and contact coverage</h3></div><p>Whether the right people are being reached</p></li>
@@ -2799,7 +2813,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec" id="what-do-you-receive" aria-labelledby="what-do-you-receive-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Deliverables</p><h2 class="ab-h2" id="what-do-you-receive-h">What do you receive?</h2></div><p class="ab-lead">Five things you can hold us to.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><p class="ab-eyebrow">Deliverables</p></div><h2 class="ab-h2" id="what-do-you-receive-h">What do you <em>receive</em>?</h2></div><p class="ab-lead">Five things you can hold us to.</p></div>
 <ul class="dv-grid is-5 reveal">
 <li class="dv-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h3>Ideal customer profile</h3><p>A shared definition of the companies and roles worth pursuing</p></li>
 <li class="dv-card"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><h3>Researched account list</h3><p>Companies, decision-makers, verified contacts and triggers</p></li>
@@ -2810,7 +2824,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-warm" id="proof-points" aria-labelledby="proof-points-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Proof</p><h2 class="ab-h2" id="proof-points-h">Proof points</h2></div><p class="ab-lead">Commitments built into every outbound program.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><p class="ab-eyebrow">Proof</p></div><h2 class="ab-h2" id="proof-points-h"><em>Proof</em> points</h2></div><p class="ab-lead">Commitments built into every outbound program.</p></div>
 <ul class="pp-grid reveal">
 <li class="pp-card"><b>4</b><p>Research checks on every account: fit, people, trigger and context</p></li>
 <li class="pp-card"><b>You approve</b><p>The list and the message, before anything is sent</p></li>
@@ -2820,8 +2834,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec" id="what-can-outbound-not-promise" aria-labelledby="what-can-outbound-not-promise-h"><div class="ab-wrap np-grid">
 <div class="reveal">
-<p class="ab-eyebrow">Honest limits</p>
-<h2 class="ab-h2" id="what-can-outbound-not-promise-h">What can outbound not promise?</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><p class="ab-eyebrow">Honest limits</p></div>
+<h2 class="ab-h2" id="what-can-outbound-not-promise-h">What can outbound <em>not promise</em>?</h2></div>
 <p class="ab-lead">Outbound depends on timing, your offer and the buyer's priorities. We do not promise a fixed number of meetings or deals. We promise careful research, respectful outreach and transparent numbers, and we adjust quickly when the data shows what works.</p>
 </div>
 <div class="np-vs reveal">
@@ -2833,8 +2847,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec ab-warm" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
 <div class="fq-side reveal">
-<p class="ab-eyebrow">FAQ</p>
-<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><b class="ab-tag-q">?</b></span><p class="ab-eyebrow">FAQ</p></div>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked <em>questions</em></h2></div>
 <div class="fq-help"><b>Not sure outbound fits?</b><p>Talk it through with our team and we will tell you honestly which accounts and markets are worth contacting first.</p><a href="contact.html#book-call">Book a Strategy Call<svg class="ab-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
 </div>
 <div class="fq-list">

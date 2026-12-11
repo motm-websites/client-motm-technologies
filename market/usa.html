@@ -1038,6 +1038,21 @@ main:has(> .sa-hero:first-child){padding-top:0}
 .ab-sec p a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 .ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:3rem}
 .ab-head .ab-lead{margin:0}
+/* section heading block: icon pill + accented h2 + divider (font sizes unchanged) */
+.ab-title{position:relative;padding-bottom:1.6rem;border-bottom:1px solid #e6e1dc}
+.ab-title::after{content:'';position:absolute;left:0;bottom:-1px;width:64px;height:2px;border-radius:2px;background:var(--brand-accent,#cd3e2d)}
+.ab-head > .ab-title + .ab-lead{padding-bottom:1.6rem}
+.ab-tag{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.1rem;padding:.3rem .9rem .3rem .3rem;border-radius:999px;background:#fdf5f3;border:1px solid #f2dcd7}
+.ab-tag .ab-eyebrow{margin:0}
+.ab-tag .ab-eyebrow::before{display:none}
+.ab-tag-ico{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand-accent,#cd3e2d);color:#fff}
+.ab-tag-ico .ab-svg{width:14px;height:14px}
+.ab-tag-q{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.9rem;font-weight:700;line-height:1}
+.ab-title .ab-h2 em{font-style:normal;color:var(--brand-accent,#cd3e2d)}
+.ab-dark .ab-title{border-bottom-color:rgba(255,255,255,0.14)}
+.ab-dark .ab-tag{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.14)}
+.ab-dark .ab-tag .ab-eyebrow{color:#ff7a68}
+.ab-dark .ab-title .ab-h2 em{color:#ff7a68}
 .ab-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
 .ab-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#fdf3f1;color:var(--brand-accent,#cd3e2d)}
 .ab-ico svg,.ab-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1059,10 +1074,8 @@ main:has(> .sa-hero:first-child){padding-top:0}
 .sa-kicker{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;background:#fff;border:1px solid #e6e1dc;
   font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-fg,#111)}
 .sa-kicker i{width:8px;height:8px;border-radius:50%;background:var(--brand-accent,#cd3e2d);box-shadow:0 0 0 4px rgba(205,62,45,0.15)}
-.sa-hero h1{margin:0 0 1.4rem;max-width:15ch;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.25rem);font-weight:700;line-height:1.02;letter-spacing:-0.04em;color:var(--brand-fg,#111)}
-.sa-hero h1 em{position:relative;font-style:normal;color:var(--brand-accent);white-space:nowrap}
-.sa-hero h1 em::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:rgba(205,62,45,0.22);
-  transform-origin:left;animation:aeoUnderline .9s var(--ease-out,ease-out) .5s both}
+.sa-hero h1{margin:0 0 1.25rem;max-width:18ch;font-family:var(--font-display);font-size:clamp(1.9rem,3.4vw,2.75rem);font-weight:700;line-height:1.15;letter-spacing:-0.02em;color:var(--brand-fg,#111)}
+.sa-hero h1 em{font-style:normal;color:var(--brand-accent);white-space:nowrap}
 @keyframes aeoUnderline{from{transform:scaleX(0)}to{transform:none}}
 .sa-hero .ab-lead{margin:0}
 .lx-proof{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin:1.5rem 0 0;padding:0;list-style:none}
@@ -1105,7 +1118,7 @@ main:has(> .sa-hero:first-child){padding-top:0}
   .sa-hero .ab-actions{gap:.5rem}
   .sa-hero .ab-actions .btn{flex:1 1 100%;width:auto;justify-content:center}
 }
-@media (max-width:560px){.sa-hero h1{font-size:clamp(2.1rem,9vw,2.5rem)}.sa-hero h1 em{white-space:normal}}
+@media (max-width:560px){.sa-hero h1{font-size:clamp(1.75rem,7.5vw,2.15rem)}.sa-hero h1 em{white-space:normal}}
 
 /* search patterns */
 .sp-list{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:0;list-style:none}
@@ -1301,6 +1314,7 @@ main:has(> .sa-hero:first-child){padding-top:0}
   .sa-hero{padding:calc(72px + 3rem) 0 4rem}
   .sa-hero-grid,.ab-split,.ab-head,.ex-wrap,.fq-wrap,.ct-panel,.bs-grid{grid-template-columns:1fr}
   .ab-head{align-items:start;margin-bottom:2rem}
+  .ab-head > .ab-title + .ab-lead{padding-bottom:0}
   .lx-visual{max-width:560px;width:100%;margin:0 auto}
   .ex-page,.fq-side{position:static}
   .ex-page{max-width:460px}
@@ -1462,7 +1476,7 @@ main:has(> .sa-hero:first-child){padding-top:0}
   }
  ]
 }</script>
-<style>.mk-def{max-width:58ch;margin:0 0 1.4rem;padding:.9rem 1.1rem;border-left:3px solid var(--brand-accent,#cd3e2d);border-radius:0 10px 10px 0;background:#fff;font-size:1rem;line-height:1.65;color:#333}.sa-q .sa-q-t b{font-weight:600}.mk-tbl a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}.mk-tbl td:first-child{min-width:9rem}.mk-tbl th{white-space:normal}.mk-note{margin:0;font-size:.95rem;line-height:1.7;color:#4a4a4a;max-width:70ch}.sa-hero h1.mk-h1{max-width:18ch}.mk-h1-sub{display:block;margin-top:.6rem;font-size:.42em;font-weight:600;line-height:1.3;letter-spacing:-0.01em;color:#3d3d3d}.mk-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media (min-width:1061px){.ad-grid.mk-adapt{grid-template-columns:repeat(4,minmax(0,1fr))}}.mk-ad h3{margin-bottom:1rem}.mk-ad-dl{display:flex;flex-direction:column;flex:1;gap:1rem;margin:0}.mk-ad-dl dt{display:flex;align-items:center;gap:.4rem;margin:0 0 .3rem;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8a8580}.mk-ad-dl dd{margin:0;font-size:.93rem;line-height:1.6;color:#4a4a4a}.mk-ad-do{margin-top:auto;padding-top:1rem;border-top:1px dashed var(--brand-border,#e2e2e2)}.mk-ad-do dt{color:var(--brand-accent,#cd3e2d)}.mk-ad-do dt svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.mk-ad-do dd{color:var(--brand-fg,#111)}
+<style>.mk-def{max-width:58ch;margin:0 0 1.4rem;padding:.9rem 1.1rem;border-left:3px solid var(--brand-accent,#cd3e2d);border-radius:0 10px 10px 0;background:transparent;font-size:1rem;line-height:1.65;color:#333}.sa-q .sa-q-t b{font-weight:600}.mk-tbl a{color:var(--brand-accent,#cd3e2d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}.mk-tbl td:first-child{min-width:9rem}.mk-tbl th{white-space:normal}.mk-note{margin:0;font-size:.95rem;line-height:1.7;color:#4a4a4a;max-width:70ch}.sa-hero h1.mk-h1{max-width:18ch}.mk-h1-sub{display:block;margin-top:.75rem;font-size:.42em;font-weight:500;line-height:1.45;letter-spacing:0;color:#555}.mk-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media (min-width:1061px){.ad-grid.mk-adapt{grid-template-columns:repeat(4,minmax(0,1fr))}}.mk-ad h3{margin-bottom:1rem}.mk-ad-dl{display:flex;flex-direction:column;flex:1;gap:1rem;margin:0}.mk-ad-dl dt{display:flex;align-items:center;gap:.4rem;margin:0 0 .3rem;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8a8580}.mk-ad-dl dd{margin:0;font-size:.93rem;line-height:1.6;color:#4a4a4a}.mk-ad-do{margin-top:auto;padding-top:1rem;border-top:1px dashed var(--brand-border,#e2e2e2)}.mk-ad-do dt{color:var(--brand-accent,#cd3e2d)}.mk-ad-do dt svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.mk-ad-do dd{color:var(--brand-fg,#111)}
 /* Research pipeline (from index.html) */
 
 .rs-section .rs-table-wrap{margin:0;padding:0;overflow:visible;background:none;border:none;border-radius:0}
@@ -2685,7 +2699,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
 <section class="ab-sec" id="why-is-the-us-different" aria-labelledby="why-is-the-us-different-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Buyer behavior</p><h2 class="ab-h2" id="why-is-the-us-different-h">Why is the US a different market to enter?</h2></div><p class="ab-lead">The US is crowded, regional and proof-driven. A page or email that works in India, the UK or the UAE rarely works unchanged.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><p class="ab-eyebrow">Buyer behavior</p></div><h2 class="ab-h2" id="why-is-the-us-different-h">Why is the US a <em>different market</em> to enter?</h2></div><p class="ab-lead">The US is crowded, regional and proof-driven. A page or email that works in India, the UK or the UAE rarely works unchanged.</p></div>
 <div class="bs-grid">
 <ol class="bs-list">
 <li class="bs-item reveal"><span class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><h3>Crowded categories</h3><p>Buyers shortlist from Google, AI answers, review sites and peer recommendations before they contact anyone.</p></div></li>
@@ -2704,7 +2718,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-warm" id="how-we-adapt-for-the-us" aria-labelledby="how-we-adapt-for-the-us-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Localization</p><h2 class="ab-h2" id="how-we-adapt-for-the-us-h">How does Growth Torque adapt a program for the US?</h2></div><p class="ab-lead">Each area below changes in the US, and each gets its own research before we publish or send anything.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span><p class="ab-eyebrow">Localization</p></div><h2 class="ab-h2" id="how-we-adapt-for-the-us-h">How does Growth Torque adapt a program for <em>the US</em>?</h2></div><p class="ab-lead">Each area below changes in the US, and each gets its own research before we publish or send anything.</p></div>
 <ul class="ad-grid mk-adapt">
 <li class="ad-card mk-ad reveal"><div class="ad-top"><span class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/></svg></span><i>01</i></div><h3>Language and terms</h3><dl class="mk-ad-dl"><div class="mk-ad-in"><dt>In the US</dt><dd>US spelling, US vocabulary, imperial units, USD</dd></div><div class="mk-ad-do"><dt><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg>What we do</dt><dd>Write in US English and check every term against what US buyers actually search</dd></div></dl></li>
 <li class="ad-card mk-ad reveal"><div class="ad-top"><span class="ab-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><i>02</i></div><h3>Search</h3><dl class="mk-ad-dl"><div class="mk-ad-in"><dt>In the US</dt><dd>Google leads; Bing and Microsoft Copilot matter in some corporate environments</dd></div><div class="mk-ad-do"><dt><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg>What we do</dt><dd>Research US keywords by intent and set up both Google and Bing tracking</dd></div></dl></li>
@@ -2718,7 +2732,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec rs-section" id="what-do-we-research" aria-labelledby="what-do-we-research-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Research first</p><h2 class="ab-h2" id="what-do-we-research-h">What do we research before we publish or send anything?</h2></div><p class="ab-lead">The same five research areas behind <a href="../our-method.html">our method</a>, answered for US buyers.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v5h5v3"/><circle cx="16.5" cy="16.5" r="3"/><path d="m21 21-2.4-2.4"/></svg></span><p class="ab-eyebrow">Research first</p></div><h2 class="ab-h2" id="what-do-we-research-h">What do we <em>research</em> before we publish or send anything?</h2></div><p class="ab-lead">The same five research areas behind <a href="../our-method.html">our method</a>, answered for US buyers.</p></div>
 <div class="pc-table-wrap rs-table-wrap reveal"><table class="pc-table rs-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Research</th><th scope="col" role="columnheader">What we find in the US</th><th scope="col" role="columnheader">What it changes</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="rowheader"><span class="rs-step" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="rs-name">Market and customer</span></td><td role="cell" data-label="What we find in the US">Who buys, who influences, which states or metro areas hold the demand</td><td role="cell" data-label="What it changes"><span class="rs-out"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg><span>Ideal customer profile and regional priorities</span></span></td></tr>
 <tr role="row"><td role="rowheader"><span class="rs-step" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="rs-name">Search and keywords</span></td><td role="cell" data-label="What we find in the US">The problem, comparison and category searches US buyers use</td><td role="cell" data-label="What it changes"><span class="rs-out"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg><span>Which pages we build first</span></span></td></tr>
@@ -2729,7 +2743,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec ab-dark io-section" id="inbound-and-outbound-in-the-us" aria-labelledby="inbound-and-outbound-in-the-us-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Inbound and outbound</p><h2 class="ab-h2" id="inbound-and-outbound-in-the-us-h">What do inbound and outbound look like in the US?</h2></div><p class="ab-lead">Both run from the same research. Inbound compounds over time and outbound produces conversations sooner.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M7 7h12l-3-3"/><path d="M17 17H5l3 3"/></svg></span><p class="ab-eyebrow">Inbound and outbound</p></div><h2 class="ab-h2" id="inbound-and-outbound-in-the-us-h">What do <em>inbound and outbound</em> look like in the US?</h2></div><p class="ab-lead">Both run from the same research. Inbound compounds over time and outbound produces conversations sooner.</p></div>
 <div class="pc-table-wrap io-table-wrap reveal"><table class="pc-table io-table" role="table">
 <colgroup><col class="io-col-label"><col><col></colgroup>
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"></th>
@@ -2745,7 +2759,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="ab-sec" id="which-us-sectors" aria-labelledby="which-us-sectors-h"><div class="ab-wrap">
-<div class="ab-head reveal"><div><p class="ab-eyebrow">Sectors</p><h2 class="ab-h2" id="which-us-sectors-h">Which US sectors do we work in?</h2></div><p class="ab-lead">What US buyers check first differs by sector, so each page leads with the proof that sector asks for.</p></div>
+<div class="ab-head reveal"><div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span><p class="ab-eyebrow">Sectors</p></div><h2 class="ab-h2" id="which-us-sectors-h">Which <em>US sectors</em> do we work in?</h2></div><p class="ab-lead">What US buyers check first differs by sector, so each page leads with the proof that sector asks for.</p></div>
 <ul class="mk-sx-grid reveal" aria-label="US sectors we work in">
 <li><a class="mk-sx" href="../industries/saas-technology.html"><span class="mk-sx-top"><span class="mk-sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.6A3.75 3.75 0 0 1 17.5 18z"/></svg></span><span class="mk-sx-n" aria-hidden="true">01</span></span><span class="mk-sx-name">SaaS and technology</span><span class="mk-sx-k">US buyers look for first</span><span class="mk-sx-d">Security reviews, integrations, transparent pricing and G2 or Capterra proof</span><span class="mk-sx-go">View sector<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li>
 <li><a class="mk-sx" href="../industries/it-managed-services.html"><span class="mk-sx-top"><span class="mk-sx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><span class="mk-sx-n" aria-hidden="true">02</span></span><span class="mk-sx-name">IT and managed services</span><span class="mk-sx-k">US buyers look for first</span><span class="mk-sx-d">SOC 2 or ISO 27001, SLAs, named references and response times</span><span class="mk-sx-go">View sector<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li>
@@ -2759,8 +2773,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec ab-warm" id="what-do-we-not-promise" aria-labelledby="what-do-we-not-promise-h"><div class="ab-wrap np-grid">
 <div class="reveal">
-<p class="ab-eyebrow">Our promise</p>
-<h2 class="ab-h2" id="what-do-we-not-promise-h">What do we not promise?</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><svg class="ab-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><p class="ab-eyebrow">Our promise</p></div>
+<h2 class="ab-h2" id="what-do-we-not-promise-h">What do we <em>not promise</em>?</h2></div>
 <p class="ab-lead">We do not promise rankings, AI citations or a fixed number of US meetings. We promise a documented method and one report that connects rankings, AI mentions, leads, meetings and pipeline.</p>
 </div>
 <div class="np-vs reveal">
@@ -2772,8 +2786,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="ab-sec" id="frequently-asked-questions" aria-labelledby="frequently-asked-questions-h"><div class="ab-wrap fq-wrap">
 <div class="fq-side reveal">
-<p class="ab-eyebrow">FAQ</p>
-<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked questions</h2>
+<div class="ab-title"><div class="ab-tag"><span class="ab-tag-ico" aria-hidden="true"><b class="ab-tag-q">?</b></span><p class="ab-eyebrow">FAQ</p></div>
+<h2 class="ab-h2" id="frequently-asked-questions-h">Frequently asked <em>questions</em></h2></div>
 <div class="fq-help"><b>Still have a question?</b><p>Talk it through with our team.</p><a href="../contact.html#book-call">Talk to the Team<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
 </div>
 <div class="fq-list">
