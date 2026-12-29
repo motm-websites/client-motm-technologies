@@ -2153,19 +2153,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <style>
 #contact-audit-form .contact-form-card{border-radius:18px;padding:clamp(1.5rem,4vw,2.5rem);box-shadow:0 30px 60px -40px rgba(17,17,17,.35),0 4px 18px rgba(17,17,17,.04)}
 #contact-audit-form .contact-form-card::before{left:0;right:0;top:0;height:4px;border-radius:18px 18px 0 0}
-.fx-step{border:0;margin:0;padding:0 0 1.5rem;min-width:0}
-.fx-step+.fx-step{padding-top:1.5rem;border-top:1px solid #efeeec}
-.fx-step legend{display:flex;align-items:center;gap:.6rem;padding:0;margin-bottom:1.1rem;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:700;font-size:1.0625rem;color:var(--brand-fg,#111)}
-.fx-step legend span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;background:var(--brand-fg,#111);color:#fff}
-#contact-audit-form .form-row{margin-bottom:1rem}
-#contact-audit-form .form-row input,#contact-audit-form .form-row textarea,#contact-audit-form .form-row select{border-radius:10px;background-color:#f7f6f4;border-color:transparent;padding:.8rem 1rem;transition:border-color .2s,box-shadow .2s,background-color .2s}
-#contact-audit-form .form-row input:hover,#contact-audit-form .form-row textarea:hover,#contact-audit-form .form-row select:hover{background-color:#f2f1ef}
-#contact-audit-form .form-row input:focus,#contact-audit-form .form-row textarea:focus,#contact-audit-form .form-row select:focus{background-color:#fff;border-color:var(--brand-accent,#cd3e2d)}
-#contact-audit-form .form-row select{padding-right:2.5rem;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a4a4a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;background-size:16px}
-#contact-audit-form .form-row label .fx-hint{font-weight:400;color:var(--text-muted,#7a7a7a)}
-#contact-audit-form .form-submit-row{margin-top:.5rem}
-#contact-audit-form .form-submit-row .btn{border-radius:10px}
-.fx-fine{margin:.85rem 0 0;font-size:.8125rem;color:var(--text-muted,#7a7a7a);text-align:center}
+#contact-audit-form .form-grid-2{gap:0 1.25rem}
+#contact-audit-form .form-row{margin-bottom:1.25rem}
+#contact-audit-form .form-row label{font-size:.9375rem;color:var(--brand-fg,#111);margin-bottom:.45rem}
+#contact-audit-form .form-row input,#contact-audit-form .form-row textarea{border:1px solid #8c8984;border-radius:10px;background:#fff;padding:.8rem 1rem;font-size:1rem}
+#contact-audit-form .form-row input:hover,#contact-audit-form .form-row textarea:hover{border-color:#55524e}
+#contact-audit-form .form-row input:focus,#contact-audit-form .form-row textarea:focus{border-color:var(--brand-accent,#cd3e2d)}
+#contact-audit-form .form-row textarea{display:block;min-height:130px}
+#contact-audit-form .form-submit-row{margin-top:.25rem}
+#contact-audit-form .form-submit-row .btn{justify-content:center;min-height:54px;border-radius:10px;font-size:1.0625rem;font-weight:700}
+/* keep the button clear of the floating icons (assets/growth-cta.js); the popup has no icons */
+@media (max-width:1160px){html:not(.gt-modal) #contact-audit-form .form-submit-row{margin-inline:2rem}#contact-audit-form .form-submit-row .btn{padding-inline:.5rem}}
+.fx-fine{margin:.85rem 0 0;font-size:.8125rem;color:#6b6b6b;text-align:center}
 .fx-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:'head form' 'contact form';grid-template-rows:auto 1fr;column-gap:clamp(2rem,5vw,4.5rem);row-gap:2rem;align-items:start}
 #contact-audit-form .contact-form-card{grid-area:form}
 .fx-contact{grid-area:contact;display:grid;grid-template-columns:1fr;gap:1rem}
@@ -2182,70 +2181,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="fx-head reveal"><h2 class="pc-h2" id="contact-audit-form-h">What does the contact form ask?</h2><p>The form takes about two minutes. These details help us prepare before we reply.</p></div>
 <div class="contact-form-card reveal">
             <form id="audit-form" novalidate>
-              <fieldset class="fx-step">
-                <legend><span aria-hidden="true">1</span>About you</legend>
-                <div class="form-grid-2">
-                  <div class="form-row">
-                    <label for="audit-name">Name <span class="req" aria-label="required">*</span></label>
-                    <input type="text" id="audit-name" name="name" autocomplete="name" placeholder="Jane Smith" required>
-                  </div>
-                  <div class="form-row">
-                    <label for="audit-email">Work email <span class="req" aria-label="required">*</span></label>
-                    <input type="email" id="audit-email" name="email" autocomplete="email" placeholder="jane@company.com" required>
-                  </div>
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="audit-name">Full name <span class="req" aria-label="required">*</span></label>
+                  <input type="text" id="audit-name" name="name" autocomplete="name" required>
                 </div>
                 <div class="form-row">
-                  <label for="audit-phone">Phone <span class="req" aria-label="required">*</span></label>
-                  <input type="tel" id="audit-phone" name="phone" autocomplete="tel" placeholder="+91 98765 43210" required>
-                </div>
-              </fieldset>
-              <fieldset class="fx-step">
-                <legend><span aria-hidden="true">2</span>Your company</legend>
-                <div class="form-grid-2">
-                  <div class="form-row">
-                    <label for="audit-website">Company Name / URL</label>
-                    <input type="text" id="audit-website" name="website" autocomplete="organization" placeholder="Company Name / URL">
-                  </div>
-                  <div class="form-row">
-                    <label for="audit-industry">Industry</label>
-                    <input type="text" id="audit-industry" name="industry" autocomplete="off" placeholder="e.g. Industrial manufacturing">
-                  </div>
-                </div>
-              </fieldset>
-              <fieldset class="fx-step">
-                <legend><span aria-hidden="true">3</span>Your enquiry</legend>
-                <div class="form-grid-2">
-                  <div class="form-row">
-                    <label for="audit-topic">What would you like to discuss?</label>
-                    <select id="audit-topic" name="topic">
-                      <option>Free audit</option>
-                      <option>SEO</option>
-                      <option>Semantic SEO</option>
-                      <option>Programmatic SEO</option>
-                      <option>AI Visibility</option>
-                      <option>Revenue Engine</option>
-                      <option>Something else</option>
-                    </select>
-                  </div>
-                  <div class="form-row">
-                    <label for="audit-source">How did you hear about us?</label>
-                    <select id="audit-source" name="source">
-                      <option value="">Select an option</option>
-                      <option>Google</option>
-                      <option>ChatGPT or another AI tool</option>
-                      <option>LinkedIn</option>
-                      <option>Referral</option>
-                      <option>Other</option>
-                    </select>
-                  </div>
+                  <label for="audit-email">Work email <span class="req" aria-label="required">*</span></label>
+                  <input type="email" id="audit-email" name="email" autocomplete="email" required>
                 </div>
                 <div class="form-row">
-                  <label for="audit-message">Message <span class="req" aria-label="required">*</span></label>
-                  <textarea id="audit-message" name="message" rows="4" placeholder="Tell us about your goals or the challenge you're facing." required></textarea>
+                  <label for="audit-phone">Phone number <span class="req" aria-label="required">*</span></label>
+                  <input type="tel" id="audit-phone" name="phone" autocomplete="tel" required>
                 </div>
-              </fieldset>
+                <div class="form-row">
+                  <label for="audit-website">Company or website</label>
+                  <input type="text" id="audit-website" name="website" autocomplete="organization">
+                </div>
+              </div>
+              <div class="form-row">
+                <label for="audit-message">How can we help? <span class="req" aria-label="required">*</span></label>
+                <textarea id="audit-message" name="message" rows="4" placeholder="Tell us about your goals or the challenge you're facing." required></textarea>
+              </div>
               <div class="form-submit-row">
-                <button type="submit" class="btn btn-primary" id="audit-submit">Send My Message</button>
+                <button type="submit" class="btn btn-primary" id="audit-submit">Submit Enquiry</button>
               </div>
               <p class="fx-fine">We use your details only to reply and prepare your audit.</p>
               <div class="form-message" id="audit-msg" role="status" aria-live="polite"></div>
@@ -2471,6 +2430,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             return;
           }
 
+          // the browser's own check accepts "name@company", so also require a domain ending
+          var emailEl = document.getElementById('audit-email');
+          if (!emailEl.validity.valid || !/\.[a-z0-9-]{2,}$/i.test(email.trim())) {
+            showMsg('error', 'Please enter a valid email address, e.g. name@company.com.');
+            emailEl.focus();
+            return;
+          }
+
           submitBtn.disabled = true;
           submitBtn.textContent = 'Sending…';
           msgEl.className = 'form-message';
@@ -2498,7 +2465,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           })
           .then(function (result) {
             if (result.ok) {
-              showMsg('success', 'Your audit request has been sent. A real person will review your site and be in touch with findings.');
+              showMsg('success', 'Your enquiry has been submitted successfully.');
               form.reset();
             } else {
               var errText = (result.data && result.data.error) ? result.data.error : 'Something went wrong. Please try again or email us directly at hello@motm.tech.';
@@ -2510,7 +2477,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           })
           .finally(function () {
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Send My Message';
+            submitBtn.textContent = 'Submit Enquiry';
           });
         });
 
